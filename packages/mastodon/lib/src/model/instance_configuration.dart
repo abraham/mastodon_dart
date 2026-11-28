@@ -6,6 +6,7 @@
 import 'package:mastodon/src/model/instance_configuration_statuses.dart';
 import 'package:mastodon/src/model/instance_configuration_urls.dart';
 import 'package:mastodon/src/model/instance_configuration_media_attachments.dart';
+import 'package:mastodon/src/model/instance_configuration_collections.dart';
 import 'package:mastodon/src/model/instance_configuration_translation.dart';
 import 'package:mastodon/src/model/instance_configuration_accounts.dart';
 import 'package:mastodon/src/model/instance_configuration_polls.dart';
@@ -38,6 +39,8 @@ class InstanceConfiguration {
 
     required this.urls,
 
+    this.collections,
+
     this.limitedFederation,
 
     this.timelinesAccess,
@@ -63,6 +66,9 @@ class InstanceConfiguration {
   @JsonKey(name: r'urls', required: true, includeIfNull: false)
   final InstanceConfigurationUrls urls;
 
+  @JsonKey(name: r'collections', required: false, includeIfNull: false)
+  final InstanceConfigurationCollections? collections;
+
   /// Whether federation is limited to explicitly allowed domains.
   @JsonKey(name: r'limited_federation', required: false, includeIfNull: false)
   final bool? limitedFederation;
@@ -83,6 +89,7 @@ class InstanceConfiguration {
           other.statuses == statuses &&
           other.translation == translation &&
           other.urls == urls &&
+          other.collections == collections &&
           other.limitedFederation == limitedFederation &&
           other.timelinesAccess == timelinesAccess &&
           other.vapid == vapid;
@@ -95,6 +102,7 @@ class InstanceConfiguration {
       statuses.hashCode +
       translation.hashCode +
       urls.hashCode +
+      (collections == null ? 0 : collections.hashCode) +
       (limitedFederation == null ? 0 : limitedFederation.hashCode) +
       (timelinesAccess == null ? 0 : timelinesAccess.hashCode) +
       vapid.hashCode;

@@ -85,6 +85,7 @@ import 'package:mastodon/src/model/instance.dart';
 import 'package:mastodon/src/model/instance_api_versions.dart';
 import 'package:mastodon/src/model/instance_configuration.dart';
 import 'package:mastodon/src/model/instance_configuration_accounts.dart';
+import 'package:mastodon/src/model/instance_configuration_collections.dart';
 import 'package:mastodon/src/model/instance_configuration_media_attachments.dart';
 import 'package:mastodon/src/model/instance_configuration_polls.dart';
 import 'package:mastodon/src/model/instance_configuration_statuses.dart';
@@ -495,6 +496,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'InstanceConfigurationAccounts':
       return InstanceConfigurationAccounts.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'InstanceConfigurationCollections':
+      return InstanceConfigurationCollections.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;

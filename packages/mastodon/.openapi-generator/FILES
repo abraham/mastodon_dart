@@ -122,6 +122,7 @@ doc/InstanceApi.md
 doc/InstanceApiVersions.md
 doc/InstanceConfiguration.md
 doc/InstanceConfigurationAccounts.md
+doc/InstanceConfigurationCollections.md
 doc/InstanceConfigurationMediaAttachments.md
 doc/InstanceConfigurationPolls.md
 doc/InstanceConfigurationStatuses.md
@@ -427,6 +428,7 @@ lib/src/model/instance.dart
 lib/src/model/instance_api_versions.dart
 lib/src/model/instance_configuration.dart
 lib/src/model/instance_configuration_accounts.dart
+lib/src/model/instance_configuration_collections.dart
 lib/src/model/instance_configuration_media_attachments.dart
 lib/src/model/instance_configuration_polls.dart
 lib/src/model/instance_configuration_statuses.dart
@@ -680,6 +682,7 @@ test/identity_proof_test.dart
 test/instance_api_test.dart
 test/instance_api_versions_test.dart
 test/instance_configuration_accounts_test.dart
+test/instance_configuration_collections_test.dart
 test/instance_configuration_media_attachments_test.dart
 test/instance_configuration_polls_test.dart
 test/instance_configuration_statuses_test.dart
