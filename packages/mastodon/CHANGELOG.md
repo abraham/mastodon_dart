@@ -1,8 +1,11 @@
 ## Unreleased
 
+## v1.5.0
+
 **Features**
 
 - Updated OpenAPI Generator to [v7.28.0](https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.28.0)
+- Updated spec [f9e4c01...17a9c68](https://github.com/mastodon/documentation/compare/f9e4c0116b17d28b56db63798662f1bc3aa15420...17a9c686632716106009b5b1e3e369d1055aaa03)
 
 ## v1.4.0
 
