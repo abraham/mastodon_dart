@@ -10,7 +10,7 @@ void main() {
     //
     // Returns events for received direct messages.  Version history:  2.4.0 - added\\ 2.6.0 - now returns `conversation` instead of `update`
     //
-    //Future getStreamingDirect() async
+    //Future<StreamConversationEvent> getStreamingDirect() async
     test('test getStreamingDirect', () async {
       // TODO
     });
@@ -19,7 +19,7 @@ void main() {
     //
     // Returns all public statuses for a particular hashtag  Version history:  1.0.0 - added\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingHashtag(String tag) async
+    //Future<GetStreamingHashtag200Response> getStreamingHashtag(String tag) async
     test('test getStreamingHashtag', () async {
       // TODO
     });
@@ -28,7 +28,7 @@ void main() {
     //
     // Returns all local public statuses for a particular hashtag  Version history:  1.1.0 - added\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingHashtagLocal(String tag) async
+    //Future<GetStreamingHashtag200Response> getStreamingHashtagLocal(String tag) async
     test('test getStreamingHashtagLocal', () async {
       // TODO
     });
@@ -46,7 +46,7 @@ void main() {
     //
     // Returns statuses for a list  Version history:  2.1.0 - added\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingList(String list) async
+    //Future<GetStreamingHashtag200Response> getStreamingList(String list) async
     test('test getStreamingList', () async {
       // TODO
     });
@@ -55,7 +55,7 @@ void main() {
     //
     // Returns all public statuses  Version history:  1.0.0 - added\\ 2.4.0 - add `only_media` parameter\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingPublic({ bool onlyMedia }) async
+    //Future<GetStreamingHashtag200Response> getStreamingPublic({ bool onlyMedia }) async
     test('test getStreamingPublic', () async {
       // TODO
     });
@@ -64,7 +64,7 @@ void main() {
     //
     // Returns all local public statuses  Version history:  1.1.0 - added\\ 2.4.0 - add `only_media` parameter\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingPublicLocal({ bool onlyMedia }) async
+    //Future<GetStreamingHashtag200Response> getStreamingPublicLocal({ bool onlyMedia }) async
     test('test getStreamingPublicLocal', () async {
       // TODO
     });
@@ -73,7 +73,7 @@ void main() {
     //
     // Returns all public statuses from remote servers.  Version history:  3.1.4 - added\\ 3.5.0 - now returns `status.update`\\ 4.2.0 - changed to require a User token, removing Public and App token access [#23989]
     //
-    //Future getStreamingPublicRemote({ bool onlyMedia }) async
+    //Future<GetStreamingHashtag200Response> getStreamingPublicRemote({ bool onlyMedia }) async
     test('test getStreamingPublicRemote', () async {
       // TODO
     });
@@ -82,7 +82,7 @@ void main() {
     //
     // Returns events that are relevant to the authorized user, i.e. home timeline and notifications  Version history:  1.0.0 - added\\ 1.4.2 - now returns `notification`\\ 2.4.3 - now returns `filters_changed`\\ 3.1.0 - now returns `announcement`, `announcement.reaction`, `announcement.delete`\\ 3.5.0 - now returns `status.update`
     //
-    //Future getStreamingUser() async
+    //Future<GetStreamingUser200Response> getStreamingUser() async
     test('test getStreamingUser', () async {
       // TODO
     });
@@ -91,7 +91,7 @@ void main() {
     //
     // Returns events for received notifications  Version history:  1.4.2 - added
     //
-    //Future getStreamingUserNotification() async
+    //Future<StreamNotificationEvent> getStreamingUserNotification() async
     test('test getStreamingUserNotification', () async {
       // TODO
     });

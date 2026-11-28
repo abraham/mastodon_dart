@@ -79,6 +79,8 @@ import 'package:mastodon/src/model/filter_keyword.dart';
 import 'package:mastodon/src/model/filter_result.dart';
 import 'package:mastodon/src/model/filter_status.dart';
 import 'package:mastodon/src/model/get_instance_activity200_response_inner.dart';
+import 'package:mastodon/src/model/get_streaming_hashtag200_response.dart';
+import 'package:mastodon/src/model/get_streaming_user200_response.dart';
 import 'package:mastodon/src/model/grouped_notifications_results.dart';
 import 'package:mastodon/src/model/identity_proof.dart';
 import 'package:mastodon/src/model/instance.dart';
@@ -170,6 +172,16 @@ import 'package:mastodon/src/model/status_mention.dart';
 import 'package:mastodon/src/model/status_quote.dart';
 import 'package:mastodon/src/model/status_source.dart';
 import 'package:mastodon/src/model/status_tag.dart';
+import 'package:mastodon/src/model/stream_announcement_delete_event.dart';
+import 'package:mastodon/src/model/stream_announcement_event.dart';
+import 'package:mastodon/src/model/stream_announcement_reaction_event.dart';
+import 'package:mastodon/src/model/stream_announcement_reaction_payload.dart';
+import 'package:mastodon/src/model/stream_conversation_event.dart';
+import 'package:mastodon/src/model/stream_delete_event.dart';
+import 'package:mastodon/src/model/stream_filters_changed_event.dart';
+import 'package:mastodon/src/model/stream_notification_event.dart';
+import 'package:mastodon/src/model/stream_status_update_event.dart';
+import 'package:mastodon/src/model/stream_update_event.dart';
 import 'package:mastodon/src/model/suggestion.dart';
 import 'package:mastodon/src/model/tag.dart';
 import 'package:mastodon/src/model/tag_history.dart';
@@ -202,6 +214,7 @@ import 'package:mastodon/src/model/v1_instance_urls.dart';
 import 'package:mastodon/src/model/v1_notification_policy.dart';
 import 'package:mastodon/src/model/validation_error.dart';
 import 'package:mastodon/src/model/validation_error_details_value_inner.dart';
+import 'package:mastodon/src/model/web_push_notification.dart';
 import 'package:mastodon/src/model/web_push_subscription.dart';
 import 'package:mastodon/src/model/web_push_subscription_alerts.dart';
 import 'package:mastodon/src/model/wrapped_annual_reports.dart';
@@ -479,6 +492,14 @@ ReturnType deserialize<ReturnType, BaseType>(
       return GetInstanceActivity200ResponseInner.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'GetStreamingHashtag200Response':
+      return GetStreamingHashtag200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'GetStreamingUser200Response':
+      return GetStreamingUser200Response.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'GroupedNotificationsResults':
       return GroupedNotificationsResults.fromJson(value as Map<String, dynamic>)
@@ -765,6 +786,42 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'StatusTag':
       return StatusTag.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'StatusVisibilityEnum':
+    case 'StreamAnnouncementDeleteEvent':
+      return StreamAnnouncementDeleteEvent.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'StreamAnnouncementEvent':
+      return StreamAnnouncementEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamAnnouncementReactionEvent':
+      return StreamAnnouncementReactionEvent.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'StreamAnnouncementReactionPayload':
+      return StreamAnnouncementReactionPayload.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'StreamConversationEvent':
+      return StreamConversationEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamDeleteEvent':
+      return StreamDeleteEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamFiltersChangedEvent':
+      return StreamFiltersChangedEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamNotificationEvent':
+      return StreamNotificationEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamStatusUpdateEvent':
+      return StreamStatusUpdateEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StreamUpdateEvent':
+      return StreamUpdateEvent.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'Suggestion':
       return Suggestion.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'SuggestionSourcesEnum':
@@ -867,6 +924,9 @@ ReturnType deserialize<ReturnType, BaseType>(
       return ValidationErrorDetailsValueInner.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'WebPushNotification':
+      return WebPushNotification.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'WebPushSubscription':
       return WebPushSubscription.fromJson(value as Map<String, dynamic>)
