@@ -37,6 +37,11 @@ void main() {
       // TODO
     });
 
+    // InstanceConfigurationCollections collections
+    test('to test the property `collections`', () async {
+      // TODO
+    });
+
     // Whether federation is limited to explicitly allowed domains.
     // bool limitedFederation
     test('to test the property `limitedFederation`', () async {

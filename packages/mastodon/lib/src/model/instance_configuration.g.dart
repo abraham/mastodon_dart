@@ -23,6 +23,10 @@ abstract class _$InstanceConfigurationCWProxy {
 
   InstanceConfiguration urls(InstanceConfigurationUrls urls);
 
+  InstanceConfiguration collections(
+    InstanceConfigurationCollections? collections,
+  );
+
   InstanceConfiguration limitedFederation(bool? limitedFederation);
 
   InstanceConfiguration timelinesAccess(
@@ -45,6 +49,7 @@ abstract class _$InstanceConfigurationCWProxy {
     InstanceConfigurationStatuses statuses,
     InstanceConfigurationTranslation translation,
     InstanceConfigurationUrls urls,
+    InstanceConfigurationCollections? collections,
     bool? limitedFederation,
     InstanceConfigurationTimelinesAccess? timelinesAccess,
     InstanceConfigurationVapid? vapid,
@@ -86,6 +91,11 @@ class _$InstanceConfigurationCWProxyImpl
       call(urls: urls);
 
   @override
+  InstanceConfiguration collections(
+    InstanceConfigurationCollections? collections,
+  ) => call(collections: collections);
+
+  @override
   InstanceConfiguration limitedFederation(bool? limitedFederation) =>
       call(limitedFederation: limitedFederation);
 
@@ -113,6 +123,7 @@ class _$InstanceConfigurationCWProxyImpl
     Object? statuses = const $CopyWithPlaceholder(),
     Object? translation = const $CopyWithPlaceholder(),
     Object? urls = const $CopyWithPlaceholder(),
+    Object? collections = const $CopyWithPlaceholder(),
     Object? limitedFederation = const $CopyWithPlaceholder(),
     Object? timelinesAccess = const $CopyWithPlaceholder(),
     Object? vapid = const $CopyWithPlaceholder(),
@@ -145,6 +156,10 @@ class _$InstanceConfigurationCWProxyImpl
           ? _value.urls
           // ignore: cast_nullable_to_non_nullable
           : urls as InstanceConfigurationUrls,
+      collections: collections == const $CopyWithPlaceholder()
+          ? _value.collections
+          // ignore: cast_nullable_to_non_nullable
+          : collections as InstanceConfigurationCollections?,
       limitedFederation: limitedFederation == const $CopyWithPlaceholder()
           ? _value.limitedFederation
           // ignore: cast_nullable_to_non_nullable
@@ -221,6 +236,14 @@ InstanceConfiguration _$InstanceConfigurationFromJson(
         'urls',
         (v) => InstanceConfigurationUrls.fromJson(v as Map<String, dynamic>),
       ),
+      collections: $checkedConvert(
+        'collections',
+        (v) => v == null
+            ? null
+            : InstanceConfigurationCollections.fromJson(
+                v as Map<String, dynamic>,
+              ),
+      ),
       limitedFederation: $checkedConvert(
         'limited_federation',
         (v) => v as bool?,
@@ -258,6 +281,7 @@ Map<String, dynamic> _$InstanceConfigurationToJson(
   'statuses': instance.statuses.toJson(),
   'translation': instance.translation.toJson(),
   'urls': instance.urls.toJson(),
+  'collections': ?instance.collections?.toJson(),
   'limited_federation': ?instance.limitedFederation,
   'timelines_access': ?instance.timelinesAccess?.toJson(),
   'vapid': ?instance.vapid?.toJson(),
