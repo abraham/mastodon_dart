@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 
 # **getStreamingDirect**
-> getStreamingDirect()
+> StreamConversationEvent getStreamingDirect()
 
 Watch for direct messages
 
@@ -39,7 +39,8 @@ import 'package:mastodon/api.dart';
 final api = Mastodon().getStreamingApi();
 
 try {
-    api.getStreamingDirect();
+    final response = api.getStreamingDirect();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingDirect: $e\n');
 }
@@ -50,7 +51,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**StreamConversationEvent**](StreamConversationEvent.md)
 
 ### Authorization
 
@@ -64,7 +65,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingHashtag**
-> getStreamingHashtag(tag)
+> GetStreamingHashtag200Response getStreamingHashtag(tag)
 
 Watch the public timeline for a hashtag
 
@@ -82,7 +83,8 @@ final api = Mastodon().getStreamingApi();
 final String tag = tag_example; // String | The name of the hashtag to watch.
 
 try {
-    api.getStreamingHashtag(tag);
+    final response = api.getStreamingHashtag(tag);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingHashtag: $e\n');
 }
@@ -96,7 +98,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -110,7 +112,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingHashtagLocal**
-> getStreamingHashtagLocal(tag)
+> GetStreamingHashtag200Response getStreamingHashtagLocal(tag)
 
 Watch the local timeline for a hashtag
 
@@ -128,7 +130,8 @@ final api = Mastodon().getStreamingApi();
 final String tag = tag_example; // String | The name of the hashtag to watch.
 
 try {
-    api.getStreamingHashtagLocal(tag);
+    final response = api.getStreamingHashtagLocal(tag);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingHashtagLocal: $e\n');
 }
@@ -142,7 +145,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -194,7 +197,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingList**
-> getStreamingList(list)
+> GetStreamingHashtag200Response getStreamingList(list)
 
 Watch for list updates
 
@@ -212,7 +215,8 @@ final api = Mastodon().getStreamingApi();
 final String list = list_example; // String | The ID of the list to watch.
 
 try {
-    api.getStreamingList(list);
+    final response = api.getStreamingList(list);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingList: $e\n');
 }
@@ -226,7 +230,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -240,7 +244,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingPublic**
-> getStreamingPublic(onlyMedia)
+> GetStreamingHashtag200Response getStreamingPublic(onlyMedia)
 
 Watch the federated timeline
 
@@ -258,7 +262,8 @@ final api = Mastodon().getStreamingApi();
 final bool onlyMedia = true; // bool | If true, return only statuses with media attachments.
 
 try {
-    api.getStreamingPublic(onlyMedia);
+    final response = api.getStreamingPublic(onlyMedia);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingPublic: $e\n');
 }
@@ -272,7 +277,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -286,7 +291,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingPublicLocal**
-> getStreamingPublicLocal(onlyMedia)
+> GetStreamingHashtag200Response getStreamingPublicLocal(onlyMedia)
 
 Watch the local timeline
 
@@ -304,7 +309,8 @@ final api = Mastodon().getStreamingApi();
 final bool onlyMedia = true; // bool | If true, return only statuses with media attachments.
 
 try {
-    api.getStreamingPublicLocal(onlyMedia);
+    final response = api.getStreamingPublicLocal(onlyMedia);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingPublicLocal: $e\n');
 }
@@ -318,7 +324,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -332,7 +338,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingPublicRemote**
-> getStreamingPublicRemote(onlyMedia)
+> GetStreamingHashtag200Response getStreamingPublicRemote(onlyMedia)
 
 Watch for remote statuses
 
@@ -350,7 +356,8 @@ final api = Mastodon().getStreamingApi();
 final bool onlyMedia = true; // bool | If true, return only statuses with media attachments.
 
 try {
-    api.getStreamingPublicRemote(onlyMedia);
+    final response = api.getStreamingPublicRemote(onlyMedia);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingPublicRemote: $e\n');
 }
@@ -364,7 +371,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingHashtag200Response**](GetStreamingHashtag200Response.md)
 
 ### Authorization
 
@@ -378,7 +385,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingUser**
-> getStreamingUser()
+> GetStreamingUser200Response getStreamingUser()
 
 Watch your home timeline and notifications
 
@@ -395,7 +402,8 @@ import 'package:mastodon/api.dart';
 final api = Mastodon().getStreamingApi();
 
 try {
-    api.getStreamingUser();
+    final response = api.getStreamingUser();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingUser: $e\n');
 }
@@ -406,7 +414,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**GetStreamingUser200Response**](GetStreamingUser200Response.md)
 
 ### Authorization
 
@@ -420,7 +428,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingUserNotification**
-> getStreamingUserNotification()
+> StreamNotificationEvent getStreamingUserNotification()
 
 Watch your notifications
 
@@ -437,7 +445,8 @@ import 'package:mastodon/api.dart';
 final api = Mastodon().getStreamingApi();
 
 try {
-    api.getStreamingUserNotification();
+    final response = api.getStreamingUserNotification();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StreamingApi->getStreamingUserNotification: $e\n');
 }
@@ -448,7 +457,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**StreamNotificationEvent**](StreamNotificationEvent.md)
 
 ### Authorization
 

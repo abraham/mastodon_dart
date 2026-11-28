@@ -6,7 +6,13 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
+
+import 'package:mastodon/src/model/get_streaming_hashtag200_response.dart';
+import 'package:mastodon/src/model/get_streaming_user200_response.dart';
+import 'package:mastodon/src/model/stream_conversation_event.dart';
+import 'package:mastodon/src/model/stream_notification_event.dart';
 
 class StreamingApi {
   final Dio _dio;
@@ -24,11 +30,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StreamConversationEvent] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch for direct messages Documentation](https://docs.joinmastodon.org/methods/streaming/#direct)
-  Future<Response<void>> getStreamingDirect({
+  Future<Response<StreamConversationEvent>> getStreamingDirect({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -58,7 +64,37 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StreamConversationEvent? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<StreamConversationEvent, StreamConversationEvent>(
+              rawData,
+              'StreamConversationEvent',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StreamConversationEvent>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch the public timeline for a hashtag
@@ -73,11 +109,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch the public timeline for a hashtag Documentation](https://docs.joinmastodon.org/methods/streaming/#hashtag)
-  Future<Response<void>> getStreamingHashtag({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingHashtag({
     required String tag,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -111,7 +147,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch the local timeline for a hashtag
@@ -126,11 +191,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch the local timeline for a hashtag Documentation](https://docs.joinmastodon.org/methods/streaming/#hashtag-local)
-  Future<Response<void>> getStreamingHashtagLocal({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingHashtagLocal({
     required String tag,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -164,7 +229,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Check if the server is alive
@@ -221,11 +315,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch for list updates Documentation](https://docs.joinmastodon.org/methods/streaming/#list)
-  Future<Response<void>> getStreamingList({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingList({
     required String list,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -259,7 +353,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch the federated timeline
@@ -274,11 +397,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch the federated timeline Documentation](https://docs.joinmastodon.org/methods/streaming/#public)
-  Future<Response<void>> getStreamingPublic({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingPublic({
     bool? onlyMedia,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -314,7 +437,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch the local timeline
@@ -329,11 +481,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch the local timeline Documentation](https://docs.joinmastodon.org/methods/streaming/#public-local)
-  Future<Response<void>> getStreamingPublicLocal({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingPublicLocal({
     bool? onlyMedia,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -369,7 +521,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch for remote statuses
@@ -384,11 +565,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingHashtag200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch for remote statuses Documentation](https://docs.joinmastodon.org/methods/streaming/#public-remote)
-  Future<Response<void>> getStreamingPublicRemote({
+  Future<Response<GetStreamingHashtag200Response>> getStreamingPublicRemote({
     bool? onlyMedia,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -424,7 +605,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingHashtag200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingHashtag200Response,
+              GetStreamingHashtag200Response
+            >(rawData, 'GetStreamingHashtag200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingHashtag200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch your home timeline and notifications
@@ -438,11 +648,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [GetStreamingUser200Response] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch your home timeline and notifications Documentation](https://docs.joinmastodon.org/methods/streaming/#user)
-  Future<Response<void>> getStreamingUser({
+  Future<Response<GetStreamingUser200Response>> getStreamingUser({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -472,7 +682,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    GetStreamingUser200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              GetStreamingUser200Response,
+              GetStreamingUser200Response
+            >(rawData, 'GetStreamingUser200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<GetStreamingUser200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Watch your notifications
@@ -486,11 +725,11 @@ class StreamingApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StreamNotificationEvent] as data
   /// Throws [DioException] if API call or serialization fails
   /// Official Mastodon API documentation
   /// Also see [Watch your notifications Documentation](https://docs.joinmastodon.org/methods/streaming/#notification)
-  Future<Response<void>> getStreamingUserNotification({
+  Future<Response<StreamNotificationEvent>> getStreamingUserNotification({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -520,6 +759,36 @@ class StreamingApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StreamNotificationEvent? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<StreamNotificationEvent, StreamNotificationEvent>(
+              rawData,
+              'StreamNotificationEvent',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StreamNotificationEvent>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }
