@@ -30,8 +30,6 @@ class Application {
 
     required this.scopes,
 
-    required this.vapidKey,
-
     this.website,
   });
 
@@ -56,11 +54,6 @@ class Application {
   @JsonKey(name: r'scopes', required: true, includeIfNull: false)
   final List<OAuthScope> scopes;
 
-  /// Used for Push Streaming API. Returned with [POST /api/v1/apps](https://docs.joinmastodon.org/methods/apps/#create). Equivalent to [WebPushSubscription#server_key](https://docs.joinmastodon.org/entities/WebPushSubscription/#server_key) and [Instance#vapid_public_key](https://docs.joinmastodon.org/entities/Instance/#vapid_public_key)
-  @Deprecated('vapidKey has been deprecated')
-  @JsonKey(name: r'vapid_key', required: true, includeIfNull: false)
-  final String vapidKey;
-
   /// The website associated with the application.
   @JsonKey(name: r'website', required: false, includeIfNull: false)
   final Uri? website;
@@ -74,7 +67,6 @@ class Application {
           other.redirectUri == redirectUri &&
           other.redirectUris == redirectUris &&
           other.scopes == scopes &&
-          other.vapidKey == vapidKey &&
           other.website == website;
 
   @override
@@ -84,7 +76,6 @@ class Application {
       redirectUri.hashCode +
       redirectUris.hashCode +
       scopes.hashCode +
-      vapidKey.hashCode +
       (website == null ? 0 : website.hashCode);
 
   factory Application.fromJson(Map<String, dynamic> json) =>

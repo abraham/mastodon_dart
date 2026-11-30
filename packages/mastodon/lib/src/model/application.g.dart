@@ -19,10 +19,6 @@ abstract class _$ApplicationCWProxy {
 
   Application scopes(List<OAuthScope> scopes);
 
-  Application vapidKey(
-    @Deprecated('vapidKey has been deprecated') String vapidKey,
-  );
-
   Application website(Uri? website);
 
   /// Creates a new instance with the provided field values.
@@ -38,7 +34,6 @@ abstract class _$ApplicationCWProxy {
     @Deprecated('redirectUri has been deprecated') String redirectUri,
     List<Uri> redirectUris,
     List<OAuthScope> scopes,
-    @Deprecated('vapidKey has been deprecated') String vapidKey,
     Uri? website,
   });
 }
@@ -69,11 +64,6 @@ class _$ApplicationCWProxyImpl implements _$ApplicationCWProxy {
   Application scopes(List<OAuthScope> scopes) => call(scopes: scopes);
 
   @override
-  Application vapidKey(
-    @Deprecated('vapidKey has been deprecated') String vapidKey,
-  ) => call(vapidKey: vapidKey);
-
-  @override
   Application website(Uri? website) => call(website: website);
 
   /// Creates a new instance with the provided field values.
@@ -91,8 +81,6 @@ class _$ApplicationCWProxyImpl implements _$ApplicationCWProxy {
     Object? redirectUri = const $CopyWithPlaceholder(),
     Object? redirectUris = const $CopyWithPlaceholder(),
     Object? scopes = const $CopyWithPlaceholder(),
-    @Deprecated('vapidKey has been deprecated')
-    Object? vapidKey = const $CopyWithPlaceholder(),
     Object? website = const $CopyWithPlaceholder(),
   }) {
     return Application(
@@ -118,10 +106,6 @@ class _$ApplicationCWProxyImpl implements _$ApplicationCWProxy {
           ? _value.scopes
           // ignore: cast_nullable_to_non_nullable
           : scopes as List<OAuthScope>,
-      vapidKey: vapidKey == const $CopyWithPlaceholder() || vapidKey == null
-          ? _value.vapidKey
-          // ignore: cast_nullable_to_non_nullable
-          : vapidKey as String,
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
@@ -153,7 +137,6 @@ Application _$ApplicationFromJson(Map<String, dynamic> json) => $checkedCreate(
         'redirect_uri',
         'redirect_uris',
         'scopes',
-        'vapid_key',
       ],
     );
     final val = Application(
@@ -170,7 +153,6 @@ Application _$ApplicationFromJson(Map<String, dynamic> json) => $checkedCreate(
             .map((e) => $enumDecode(_$OAuthScopeEnumMap, e))
             .toList(),
       ),
-      vapidKey: $checkedConvert('vapid_key', (v) => v as String),
       website: $checkedConvert(
         'website',
         (v) => v == null ? null : Uri.parse(v as String),
@@ -181,7 +163,6 @@ Application _$ApplicationFromJson(Map<String, dynamic> json) => $checkedCreate(
   fieldKeyMap: const {
     'redirectUri': 'redirect_uri',
     'redirectUris': 'redirect_uris',
-    'vapidKey': 'vapid_key',
   },
 );
 
@@ -192,7 +173,6 @@ Map<String, dynamic> _$ApplicationToJson(Application instance) =>
       'redirect_uri': instance.redirectUri,
       'redirect_uris': instance.redirectUris.map((e) => e.toString()).toList(),
       'scopes': instance.scopes.map((e) => _$OAuthScopeEnumMap[e]!).toList(),
-      'vapid_key': instance.vapidKey,
       'website': ?instance.website?.toString(),
     };
 

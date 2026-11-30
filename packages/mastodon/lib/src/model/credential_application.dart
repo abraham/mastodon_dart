@@ -34,8 +34,6 @@ class CredentialApplication {
 
     required this.scopes,
 
-    required this.vapidKey,
-
     this.clientSecretExpiresAt,
 
     this.website,
@@ -70,11 +68,6 @@ class CredentialApplication {
   @JsonKey(name: r'scopes', required: true, includeIfNull: false)
   final List<OAuthScope> scopes;
 
-  /// Used for Push Streaming API. Returned with [POST /api/v1/apps](https://docs.joinmastodon.org/methods/apps/#create). Equivalent to [WebPushSubscription#server_key](https://docs.joinmastodon.org/entities/WebPushSubscription/#server_key) and [Instance#vapid_public_key](https://docs.joinmastodon.org/entities/Instance/#vapid_public_key)
-  @Deprecated('vapidKey has been deprecated')
-  @JsonKey(name: r'vapid_key', required: true, includeIfNull: false)
-  final String vapidKey;
-
   /// When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.
   @JsonKey(
     name: r'client_secret_expires_at',
@@ -98,7 +91,6 @@ class CredentialApplication {
           other.redirectUri == redirectUri &&
           other.redirectUris == redirectUris &&
           other.scopes == scopes &&
-          other.vapidKey == vapidKey &&
           other.clientSecretExpiresAt == clientSecretExpiresAt &&
           other.website == website;
 
@@ -111,7 +103,6 @@ class CredentialApplication {
       redirectUri.hashCode +
       redirectUris.hashCode +
       scopes.hashCode +
-      vapidKey.hashCode +
       (clientSecretExpiresAt == null ? 0 : clientSecretExpiresAt.hashCode) +
       (website == null ? 0 : website.hashCode);
 

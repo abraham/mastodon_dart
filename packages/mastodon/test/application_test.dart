@@ -37,12 +37,6 @@ void main() {
       // TODO
     });
 
-    // Used for Push Streaming API. Returned with [POST /api/v1/apps](https://docs.joinmastodon.org/methods/apps/#create). Equivalent to [WebPushSubscription#server_key](https://docs.joinmastodon.org/entities/WebPushSubscription/#server_key) and [Instance#vapid_public_key](https://docs.joinmastodon.org/entities/Instance/#vapid_public_key)
-    // String vapidKey
-    test('to test the property `vapidKey`', () async {
-      // TODO
-    });
-
     // The website associated with the application.
     // Uri website
     test('to test the property `website`', () async {
