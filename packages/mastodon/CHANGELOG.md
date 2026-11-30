@@ -1,5 +1,7 @@
 ## Unreleased
 
+## v1.6.0
+
 ## v1.5.0
 
 **Features**
