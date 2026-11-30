@@ -2,6 +2,11 @@
 
 ## v1.6.0
 
+**Features**
+
+- Add streaming events https://github.com/abraham/mastodon-openapi/pull/790
+- Add web push https://github.com/abraham/mastodon-openapi/pull/792
+
 ## v1.5.0
 
 **Features**
