@@ -7,6 +7,8 @@ part of 'credential_account_source.dart';
 // **************************************************************************
 
 abstract class _$CredentialAccountSourceCWProxy {
+  CredentialAccountSource attributionDomains(List<String> attributionDomains);
+
   CredentialAccountSource fields(List<Field> fields);
 
   CredentialAccountSource followRequestsCount(int followRequestsCount);
@@ -18,8 +20,6 @@ abstract class _$CredentialAccountSourceCWProxy {
   CredentialAccountSource privacy(StatusVisibilityEnum privacy);
 
   CredentialAccountSource sensitive(bool sensitive);
-
-  CredentialAccountSource attributionDomains(List<String>? attributionDomains);
 
   CredentialAccountSource discoverable(bool? discoverable);
 
@@ -41,13 +41,13 @@ abstract class _$CredentialAccountSourceCWProxy {
   /// CredentialAccountSource(...).copyWith(id: 12, name: "My name")
   /// ```
   CredentialAccountSource call({
+    List<String> attributionDomains,
     List<Field> fields,
     int followRequestsCount,
     bool indexable,
     String note,
     StatusVisibilityEnum privacy,
     bool sensitive,
-    List<String>? attributionDomains,
     bool? discoverable,
     bool? hideCollections,
     String? language,
@@ -63,6 +63,10 @@ class _$CredentialAccountSourceCWProxyImpl
   const _$CredentialAccountSourceCWProxyImpl(this._value);
 
   final CredentialAccountSource _value;
+
+  @override
+  CredentialAccountSource attributionDomains(List<String> attributionDomains) =>
+      call(attributionDomains: attributionDomains);
 
   @override
   CredentialAccountSource fields(List<Field> fields) => call(fields: fields);
@@ -85,11 +89,6 @@ class _$CredentialAccountSourceCWProxyImpl
   @override
   CredentialAccountSource sensitive(bool sensitive) =>
       call(sensitive: sensitive);
-
-  @override
-  CredentialAccountSource attributionDomains(
-    List<String>? attributionDomains,
-  ) => call(attributionDomains: attributionDomains);
 
   @override
   CredentialAccountSource discoverable(bool? discoverable) =>
@@ -121,13 +120,13 @@ class _$CredentialAccountSourceCWProxyImpl
   /// ```
   @override
   CredentialAccountSource call({
+    Object? attributionDomains = const $CopyWithPlaceholder(),
     Object? fields = const $CopyWithPlaceholder(),
     Object? followRequestsCount = const $CopyWithPlaceholder(),
     Object? indexable = const $CopyWithPlaceholder(),
     Object? note = const $CopyWithPlaceholder(),
     Object? privacy = const $CopyWithPlaceholder(),
     Object? sensitive = const $CopyWithPlaceholder(),
-    Object? attributionDomains = const $CopyWithPlaceholder(),
     Object? discoverable = const $CopyWithPlaceholder(),
     Object? hideCollections = const $CopyWithPlaceholder(),
     Object? language = const $CopyWithPlaceholder(),
@@ -135,6 +134,12 @@ class _$CredentialAccountSourceCWProxyImpl
     Object? spoilerField = const $CopyWithPlaceholder(),
   }) {
     return CredentialAccountSource(
+      attributionDomains:
+          attributionDomains == const $CopyWithPlaceholder() ||
+              attributionDomains == null
+          ? _value.attributionDomains
+          // ignore: cast_nullable_to_non_nullable
+          : attributionDomains as List<String>,
       fields: fields == const $CopyWithPlaceholder() || fields == null
           ? _value.fields
           // ignore: cast_nullable_to_non_nullable
@@ -161,10 +166,6 @@ class _$CredentialAccountSourceCWProxyImpl
           ? _value.sensitive
           // ignore: cast_nullable_to_non_nullable
           : sensitive as bool,
-      attributionDomains: attributionDomains == const $CopyWithPlaceholder()
-          ? _value.attributionDomains
-          // ignore: cast_nullable_to_non_nullable
-          : attributionDomains as List<String>?,
       discoverable: discoverable == const $CopyWithPlaceholder()
           ? _value.discoverable
           // ignore: cast_nullable_to_non_nullable
@@ -210,6 +211,7 @@ CredentialAccountSource _$CredentialAccountSourceFromJson(
     $checkKeys(
       json,
       requiredKeys: const [
+        'attribution_domains',
         'fields',
         'follow_requests_count',
         'indexable',
@@ -219,6 +221,10 @@ CredentialAccountSource _$CredentialAccountSourceFromJson(
       ],
     );
     final val = CredentialAccountSource(
+      attributionDomains: $checkedConvert(
+        'attribution_domains',
+        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      ),
       fields: $checkedConvert(
         'fields',
         (v) => (v as List<dynamic>)
@@ -236,10 +242,6 @@ CredentialAccountSource _$CredentialAccountSourceFromJson(
         (v) => $enumDecode(_$StatusVisibilityEnumEnumMap, v),
       ),
       sensitive: $checkedConvert('sensitive', (v) => v as bool),
-      attributionDomains: $checkedConvert(
-        'attribution_domains',
-        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
-      ),
       discoverable: $checkedConvert('discoverable', (v) => v as bool?),
       hideCollections: $checkedConvert('hide_collections', (v) => v as bool?),
       language: $checkedConvert('language', (v) => v as String?),
@@ -255,8 +257,8 @@ CredentialAccountSource _$CredentialAccountSourceFromJson(
     return val;
   },
   fieldKeyMap: const {
-    'followRequestsCount': 'follow_requests_count',
     'attributionDomains': 'attribution_domains',
+    'followRequestsCount': 'follow_requests_count',
     'hideCollections': 'hide_collections',
     'quotePolicy': 'quote_policy',
     'spoilerField': 'spoiler_field',
@@ -266,13 +268,13 @@ CredentialAccountSource _$CredentialAccountSourceFromJson(
 Map<String, dynamic> _$CredentialAccountSourceToJson(
   CredentialAccountSource instance,
 ) => <String, dynamic>{
+  'attribution_domains': instance.attributionDomains,
   'fields': instance.fields.map((e) => e.toJson()).toList(),
   'follow_requests_count': instance.followRequestsCount,
   'indexable': instance.indexable,
   'note': instance.note,
   'privacy': _$StatusVisibilityEnumEnumMap[instance.privacy]!,
   'sensitive': instance.sensitive,
-  'attribution_domains': ?instance.attributionDomains,
   'discoverable': ?instance.discoverable,
   'hide_collections': ?instance.hideCollections,
   'language': ?instance.language,

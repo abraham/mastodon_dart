@@ -24,7 +24,7 @@ class Rule {
 
     required this.text,
 
-    this.translations,
+    required this.translations,
   });
 
   /// Longer-form description of the rule.
@@ -40,8 +40,8 @@ class Rule {
   final String text;
 
   /// Available translations for this rule's `text` and `hint`, as a Hash where keys are locale codes and values are hashes with `text` and `hint` keys.
-  @JsonKey(name: r'translations', required: false, includeIfNull: false)
-  final Object? translations;
+  @JsonKey(name: r'translations', required: true, includeIfNull: false)
+  final Object translations;
 
   @override
   bool operator ==(Object other) =>
@@ -54,10 +54,7 @@ class Rule {
 
   @override
   int get hashCode =>
-      hint.hashCode +
-      id.hashCode +
-      text.hashCode +
-      (translations == null ? 0 : translations.hashCode);
+      hint.hashCode + id.hashCode + text.hashCode + translations.hashCode;
 
   factory Rule.fromJson(Map<String, dynamic> json) => _$RuleFromJson(json);
 

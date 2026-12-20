@@ -21,6 +21,8 @@ part 'credential_account_source.g.dart';
 class CredentialAccountSource {
   /// Returns a new [CredentialAccountSource] instance.
   CredentialAccountSource({
+    required this.attributionDomains,
+
     required this.fields,
 
     required this.followRequestsCount,
@@ -33,8 +35,6 @@ class CredentialAccountSource {
 
     required this.sensitive,
 
-    this.attributionDomains,
-
     this.discoverable,
 
     this.hideCollections,
@@ -45,6 +45,10 @@ class CredentialAccountSource {
 
     this.spoilerField,
   });
+
+  /// Domains of websites allowed to credit the account.
+  @JsonKey(name: r'attribution_domains', required: true, includeIfNull: false)
+  final List<String> attributionDomains;
 
   /// Metadata about the account.
   @JsonKey(name: r'fields', required: true, includeIfNull: false)
@@ -70,10 +74,6 @@ class CredentialAccountSource {
   @JsonKey(name: r'sensitive', required: true, includeIfNull: false)
   final bool sensitive;
 
-  /// Domains of websites allowed to credit the account.
-  @JsonKey(name: r'attribution_domains', required: false, includeIfNull: false)
-  final List<String>? attributionDomains;
-
   /// Whether the account has opted into discovery features such as the profile directory.
   @JsonKey(name: r'discoverable', required: false, includeIfNull: false)
   final bool? discoverable;
@@ -98,13 +98,13 @@ class CredentialAccountSource {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is CredentialAccountSource &&
+          other.attributionDomains == attributionDomains &&
           other.fields == fields &&
           other.followRequestsCount == followRequestsCount &&
           other.indexable == indexable &&
           other.note == note &&
           other.privacy == privacy &&
           other.sensitive == sensitive &&
-          other.attributionDomains == attributionDomains &&
           other.discoverable == discoverable &&
           other.hideCollections == hideCollections &&
           other.language == language &&
@@ -113,13 +113,13 @@ class CredentialAccountSource {
 
   @override
   int get hashCode =>
+      attributionDomains.hashCode +
       fields.hashCode +
       followRequestsCount.hashCode +
       indexable.hashCode +
       note.hashCode +
       privacy.hashCode +
       sensitive.hashCode +
-      (attributionDomains == null ? 0 : attributionDomains.hashCode) +
       (discoverable == null ? 0 : discoverable.hashCode) +
       (hideCollections == null ? 0 : hideCollections.hashCode) +
       (language == null ? 0 : language.hashCode) +

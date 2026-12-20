@@ -11,6 +11,8 @@ abstract class _$CredentialApplicationCWProxy {
 
   CredentialApplication clientSecret(String clientSecret);
 
+  CredentialApplication clientSecretExpiresAt(int clientSecretExpiresAt);
+
   CredentialApplication id(String id);
 
   CredentialApplication name(String name);
@@ -22,8 +24,6 @@ abstract class _$CredentialApplicationCWProxy {
   CredentialApplication redirectUris(List<Uri> redirectUris);
 
   CredentialApplication scopes(List<OAuthScope> scopes);
-
-  CredentialApplication clientSecretExpiresAt(int? clientSecretExpiresAt);
 
   CredentialApplication website(Uri? website);
 
@@ -37,12 +37,12 @@ abstract class _$CredentialApplicationCWProxy {
   CredentialApplication call({
     String clientId,
     String clientSecret,
+    int clientSecretExpiresAt,
     String id,
     String name,
     @Deprecated('redirectUri has been deprecated') String redirectUri,
     List<Uri> redirectUris,
     List<OAuthScope> scopes,
-    int? clientSecretExpiresAt,
     Uri? website,
   });
 }
@@ -63,6 +63,10 @@ class _$CredentialApplicationCWProxyImpl
       call(clientSecret: clientSecret);
 
   @override
+  CredentialApplication clientSecretExpiresAt(int clientSecretExpiresAt) =>
+      call(clientSecretExpiresAt: clientSecretExpiresAt);
+
+  @override
   CredentialApplication id(String id) => call(id: id);
 
   @override
@@ -81,10 +85,6 @@ class _$CredentialApplicationCWProxyImpl
   CredentialApplication scopes(List<OAuthScope> scopes) => call(scopes: scopes);
 
   @override
-  CredentialApplication clientSecretExpiresAt(int? clientSecretExpiresAt) =>
-      call(clientSecretExpiresAt: clientSecretExpiresAt);
-
-  @override
   CredentialApplication website(Uri? website) => call(website: website);
 
   /// Creates a new instance with the provided field values.
@@ -98,13 +98,13 @@ class _$CredentialApplicationCWProxyImpl
   CredentialApplication call({
     Object? clientId = const $CopyWithPlaceholder(),
     Object? clientSecret = const $CopyWithPlaceholder(),
+    Object? clientSecretExpiresAt = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
     @Deprecated('redirectUri has been deprecated')
     Object? redirectUri = const $CopyWithPlaceholder(),
     Object? redirectUris = const $CopyWithPlaceholder(),
     Object? scopes = const $CopyWithPlaceholder(),
-    Object? clientSecretExpiresAt = const $CopyWithPlaceholder(),
     Object? website = const $CopyWithPlaceholder(),
   }) {
     return CredentialApplication(
@@ -117,6 +117,12 @@ class _$CredentialApplicationCWProxyImpl
           ? _value.clientSecret
           // ignore: cast_nullable_to_non_nullable
           : clientSecret as String,
+      clientSecretExpiresAt:
+          clientSecretExpiresAt == const $CopyWithPlaceholder() ||
+              clientSecretExpiresAt == null
+          ? _value.clientSecretExpiresAt
+          // ignore: cast_nullable_to_non_nullable
+          : clientSecretExpiresAt as int,
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -139,11 +145,6 @@ class _$CredentialApplicationCWProxyImpl
           ? _value.scopes
           // ignore: cast_nullable_to_non_nullable
           : scopes as List<OAuthScope>,
-      clientSecretExpiresAt:
-          clientSecretExpiresAt == const $CopyWithPlaceholder()
-          ? _value.clientSecretExpiresAt
-          // ignore: cast_nullable_to_non_nullable
-          : clientSecretExpiresAt as int?,
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
@@ -175,6 +176,7 @@ CredentialApplication _$CredentialApplicationFromJson(
       requiredKeys: const [
         'client_id',
         'client_secret',
+        'client_secret_expires_at',
         'id',
         'name',
         'redirect_uri',
@@ -185,6 +187,10 @@ CredentialApplication _$CredentialApplicationFromJson(
     final val = CredentialApplication(
       clientId: $checkedConvert('client_id', (v) => v as String),
       clientSecret: $checkedConvert('client_secret', (v) => v as String),
+      clientSecretExpiresAt: $checkedConvert(
+        'client_secret_expires_at',
+        (v) => (v as num).toInt(),
+      ),
       id: $checkedConvert('id', (v) => v as String),
       name: $checkedConvert('name', (v) => v as String),
       redirectUri: $checkedConvert('redirect_uri', (v) => v as String),
@@ -198,10 +204,6 @@ CredentialApplication _$CredentialApplicationFromJson(
             .map((e) => $enumDecode(_$OAuthScopeEnumMap, e))
             .toList(),
       ),
-      clientSecretExpiresAt: $checkedConvert(
-        'client_secret_expires_at',
-        (v) => (v as num?)?.toInt(),
-      ),
       website: $checkedConvert(
         'website',
         (v) => v == null ? null : Uri.parse(v as String),
@@ -212,9 +214,9 @@ CredentialApplication _$CredentialApplicationFromJson(
   fieldKeyMap: const {
     'clientId': 'client_id',
     'clientSecret': 'client_secret',
+    'clientSecretExpiresAt': 'client_secret_expires_at',
     'redirectUri': 'redirect_uri',
     'redirectUris': 'redirect_uris',
-    'clientSecretExpiresAt': 'client_secret_expires_at',
   },
 );
 
@@ -223,12 +225,12 @@ Map<String, dynamic> _$CredentialApplicationToJson(
 ) => <String, dynamic>{
   'client_id': instance.clientId,
   'client_secret': instance.clientSecret,
+  'client_secret_expires_at': instance.clientSecretExpiresAt,
   'id': instance.id,
   'name': instance.name,
   'redirect_uri': instance.redirectUri,
   'redirect_uris': instance.redirectUris.map((e) => e.toString()).toList(),
   'scopes': instance.scopes.map((e) => _$OAuthScopeEnumMap[e]!).toList(),
-  'client_secret_expires_at': ?instance.clientSecretExpiresAt,
   'website': ?instance.website?.toString(),
 };
 

@@ -13,7 +13,7 @@ abstract class _$RuleCWProxy {
 
   Rule text(String text);
 
-  Rule translations(Object? translations);
+  Rule translations(Object translations);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Rule(...).copyWith.fieldName(value)`.
@@ -22,7 +22,7 @@ abstract class _$RuleCWProxy {
   /// ```dart
   /// Rule(...).copyWith(id: 12, name: "My name")
   /// ```
-  Rule call({String hint, String id, String text, Object? translations});
+  Rule call({String hint, String id, String text, Object translations});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -42,7 +42,7 @@ class _$RuleCWProxyImpl implements _$RuleCWProxy {
   Rule text(String text) => call(text: text);
 
   @override
-  Rule translations(Object? translations) => call(translations: translations);
+  Rule translations(Object translations) => call(translations: translations);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Rule(...).copyWith.fieldName(value)`.
@@ -71,10 +71,11 @@ class _$RuleCWProxyImpl implements _$RuleCWProxy {
           ? _value.text
           // ignore: cast_nullable_to_non_nullable
           : text as String,
-      translations: translations == const $CopyWithPlaceholder()
+      translations:
+          translations == const $CopyWithPlaceholder() || translations == null
           ? _value.translations
           // ignore: cast_nullable_to_non_nullable
-          : translations as Object?,
+          : translations as Object,
     );
   }
 }
@@ -90,21 +91,22 @@ extension $RuleCopyWith on Rule {
 // JsonSerializableGenerator
 // **************************************************************************
 
-Rule _$RuleFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('Rule', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['hint', 'id', 'text']);
-      final val = Rule(
-        hint: $checkedConvert('hint', (v) => v as String),
-        id: $checkedConvert('id', (v) => v as String),
-        text: $checkedConvert('text', (v) => v as String),
-        translations: $checkedConvert('translations', (v) => v),
-      );
-      return val;
-    });
+Rule _$RuleFromJson(Map<String, dynamic> json) => $checkedCreate('Rule', json, (
+  $checkedConvert,
+) {
+  $checkKeys(json, requiredKeys: const ['hint', 'id', 'text', 'translations']);
+  final val = Rule(
+    hint: $checkedConvert('hint', (v) => v as String),
+    id: $checkedConvert('id', (v) => v as String),
+    text: $checkedConvert('text', (v) => v as String),
+    translations: $checkedConvert('translations', (v) => v as Object),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$RuleToJson(Rule instance) => <String, dynamic>{
   'hint': instance.hint,
   'id': instance.id,
   'text': instance.text,
-  'translations': ?instance.translations,
+  'translations': instance.translations,
 };

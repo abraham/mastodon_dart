@@ -19,7 +19,7 @@ part 'instance_configuration_urls.g.dart';
 class InstanceConfigurationUrls {
   /// Returns a new [InstanceConfigurationUrls] instance.
   InstanceConfigurationUrls({
-    this.about,
+    required this.about,
 
     this.privacyPolicy,
 
@@ -31,8 +31,8 @@ class InstanceConfigurationUrls {
   });
 
   /// The URL of the server's about page.
-  @JsonKey(name: r'about', required: false, includeIfNull: false)
-  final Uri? about;
+  @JsonKey(name: r'about', required: true, includeIfNull: false)
+  final Uri about;
 
   /// The URL of the server's privacy policy.
   @JsonKey(name: r'privacy_policy', required: false, includeIfNull: false)
@@ -62,7 +62,7 @@ class InstanceConfigurationUrls {
 
   @override
   int get hashCode =>
-      (about == null ? 0 : about.hashCode) +
+      about.hashCode +
       (privacyPolicy == null ? 0 : privacyPolicy.hashCode) +
       (status == null ? 0 : status.hashCode) +
       (streaming == null ? 0 : streaming.hashCode) +

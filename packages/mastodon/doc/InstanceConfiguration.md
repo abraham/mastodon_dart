@@ -9,13 +9,13 @@ import 'package:mastodon/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **accounts** | [**InstanceConfigurationAccounts**](InstanceConfigurationAccounts.md) |  | 
+**limitedFederation** | **bool** | Whether federation is limited to explicitly allowed domains. | 
 **mediaAttachments** | [**InstanceConfigurationMediaAttachments**](InstanceConfigurationMediaAttachments.md) |  | 
 **polls** | [**InstanceConfigurationPolls**](InstanceConfigurationPolls.md) |  | 
 **statuses** | [**InstanceConfigurationStatuses**](InstanceConfigurationStatuses.md) |  | 
 **translation** | [**InstanceConfigurationTranslation**](InstanceConfigurationTranslation.md) |  | 
 **urls** | [**InstanceConfigurationUrls**](InstanceConfigurationUrls.md) |  | 
 **collections** | [**InstanceConfigurationCollections**](InstanceConfigurationCollections.md) |  | [optional] 
-**limitedFederation** | **bool** | Whether federation is limited to explicitly allowed domains. | [optional] 
 **timelinesAccess** | [**InstanceConfigurationTimelinesAccess**](InstanceConfigurationTimelinesAccess.md) |  | [optional] 
 **vapid** | [**InstanceConfigurationVapid**](InstanceConfigurationVapid.md) |  | [optional] 
 
