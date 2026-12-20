@@ -7,7 +7,7 @@ part of 'instance_configuration_urls.dart';
 // **************************************************************************
 
 abstract class _$InstanceConfigurationUrlsCWProxy {
-  InstanceConfigurationUrls about(Uri? about);
+  InstanceConfigurationUrls about(Uri about);
 
   InstanceConfigurationUrls privacyPolicy(Uri? privacyPolicy);
 
@@ -25,7 +25,7 @@ abstract class _$InstanceConfigurationUrlsCWProxy {
   /// InstanceConfigurationUrls(...).copyWith(id: 12, name: "My name")
   /// ```
   InstanceConfigurationUrls call({
-    Uri? about,
+    Uri about,
     Uri? privacyPolicy,
     Uri? status,
     Uri? streaming,
@@ -42,7 +42,7 @@ class _$InstanceConfigurationUrlsCWProxyImpl
   final InstanceConfigurationUrls _value;
 
   @override
-  InstanceConfigurationUrls about(Uri? about) => call(about: about);
+  InstanceConfigurationUrls about(Uri about) => call(about: about);
 
   @override
   InstanceConfigurationUrls privacyPolicy(Uri? privacyPolicy) =>
@@ -75,10 +75,10 @@ class _$InstanceConfigurationUrlsCWProxyImpl
     Object? termsOfService = const $CopyWithPlaceholder(),
   }) {
     return InstanceConfigurationUrls(
-      about: about == const $CopyWithPlaceholder()
+      about: about == const $CopyWithPlaceholder() || about == null
           ? _value.about
           // ignore: cast_nullable_to_non_nullable
-          : about as Uri?,
+          : about as Uri,
       privacyPolicy: privacyPolicy == const $CopyWithPlaceholder()
           ? _value.privacyPolicy
           // ignore: cast_nullable_to_non_nullable
@@ -117,11 +117,9 @@ InstanceConfigurationUrls _$InstanceConfigurationUrlsFromJson(
   'InstanceConfigurationUrls',
   json,
   ($checkedConvert) {
+    $checkKeys(json, requiredKeys: const ['about']);
     final val = InstanceConfigurationUrls(
-      about: $checkedConvert(
-        'about',
-        (v) => v == null ? null : Uri.parse(v as String),
-      ),
+      about: $checkedConvert('about', (v) => Uri.parse(v as String)),
       privacyPolicy: $checkedConvert(
         'privacy_policy',
         (v) => v == null ? null : Uri.parse(v as String),
@@ -150,7 +148,7 @@ InstanceConfigurationUrls _$InstanceConfigurationUrlsFromJson(
 Map<String, dynamic> _$InstanceConfigurationUrlsToJson(
   InstanceConfigurationUrls instance,
 ) => <String, dynamic>{
-  'about': ?instance.about?.toString(),
+  'about': instance.about.toString(),
   'privacy_policy': ?instance.privacyPolicy?.toString(),
   'status': ?instance.status?.toString(),
   'streaming': ?instance.streaming?.toString(),

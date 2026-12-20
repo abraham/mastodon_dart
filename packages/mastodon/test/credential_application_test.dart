@@ -19,6 +19,12 @@ void main() {
       // TODO
     });
 
+    // When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.
+    // int clientSecretExpiresAt
+    test('to test the property `clientSecretExpiresAt`', () async {
+      // TODO
+    });
+
     // The numeric ID of the application.
     // String id
     test('to test the property `id`', () async {
@@ -46,12 +52,6 @@ void main() {
     // The scopes for the application. This is the registered `scopes` string split on whitespace.
     // List<OAuthScope> scopes
     test('to test the property `scopes`', () async {
-      // TODO
-    });
-
-    // When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.
-    // int clientSecretExpiresAt
-    test('to test the property `clientSecretExpiresAt`', () async {
       // TODO
     });
 

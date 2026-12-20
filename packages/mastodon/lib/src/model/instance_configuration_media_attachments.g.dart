@@ -7,6 +7,8 @@ part of 'instance_configuration_media_attachments.dart';
 // **************************************************************************
 
 abstract class _$InstanceConfigurationMediaAttachmentsCWProxy {
+  InstanceConfigurationMediaAttachments descriptionLimit(int descriptionLimit);
+
   InstanceConfigurationMediaAttachments imageMatrixLimit(int imageMatrixLimit);
 
   InstanceConfigurationMediaAttachments imageSizeLimit(int imageSizeLimit);
@@ -23,8 +25,6 @@ abstract class _$InstanceConfigurationMediaAttachmentsCWProxy {
 
   InstanceConfigurationMediaAttachments videoSizeLimit(int videoSizeLimit);
 
-  InstanceConfigurationMediaAttachments descriptionLimit(int? descriptionLimit);
-
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
   ///
@@ -33,13 +33,13 @@ abstract class _$InstanceConfigurationMediaAttachmentsCWProxy {
   /// InstanceConfigurationMediaAttachments(...).copyWith(id: 12, name: "My name")
   /// ```
   InstanceConfigurationMediaAttachments call({
+    int descriptionLimit,
     int imageMatrixLimit,
     int imageSizeLimit,
     List<String> supportedMimeTypes,
     int videoFrameRateLimit,
     int videoMatrixLimit,
     int videoSizeLimit,
-    int? descriptionLimit,
   });
 }
 
@@ -50,6 +50,11 @@ class _$InstanceConfigurationMediaAttachmentsCWProxyImpl
   const _$InstanceConfigurationMediaAttachmentsCWProxyImpl(this._value);
 
   final InstanceConfigurationMediaAttachments _value;
+
+  @override
+  InstanceConfigurationMediaAttachments descriptionLimit(
+    int descriptionLimit,
+  ) => call(descriptionLimit: descriptionLimit);
 
   @override
   InstanceConfigurationMediaAttachments imageMatrixLimit(
@@ -79,11 +84,6 @@ class _$InstanceConfigurationMediaAttachmentsCWProxyImpl
   InstanceConfigurationMediaAttachments videoSizeLimit(int videoSizeLimit) =>
       call(videoSizeLimit: videoSizeLimit);
 
-  @override
-  InstanceConfigurationMediaAttachments descriptionLimit(
-    int? descriptionLimit,
-  ) => call(descriptionLimit: descriptionLimit);
-
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
   ///
@@ -93,15 +93,21 @@ class _$InstanceConfigurationMediaAttachmentsCWProxyImpl
   /// ```
   @override
   InstanceConfigurationMediaAttachments call({
+    Object? descriptionLimit = const $CopyWithPlaceholder(),
     Object? imageMatrixLimit = const $CopyWithPlaceholder(),
     Object? imageSizeLimit = const $CopyWithPlaceholder(),
     Object? supportedMimeTypes = const $CopyWithPlaceholder(),
     Object? videoFrameRateLimit = const $CopyWithPlaceholder(),
     Object? videoMatrixLimit = const $CopyWithPlaceholder(),
     Object? videoSizeLimit = const $CopyWithPlaceholder(),
-    Object? descriptionLimit = const $CopyWithPlaceholder(),
   }) {
     return InstanceConfigurationMediaAttachments(
+      descriptionLimit:
+          descriptionLimit == const $CopyWithPlaceholder() ||
+              descriptionLimit == null
+          ? _value.descriptionLimit
+          // ignore: cast_nullable_to_non_nullable
+          : descriptionLimit as int,
       imageMatrixLimit:
           imageMatrixLimit == const $CopyWithPlaceholder() ||
               imageMatrixLimit == null
@@ -138,10 +144,6 @@ class _$InstanceConfigurationMediaAttachmentsCWProxyImpl
           ? _value.videoSizeLimit
           // ignore: cast_nullable_to_non_nullable
           : videoSizeLimit as int,
-      descriptionLimit: descriptionLimit == const $CopyWithPlaceholder()
-          ? _value.descriptionLimit
-          // ignore: cast_nullable_to_non_nullable
-          : descriptionLimit as int?,
     );
   }
 }
@@ -168,6 +170,7 @@ _$InstanceConfigurationMediaAttachmentsFromJson(Map<String, dynamic> json) =>
         $checkKeys(
           json,
           requiredKeys: const [
+            'description_limit',
             'image_matrix_limit',
             'image_size_limit',
             'supported_mime_types',
@@ -177,6 +180,10 @@ _$InstanceConfigurationMediaAttachmentsFromJson(Map<String, dynamic> json) =>
           ],
         );
         final val = InstanceConfigurationMediaAttachments(
+          descriptionLimit: $checkedConvert(
+            'description_limit',
+            (v) => (v as num).toInt(),
+          ),
           imageMatrixLimit: $checkedConvert(
             'image_matrix_limit',
             (v) => (v as num).toInt(),
@@ -201,32 +208,28 @@ _$InstanceConfigurationMediaAttachmentsFromJson(Map<String, dynamic> json) =>
             'video_size_limit',
             (v) => (v as num).toInt(),
           ),
-          descriptionLimit: $checkedConvert(
-            'description_limit',
-            (v) => (v as num?)?.toInt(),
-          ),
         );
         return val;
       },
       fieldKeyMap: const {
+        'descriptionLimit': 'description_limit',
         'imageMatrixLimit': 'image_matrix_limit',
         'imageSizeLimit': 'image_size_limit',
         'supportedMimeTypes': 'supported_mime_types',
         'videoFrameRateLimit': 'video_frame_rate_limit',
         'videoMatrixLimit': 'video_matrix_limit',
         'videoSizeLimit': 'video_size_limit',
-        'descriptionLimit': 'description_limit',
       },
     );
 
 Map<String, dynamic> _$InstanceConfigurationMediaAttachmentsToJson(
   InstanceConfigurationMediaAttachments instance,
 ) => <String, dynamic>{
+  'description_limit': instance.descriptionLimit,
   'image_matrix_limit': instance.imageMatrixLimit,
   'image_size_limit': instance.imageSizeLimit,
   'supported_mime_types': instance.supportedMimeTypes,
   'video_frame_rate_limit': instance.videoFrameRateLimit,
   'video_matrix_limit': instance.videoMatrixLimit,
   'video_size_limit': instance.videoSizeLimit,
-  'description_limit': ?instance.descriptionLimit,
 };

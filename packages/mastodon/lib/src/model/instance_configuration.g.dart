@@ -9,6 +9,8 @@ part of 'instance_configuration.dart';
 abstract class _$InstanceConfigurationCWProxy {
   InstanceConfiguration accounts(InstanceConfigurationAccounts accounts);
 
+  InstanceConfiguration limitedFederation(bool limitedFederation);
+
   InstanceConfiguration mediaAttachments(
     InstanceConfigurationMediaAttachments mediaAttachments,
   );
@@ -27,8 +29,6 @@ abstract class _$InstanceConfigurationCWProxy {
     InstanceConfigurationCollections? collections,
   );
 
-  InstanceConfiguration limitedFederation(bool? limitedFederation);
-
   InstanceConfiguration timelinesAccess(
     InstanceConfigurationTimelinesAccess? timelinesAccess,
   );
@@ -44,13 +44,13 @@ abstract class _$InstanceConfigurationCWProxy {
   /// ```
   InstanceConfiguration call({
     InstanceConfigurationAccounts accounts,
+    bool limitedFederation,
     InstanceConfigurationMediaAttachments mediaAttachments,
     InstanceConfigurationPolls polls,
     InstanceConfigurationStatuses statuses,
     InstanceConfigurationTranslation translation,
     InstanceConfigurationUrls urls,
     InstanceConfigurationCollections? collections,
-    bool? limitedFederation,
     InstanceConfigurationTimelinesAccess? timelinesAccess,
     InstanceConfigurationVapid? vapid,
   });
@@ -67,6 +67,10 @@ class _$InstanceConfigurationCWProxyImpl
   @override
   InstanceConfiguration accounts(InstanceConfigurationAccounts accounts) =>
       call(accounts: accounts);
+
+  @override
+  InstanceConfiguration limitedFederation(bool limitedFederation) =>
+      call(limitedFederation: limitedFederation);
 
   @override
   InstanceConfiguration mediaAttachments(
@@ -96,10 +100,6 @@ class _$InstanceConfigurationCWProxyImpl
   ) => call(collections: collections);
 
   @override
-  InstanceConfiguration limitedFederation(bool? limitedFederation) =>
-      call(limitedFederation: limitedFederation);
-
-  @override
   InstanceConfiguration timelinesAccess(
     InstanceConfigurationTimelinesAccess? timelinesAccess,
   ) => call(timelinesAccess: timelinesAccess);
@@ -118,13 +118,13 @@ class _$InstanceConfigurationCWProxyImpl
   @override
   InstanceConfiguration call({
     Object? accounts = const $CopyWithPlaceholder(),
+    Object? limitedFederation = const $CopyWithPlaceholder(),
     Object? mediaAttachments = const $CopyWithPlaceholder(),
     Object? polls = const $CopyWithPlaceholder(),
     Object? statuses = const $CopyWithPlaceholder(),
     Object? translation = const $CopyWithPlaceholder(),
     Object? urls = const $CopyWithPlaceholder(),
     Object? collections = const $CopyWithPlaceholder(),
-    Object? limitedFederation = const $CopyWithPlaceholder(),
     Object? timelinesAccess = const $CopyWithPlaceholder(),
     Object? vapid = const $CopyWithPlaceholder(),
   }) {
@@ -133,6 +133,12 @@ class _$InstanceConfigurationCWProxyImpl
           ? _value.accounts
           // ignore: cast_nullable_to_non_nullable
           : accounts as InstanceConfigurationAccounts,
+      limitedFederation:
+          limitedFederation == const $CopyWithPlaceholder() ||
+              limitedFederation == null
+          ? _value.limitedFederation
+          // ignore: cast_nullable_to_non_nullable
+          : limitedFederation as bool,
       mediaAttachments:
           mediaAttachments == const $CopyWithPlaceholder() ||
               mediaAttachments == null
@@ -160,10 +166,6 @@ class _$InstanceConfigurationCWProxyImpl
           ? _value.collections
           // ignore: cast_nullable_to_non_nullable
           : collections as InstanceConfigurationCollections?,
-      limitedFederation: limitedFederation == const $CopyWithPlaceholder()
-          ? _value.limitedFederation
-          // ignore: cast_nullable_to_non_nullable
-          : limitedFederation as bool?,
       timelinesAccess: timelinesAccess == const $CopyWithPlaceholder()
           ? _value.timelinesAccess
           // ignore: cast_nullable_to_non_nullable
@@ -198,6 +200,7 @@ InstanceConfiguration _$InstanceConfigurationFromJson(
       json,
       requiredKeys: const [
         'accounts',
+        'limited_federation',
         'media_attachments',
         'polls',
         'statuses',
@@ -210,6 +213,10 @@ InstanceConfiguration _$InstanceConfigurationFromJson(
         'accounts',
         (v) =>
             InstanceConfigurationAccounts.fromJson(v as Map<String, dynamic>),
+      ),
+      limitedFederation: $checkedConvert(
+        'limited_federation',
+        (v) => v as bool,
       ),
       mediaAttachments: $checkedConvert(
         'media_attachments',
@@ -244,10 +251,6 @@ InstanceConfiguration _$InstanceConfigurationFromJson(
                 v as Map<String, dynamic>,
               ),
       ),
-      limitedFederation: $checkedConvert(
-        'limited_federation',
-        (v) => v as bool?,
-      ),
       timelinesAccess: $checkedConvert(
         'timelines_access',
         (v) => v == null
@@ -266,8 +269,8 @@ InstanceConfiguration _$InstanceConfigurationFromJson(
     return val;
   },
   fieldKeyMap: const {
-    'mediaAttachments': 'media_attachments',
     'limitedFederation': 'limited_federation',
+    'mediaAttachments': 'media_attachments',
     'timelinesAccess': 'timelines_access',
   },
 );
@@ -276,13 +279,13 @@ Map<String, dynamic> _$InstanceConfigurationToJson(
   InstanceConfiguration instance,
 ) => <String, dynamic>{
   'accounts': instance.accounts.toJson(),
+  'limited_federation': instance.limitedFederation,
   'media_attachments': instance.mediaAttachments.toJson(),
   'polls': instance.polls.toJson(),
   'statuses': instance.statuses.toJson(),
   'translation': instance.translation.toJson(),
   'urls': instance.urls.toJson(),
   'collections': ?instance.collections?.toJson(),
-  'limited_federation': ?instance.limitedFederation,
   'timelines_access': ?instance.timelinesAccess?.toJson(),
   'vapid': ?instance.vapid?.toJson(),
 };

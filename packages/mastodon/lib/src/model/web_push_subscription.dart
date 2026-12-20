@@ -28,7 +28,7 @@ class WebPushSubscription {
 
     required this.serverKey,
 
-    this.standard,
+    required this.standard,
   });
 
   @JsonKey(name: r'alerts', required: true, includeIfNull: false)
@@ -47,8 +47,8 @@ class WebPushSubscription {
   final String serverKey;
 
   /// If the push messages follow the standardized specifications (RFC8030+RFC8291+RFC8292). Else they follow a legacy version of the specifications (4th draft of RFC8291 and 1st draft of RFC8292).
-  @JsonKey(name: r'standard', required: false, includeIfNull: false)
-  final bool? standard;
+  @JsonKey(name: r'standard', required: true, includeIfNull: false)
+  final bool standard;
 
   @override
   bool operator ==(Object other) =>
@@ -66,7 +66,7 @@ class WebPushSubscription {
       endpoint.hashCode +
       id.hashCode +
       serverKey.hashCode +
-      (standard == null ? 0 : standard.hashCode);
+      standard.hashCode;
 
   factory WebPushSubscription.fromJson(Map<String, dynamic> json) =>
       _$WebPushSubscriptionFromJson(json);

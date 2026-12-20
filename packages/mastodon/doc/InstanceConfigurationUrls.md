@@ -8,7 +8,7 @@ import 'package:mastodon/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**about** | [**Uri**](Uri.md) | The URL of the server's about page. | [optional] 
+**about** | [**Uri**](Uri.md) | The URL of the server's about page. | 
 **privacyPolicy** | [**Uri**](Uri.md) | The URL of the server's privacy policy. | [optional] 
 **status** | [**Uri**](Uri.md) | The URL of the server's status page, if configured. | [optional] 
 **streaming** | [**Uri**](Uri.md) | The Websockets URL for connecting to the streaming API. | [optional] 

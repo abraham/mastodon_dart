@@ -24,6 +24,8 @@ class CredentialApplication {
 
     required this.clientSecret,
 
+    required this.clientSecretExpiresAt,
+
     required this.id,
 
     required this.name,
@@ -33,8 +35,6 @@ class CredentialApplication {
     required this.redirectUris,
 
     required this.scopes,
-
-    this.clientSecretExpiresAt,
 
     this.website,
   });
@@ -46,6 +46,14 @@ class CredentialApplication {
   /// Client secret key, to be used for obtaining OAuth tokens.
   @JsonKey(name: r'client_secret', required: true, includeIfNull: false)
   final String clientSecret;
+
+  /// When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.
+  @JsonKey(
+    name: r'client_secret_expires_at',
+    required: true,
+    includeIfNull: false,
+  )
+  final int clientSecretExpiresAt;
 
   /// The numeric ID of the application.
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -68,14 +76,6 @@ class CredentialApplication {
   @JsonKey(name: r'scopes', required: true, includeIfNull: false)
   final List<OAuthScope> scopes;
 
-  /// When the client secret key will expire. Presently this always returns `0` indicating that OAuth Clients do not expire.
-  @JsonKey(
-    name: r'client_secret_expires_at',
-    required: false,
-    includeIfNull: false,
-  )
-  final int? clientSecretExpiresAt;
-
   /// The website associated with the application.
   @JsonKey(name: r'website', required: false, includeIfNull: false)
   final Uri? website;
@@ -86,24 +86,24 @@ class CredentialApplication {
       other is CredentialApplication &&
           other.clientId == clientId &&
           other.clientSecret == clientSecret &&
+          other.clientSecretExpiresAt == clientSecretExpiresAt &&
           other.id == id &&
           other.name == name &&
           other.redirectUri == redirectUri &&
           other.redirectUris == redirectUris &&
           other.scopes == scopes &&
-          other.clientSecretExpiresAt == clientSecretExpiresAt &&
           other.website == website;
 
   @override
   int get hashCode =>
       clientId.hashCode +
       clientSecret.hashCode +
+      clientSecretExpiresAt.hashCode +
       id.hashCode +
       name.hashCode +
       redirectUri.hashCode +
       redirectUris.hashCode +
       scopes.hashCode +
-      (clientSecretExpiresAt == null ? 0 : clientSecretExpiresAt.hashCode) +
       (website == null ? 0 : website.hashCode);
 
   factory CredentialApplication.fromJson(Map<String, dynamic> json) =>

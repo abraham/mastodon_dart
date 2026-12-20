@@ -15,7 +15,7 @@ abstract class _$WebPushSubscriptionCWProxy {
 
   WebPushSubscription serverKey(String serverKey);
 
-  WebPushSubscription standard(bool? standard);
+  WebPushSubscription standard(bool standard);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `WebPushSubscription(...).copyWith.fieldName(value)`.
@@ -29,7 +29,7 @@ abstract class _$WebPushSubscriptionCWProxy {
     Uri endpoint,
     int id,
     String serverKey,
-    bool? standard,
+    bool standard,
   });
 }
 
@@ -54,7 +54,7 @@ class _$WebPushSubscriptionCWProxyImpl implements _$WebPushSubscriptionCWProxy {
   WebPushSubscription serverKey(String serverKey) => call(serverKey: serverKey);
 
   @override
-  WebPushSubscription standard(bool? standard) => call(standard: standard);
+  WebPushSubscription standard(bool standard) => call(standard: standard);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `WebPushSubscription(...).copyWith.fieldName(value)`.
@@ -88,10 +88,10 @@ class _$WebPushSubscriptionCWProxyImpl implements _$WebPushSubscriptionCWProxy {
           ? _value.serverKey
           // ignore: cast_nullable_to_non_nullable
           : serverKey as String,
-      standard: standard == const $CopyWithPlaceholder()
+      standard: standard == const $CopyWithPlaceholder() || standard == null
           ? _value.standard
           // ignore: cast_nullable_to_non_nullable
-          : standard as bool?,
+          : standard as bool,
     );
   }
 }
@@ -112,7 +112,13 @@ WebPushSubscription _$WebPushSubscriptionFromJson(Map<String, dynamic> json) =>
     $checkedCreate('WebPushSubscription', json, ($checkedConvert) {
       $checkKeys(
         json,
-        requiredKeys: const ['alerts', 'endpoint', 'id', 'server_key'],
+        requiredKeys: const [
+          'alerts',
+          'endpoint',
+          'id',
+          'server_key',
+          'standard',
+        ],
       );
       final val = WebPushSubscription(
         alerts: $checkedConvert(
@@ -122,7 +128,7 @@ WebPushSubscription _$WebPushSubscriptionFromJson(Map<String, dynamic> json) =>
         endpoint: $checkedConvert('endpoint', (v) => Uri.parse(v as String)),
         id: $checkedConvert('id', (v) => (v as num).toInt()),
         serverKey: $checkedConvert('server_key', (v) => v as String),
-        standard: $checkedConvert('standard', (v) => v as bool?),
+        standard: $checkedConvert('standard', (v) => v as bool),
       );
       return val;
     }, fieldKeyMap: const {'serverKey': 'server_key'});
@@ -134,5 +140,5 @@ Map<String, dynamic> _$WebPushSubscriptionToJson(
   'endpoint': instance.endpoint.toString(),
   'id': instance.id,
   'server_key': instance.serverKey,
-  'standard': ?instance.standard,
+  'standard': instance.standard,
 };

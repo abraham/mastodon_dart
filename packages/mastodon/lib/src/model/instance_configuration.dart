@@ -29,6 +29,8 @@ class InstanceConfiguration {
   InstanceConfiguration({
     required this.accounts,
 
+    required this.limitedFederation,
+
     required this.mediaAttachments,
 
     required this.polls,
@@ -41,8 +43,6 @@ class InstanceConfiguration {
 
     this.collections,
 
-    this.limitedFederation,
-
     this.timelinesAccess,
 
     this.vapid,
@@ -50,6 +50,10 @@ class InstanceConfiguration {
 
   @JsonKey(name: r'accounts', required: true, includeIfNull: false)
   final InstanceConfigurationAccounts accounts;
+
+  /// Whether federation is limited to explicitly allowed domains.
+  @JsonKey(name: r'limited_federation', required: true, includeIfNull: false)
+  final bool limitedFederation;
 
   @JsonKey(name: r'media_attachments', required: true, includeIfNull: false)
   final InstanceConfigurationMediaAttachments mediaAttachments;
@@ -69,10 +73,6 @@ class InstanceConfiguration {
   @JsonKey(name: r'collections', required: false, includeIfNull: false)
   final InstanceConfigurationCollections? collections;
 
-  /// Whether federation is limited to explicitly allowed domains.
-  @JsonKey(name: r'limited_federation', required: false, includeIfNull: false)
-  final bool? limitedFederation;
-
   @JsonKey(name: r'timelines_access', required: false, includeIfNull: false)
   final InstanceConfigurationTimelinesAccess? timelinesAccess;
 
@@ -84,26 +84,26 @@ class InstanceConfiguration {
       identical(this, other) ||
       other is InstanceConfiguration &&
           other.accounts == accounts &&
+          other.limitedFederation == limitedFederation &&
           other.mediaAttachments == mediaAttachments &&
           other.polls == polls &&
           other.statuses == statuses &&
           other.translation == translation &&
           other.urls == urls &&
           other.collections == collections &&
-          other.limitedFederation == limitedFederation &&
           other.timelinesAccess == timelinesAccess &&
           other.vapid == vapid;
 
   @override
   int get hashCode =>
       accounts.hashCode +
+      limitedFederation.hashCode +
       mediaAttachments.hashCode +
       polls.hashCode +
       statuses.hashCode +
       translation.hashCode +
       urls.hashCode +
       (collections == null ? 0 : collections.hashCode) +
-      (limitedFederation == null ? 0 : limitedFederation.hashCode) +
       (timelinesAccess == null ? 0 : timelinesAccess.hashCode) +
       vapid.hashCode;
 
