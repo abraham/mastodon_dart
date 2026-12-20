@@ -1,5 +1,11 @@
 ## Unreleased
 
+## v1.7.0
+
+**Features**
+
+- Updated spec [17a9c68...1fc0e56](https://github.com/mastodon/documentation/compare/17a9c686632716106009b5b1e3e369d1055aaa03...1fc0e56ce0d53fcfc12cd3e6833dd28f16fa2c4b)
+
 ## v1.6.0
 
 **Features**
