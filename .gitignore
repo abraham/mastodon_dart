@@ -9,4 +9,5 @@ pubspec.yaml.bak
 example/pubspec.lock
 *.iml
 packages/mastodon_generator/mastodon_openapi.json
+packages/pixelfed_openapi/.docs/
 node_modules/

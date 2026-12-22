@@ -9,6 +9,10 @@ case "$CLIENT" in
     REPO=abraham/mastodon-openapi
     FILE=mastodon_openapi.json
     ;;
+  pixelfed)
+    REPO=pixelfed/api-docs
+    FILE=pixelfed_docs.json
+    ;;
   *)
     echo "Unknown client: $CLIENT" >&2
     exit 1

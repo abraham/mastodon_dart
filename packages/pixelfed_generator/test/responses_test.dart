@@ -20,7 +20,10 @@ void main() {
 
   final docs = Directory('$root$_openapi/.docs/api');
   if (!docs.existsSync()) {
-    test('docs samples', () => fail('Run ./scripts/build to fetch the docs'));
+    test(
+      'docs samples',
+      () => fail('Run ./scripts/build pixelfed to fetch the docs'),
+    );
     return;
   }
 

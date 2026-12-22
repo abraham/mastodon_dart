@@ -11,7 +11,7 @@ for generation. A build does not download the specification:
 
 ```sh
 dart pub get
-./scripts/build
+./scripts/build loops
 ```
 
 The snapshot is OpenAPI 3.1.0, Loops API version 1.0.0.12. The build first runs
@@ -27,8 +27,7 @@ one generator template that rejects untyped responses.
 ## Testing
 
 ```sh
-(cd packages/loops_generator && dart test)
-(cd packages/loops && dart test)
+./scripts/test loops
 ```
 
 `./scripts/test_live` runs read-only checks against `https://loops.video`. Set
@@ -37,10 +36,5 @@ authenticated reads.
 
 ## Releasing
 
-1. Set the version in `packages/loops/pubspec.yaml` and `pubVersion` in
-   `packages/loops_generator/lib/loops_generator.dart`, and update
-   `packages/loops/CHANGELOG.md`.
-2. Run `./scripts/test_live` with an access token.
-3. Merge, then push a matching tag: `git tag v0.1.0 && git push origin v0.1.0`.
-
-The tag starts the publish workflow, which uses pub.dev trusted publishing.
+Run `./scripts/test_live` with an access token, then follow the
+[release steps](../../README.md#release) for the workspace.
