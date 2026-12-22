@@ -12,6 +12,7 @@ fi
 
 dart format --output=none --set-exit-if-changed .
 ./scripts/analyze
+gh skill publish --dry-run
 
 if [ ! -x node_modules/.bin/commitlint ] || [ ! -x node_modules/.bin/git-cliff ]; then
   npm ci
