@@ -1,5 +1,10 @@
 ## Unreleased
 
+**Changes**
+
+- Updated `copy_with_extension` to [v18.0.1](https://pub.dev/packages/copy_with_extension/versions/18.0.1/changelog)
+- Moved the repository to [fediverse_dart](https://github.com/abraham/fediverse_dart/tree/main/packages/mastodon)
+
 ## v1.7.0
 
 **Features**
