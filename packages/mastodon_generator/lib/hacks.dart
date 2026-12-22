@@ -178,6 +178,10 @@ void main() async {
       filePath: 'packages/mastodon/README.md',
       replacements: [
         Replacement('# mastodon (EXPERIMENTAL)', '# mastodon'),
+        Replacement(
+          'fediverse_dart.git\n',
+          'fediverse_dart.git\n      path: packages/mastodon\n',
+        ),
         Replacement('## Documentation for API Endpoints', '''## Pagination
 
 Paginated API responses expose links parsed from the HTTP `Link` header:

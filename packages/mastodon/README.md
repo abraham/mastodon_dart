@@ -28,7 +28,8 @@ If this Dart package is published to Github, please include the following in pub
 dependencies:
   mastodon:
     git:
-      url: https://github.com/abraham/mastodon_dart.git
+      url: https://github.com/abraham/fediverse_dart.git
+      path: packages/mastodon
       #ref: main
 ```
 
