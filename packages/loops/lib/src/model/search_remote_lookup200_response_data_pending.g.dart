@@ -3,6 +3,105 @@
 part of 'search_remote_lookup200_response_data_pending.dart';
 
 // **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$SearchRemoteLookup200ResponseDataPendingCWProxy {
+  SearchRemoteLookup200ResponseDataPending type(String type);
+
+  SearchRemoteLookup200ResponseDataPending apId(String apId);
+
+  SearchRemoteLookup200ResponseDataPending profile(ProfileResource profile);
+
+  SearchRemoteLookup200ResponseDataPending submittedAt(String submittedAt);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SearchRemoteLookup200ResponseDataPending(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// SearchRemoteLookup200ResponseDataPending(...).copyWith(id: 12, name: "My name")
+  /// ```
+  SearchRemoteLookup200ResponseDataPending call({
+    String type,
+    String apId,
+    ProfileResource profile,
+    String submittedAt,
+  });
+}
+
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfSearchRemoteLookup200ResponseDataPending.copyWith(...)` or call `instanceOfSearchRemoteLookup200ResponseDataPending.copyWith.fieldName(value)` for a single field.
+class _$SearchRemoteLookup200ResponseDataPendingCWProxyImpl
+    implements _$SearchRemoteLookup200ResponseDataPendingCWProxy {
+  const _$SearchRemoteLookup200ResponseDataPendingCWProxyImpl(this._value);
+
+  final SearchRemoteLookup200ResponseDataPending _value;
+
+  @override
+  SearchRemoteLookup200ResponseDataPending type(String type) =>
+      call(type: type);
+
+  @override
+  SearchRemoteLookup200ResponseDataPending apId(String apId) =>
+      call(apId: apId);
+
+  @override
+  SearchRemoteLookup200ResponseDataPending profile(ProfileResource profile) =>
+      call(profile: profile);
+
+  @override
+  SearchRemoteLookup200ResponseDataPending submittedAt(String submittedAt) =>
+      call(submittedAt: submittedAt);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `SearchRemoteLookup200ResponseDataPending(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// SearchRemoteLookup200ResponseDataPending(...).copyWith(id: 12, name: "My name")
+  /// ```
+  @override
+  SearchRemoteLookup200ResponseDataPending call({
+    Object? type = const $CopyWithPlaceholder(),
+    Object? apId = const $CopyWithPlaceholder(),
+    Object? profile = const $CopyWithPlaceholder(),
+    Object? submittedAt = const $CopyWithPlaceholder(),
+  }) {
+    return SearchRemoteLookup200ResponseDataPending(
+      type: type == const $CopyWithPlaceholder() || type == null
+          ? _value.type
+          // ignore: cast_nullable_to_non_nullable
+          : type as String,
+      apId: apId == const $CopyWithPlaceholder() || apId == null
+          ? _value.apId
+          // ignore: cast_nullable_to_non_nullable
+          : apId as String,
+      profile: profile == const $CopyWithPlaceholder() || profile == null
+          ? _value.profile
+          // ignore: cast_nullable_to_non_nullable
+          : profile as ProfileResource,
+      submittedAt:
+          submittedAt == const $CopyWithPlaceholder() || submittedAt == null
+          ? _value.submittedAt
+          // ignore: cast_nullable_to_non_nullable
+          : submittedAt as String,
+    );
+  }
+}
+
+extension $SearchRemoteLookup200ResponseDataPendingCopyWith
+    on SearchRemoteLookup200ResponseDataPending {
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfSearchRemoteLookup200ResponseDataPending.copyWith(...)` or `instanceOfSearchRemoteLookup200ResponseDataPending.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$SearchRemoteLookup200ResponseDataPendingCWProxy get copyWith =>
+      _$SearchRemoteLookup200ResponseDataPendingCWProxyImpl(this);
+}
+
+// **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 

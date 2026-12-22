@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/klipy_trending200_response_items_inner.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'klipy_search200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -44,26 +45,23 @@ class KlipySearch200Response {
   @JsonKey(name: r'meta', required: false, includeIfNull: false)
   final String? meta;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is KlipySearch200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [items, page, perPage, hasNext, meta],
-              [
-                other.items,
-                other.page,
-                other.perPage,
-                other.hasNext,
-                other.meta,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KlipySearch200Response &&
+          other.items == items &&
+          other.page == page &&
+          other.perPage == perPage &&
+          other.hasNext == hasNext &&
+          other.meta == meta;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([items, page, perPage, hasNext, meta]);
+      items.hashCode +
+      page.hashCode +
+      perPage.hashCode +
+      hasNext.hashCode +
+      (meta == null ? 0 : meta.hashCode);
 
   factory KlipySearch200Response.fromJson(Map<String, dynamic> json) =>
       _$KlipySearch200ResponseFromJson(json);

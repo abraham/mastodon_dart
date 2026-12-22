@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_remote_video_status200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -25,16 +26,15 @@ class SearchRemoteVideoStatus200Response {
   @JsonKey(name: r'video', required: false, includeIfNull: false)
   final VideoResource? video;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchRemoteVideoStatus200Response &&
-            runtimeType == other.runtimeType &&
-            equals([status, video], [other.status, other.video]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchRemoteVideoStatus200Response &&
+          other.status == status &&
+          other.video == video;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([status, video]);
+  int get hashCode => status.hashCode + video.hashCode;
 
   factory SearchRemoteVideoStatus200Response.fromJson(
     Map<String, dynamic> json,

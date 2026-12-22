@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'media_attachment_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -68,53 +69,33 @@ class MediaAttachmentResource {
   @JsonKey(name: r'provider', required: true, includeIfNull: true)
   final String? provider;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is MediaAttachmentResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                mime,
-                url,
-                description,
-                width,
-                height,
-                order,
-                blurhash,
-                isSensitive,
-                provider,
-              ],
-              [
-                other.id,
-                other.mime,
-                other.url,
-                other.description,
-                other.width,
-                other.height,
-                other.order,
-                other.blurhash,
-                other.isSensitive,
-                other.provider,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MediaAttachmentResource &&
+          other.id == id &&
+          other.mime == mime &&
+          other.url == url &&
+          other.description == description &&
+          other.width == width &&
+          other.height == height &&
+          other.order == order &&
+          other.blurhash == blurhash &&
+          other.isSensitive == isSensitive &&
+          other.provider == provider;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        mime,
-        url,
-        description,
-        width,
-        height,
-        order,
-        blurhash,
-        isSensitive,
-        provider,
-      ]);
+      id.hashCode +
+      mime.hashCode +
+      (url == null ? 0 : url.hashCode) +
+      (description == null ? 0 : description.hashCode) +
+      (width == null ? 0 : width.hashCode) +
+      (height == null ? 0 : height.hashCode) +
+      order.hashCode +
+      (blurhash == null ? 0 : blurhash.hashCode) +
+      isSensitive.hashCode +
+      (provider == null ? 0 : provider.hashCode);
 
   factory MediaAttachmentResource.fromJson(Map<String, dynamic> json) =>
       _$MediaAttachmentResourceFromJson(json);

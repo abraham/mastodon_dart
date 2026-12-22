@@ -7,11 +7,12 @@ import 'package:loops/src/model/media_attachment_resource.dart';
 import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read200_response_error.dart';
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_store_comment_unlike200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -132,89 +133,57 @@ class VideoStoreCommentUnlike200Response {
   @JsonKey(name: r'error', required: false, includeIfNull: false)
   final AccountMarkAllNotificationsAsRead200ResponseError? error;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoStoreCommentUnlike200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                vId,
-                account,
-                caption,
-                replies,
-                children,
-                tags,
-                mentions,
-                likes,
-                shares,
-                liked,
-                url,
-                mediaCount,
-                media,
-                remoteUrl,
-                tombstone,
-                isEdited,
-                isHidden,
-                isOwner,
-                createdAt,
-                data,
-                error,
-              ],
-              [
-                other.id,
-                other.vId,
-                other.account,
-                other.caption,
-                other.replies,
-                other.children,
-                other.tags,
-                other.mentions,
-                other.likes,
-                other.shares,
-                other.liked,
-                other.url,
-                other.mediaCount,
-                other.media,
-                other.remoteUrl,
-                other.tombstone,
-                other.isEdited,
-                other.isHidden,
-                other.isOwner,
-                other.createdAt,
-                other.data,
-                other.error,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoStoreCommentUnlike200Response &&
+          other.id == id &&
+          other.vId == vId &&
+          other.account == account &&
+          other.caption == caption &&
+          other.replies == replies &&
+          other.children == children &&
+          other.tags == tags &&
+          other.mentions == mentions &&
+          other.likes == likes &&
+          other.shares == shares &&
+          other.liked == liked &&
+          other.url == url &&
+          other.mediaCount == mediaCount &&
+          other.media == media &&
+          other.remoteUrl == remoteUrl &&
+          other.tombstone == tombstone &&
+          other.isEdited == isEdited &&
+          other.isHidden == isHidden &&
+          other.isOwner == isOwner &&
+          other.createdAt == createdAt &&
+          other.data == data &&
+          other.error == error;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        vId,
-        account,
-        caption,
-        replies,
-        children,
-        tags,
-        mentions,
-        likes,
-        shares,
-        liked,
-        url,
-        mediaCount,
-        media,
-        remoteUrl,
-        tombstone,
-        isEdited,
-        isHidden,
-        isOwner,
-        createdAt,
-        data,
-        error,
-      ]);
+      id.hashCode +
+      vId.hashCode +
+      account.hashCode +
+      (caption == null ? 0 : caption.hashCode) +
+      replies.hashCode +
+      children.hashCode +
+      tags.hashCode +
+      mentions.hashCode +
+      likes.hashCode +
+      shares.hashCode +
+      liked.hashCode +
+      (url == null ? 0 : url.hashCode) +
+      mediaCount.hashCode +
+      media.hashCode +
+      (remoteUrl == null ? 0 : remoteUrl.hashCode) +
+      tombstone.hashCode +
+      isEdited.hashCode +
+      isHidden.hashCode +
+      isOwner.hashCode +
+      createdAt.hashCode +
+      data.hashCode +
+      error.hashCode;
 
   factory VideoStoreCommentUnlike200Response.fromJson(
     Map<String, dynamic> json,

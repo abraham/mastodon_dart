@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_update_starter_kits_status_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AccountUpdateStarterKitsStatusRequest {
   @JsonKey(name: r'state', required: true, includeIfNull: false)
   final AccountUpdateStarterKitsStatusRequestStateEnum state;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountUpdateStarterKitsStatusRequest &&
-            runtimeType == other.runtimeType &&
-            equals([state], [other.state]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountUpdateStarterKitsStatusRequest && other.state == state;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([state]);
+  int get hashCode => state.hashCode;
 
   factory AccountUpdateStarterKitsStatusRequest.fromJson(
     Map<String, dynamic> json,

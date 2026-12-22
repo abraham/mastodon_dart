@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'playlist_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -69,53 +70,33 @@ class PlaylistResource {
   @JsonKey(name: r'profile', required: true, includeIfNull: false)
   final VideoStoreCommentLike200ResponseAccount profile;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is PlaylistResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                profileId,
-                name,
-                description,
-                visibility,
-                coverImage,
-                videosCount,
-                createdAt,
-                updatedAt,
-                profile,
-              ],
-              [
-                other.id,
-                other.profileId,
-                other.name,
-                other.description,
-                other.visibility,
-                other.coverImage,
-                other.videosCount,
-                other.createdAt,
-                other.updatedAt,
-                other.profile,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PlaylistResource &&
+          other.id == id &&
+          other.profileId == profileId &&
+          other.name == name &&
+          other.description == description &&
+          other.visibility == visibility &&
+          other.coverImage == coverImage &&
+          other.videosCount == videosCount &&
+          other.createdAt == createdAt &&
+          other.updatedAt == updatedAt &&
+          other.profile == profile;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        profileId,
-        name,
-        description,
-        visibility,
-        coverImage,
-        videosCount,
-        createdAt,
-        updatedAt,
-        profile,
-      ]);
+      id.hashCode +
+      profileId.hashCode +
+      name.hashCode +
+      (description == null ? 0 : description.hashCode) +
+      visibility.hashCode +
+      (coverImage == null ? 0 : coverImage.hashCode) +
+      videosCount.hashCode +
+      (createdAt == null ? 0 : createdAt.hashCode) +
+      (updatedAt == null ? 0 : updatedAt.hashCode) +
+      profile.hashCode;
 
   factory PlaylistResource.fromJson(Map<String, dynamic> json) =>
       _$PlaylistResourceFromJson(json);

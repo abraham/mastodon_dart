@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'for_you_feed_record_impression_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -34,20 +35,17 @@ class ForYouFeedRecordImpressionRequest {
   @JsonKey(name: r'completed', required: false, includeIfNull: false)
   final bool? completed;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is ForYouFeedRecordImpressionRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [videoId, watchDuration, completed],
-              [other.videoId, other.watchDuration, other.completed],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ForYouFeedRecordImpressionRequest &&
+          other.videoId == videoId &&
+          other.watchDuration == watchDuration &&
+          other.completed == completed;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([videoId, watchDuration, completed]);
+      videoId.hashCode + watchDuration.hashCode + completed.hashCode;
 
   factory ForYouFeedRecordImpressionRequest.fromJson(
     Map<String, dynamic> json,

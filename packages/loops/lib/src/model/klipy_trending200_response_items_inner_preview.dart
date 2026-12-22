@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'klipy_trending200_response_items_inner_preview.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,19 +39,18 @@ class KlipyTrending200ResponseItemsInnerPreview {
   @JsonKey(name: r'size', required: true, includeIfNull: false)
   final int size;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is KlipyTrending200ResponseItemsInnerPreview &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [url, width, height, size],
-              [other.url, other.width, other.height, other.size],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KlipyTrending200ResponseItemsInnerPreview &&
+          other.url == url &&
+          other.width == width &&
+          other.height == height &&
+          other.size == size;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([url, width, height, size]);
+      url.hashCode + width.hashCode + height.hashCode + size.hashCode;
 
   factory KlipyTrending200ResponseItemsInnerPreview.fromJson(
     Map<String, dynamic> json,

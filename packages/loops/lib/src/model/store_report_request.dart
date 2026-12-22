@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'store_report_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -40,19 +41,21 @@ class StoreReportRequest {
   @JsonKey(name: r'comment', required: false, includeIfNull: false)
   final String? comment;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StoreReportRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [type, id, key, comment],
-              [other.type, other.id, other.key, other.comment],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoreReportRequest &&
+          other.type == type &&
+          other.id == id &&
+          other.key == key &&
+          other.comment == comment;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([type, id, key, comment]);
+      type.hashCode +
+      id.hashCode +
+      key.hashCode +
+      (comment == null ? 0 : comment.hashCode);
 
   factory StoreReportRequest.fromJson(Map<String, dynamic> json) =>
       _$StoreReportRequestFromJson(json);

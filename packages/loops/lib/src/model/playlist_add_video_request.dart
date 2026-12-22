@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'playlist_add_video_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -25,16 +26,16 @@ class PlaylistAddVideoRequest {
   @JsonKey(name: r'position', required: false, includeIfNull: false)
   final int? position;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is PlaylistAddVideoRequest &&
-            runtimeType == other.runtimeType &&
-            equals([videoId, position], [other.videoId, other.position]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PlaylistAddVideoRequest &&
+          other.videoId == videoId &&
+          other.position == position;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([videoId, position]);
+      videoId.hashCode + (position == null ? 0 : position.hashCode);
 
   factory PlaylistAddVideoRequest.fromJson(Map<String, dynamic> json) =>
       _$PlaylistAddVideoRequestFromJson(json);

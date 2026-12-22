@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'playlist_reorder_playlist_order403_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -22,15 +23,14 @@ class PlaylistReorderPlaylistOrder403Response {
   @JsonKey(name: r'message', required: true, includeIfNull: false)
   final String message;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is PlaylistReorderPlaylistOrder403Response &&
-            runtimeType == other.runtimeType &&
-            equals([message], [other.message]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PlaylistReorderPlaylistOrder403Response &&
+          other.message == message;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([message]);
+  int get hashCode => message.hashCode;
 
   factory PlaylistReorderPlaylistOrder403Response.fromJson(
     Map<String, dynamic> json,

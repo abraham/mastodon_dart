@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'klipy_search502_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -24,16 +25,15 @@ class KlipySearch502Response {
   @JsonKey(name: r'status', required: true, includeIfNull: false)
   final String status;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is KlipySearch502Response &&
-            runtimeType == other.runtimeType &&
-            equals([message, status], [other.message, other.status]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KlipySearch502Response &&
+          other.message == message &&
+          other.status == status;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([message, status]);
+  int get hashCode => message.hashCode + status.hashCode;
 
   factory KlipySearch502Response.fromJson(Map<String, dynamic> json) =>
       _$KlipySearch502ResponseFromJson(json);

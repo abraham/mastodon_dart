@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_store_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -48,41 +49,25 @@ class StarterKitStoreRequest {
   @JsonKey(name: r'hashtags', required: false, includeIfNull: false)
   final List<String>? hashtags;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitStoreRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                title,
-                termsOfService,
-                description,
-                sensitive,
-                accountIds,
-                hashtags,
-              ],
-              [
-                other.title,
-                other.termsOfService,
-                other.description,
-                other.sensitive,
-                other.accountIds,
-                other.hashtags,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitStoreRequest &&
+          other.title == title &&
+          other.termsOfService == termsOfService &&
+          other.description == description &&
+          other.sensitive == sensitive &&
+          other.accountIds == accountIds &&
+          other.hashtags == hashtags;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        title,
-        termsOfService,
-        description,
-        sensitive,
-        accountIds,
-        hashtags,
-      ]);
+      title.hashCode +
+      termsOfService.hashCode +
+      (description == null ? 0 : description.hashCode) +
+      sensitive.hashCode +
+      (accountIds == null ? 0 : accountIds.hashCode) +
+      (hashtags == null ? 0 : hashtags.hashCode);
 
   factory StarterKitStoreRequest.fromJson(Map<String, dynamic> json) =>
       _$StarterKitStoreRequestFromJson(json);

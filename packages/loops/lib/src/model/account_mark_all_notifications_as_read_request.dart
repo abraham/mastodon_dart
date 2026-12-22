@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_mark_all_notifications_as_read_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AccountMarkAllNotificationsAsReadRequest {
   @JsonKey(name: r'type', required: false, includeIfNull: false)
   final AccountMarkAllNotificationsAsReadRequestTypeEnum? type;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountMarkAllNotificationsAsReadRequest &&
-            runtimeType == other.runtimeType &&
-            equals([type], [other.type]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountMarkAllNotificationsAsReadRequest && other.type == type;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([type]);
+  int get hashCode => type.hashCode;
 
   factory AccountMarkAllNotificationsAsReadRequest.fromJson(
     Map<String, dynamic> json,

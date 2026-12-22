@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'hashtag_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,20 +44,23 @@ class HashtagResource {
   @JsonKey(name: r'created_at', required: true, includeIfNull: true)
   final DateTime? createdAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is HashtagResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [id, name, slug, count, createdAt],
-              [other.id, other.name, other.slug, other.count, other.createdAt],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is HashtagResource &&
+          other.id == id &&
+          other.name == name &&
+          other.slug == slug &&
+          other.count == count &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([id, name, slug, count, createdAt]);
+      id.hashCode +
+      name.hashCode +
+      slug.hashCode +
+      count.hashCode +
+      (createdAt == null ? 0 : createdAt.hashCode);
 
   factory HashtagResource.fromJson(Map<String, dynamic> json) =>
       _$HashtagResourceFromJson(json);

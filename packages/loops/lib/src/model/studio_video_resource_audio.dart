@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_video_resource_audio.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,19 +39,18 @@ class StudioVideoResourceAudio {
   @JsonKey(name: r'key', required: true, includeIfNull: false)
   final String key;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioVideoResourceAudio &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [hasAudio, id, count, key],
-              [other.hasAudio, other.id, other.count, other.key],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioVideoResourceAudio &&
+          other.hasAudio == hasAudio &&
+          other.id == id &&
+          other.count == count &&
+          other.key == key;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([hasAudio, id, count, key]);
+      hasAudio.hashCode + id.hashCode + count.hashCode + key.hashCode;
 
   factory StudioVideoResourceAudio.fromJson(Map<String, dynamic> json) =>
       _$StudioVideoResourceAudioFromJson(json);

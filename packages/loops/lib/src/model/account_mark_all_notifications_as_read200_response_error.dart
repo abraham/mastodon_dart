@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_mark_all_notifications_as_read200_response_error.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -28,16 +29,15 @@ class AccountMarkAllNotificationsAsRead200ResponseError {
   @JsonKey(name: r'message', required: true, includeIfNull: false)
   final String message;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountMarkAllNotificationsAsRead200ResponseError &&
-            runtimeType == other.runtimeType &&
-            equals([code, message], [other.code, other.message]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountMarkAllNotificationsAsRead200ResponseError &&
+          other.code == code &&
+          other.message == message;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([code, message]);
+  int get hashCode => code.hashCode + message.hashCode;
 
   factory AccountMarkAllNotificationsAsRead200ResponseError.fromJson(
     Map<String, dynamic> json,

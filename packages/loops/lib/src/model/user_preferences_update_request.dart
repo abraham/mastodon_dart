@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'user_preferences_update_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -53,44 +54,27 @@ class UserPreferencesUpdateRequest {
   @JsonKey(name: r'appearance', required: false, includeIfNull: false)
   final UserPreferencesUpdateRequestAppearanceEnum? appearance;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is UserPreferencesUpdateRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                autoplayVideos,
-                loopVideos,
-                defaultFeed,
-                hideForYouFeed,
-                muteOnOpen,
-                autoExpandCw,
-                appearance,
-              ],
-              [
-                other.autoplayVideos,
-                other.loopVideos,
-                other.defaultFeed,
-                other.hideForYouFeed,
-                other.muteOnOpen,
-                other.autoExpandCw,
-                other.appearance,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UserPreferencesUpdateRequest &&
+          other.autoplayVideos == autoplayVideos &&
+          other.loopVideos == loopVideos &&
+          other.defaultFeed == defaultFeed &&
+          other.hideForYouFeed == hideForYouFeed &&
+          other.muteOnOpen == muteOnOpen &&
+          other.autoExpandCw == autoExpandCw &&
+          other.appearance == appearance;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        autoplayVideos,
-        loopVideos,
-        defaultFeed,
-        hideForYouFeed,
-        muteOnOpen,
-        autoExpandCw,
-        appearance,
-      ]);
+      autoplayVideos.hashCode +
+      loopVideos.hashCode +
+      defaultFeed.hashCode +
+      hideForYouFeed.hashCode +
+      muteOnOpen.hashCode +
+      autoExpandCw.hashCode +
+      appearance.hashCode;
 
   factory UserPreferencesUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$UserPreferencesUpdateRequestFromJson(json);

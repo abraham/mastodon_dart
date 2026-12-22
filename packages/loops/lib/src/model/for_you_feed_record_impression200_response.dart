@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'for_you_feed_record_impression200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class ForYouFeedRecordImpression200Response {
   @JsonKey(name: r'success', required: true, includeIfNull: false)
   final bool success;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is ForYouFeedRecordImpression200Response &&
-            runtimeType == other.runtimeType &&
-            equals([success], [other.success]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ForYouFeedRecordImpression200Response &&
+          other.success == success;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([success]);
+  int get hashCode => success.hashCode;
 
   factory ForYouFeedRecordImpression200Response.fromJson(
     Map<String, dynamic> json,

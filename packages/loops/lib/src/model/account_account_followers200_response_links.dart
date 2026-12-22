@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_account_followers200_response_links.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,19 +39,21 @@ class AccountAccountFollowers200ResponseLinks {
   @JsonKey(name: r'next', required: true, includeIfNull: true)
   final String? next;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountAccountFollowers200ResponseLinks &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [first, last, prev, next],
-              [other.first, other.last, other.prev, other.next],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountAccountFollowers200ResponseLinks &&
+          other.first == first &&
+          other.last == last &&
+          other.prev == prev &&
+          other.next == next;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([first, last, prev, next]);
+      (first == null ? 0 : first.hashCode) +
+      (last == null ? 0 : last.hashCode) +
+      (prev == null ? 0 : prev.hashCode) +
+      (next == null ? 0 : next.hashCode);
 
   factory AccountAccountFollowers200ResponseLinks.fromJson(
     Map<String, dynamic> json,

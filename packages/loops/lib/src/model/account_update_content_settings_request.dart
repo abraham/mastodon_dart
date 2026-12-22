@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_update_content_settings_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AccountUpdateContentSettingsRequest {
   @JsonKey(name: r'hide_ai', required: true, includeIfNull: false)
   final bool hideAi;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountUpdateContentSettingsRequest &&
-            runtimeType == other.runtimeType &&
-            equals([hideAi], [other.hideAi]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountUpdateContentSettingsRequest && other.hideAi == hideAi;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([hideAi]);
+  int get hashCode => hideAi.hashCode;
 
   factory AccountUpdateContentSettingsRequest.fromJson(
     Map<String, dynamic> json,

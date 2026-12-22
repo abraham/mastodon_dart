@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/notification_resource_actor.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'notification_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -84,62 +85,39 @@ class NotificationResource {
   @JsonKey(name: r'new_member', required: false, includeIfNull: false)
   final String? newMember;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is NotificationResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                type,
-                readAt,
-                createdAt,
-                videoPid,
-                videoId,
-                videoThumbnail,
-                actor,
-                kit,
-                url,
-                systemType,
-                systemMessage,
-                newMember,
-              ],
-              [
-                other.id,
-                other.type,
-                other.readAt,
-                other.createdAt,
-                other.videoPid,
-                other.videoId,
-                other.videoThumbnail,
-                other.actor,
-                other.kit,
-                other.url,
-                other.systemType,
-                other.systemMessage,
-                other.newMember,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NotificationResource &&
+          other.id == id &&
+          other.type == type &&
+          other.readAt == readAt &&
+          other.createdAt == createdAt &&
+          other.videoPid == videoPid &&
+          other.videoId == videoId &&
+          other.videoThumbnail == videoThumbnail &&
+          other.actor == actor &&
+          other.kit == kit &&
+          other.url == url &&
+          other.systemType == systemType &&
+          other.systemMessage == systemMessage &&
+          other.newMember == newMember;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        type,
-        readAt,
-        createdAt,
-        videoPid,
-        videoId,
-        videoThumbnail,
-        actor,
-        kit,
-        url,
-        systemType,
-        systemMessage,
-        newMember,
-      ]);
+      id.hashCode +
+      type.hashCode +
+      (readAt == null ? 0 : readAt.hashCode) +
+      (createdAt == null ? 0 : createdAt.hashCode) +
+      (videoPid == null ? 0 : videoPid.hashCode) +
+      videoId.hashCode +
+      (videoThumbnail == null ? 0 : videoThumbnail.hashCode) +
+      actor.hashCode +
+      kit.hashCode +
+      url.hashCode +
+      systemType.hashCode +
+      systemMessage.hashCode +
+      newMember.hashCode;
 
   factory NotificationResource.fromJson(Map<String, dynamic> json) =>
       _$NotificationResourceFromJson(json);

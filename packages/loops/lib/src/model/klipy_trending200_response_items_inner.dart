@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/klipy_trending200_response_items_inner_preview.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'klipy_trending200_response_items_inner.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -79,59 +80,37 @@ class KlipyTrending200ResponseItemsInner {
   @JsonKey(name: r'is_ad', required: true, includeIfNull: false)
   final bool isAd;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is KlipyTrending200ResponseItemsInner &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                slug,
-                title,
-                type,
-                preview,
-                full,
-                mp4,
-                webm,
-                blurPreview,
-                width,
-                height,
-                isAd,
-              ],
-              [
-                other.id,
-                other.slug,
-                other.title,
-                other.type,
-                other.preview,
-                other.full,
-                other.mp4,
-                other.webm,
-                other.blurPreview,
-                other.width,
-                other.height,
-                other.isAd,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is KlipyTrending200ResponseItemsInner &&
+          other.id == id &&
+          other.slug == slug &&
+          other.title == title &&
+          other.type == type &&
+          other.preview == preview &&
+          other.full == full &&
+          other.mp4 == mp4 &&
+          other.webm == webm &&
+          other.blurPreview == blurPreview &&
+          other.width == width &&
+          other.height == height &&
+          other.isAd == isAd;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        slug,
-        title,
-        type,
-        preview,
-        full,
-        mp4,
-        webm,
-        blurPreview,
-        width,
-        height,
-        isAd,
-      ]);
+      id.hashCode +
+      slug.hashCode +
+      title.hashCode +
+      type.hashCode +
+      (preview == null ? 0 : preview.hashCode) +
+      (full == null ? 0 : full.hashCode) +
+      (mp4 == null ? 0 : mp4.hashCode) +
+      (webm == null ? 0 : webm.hashCode) +
+      blurPreview.hashCode +
+      width.hashCode +
+      height.hashCode +
+      isAd.hashCode;
 
   factory KlipyTrending200ResponseItemsInner.fromJson(
     Map<String, dynamic> json,

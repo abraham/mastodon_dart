@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_store_comment_like200_response_account.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,19 +39,18 @@ class VideoStoreCommentLike200ResponseAccount {
   @JsonKey(name: r'avatar', required: true, includeIfNull: false)
   final String avatar;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoStoreCommentLike200ResponseAccount &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [id, name, username, avatar],
-              [other.id, other.name, other.username, other.avatar],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoStoreCommentLike200ResponseAccount &&
+          other.id == id &&
+          other.name == name &&
+          other.username == username &&
+          other.avatar == avatar;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([id, name, username, avatar]);
+      id.hashCode + name.hashCode + username.hashCode + avatar.hashCode;
 
   factory VideoStoreCommentLike200ResponseAccount.fromJson(
     Map<String, dynamic> json,

@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'settings_set_birthdate_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class SettingsSetBirthdateRequest {
   @JsonKey(name: r'birth_date', required: true, includeIfNull: false)
   final String birthDate;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SettingsSetBirthdateRequest &&
-            runtimeType == other.runtimeType &&
-            equals([birthDate], [other.birthDate]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingsSetBirthdateRequest && other.birthDate == birthDate;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([birthDate]);
+  int get hashCode => birthDate.hashCode;
 
   factory SettingsSetBirthdateRequest.fromJson(Map<String, dynamic> json) =>
       _$SettingsSetBirthdateRequestFromJson(json);

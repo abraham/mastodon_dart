@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_video_resource_permissions.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,25 +39,21 @@ class StudioVideoResourcePermissions {
   @JsonKey(name: r'can_stitch', required: true, includeIfNull: false)
   final bool canStitch;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioVideoResourcePermissions &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [canComment, canDownload, canDuet, canStitch],
-              [
-                other.canComment,
-                other.canDownload,
-                other.canDuet,
-                other.canStitch,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioVideoResourcePermissions &&
+          other.canComment == canComment &&
+          other.canDownload == canDownload &&
+          other.canDuet == canDuet &&
+          other.canStitch == canStitch;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([canComment, canDownload, canDuet, canStitch]);
+      canComment.hashCode +
+      canDownload.hashCode +
+      canDuet.hashCode +
+      canStitch.hashCode;
 
   factory StudioVideoResourcePermissions.fromJson(Map<String, dynamic> json) =>
       _$StudioVideoResourcePermissionsFromJson(json);

@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'settings_update_privacy_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class SettingsUpdatePrivacyRequest {
   @JsonKey(name: r'discoverable', required: true, includeIfNull: false)
   final bool discoverable;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SettingsUpdatePrivacyRequest &&
-            runtimeType == other.runtimeType &&
-            equals([discoverable], [other.discoverable]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingsUpdatePrivacyRequest &&
+          other.discoverable == discoverable;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([discoverable]);
+  int get hashCode => discoverable.hashCode;
 
   factory SettingsUpdatePrivacyRequest.fromJson(Map<String, dynamic> json) =>
       _$SettingsUpdatePrivacyRequestFromJson(json);

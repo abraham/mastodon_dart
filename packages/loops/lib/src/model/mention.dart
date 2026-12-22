@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'mention.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,26 +44,23 @@ class Mention {
   @JsonKey(name: r'profile_id', required: true, includeIfNull: true)
   final String? profileId;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is Mention &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [username, startIndex, endIndex, isLocal, profileId],
-              [
-                other.username,
-                other.startIndex,
-                other.endIndex,
-                other.isLocal,
-                other.profileId,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Mention &&
+          other.username == username &&
+          other.startIndex == startIndex &&
+          other.endIndex == endIndex &&
+          other.isLocal == isLocal &&
+          other.profileId == profileId;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([username, startIndex, endIndex, isLocal, profileId]);
+      username.hashCode +
+      startIndex.hashCode +
+      endIndex.hashCode +
+      isLocal.hashCode +
+      (profileId == null ? 0 : profileId.hashCode);
 
   factory Mention.fromJson(Map<String, dynamic> json) =>
       _$MentionFromJson(json);

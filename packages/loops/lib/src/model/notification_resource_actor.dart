@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'notification_resource_actor.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -112,77 +113,49 @@ class NotificationResourceActor {
   @JsonKey(name: r'created_at', required: false, includeIfNull: false)
   final String? createdAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is NotificationResourceActor &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                name,
-                avatar,
-                username,
-                isOwner,
-                local,
-                bio,
-                postCount,
-                followerCount,
-                followingCount,
-                url,
-                remoteUrl,
-                isBlocking,
-                manuallyApprovesFollowers,
-                links,
-                hasPlaylists,
-                isAdmin,
-                createdAt,
-              ],
-              [
-                other.id,
-                other.name,
-                other.avatar,
-                other.username,
-                other.isOwner,
-                other.local,
-                other.bio,
-                other.postCount,
-                other.followerCount,
-                other.followingCount,
-                other.url,
-                other.remoteUrl,
-                other.isBlocking,
-                other.manuallyApprovesFollowers,
-                other.links,
-                other.hasPlaylists,
-                other.isAdmin,
-                other.createdAt,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NotificationResourceActor &&
+          other.id == id &&
+          other.name == name &&
+          other.avatar == avatar &&
+          other.username == username &&
+          other.isOwner == isOwner &&
+          other.local == local &&
+          other.bio == bio &&
+          other.postCount == postCount &&
+          other.followerCount == followerCount &&
+          other.followingCount == followingCount &&
+          other.url == url &&
+          other.remoteUrl == remoteUrl &&
+          other.isBlocking == isBlocking &&
+          other.manuallyApprovesFollowers == manuallyApprovesFollowers &&
+          other.links == links &&
+          other.hasPlaylists == hasPlaylists &&
+          other.isAdmin == isAdmin &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        name,
-        avatar,
-        username,
-        isOwner,
-        local,
-        bio,
-        postCount,
-        followerCount,
-        followingCount,
-        url,
-        remoteUrl,
-        isBlocking,
-        manuallyApprovesFollowers,
-        links,
-        hasPlaylists,
-        isAdmin,
-        createdAt,
-      ]);
+      (id == null ? 0 : id.hashCode) +
+      name.hashCode +
+      avatar.hashCode +
+      username.hashCode +
+      isOwner.hashCode +
+      local.hashCode +
+      bio.hashCode +
+      postCount.hashCode +
+      followerCount.hashCode +
+      followingCount.hashCode +
+      url.hashCode +
+      (remoteUrl == null ? 0 : remoteUrl.hashCode) +
+      (isBlocking == null ? 0 : isBlocking.hashCode) +
+      manuallyApprovesFollowers.hashCode +
+      links.hashCode +
+      hasPlaylists.hashCode +
+      isAdmin.hashCode +
+      createdAt.hashCode;
 
   factory NotificationResourceActor.fromJson(Map<String, dynamic> json) =>
       _$NotificationResourceActorFromJson(json);

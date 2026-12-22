@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_store500_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -33,19 +34,16 @@ class VideoStore500Response {
   @JsonKey(name: r'error', required: true, includeIfNull: false)
   final String error;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoStore500Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [success, message, error],
-              [other.success, other.message, other.error],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoStore500Response &&
+          other.success == success &&
+          other.message == message &&
+          other.error == error;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([success, message, error]);
+  int get hashCode => success.hashCode + message.hashCode + error.hashCode;
 
   factory VideoStore500Response.fromJson(Map<String, dynamic> json) =>
       _$VideoStore500ResponseFromJson(json);

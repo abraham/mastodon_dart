@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/comment_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_get_reply_by_id200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -34,19 +35,16 @@ class WebPublicGetReplyById200ResponseMeta {
   @JsonKey(name: r'parent_comment', required: true, includeIfNull: false)
   final CommentResource parentComment;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicGetReplyById200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [type, videoId, parentComment],
-              [other.type, other.videoId, other.parentComment],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicGetReplyById200ResponseMeta &&
+          other.type == type &&
+          other.videoId == videoId &&
+          other.parentComment == parentComment;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([type, videoId, parentComment]);
+  int get hashCode => type.hashCode + videoId.hashCode + parentComment.hashCode;
 
   factory WebPublicGetReplyById200ResponseMeta.fromJson(
     Map<String, dynamic> json,

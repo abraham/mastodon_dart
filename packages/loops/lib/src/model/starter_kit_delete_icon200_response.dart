@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_delete_icon200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class StarterKitDeleteIcon200Response {
   @JsonKey(name: r'ok', required: true, includeIfNull: false)
   final bool ok;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitDeleteIcon200Response &&
-            runtimeType == other.runtimeType &&
-            equals([ok], [other.ok]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitDeleteIcon200Response && other.ok == ok;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([ok]);
+  int get hashCode => ok.hashCode;
 
   factory StarterKitDeleteIcon200Response.fromJson(Map<String, dynamic> json) =>
       _$StarterKitDeleteIcon200ResponseFromJson(json);

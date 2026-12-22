@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_like200_response_permissions.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,32 +44,23 @@ class VideoLike200ResponsePermissions {
   @JsonKey(name: r'can_embed', required: true, includeIfNull: false)
   final bool canEmbed;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoLike200ResponsePermissions &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [canComment, canDownload, canDuet, canStitch, canEmbed],
-              [
-                other.canComment,
-                other.canDownload,
-                other.canDuet,
-                other.canStitch,
-                other.canEmbed,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoLike200ResponsePermissions &&
+          other.canComment == canComment &&
+          other.canDownload == canDownload &&
+          other.canDuet == canDuet &&
+          other.canStitch == canStitch &&
+          other.canEmbed == canEmbed;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        canComment,
-        canDownload,
-        canDuet,
-        canStitch,
-        canEmbed,
-      ]);
+      canComment.hashCode +
+      canDownload.hashCode +
+      canDuet.hashCode +
+      canStitch.hashCode +
+      canEmbed.hashCode;
 
   factory VideoLike200ResponsePermissions.fromJson(Map<String, dynamic> json) =>
       _$VideoLike200ResponsePermissionsFromJson(json);

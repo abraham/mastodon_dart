@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'settings_confirm_two_factor_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class SettingsConfirmTwoFactorRequest {
   @JsonKey(name: r'code', required: true, includeIfNull: false)
   final String code;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SettingsConfirmTwoFactorRequest &&
-            runtimeType == other.runtimeType &&
-            equals([code], [other.code]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingsConfirmTwoFactorRequest && other.code == code;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([code]);
+  int get hashCode => code.hashCode;
 
   factory SettingsConfirmTwoFactorRequest.fromJson(Map<String, dynamic> json) =>
       _$SettingsConfirmTwoFactorRequestFromJson(json);

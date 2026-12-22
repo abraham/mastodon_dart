@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/studio_video_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_get_available_videos_for_playlists200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -22,15 +23,14 @@ class StudioGetAvailableVideosForPlaylists200Response {
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<StudioVideoResource> data;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioGetAvailableVideosForPlaylists200Response &&
-            runtimeType == other.runtimeType &&
-            equals([data], [other.data]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioGetAvailableVideosForPlaylists200Response &&
+          other.data == data;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([data]);
+  int get hashCode => data.hashCode;
 
   factory StudioGetAvailableVideosForPlaylists200Response.fromJson(
     Map<String, dynamic> json,

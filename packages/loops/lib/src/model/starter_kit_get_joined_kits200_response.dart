@@ -6,11 +6,12 @@
 import 'package:loops/src/model/account_account_followers200_response_meta.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
 import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_get_joined_kits200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -41,19 +42,21 @@ class StarterKitGetJoinedKits200Response {
   @JsonKey(name: r'stats', required: true, includeIfNull: true)
   final Object? stats;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitGetJoinedKits200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [data, links, meta, stats],
-              [other.data, other.links, other.meta, other.stats],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitGetJoinedKits200Response &&
+          other.data == data &&
+          other.links == links &&
+          other.meta == meta &&
+          other.stats == stats;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([data, links, meta, stats]);
+      data.hashCode +
+      links.hashCode +
+      meta.hashCode +
+      (stats == null ? 0 : stats.hashCode);
 
   factory StarterKitGetJoinedKits200Response.fromJson(
     Map<String, dynamic> json,

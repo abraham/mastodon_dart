@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'blocked_account_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -25,16 +26,16 @@ class BlockedAccountResource {
   @JsonKey(name: r'blocked_at', required: true, includeIfNull: true)
   final DateTime? blockedAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is BlockedAccountResource &&
-            runtimeType == other.runtimeType &&
-            equals([account, blockedAt], [other.account, other.blockedAt]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is BlockedAccountResource &&
+          other.account == account &&
+          other.blockedAt == blockedAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([account, blockedAt]);
+      account.hashCode + (blockedAt == null ? 0 : blockedAt.hashCode);
 
   factory BlockedAccountResource.fromJson(Map<String, dynamic> json) =>
       _$BlockedAccountResourceFromJson(json);

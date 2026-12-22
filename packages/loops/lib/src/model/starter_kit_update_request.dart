@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_update_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,32 +44,23 @@ class StarterKitUpdateRequest {
   @JsonKey(name: r'hashtags', required: false, includeIfNull: false)
   final List<String>? hashtags;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitUpdateRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [title, description, visibility, isSensitive, hashtags],
-              [
-                other.title,
-                other.description,
-                other.visibility,
-                other.isSensitive,
-                other.hashtags,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitUpdateRequest &&
+          other.title == title &&
+          other.description == description &&
+          other.visibility == visibility &&
+          other.isSensitive == isSensitive &&
+          other.hashtags == hashtags;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        title,
-        description,
-        visibility,
-        isSensitive,
-        hashtags,
-      ]);
+      title.hashCode +
+      (description == null ? 0 : description.hashCode) +
+      visibility.hashCode +
+      isSensitive.hashCode +
+      (hashtags == null ? 0 : hashtags.hashCode);
 
   factory StarterKitUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$StarterKitUpdateRequestFromJson(json);

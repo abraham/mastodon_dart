@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_upload_header200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class StarterKitUploadHeader200Response {
   @JsonKey(name: r'header_url', required: true, includeIfNull: false)
   final String headerUrl;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitUploadHeader200Response &&
-            runtimeType == other.runtimeType &&
-            equals([headerUrl], [other.headerUrl]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitUploadHeader200Response &&
+          other.headerUrl == headerUrl;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([headerUrl]);
+  int get hashCode => headerUrl.hashCode;
 
   factory StarterKitUploadHeader200Response.fromJson(
     Map<String, dynamic> json,

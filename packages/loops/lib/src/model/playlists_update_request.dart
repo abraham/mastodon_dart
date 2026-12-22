@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'playlists_update_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -27,20 +28,19 @@ class PlaylistsUpdateRequest {
   @JsonKey(name: r'visibility', required: false, includeIfNull: false)
   final PlaylistsUpdateRequestVisibilityEnum? visibility;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is PlaylistsUpdateRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [name, description, visibility],
-              [other.name, other.description, other.visibility],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PlaylistsUpdateRequest &&
+          other.name == name &&
+          other.description == description &&
+          other.visibility == visibility;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([name, description, visibility]);
+      name.hashCode +
+      (description == null ? 0 : description.hashCode) +
+      visibility.hashCode;
 
   factory PlaylistsUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$PlaylistsUpdateRequestFromJson(json);

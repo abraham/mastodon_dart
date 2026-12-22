@@ -3,6 +3,170 @@
 part of 'playlist_resource.dart';
 
 // **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$PlaylistResourceCWProxy {
+  PlaylistResource id(String id);
+
+  PlaylistResource profileId(int profileId);
+
+  PlaylistResource name(String name);
+
+  PlaylistResource description(String? description);
+
+  PlaylistResource visibility(String visibility);
+
+  PlaylistResource coverImage(String? coverImage);
+
+  PlaylistResource videosCount(int videosCount);
+
+  PlaylistResource createdAt(DateTime? createdAt);
+
+  PlaylistResource updatedAt(DateTime? updatedAt);
+
+  PlaylistResource profile(VideoStoreCommentLike200ResponseAccount profile);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// PlaylistResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  PlaylistResource call({
+    String id,
+    int profileId,
+    String name,
+    String? description,
+    String visibility,
+    String? coverImage,
+    int videosCount,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    VideoStoreCommentLike200ResponseAccount profile,
+  });
+}
+
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfPlaylistResource.copyWith(...)` or call `instanceOfPlaylistResource.copyWith.fieldName(value)` for a single field.
+class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
+  const _$PlaylistResourceCWProxyImpl(this._value);
+
+  final PlaylistResource _value;
+
+  @override
+  PlaylistResource id(String id) => call(id: id);
+
+  @override
+  PlaylistResource profileId(int profileId) => call(profileId: profileId);
+
+  @override
+  PlaylistResource name(String name) => call(name: name);
+
+  @override
+  PlaylistResource description(String? description) =>
+      call(description: description);
+
+  @override
+  PlaylistResource visibility(String visibility) =>
+      call(visibility: visibility);
+
+  @override
+  PlaylistResource coverImage(String? coverImage) =>
+      call(coverImage: coverImage);
+
+  @override
+  PlaylistResource videosCount(int videosCount) =>
+      call(videosCount: videosCount);
+
+  @override
+  PlaylistResource createdAt(DateTime? createdAt) => call(createdAt: createdAt);
+
+  @override
+  PlaylistResource updatedAt(DateTime? updatedAt) => call(updatedAt: updatedAt);
+
+  @override
+  PlaylistResource profile(VideoStoreCommentLike200ResponseAccount profile) =>
+      call(profile: profile);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PlaylistResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// PlaylistResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  @override
+  PlaylistResource call({
+    Object? id = const $CopyWithPlaceholder(),
+    Object? profileId = const $CopyWithPlaceholder(),
+    Object? name = const $CopyWithPlaceholder(),
+    Object? description = const $CopyWithPlaceholder(),
+    Object? visibility = const $CopyWithPlaceholder(),
+    Object? coverImage = const $CopyWithPlaceholder(),
+    Object? videosCount = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
+    Object? updatedAt = const $CopyWithPlaceholder(),
+    Object? profile = const $CopyWithPlaceholder(),
+  }) {
+    return PlaylistResource(
+      id: id == const $CopyWithPlaceholder() || id == null
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as String,
+      profileId: profileId == const $CopyWithPlaceholder() || profileId == null
+          ? _value.profileId
+          // ignore: cast_nullable_to_non_nullable
+          : profileId as int,
+      name: name == const $CopyWithPlaceholder() || name == null
+          ? _value.name
+          // ignore: cast_nullable_to_non_nullable
+          : name as String,
+      description: description == const $CopyWithPlaceholder()
+          ? _value.description
+          // ignore: cast_nullable_to_non_nullable
+          : description as String?,
+      visibility:
+          visibility == const $CopyWithPlaceholder() || visibility == null
+          ? _value.visibility
+          // ignore: cast_nullable_to_non_nullable
+          : visibility as String,
+      coverImage: coverImage == const $CopyWithPlaceholder()
+          ? _value.coverImage
+          // ignore: cast_nullable_to_non_nullable
+          : coverImage as String?,
+      videosCount:
+          videosCount == const $CopyWithPlaceholder() || videosCount == null
+          ? _value.videosCount
+          // ignore: cast_nullable_to_non_nullable
+          : videosCount as int,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
+      updatedAt: updatedAt == const $CopyWithPlaceholder()
+          ? _value.updatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : updatedAt as DateTime?,
+      profile: profile == const $CopyWithPlaceholder() || profile == null
+          ? _value.profile
+          // ignore: cast_nullable_to_non_nullable
+          : profile as VideoStoreCommentLike200ResponseAccount,
+    );
+  }
+}
+
+extension $PlaylistResourceCopyWith on PlaylistResource {
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfPlaylistResource.copyWith(...)` or `instanceOfPlaylistResource.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$PlaylistResourceCWProxy get copyWith => _$PlaylistResourceCWProxyImpl(this);
+}
+
+// **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 

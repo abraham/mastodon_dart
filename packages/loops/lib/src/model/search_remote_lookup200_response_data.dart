@@ -6,11 +6,12 @@
 import 'package:loops/src/model/profile_resource.dart';
 import 'package:loops/src/model/video_resource.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_data_pending.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_remote_lookup200_response_data.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -46,26 +47,23 @@ class SearchRemoteLookup200ResponseData {
   @JsonKey(name: r'pending', required: false, includeIfNull: false)
   final SearchRemoteLookup200ResponseDataPending? pending;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchRemoteLookup200ResponseData &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [hashtags, users, videos, starterKits, pending],
-              [
-                other.hashtags,
-                other.users,
-                other.videos,
-                other.starterKits,
-                other.pending,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchRemoteLookup200ResponseData &&
+          other.hashtags == hashtags &&
+          other.users == users &&
+          other.videos == videos &&
+          other.starterKits == starterKits &&
+          other.pending == pending;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([hashtags, users, videos, starterKits, pending]);
+      hashtags.hashCode +
+      users.hashCode +
+      videos.hashCode +
+      starterKits.hashCode +
+      pending.hashCode;
 
   factory SearchRemoteLookup200ResponseData.fromJson(
     Map<String, dynamic> json,

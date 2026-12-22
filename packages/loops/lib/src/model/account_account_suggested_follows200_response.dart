@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_account_suggested_follows200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AccountAccountSuggestedFollows200Response {
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<Map<String, Object?>> data;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountAccountSuggestedFollows200Response &&
-            runtimeType == other.runtimeType &&
-            equals([data], [other.data]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountAccountSuggestedFollows200Response && other.data == data;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([data]);
+  int get hashCode => data.hashCode;
 
   factory AccountAccountSuggestedFollows200Response.fromJson(
     Map<String, dynamic> json,

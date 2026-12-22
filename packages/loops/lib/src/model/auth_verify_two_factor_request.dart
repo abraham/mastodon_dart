@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'auth_verify_two_factor_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AuthVerifyTwoFactorRequest {
   @JsonKey(name: r'otp_code', required: true, includeIfNull: false)
   final int otpCode;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AuthVerifyTwoFactorRequest &&
-            runtimeType == other.runtimeType &&
-            equals([otpCode], [other.otpCode]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuthVerifyTwoFactorRequest && other.otpCode == otpCode;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([otpCode]);
+  int get hashCode => otpCode.hashCode;
 
   factory AuthVerifyTwoFactorRequest.fromJson(Map<String, dynamic> json) =>
       _$AuthVerifyTwoFactorRequestFromJson(json);

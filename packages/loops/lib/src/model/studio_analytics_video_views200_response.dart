@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/studio_analytics_video_views200_response_data_inner.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_analytics_video_views200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -34,19 +35,16 @@ class StudioAnalyticsVideoViews200Response {
   @JsonKey(name: r'range', required: true, includeIfNull: false)
   final int range;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioAnalyticsVideoViews200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [data, total, range],
-              [other.data, other.total, other.range],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioAnalyticsVideoViews200Response &&
+          other.data == data &&
+          other.total == total &&
+          other.range == range;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([data, total, range]);
+  int get hashCode => data.hashCode + total.hashCode + range.hashCode;
 
   factory StudioAnalyticsVideoViews200Response.fromJson(
     Map<String, dynamic> json,

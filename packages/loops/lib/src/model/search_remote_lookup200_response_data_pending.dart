@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/profile_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_remote_lookup200_response_data_pending.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -39,20 +40,18 @@ class SearchRemoteLookup200ResponseDataPending {
   @JsonKey(name: r'submitted_at', required: true, includeIfNull: false)
   final String submittedAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchRemoteLookup200ResponseDataPending &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [type, apId, profile, submittedAt],
-              [other.type, other.apId, other.profile, other.submittedAt],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchRemoteLookup200ResponseDataPending &&
+          other.type == type &&
+          other.apId == apId &&
+          other.profile == profile &&
+          other.submittedAt == submittedAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([type, apId, profile, submittedAt]);
+      type.hashCode + apId.hashCode + profile.hashCode + submittedAt.hashCode;
 
   factory SearchRemoteLookup200ResponseDataPending.fromJson(
     Map<String, dynamic> json,

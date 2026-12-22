@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'auth_register_app_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,25 +44,21 @@ class AuthRegisterAppRequest {
   @JsonKey(name: r'website', required: false, includeIfNull: false)
   final String? website;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AuthRegisterAppRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [clientName, redirectUris, scopes, website],
-              [
-                other.clientName,
-                other.redirectUris,
-                other.scopes,
-                other.website,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuthRegisterAppRequest &&
+          other.clientName == clientName &&
+          other.redirectUris == redirectUris &&
+          other.scopes == scopes &&
+          other.website == website;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([clientName, redirectUris, scopes, website]);
+      clientName.hashCode +
+      redirectUris.hashCode +
+      scopes.hashCode +
+      website.hashCode;
 
   factory AuthRegisterAppRequest.fromJson(Map<String, dynamic> json) =>
       _$AuthRegisterAppRequestFromJson(json);

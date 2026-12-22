@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -129,89 +130,57 @@ class StarterKitResource {
   @JsonKey(name: r'hashtags', required: true, includeIfNull: false)
   final List<String> hashtags;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                title,
-                description,
-                url,
-                path,
-                remoteUrl,
-                isLocal,
-                isDiscoverable,
-                isSensitive,
-                createdAt,
-                updatedAt,
-                isOwner,
-                creator,
-                uses,
-                totalAccounts,
-                approvedAccounts,
-                accounts,
-                headerUrl,
-                iconUrl,
-                status,
-                statusText,
-                hashtags,
-              ],
-              [
-                other.id,
-                other.title,
-                other.description,
-                other.url,
-                other.path,
-                other.remoteUrl,
-                other.isLocal,
-                other.isDiscoverable,
-                other.isSensitive,
-                other.createdAt,
-                other.updatedAt,
-                other.isOwner,
-                other.creator,
-                other.uses,
-                other.totalAccounts,
-                other.approvedAccounts,
-                other.accounts,
-                other.headerUrl,
-                other.iconUrl,
-                other.status,
-                other.statusText,
-                other.hashtags,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitResource &&
+          other.id == id &&
+          other.title == title &&
+          other.description == description &&
+          other.url == url &&
+          other.path == path &&
+          other.remoteUrl == remoteUrl &&
+          other.isLocal == isLocal &&
+          other.isDiscoverable == isDiscoverable &&
+          other.isSensitive == isSensitive &&
+          other.createdAt == createdAt &&
+          other.updatedAt == updatedAt &&
+          other.isOwner == isOwner &&
+          other.creator == creator &&
+          other.uses == uses &&
+          other.totalAccounts == totalAccounts &&
+          other.approvedAccounts == approvedAccounts &&
+          other.accounts == accounts &&
+          other.headerUrl == headerUrl &&
+          other.iconUrl == iconUrl &&
+          other.status == status &&
+          other.statusText == statusText &&
+          other.hashtags == hashtags;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        title,
-        description,
-        url,
-        path,
-        remoteUrl,
-        isLocal,
-        isDiscoverable,
-        isSensitive,
-        createdAt,
-        updatedAt,
-        isOwner,
-        creator,
-        uses,
-        totalAccounts,
-        approvedAccounts,
-        accounts,
-        headerUrl,
-        iconUrl,
-        status,
-        statusText,
-        hashtags,
-      ]);
+      id.hashCode +
+      (title == null ? 0 : title.hashCode) +
+      (description == null ? 0 : description.hashCode) +
+      url.hashCode +
+      (path == null ? 0 : path.hashCode) +
+      (remoteUrl == null ? 0 : remoteUrl.hashCode) +
+      isLocal.hashCode +
+      isDiscoverable.hashCode +
+      isSensitive.hashCode +
+      createdAt.hashCode +
+      updatedAt.hashCode +
+      isOwner.hashCode +
+      creator.hashCode +
+      uses.hashCode +
+      totalAccounts.hashCode +
+      approvedAccounts.hashCode +
+      accounts.hashCode +
+      (headerUrl == null ? 0 : headerUrl.hashCode) +
+      (iconUrl == null ? 0 : iconUrl.hashCode) +
+      status.hashCode +
+      statusText.hashCode +
+      hashtags.hashCode;
 
   factory StarterKitResource.fromJson(Map<String, dynamic> json) =>
       _$StarterKitResourceFromJson(json);

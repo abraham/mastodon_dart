@@ -5,11 +5,12 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/web_public_get_video_tags200_response_meta.dart';
 import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_get_video_tags200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -35,16 +36,16 @@ class WebPublicGetVideoTags200Response {
   @JsonKey(name: r'links', required: false, includeIfNull: false)
   final AccountAccountFollowers200ResponseLinks? links;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicGetVideoTags200Response &&
-            runtimeType == other.runtimeType &&
-            equals([data, meta, links], [other.data, other.meta, other.links]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicGetVideoTags200Response &&
+          other.data == data &&
+          other.meta == meta &&
+          other.links == links;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([data, meta, links]);
+  int get hashCode => data.hashCode + meta.hashCode + links.hashCode;
 
   factory WebPublicGetVideoTags200Response.fromJson(
     Map<String, dynamic> json,

@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'store_comment_update_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -24,15 +25,15 @@ class StoreCommentUpdateRequest {
   @JsonKey(name: r'comment', required: true, includeIfNull: false)
   final String comment;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StoreCommentUpdateRequest &&
-            runtimeType == other.runtimeType &&
-            equals([id, comment], [other.id, other.comment]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoreCommentUpdateRequest &&
+          other.id == id &&
+          other.comment == comment;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([id, comment]);
+  int get hashCode => id.hashCode + comment.hashCode;
 
   factory StoreCommentUpdateRequest.fromJson(Map<String, dynamic> json) =>
       _$StoreCommentUpdateRequestFromJson(json);

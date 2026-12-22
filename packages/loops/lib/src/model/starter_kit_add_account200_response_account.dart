@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_add_account200_response_account.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -53,44 +54,27 @@ class StarterKitAddAccount200ResponseAccount {
   @JsonKey(name: r'created_at', required: true, includeIfNull: true)
   final DateTime? createdAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitAddAccount200ResponseAccount &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                starterKitId,
-                profileId,
-                kitStatus,
-                approvedAt,
-                rejectedAt,
-                createdAt,
-              ],
-              [
-                other.id,
-                other.starterKitId,
-                other.profileId,
-                other.kitStatus,
-                other.approvedAt,
-                other.rejectedAt,
-                other.createdAt,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitAddAccount200ResponseAccount &&
+          other.id == id &&
+          other.starterKitId == starterKitId &&
+          other.profileId == profileId &&
+          other.kitStatus == kitStatus &&
+          other.approvedAt == approvedAt &&
+          other.rejectedAt == rejectedAt &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        starterKitId,
-        profileId,
-        kitStatus,
-        approvedAt,
-        rejectedAt,
-        createdAt,
-      ]);
+      id.hashCode +
+      starterKitId.hashCode +
+      profileId.hashCode +
+      kitStatus.hashCode +
+      (approvedAt == null ? 0 : approvedAt.hashCode) +
+      (rejectedAt == null ? 0 : rejectedAt.hashCode) +
+      (createdAt == null ? 0 : createdAt.hashCode);
 
   factory StarterKitAddAccount200ResponseAccount.fromJson(
     Map<String, dynamic> json,

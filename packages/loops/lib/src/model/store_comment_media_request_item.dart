@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/store_comment_media_request_item_full.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'store_comment_media_request_item.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -64,40 +65,31 @@ class StoreCommentMediaRequestItem {
   @JsonKey(name: r'preview', required: false, includeIfNull: false)
   final StoreCommentMediaRequestItemFull? preview;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StoreCommentMediaRequestItem &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [id, width, height, slug, title, full, mp4, webm, preview],
-              [
-                other.id,
-                other.width,
-                other.height,
-                other.slug,
-                other.title,
-                other.full,
-                other.mp4,
-                other.webm,
-                other.preview,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoreCommentMediaRequestItem &&
+          other.id == id &&
+          other.width == width &&
+          other.height == height &&
+          other.slug == slug &&
+          other.title == title &&
+          other.full == full &&
+          other.mp4 == mp4 &&
+          other.webm == webm &&
+          other.preview == preview;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        width,
-        height,
-        slug,
-        title,
-        full,
-        mp4,
-        webm,
-        preview,
-      ]);
+      id.hashCode +
+      width.hashCode +
+      height.hashCode +
+      slug.hashCode +
+      (title == null ? 0 : title.hashCode) +
+      full.hashCode +
+      mp4.hashCode +
+      webm.hashCode +
+      preview.hashCode;
 
   factory StoreCommentMediaRequestItem.fromJson(Map<String, dynamic> json) =>
       _$StoreCommentMediaRequestItemFromJson(json);

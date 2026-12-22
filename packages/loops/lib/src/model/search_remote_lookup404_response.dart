@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_remote_lookup404_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -33,16 +34,19 @@ class SearchRemoteLookup404Response {
   @JsonKey(name: r'error', required: true, includeIfNull: false)
   final String error;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchRemoteLookup404Response &&
-            runtimeType == other.runtimeType &&
-            equals([type, data, error], [other.type, other.data, other.error]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchRemoteLookup404Response &&
+          other.type == type &&
+          other.data == data &&
+          other.error == error;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([type, data, error]);
+      (type == null ? 0 : type.hashCode) +
+      (data == null ? 0 : data.hashCode) +
+      error.hashCode;
 
   factory SearchRemoteLookup404Response.fromJson(Map<String, dynamic> json) =>
       _$SearchRemoteLookup404ResponseFromJson(json);

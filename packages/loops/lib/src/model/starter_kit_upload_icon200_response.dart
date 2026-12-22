@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_upload_icon200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class StarterKitUploadIcon200Response {
   @JsonKey(name: r'icon_url', required: true, includeIfNull: false)
   final String iconUrl;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitUploadIcon200Response &&
-            runtimeType == other.runtimeType &&
-            equals([iconUrl], [other.iconUrl]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitUploadIcon200Response && other.iconUrl == iconUrl;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([iconUrl]);
+  int get hashCode => iconUrl.hashCode;
 
   factory StarterKitUploadIcon200Response.fromJson(Map<String, dynamic> json) =>
       _$StarterKitUploadIcon200ResponseFromJson(json);

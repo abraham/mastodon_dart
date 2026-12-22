@@ -5,11 +5,12 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/comment_reply_resource.dart';
 import 'package:loops/src/model/web_public_get_reply_by_id200_response_meta.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_get_reply_by_id200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -26,15 +27,15 @@ class WebPublicGetReplyById200Response {
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
   final WebPublicGetReplyById200ResponseMeta meta;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicGetReplyById200Response &&
-            runtimeType == other.runtimeType &&
-            equals([data, meta], [other.data, other.meta]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicGetReplyById200Response &&
+          other.data == data &&
+          other.meta == meta;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([data, meta]);
+  int get hashCode => data.hashCode + meta.hashCode;
 
   factory WebPublicGetReplyById200Response.fromJson(
     Map<String, dynamic> json,

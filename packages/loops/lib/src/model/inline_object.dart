@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'inline_object.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -26,16 +27,15 @@ class InlineObject {
   @JsonKey(name: r'errors', required: true, includeIfNull: false)
   final Map<String, List<String>> errors;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is InlineObject &&
-            runtimeType == other.runtimeType &&
-            equals([message, errors], [other.message, other.errors]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is InlineObject &&
+          other.message == message &&
+          other.errors == errors;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([message, errors]);
+  int get hashCode => message.hashCode + errors.hashCode;
 
   factory InlineObject.fromJson(Map<String, dynamic> json) =>
       _$InlineObjectFromJson(json);

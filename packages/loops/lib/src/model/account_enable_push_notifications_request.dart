@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_enable_push_notifications_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -28,16 +29,15 @@ class AccountEnablePushNotificationsRequest {
   @JsonKey(name: r'platform', required: true, includeIfNull: false)
   final AccountEnablePushNotificationsRequestPlatformEnum platform;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountEnablePushNotificationsRequest &&
-            runtimeType == other.runtimeType &&
-            equals([token, platform], [other.token, other.platform]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountEnablePushNotificationsRequest &&
+          other.token == token &&
+          other.platform == platform;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([token, platform]);
+  int get hashCode => token.hashCode + platform.hashCode;
 
   factory AccountEnablePushNotificationsRequest.fromJson(
     Map<String, dynamic> json,

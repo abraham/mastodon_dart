@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_account_video_likes200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,20 +39,21 @@ class AccountAccountVideoLikes200ResponseMeta {
   @JsonKey(name: r'prev_cursor', required: true, includeIfNull: true)
   final String? prevCursor;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountAccountVideoLikes200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [path, perPage, nextCursor, prevCursor],
-              [other.path, other.perPage, other.nextCursor, other.prevCursor],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountAccountVideoLikes200ResponseMeta &&
+          other.path == path &&
+          other.perPage == perPage &&
+          other.nextCursor == nextCursor &&
+          other.prevCursor == prevCursor;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([path, perPage, nextCursor, prevCursor]);
+      path.hashCode +
+      perPage.hashCode +
+      (nextCursor == null ? 0 : nextCursor.hashCode) +
+      (prevCursor == null ? 0 : prevCursor.hashCode);
 
   factory AccountAccountVideoLikes200ResponseMeta.fromJson(
     Map<String, dynamic> json,

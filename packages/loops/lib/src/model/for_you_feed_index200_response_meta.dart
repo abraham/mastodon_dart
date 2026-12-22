@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'for_you_feed_index200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -43,26 +44,23 @@ class ForYouFeedIndex200ResponseMeta {
   @JsonKey(name: r'has_more', required: true, includeIfNull: false)
   final bool hasMore;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is ForYouFeedIndex200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [path, perPage, nextCursor, prevCursor, hasMore],
-              [
-                other.path,
-                other.perPage,
-                other.nextCursor,
-                other.prevCursor,
-                other.hasMore,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ForYouFeedIndex200ResponseMeta &&
+          other.path == path &&
+          other.perPage == perPage &&
+          other.nextCursor == nextCursor &&
+          other.prevCursor == prevCursor &&
+          other.hasMore == hasMore;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([path, perPage, nextCursor, prevCursor, hasMore]);
+      path.hashCode +
+      (perPage == null ? 0 : perPage.hashCode) +
+      (nextCursor == null ? 0 : nextCursor.hashCode) +
+      (prevCursor == null ? 0 : prevCursor.hashCode) +
+      hasMore.hashCode;
 
   factory ForYouFeedIndex200ResponseMeta.fromJson(Map<String, dynamic> json) =>
       _$ForYouFeedIndex200ResponseMetaFromJson(json);

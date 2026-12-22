@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'update_profile_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -24,15 +25,14 @@ class UpdateProfileRequest {
   @JsonKey(name: r'bio', required: false, includeIfNull: false)
   final String? bio;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is UpdateProfileRequest &&
-            runtimeType == other.runtimeType &&
-            equals([name, bio], [other.name, other.bio]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UpdateProfileRequest && other.name == name && other.bio == bio;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([name, bio]);
+  int get hashCode =>
+      (name == null ? 0 : name.hashCode) + (bio == null ? 0 : bio.hashCode);
 
   factory UpdateProfileRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateProfileRequestFromJson(json);

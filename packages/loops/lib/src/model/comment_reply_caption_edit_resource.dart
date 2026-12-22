@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'comment_reply_caption_edit_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -38,25 +39,21 @@ class CommentReplyCaptionEditResource {
   @JsonKey(name: r'updated_at', required: true, includeIfNull: true)
   final DateTime? updatedAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is CommentReplyCaptionEditResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [commentId, profileId, caption, updatedAt],
-              [
-                other.commentId,
-                other.profileId,
-                other.caption,
-                other.updatedAt,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CommentReplyCaptionEditResource &&
+          other.commentId == commentId &&
+          other.profileId == profileId &&
+          other.caption == caption &&
+          other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([commentId, profileId, caption, updatedAt]);
+      commentId.hashCode +
+      profileId.hashCode +
+      (caption == null ? 0 : caption.hashCode) +
+      (updatedAt == null ? 0 : updatedAt.hashCode);
 
   factory CommentReplyCaptionEditResource.fromJson(Map<String, dynamic> json) =>
       _$CommentReplyCaptionEditResourceFromJson(json);

@@ -6,11 +6,12 @@
 import 'package:loops/src/model/account_account_followers200_response_meta.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
 import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_get_starter_kits_browse200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -46,26 +47,23 @@ class WebPublicGetStarterKitsBrowse200Response {
   @JsonKey(name: r'stats', required: false, includeIfNull: false)
   final Object? stats;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicGetStarterKitsBrowse200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [data, links, meta, hashtags, stats],
-              [
-                other.data,
-                other.links,
-                other.meta,
-                other.hashtags,
-                other.stats,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicGetStarterKitsBrowse200Response &&
+          other.data == data &&
+          other.links == links &&
+          other.meta == meta &&
+          other.hashtags == hashtags &&
+          other.stats == stats;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([data, links, meta, hashtags, stats]);
+      data.hashCode +
+      links.hashCode +
+      meta.hashCode +
+      (hashtags == null ? 0 : hashtags.hashCode) +
+      (stats == null ? 0 : stats.hashCode);
 
   factory WebPublicGetStarterKitsBrowse200Response.fromJson(
     Map<String, dynamic> json,

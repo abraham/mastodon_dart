@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'update_account_password.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -33,24 +34,19 @@ class UpdateAccountPassword {
   @JsonKey(name: r'password_confirmation', required: true, includeIfNull: false)
   final String passwordConfirmation;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is UpdateAccountPassword &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [currentPassword, password, passwordConfirmation],
-              [
-                other.currentPassword,
-                other.password,
-                other.passwordConfirmation,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UpdateAccountPassword &&
+          other.currentPassword == currentPassword &&
+          other.password == password &&
+          other.passwordConfirmation == passwordConfirmation;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([currentPassword, password, passwordConfirmation]);
+      currentPassword.hashCode +
+      password.hashCode +
+      passwordConfirmation.hashCode;
 
   factory UpdateAccountPassword.fromJson(Map<String, dynamic> json) =>
       _$UpdateAccountPasswordFromJson(json);

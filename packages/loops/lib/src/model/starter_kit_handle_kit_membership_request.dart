@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_handle_kit_membership_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class StarterKitHandleKitMembershipRequest {
   @JsonKey(name: r'decision', required: true, includeIfNull: false)
   final StarterKitHandleKitMembershipRequestDecisionEnum decision;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitHandleKitMembershipRequest &&
-            runtimeType == other.runtimeType &&
-            equals([decision], [other.decision]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitHandleKitMembershipRequest &&
+          other.decision == decision;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([decision]);
+  int get hashCode => decision.hashCode;
 
   factory StarterKitHandleKitMembershipRequest.fromJson(
     Map<String, dynamic> json,

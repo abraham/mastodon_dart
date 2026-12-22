@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_self_account_info403_response_error.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -28,16 +29,15 @@ class AccountSelfAccountInfo403ResponseError {
   @JsonKey(name: r'message', required: true, includeIfNull: false)
   final String message;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountSelfAccountInfo403ResponseError &&
-            runtimeType == other.runtimeType &&
-            equals([code, message], [other.code, other.message]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountSelfAccountInfo403ResponseError &&
+          other.code == code &&
+          other.message == message;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([code, message]);
+  int get hashCode => code.hashCode + message.hashCode;
 
   factory AccountSelfAccountInfo403ResponseError.fromJson(
     Map<String, dynamic> json,

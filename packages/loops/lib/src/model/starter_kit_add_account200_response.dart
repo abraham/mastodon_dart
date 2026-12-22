@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/starter_kit_add_account200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_add_account200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -34,20 +35,17 @@ class StarterKitAddAccount200Response {
   @JsonKey(name: r'requires_approval', required: true, includeIfNull: false)
   final String requiresApproval;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitAddAccount200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [message, account, requiresApproval],
-              [other.message, other.account, other.requiresApproval],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitAddAccount200Response &&
+          other.message == message &&
+          other.account == account &&
+          other.requiresApproval == requiresApproval;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([message, account, requiresApproval]);
+      message.hashCode + account.hashCode + requiresApproval.hashCode;
 
   factory StarterKitAddAccount200Response.fromJson(Map<String, dynamic> json) =>
       _$StarterKitAddAccount200ResponseFromJson(json);

@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_use200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -42,30 +43,21 @@ class StarterKitUse200Response {
   @JsonKey(name: r'total_accounts', required: true, includeIfNull: false)
   final String totalAccounts;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitUse200Response &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [message, followedCount, alreadyFollowingCount, totalAccounts],
-              [
-                other.message,
-                other.followedCount,
-                other.alreadyFollowingCount,
-                other.totalAccounts,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitUse200Response &&
+          other.message == message &&
+          other.followedCount == followedCount &&
+          other.alreadyFollowingCount == alreadyFollowingCount &&
+          other.totalAccounts == totalAccounts;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        message,
-        followedCount,
-        alreadyFollowingCount,
-        totalAccounts,
-      ]);
+      message.hashCode +
+      followedCount.hashCode +
+      alreadyFollowingCount.hashCode +
+      totalAccounts.hashCode;
 
   factory StarterKitUse200Response.fromJson(Map<String, dynamic> json) =>
       _$StarterKitUse200ResponseFromJson(json);

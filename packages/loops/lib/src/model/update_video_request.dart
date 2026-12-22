@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'update_video_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -78,59 +79,37 @@ class UpdateVideoRequest {
   @JsonKey(name: r'lang', required: false, includeIfNull: false)
   final UpdateVideoRequestLangEnum? lang;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is UpdateVideoRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                caption,
-                canDownload,
-                canComment,
-                canDuet,
-                canStitch,
-                canEmbed,
-                isPinned,
-                altText,
-                isSensitive,
-                containsAi,
-                containsAd,
-                lang,
-              ],
-              [
-                other.caption,
-                other.canDownload,
-                other.canComment,
-                other.canDuet,
-                other.canStitch,
-                other.canEmbed,
-                other.isPinned,
-                other.altText,
-                other.isSensitive,
-                other.containsAi,
-                other.containsAd,
-                other.lang,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is UpdateVideoRequest &&
+          other.caption == caption &&
+          other.canDownload == canDownload &&
+          other.canComment == canComment &&
+          other.canDuet == canDuet &&
+          other.canStitch == canStitch &&
+          other.canEmbed == canEmbed &&
+          other.isPinned == isPinned &&
+          other.altText == altText &&
+          other.isSensitive == isSensitive &&
+          other.containsAi == containsAi &&
+          other.containsAd == containsAd &&
+          other.lang == lang;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        caption,
-        canDownload,
-        canComment,
-        canDuet,
-        canStitch,
-        canEmbed,
-        isPinned,
-        altText,
-        isSensitive,
-        containsAi,
-        containsAd,
-        lang,
-      ]);
+      (caption == null ? 0 : caption.hashCode) +
+      (canDownload == null ? 0 : canDownload.hashCode) +
+      (canComment == null ? 0 : canComment.hashCode) +
+      (canDuet == null ? 0 : canDuet.hashCode) +
+      (canStitch == null ? 0 : canStitch.hashCode) +
+      (canEmbed == null ? 0 : canEmbed.hashCode) +
+      (isPinned == null ? 0 : isPinned.hashCode) +
+      (altText == null ? 0 : altText.hashCode) +
+      (isSensitive == null ? 0 : isSensitive.hashCode) +
+      (containsAi == null ? 0 : containsAi.hashCode) +
+      (containsAd == null ? 0 : containsAd.hashCode) +
+      (lang == null ? 0 : lang.hashCode);
 
   factory UpdateVideoRequest.fromJson(Map<String, dynamic> json) =>
       _$UpdateVideoRequestFromJson(json);

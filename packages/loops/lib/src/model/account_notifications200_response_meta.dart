@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/account_notifications200_response_meta_unread_counts.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_notifications200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -22,15 +23,14 @@ class AccountNotifications200ResponseMeta {
   @JsonKey(name: r'unread_counts', required: true, includeIfNull: false)
   final AccountNotifications200ResponseMetaUnreadCounts unreadCounts;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountNotifications200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals([unreadCounts], [other.unreadCounts]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountNotifications200ResponseMeta &&
+          other.unreadCounts == unreadCounts;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([unreadCounts]);
+  int get hashCode => unreadCounts.hashCode;
 
   factory AccountNotifications200ResponseMeta.fromJson(
     Map<String, dynamic> json,

@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/store_comment_media_request_item.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'store_comment_media_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -34,19 +35,17 @@ class StoreCommentMediaRequest {
   @JsonKey(name: r'comment', required: false, includeIfNull: false)
   final String? comment;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StoreCommentMediaRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [type, item, comment],
-              [other.type, other.item, other.comment],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoreCommentMediaRequest &&
+          other.type == type &&
+          other.item == item &&
+          other.comment == comment;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([type, item, comment]);
+      type.hashCode + item.hashCode + (comment == null ? 0 : comment.hashCode);
 
   factory StoreCommentMediaRequest.fromJson(Map<String, dynamic> json) =>
       _$StoreCommentMediaRequestFromJson(json);

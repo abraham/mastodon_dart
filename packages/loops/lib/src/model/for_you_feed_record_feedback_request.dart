@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'for_you_feed_record_feedback_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -28,19 +29,15 @@ class ForYouFeedRecordFeedbackRequest {
   @JsonKey(name: r'feedback_type', required: true, includeIfNull: false)
   final ForYouFeedRecordFeedbackRequestFeedbackTypeEnum feedbackType;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is ForYouFeedRecordFeedbackRequest &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [videoId, feedbackType],
-              [other.videoId, other.feedbackType],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ForYouFeedRecordFeedbackRequest &&
+          other.videoId == videoId &&
+          other.feedbackType == feedbackType;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([videoId, feedbackType]);
+  int get hashCode => videoId.hashCode + feedbackType.hashCode;
 
   factory ForYouFeedRecordFeedbackRequest.fromJson(Map<String, dynamic> json) =>
       _$ForYouFeedRecordFeedbackRequestFromJson(json);

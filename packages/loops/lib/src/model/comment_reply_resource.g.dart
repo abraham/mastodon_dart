@@ -3,6 +3,272 @@
 part of 'comment_reply_resource.dart';
 
 // **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$CommentReplyResourceCWProxy {
+  CommentReplyResource id(String id);
+
+  CommentReplyResource vId(String vId);
+
+  CommentReplyResource pId(String? pId);
+
+  CommentReplyResource account(VideoStoreCommentLike200ResponseAccount account);
+
+  CommentReplyResource caption(String? caption);
+
+  CommentReplyResource likes(int likes);
+
+  CommentReplyResource shares(int shares);
+
+  CommentReplyResource tags(List<String> tags);
+
+  CommentReplyResource mentions(List<Mention> mentions);
+
+  CommentReplyResource liked(bool liked);
+
+  CommentReplyResource url(String? url);
+
+  CommentReplyResource mediaCount(int mediaCount);
+
+  CommentReplyResource media(List<MediaAttachmentResource> media);
+
+  CommentReplyResource remoteUrl(String? remoteUrl);
+
+  CommentReplyResource tombstone(bool tombstone);
+
+  CommentReplyResource isEdited(bool isEdited);
+
+  CommentReplyResource isHidden(bool isHidden);
+
+  CommentReplyResource isOwner(bool isOwner);
+
+  CommentReplyResource createdAt(String createdAt);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommentReplyResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// CommentReplyResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  CommentReplyResource call({
+    String id,
+    String vId,
+    String? pId,
+    VideoStoreCommentLike200ResponseAccount account,
+    String? caption,
+    int likes,
+    int shares,
+    List<String> tags,
+    List<Mention> mentions,
+    bool liked,
+    String? url,
+    int mediaCount,
+    List<MediaAttachmentResource> media,
+    String? remoteUrl,
+    bool tombstone,
+    bool isEdited,
+    bool isHidden,
+    bool isOwner,
+    String createdAt,
+  });
+}
+
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfCommentReplyResource.copyWith(...)` or call `instanceOfCommentReplyResource.copyWith.fieldName(value)` for a single field.
+class _$CommentReplyResourceCWProxyImpl
+    implements _$CommentReplyResourceCWProxy {
+  const _$CommentReplyResourceCWProxyImpl(this._value);
+
+  final CommentReplyResource _value;
+
+  @override
+  CommentReplyResource id(String id) => call(id: id);
+
+  @override
+  CommentReplyResource vId(String vId) => call(vId: vId);
+
+  @override
+  CommentReplyResource pId(String? pId) => call(pId: pId);
+
+  @override
+  CommentReplyResource account(
+    VideoStoreCommentLike200ResponseAccount account,
+  ) => call(account: account);
+
+  @override
+  CommentReplyResource caption(String? caption) => call(caption: caption);
+
+  @override
+  CommentReplyResource likes(int likes) => call(likes: likes);
+
+  @override
+  CommentReplyResource shares(int shares) => call(shares: shares);
+
+  @override
+  CommentReplyResource tags(List<String> tags) => call(tags: tags);
+
+  @override
+  CommentReplyResource mentions(List<Mention> mentions) =>
+      call(mentions: mentions);
+
+  @override
+  CommentReplyResource liked(bool liked) => call(liked: liked);
+
+  @override
+  CommentReplyResource url(String? url) => call(url: url);
+
+  @override
+  CommentReplyResource mediaCount(int mediaCount) =>
+      call(mediaCount: mediaCount);
+
+  @override
+  CommentReplyResource media(List<MediaAttachmentResource> media) =>
+      call(media: media);
+
+  @override
+  CommentReplyResource remoteUrl(String? remoteUrl) =>
+      call(remoteUrl: remoteUrl);
+
+  @override
+  CommentReplyResource tombstone(bool tombstone) => call(tombstone: tombstone);
+
+  @override
+  CommentReplyResource isEdited(bool isEdited) => call(isEdited: isEdited);
+
+  @override
+  CommentReplyResource isHidden(bool isHidden) => call(isHidden: isHidden);
+
+  @override
+  CommentReplyResource isOwner(bool isOwner) => call(isOwner: isOwner);
+
+  @override
+  CommentReplyResource createdAt(String createdAt) =>
+      call(createdAt: createdAt);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CommentReplyResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// CommentReplyResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  @override
+  CommentReplyResource call({
+    Object? id = const $CopyWithPlaceholder(),
+    Object? vId = const $CopyWithPlaceholder(),
+    Object? pId = const $CopyWithPlaceholder(),
+    Object? account = const $CopyWithPlaceholder(),
+    Object? caption = const $CopyWithPlaceholder(),
+    Object? likes = const $CopyWithPlaceholder(),
+    Object? shares = const $CopyWithPlaceholder(),
+    Object? tags = const $CopyWithPlaceholder(),
+    Object? mentions = const $CopyWithPlaceholder(),
+    Object? liked = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? mediaCount = const $CopyWithPlaceholder(),
+    Object? media = const $CopyWithPlaceholder(),
+    Object? remoteUrl = const $CopyWithPlaceholder(),
+    Object? tombstone = const $CopyWithPlaceholder(),
+    Object? isEdited = const $CopyWithPlaceholder(),
+    Object? isHidden = const $CopyWithPlaceholder(),
+    Object? isOwner = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
+  }) {
+    return CommentReplyResource(
+      id: id == const $CopyWithPlaceholder() || id == null
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as String,
+      vId: vId == const $CopyWithPlaceholder() || vId == null
+          ? _value.vId
+          // ignore: cast_nullable_to_non_nullable
+          : vId as String,
+      pId: pId == const $CopyWithPlaceholder()
+          ? _value.pId
+          // ignore: cast_nullable_to_non_nullable
+          : pId as String?,
+      account: account == const $CopyWithPlaceholder() || account == null
+          ? _value.account
+          // ignore: cast_nullable_to_non_nullable
+          : account as VideoStoreCommentLike200ResponseAccount,
+      caption: caption == const $CopyWithPlaceholder()
+          ? _value.caption
+          // ignore: cast_nullable_to_non_nullable
+          : caption as String?,
+      likes: likes == const $CopyWithPlaceholder() || likes == null
+          ? _value.likes
+          // ignore: cast_nullable_to_non_nullable
+          : likes as int,
+      shares: shares == const $CopyWithPlaceholder() || shares == null
+          ? _value.shares
+          // ignore: cast_nullable_to_non_nullable
+          : shares as int,
+      tags: tags == const $CopyWithPlaceholder() || tags == null
+          ? _value.tags
+          // ignore: cast_nullable_to_non_nullable
+          : tags as List<String>,
+      mentions: mentions == const $CopyWithPlaceholder() || mentions == null
+          ? _value.mentions
+          // ignore: cast_nullable_to_non_nullable
+          : mentions as List<Mention>,
+      liked: liked == const $CopyWithPlaceholder() || liked == null
+          ? _value.liked
+          // ignore: cast_nullable_to_non_nullable
+          : liked as bool,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as String?,
+      mediaCount:
+          mediaCount == const $CopyWithPlaceholder() || mediaCount == null
+          ? _value.mediaCount
+          // ignore: cast_nullable_to_non_nullable
+          : mediaCount as int,
+      media: media == const $CopyWithPlaceholder() || media == null
+          ? _value.media
+          // ignore: cast_nullable_to_non_nullable
+          : media as List<MediaAttachmentResource>,
+      remoteUrl: remoteUrl == const $CopyWithPlaceholder()
+          ? _value.remoteUrl
+          // ignore: cast_nullable_to_non_nullable
+          : remoteUrl as String?,
+      tombstone: tombstone == const $CopyWithPlaceholder() || tombstone == null
+          ? _value.tombstone
+          // ignore: cast_nullable_to_non_nullable
+          : tombstone as bool,
+      isEdited: isEdited == const $CopyWithPlaceholder() || isEdited == null
+          ? _value.isEdited
+          // ignore: cast_nullable_to_non_nullable
+          : isEdited as bool,
+      isHidden: isHidden == const $CopyWithPlaceholder() || isHidden == null
+          ? _value.isHidden
+          // ignore: cast_nullable_to_non_nullable
+          : isHidden as bool,
+      isOwner: isOwner == const $CopyWithPlaceholder() || isOwner == null
+          ? _value.isOwner
+          // ignore: cast_nullable_to_non_nullable
+          : isOwner as bool,
+      createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as String,
+    );
+  }
+}
+
+extension $CommentReplyResourceCopyWith on CommentReplyResource {
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfCommentReplyResource.copyWith(...)` or `instanceOfCommentReplyResource.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$CommentReplyResourceCWProxy get copyWith =>
+      _$CommentReplyResourceCWProxyImpl(this);
+}
+
+// **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 

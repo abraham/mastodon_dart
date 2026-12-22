@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_like200_response_media.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -53,36 +54,27 @@ class VideoLike200ResponseMedia {
   @JsonKey(name: r'height', required: true, includeIfNull: true)
   final int? height;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoLike200ResponseMedia &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [thumbnail, srcUrl, hlsUrl, altText, duration, width, height],
-              [
-                other.thumbnail,
-                other.srcUrl,
-                other.hlsUrl,
-                other.altText,
-                other.duration,
-                other.width,
-                other.height,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoLike200ResponseMedia &&
+          other.thumbnail == thumbnail &&
+          other.srcUrl == srcUrl &&
+          other.hlsUrl == hlsUrl &&
+          other.altText == altText &&
+          other.duration == duration &&
+          other.width == width &&
+          other.height == height;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        thumbnail,
-        srcUrl,
-        hlsUrl,
-        altText,
-        duration,
-        width,
-        height,
-      ]);
+      (thumbnail == null ? 0 : thumbnail.hashCode) +
+      (srcUrl == null ? 0 : srcUrl.hashCode) +
+      (hlsUrl == null ? 0 : hlsUrl.hashCode) +
+      (altText == null ? 0 : altText.hashCode) +
+      (duration == null ? 0 : duration.hashCode) +
+      (width == null ? 0 : width.hashCode) +
+      (height == null ? 0 : height.hashCode);
 
   factory VideoLike200ResponseMedia.fromJson(Map<String, dynamic> json) =>
       _$VideoLike200ResponseMediaFromJson(json);

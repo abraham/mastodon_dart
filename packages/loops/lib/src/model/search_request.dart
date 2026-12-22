@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,12 @@ class SearchRequest {
   @JsonKey(name: r'q', required: true, includeIfNull: false)
   final String q;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchRequest &&
-            runtimeType == other.runtimeType &&
-            equals([q], [other.q]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || other is SearchRequest && other.q == q;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([q]);
+  int get hashCode => q.hashCode;
 
   factory SearchRequest.fromJson(Map<String, dynamic> json) =>
       _$SearchRequestFromJson(json);

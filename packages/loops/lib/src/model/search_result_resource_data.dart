@@ -5,11 +5,12 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/hashtag_resource.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'search_result_resource_data.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -40,20 +41,21 @@ class SearchResultResourceData {
   @JsonKey(name: r'starter_kits', required: true, includeIfNull: false)
   final List<StarterKitResource> starterKits;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is SearchResultResourceData &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [hashtags, users, videos, starterKits],
-              [other.hashtags, other.users, other.videos, other.starterKits],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SearchResultResourceData &&
+          other.hashtags == hashtags &&
+          other.users == users &&
+          other.videos == videos &&
+          other.starterKits == starterKits;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([hashtags, users, videos, starterKits]);
+      hashtags.hashCode +
+      users.hashCode +
+      videos.hashCode +
+      starterKits.hashCode;
 
   factory SearchResultResourceData.fromJson(Map<String, dynamic> json) =>
       _$SearchResultResourceDataFromJson(json);

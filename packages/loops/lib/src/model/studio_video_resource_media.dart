@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_video_resource_media.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -33,19 +34,19 @@ class StudioVideoResourceMedia {
   @JsonKey(name: r'hls_url', required: true, includeIfNull: true)
   final String? hlsUrl;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioVideoResourceMedia &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [thumbnail, srcUrl, hlsUrl],
-              [other.thumbnail, other.srcUrl, other.hlsUrl],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioVideoResourceMedia &&
+          other.thumbnail == thumbnail &&
+          other.srcUrl == srcUrl &&
+          other.hlsUrl == hlsUrl;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([thumbnail, srcUrl, hlsUrl]);
+      (thumbnail == null ? 0 : thumbnail.hashCode) +
+      (srcUrl == null ? 0 : srcUrl.hashCode) +
+      (hlsUrl == null ? 0 : hlsUrl.hashCode);
 
   factory StudioVideoResourceMedia.fromJson(Map<String, dynamic> json) =>
       _$StudioVideoResourceMediaFromJson(json);

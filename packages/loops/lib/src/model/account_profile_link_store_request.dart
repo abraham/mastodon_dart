@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_profile_link_store_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,13 @@ class AccountProfileLinkStoreRequest {
   @JsonKey(name: r'url', required: true, includeIfNull: false)
   final String url;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountProfileLinkStoreRequest &&
-            runtimeType == other.runtimeType &&
-            equals([url], [other.url]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountProfileLinkStoreRequest && other.url == url;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([url]);
+  int get hashCode => url.hashCode;
 
   factory AccountProfileLinkStoreRequest.fromJson(Map<String, dynamic> json) =>
       _$AccountProfileLinkStoreRequestFromJson(json);

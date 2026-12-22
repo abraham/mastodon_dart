@@ -7,11 +7,12 @@ import 'package:loops/src/model/studio_video_resource_audio.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_video_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -117,80 +118,51 @@ class StudioVideoResource {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final String createdAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioVideoResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                hid,
-                url,
-                pinned,
-                privacy,
-                viewsCount,
-                hasLiked,
-                permissions,
-                audio,
-                id,
-                account,
-                caption,
-                media,
-                status,
-                isOwner,
-                likes,
-                shares,
-                comments,
-                isSensitive,
-                createdAt,
-              ],
-              [
-                other.hid,
-                other.url,
-                other.pinned,
-                other.privacy,
-                other.viewsCount,
-                other.hasLiked,
-                other.permissions,
-                other.audio,
-                other.id,
-                other.account,
-                other.caption,
-                other.media,
-                other.status,
-                other.isOwner,
-                other.likes,
-                other.shares,
-                other.comments,
-                other.isSensitive,
-                other.createdAt,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioVideoResource &&
+          other.hid == hid &&
+          other.url == url &&
+          other.pinned == pinned &&
+          other.privacy == privacy &&
+          other.viewsCount == viewsCount &&
+          other.hasLiked == hasLiked &&
+          other.permissions == permissions &&
+          other.audio == audio &&
+          other.id == id &&
+          other.account == account &&
+          other.caption == caption &&
+          other.media == media &&
+          other.status == status &&
+          other.isOwner == isOwner &&
+          other.likes == likes &&
+          other.shares == shares &&
+          other.comments == comments &&
+          other.isSensitive == isSensitive &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        hid,
-        url,
-        pinned,
-        privacy,
-        viewsCount,
-        hasLiked,
-        permissions,
-        audio,
-        id,
-        account,
-        caption,
-        media,
-        status,
-        isOwner,
-        likes,
-        shares,
-        comments,
-        isSensitive,
-        createdAt,
-      ]);
+      hid.hashCode +
+      url.hashCode +
+      pinned.hashCode +
+      privacy.hashCode +
+      viewsCount.hashCode +
+      (hasLiked == null ? 0 : hasLiked.hashCode) +
+      permissions.hashCode +
+      audio.hashCode +
+      id.hashCode +
+      account.hashCode +
+      (caption == null ? 0 : caption.hashCode) +
+      media.hashCode +
+      status.hashCode +
+      isOwner.hashCode +
+      likes.hashCode +
+      shares.hashCode +
+      comments.hashCode +
+      isSensitive.hashCode +
+      createdAt.hashCode;
 
   factory StudioVideoResource.fromJson(Map<String, dynamic> json) =>
       _$StudioVideoResourceFromJson(json);

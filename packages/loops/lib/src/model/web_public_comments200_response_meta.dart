@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_comments200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,16 +22,14 @@ class WebPublicComments200ResponseMeta {
   @JsonKey(name: r'has_hidden_comments', required: false, includeIfNull: false)
   final bool? hasHiddenComments;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicComments200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals([hasHiddenComments], [other.hasHiddenComments]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicComments200ResponseMeta &&
+          other.hasHiddenComments == hasHiddenComments;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([hasHiddenComments]);
+  int get hashCode => hasHiddenComments.hashCode;
 
   factory WebPublicComments200ResponseMeta.fromJson(
     Map<String, dynamic> json,

@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'account_settings_update_sharing_settings_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class AccountSettingsUpdateSharingSettingsRequest {
   @JsonKey(name: r'has_atom', required: true, includeIfNull: false)
   final bool hasAtom;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is AccountSettingsUpdateSharingSettingsRequest &&
-            runtimeType == other.runtimeType &&
-            equals([hasAtom], [other.hasAtom]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccountSettingsUpdateSharingSettingsRequest &&
+          other.hasAtom == hasAtom;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([hasAtom]);
+  int get hashCode => hasAtom.hashCode;
 
   factory AccountSettingsUpdateSharingSettingsRequest.fromJson(
     Map<String, dynamic> json,

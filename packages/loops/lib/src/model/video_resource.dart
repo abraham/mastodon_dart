@@ -9,11 +9,12 @@ import 'package:loops/src/model/video_like200_response_media.dart';
 import 'package:loops/src/model/video_like200_response_permissions.dart';
 import 'package:loops/src/model/video_like200_response_meta.dart';
 import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_resource.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -144,95 +145,61 @@ class VideoResource {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final String createdAt;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoResource &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                id,
-                account,
-                caption,
-                url,
-                shortcode,
-                isOwner,
-                isSensitive,
-                isLocal,
-                media,
-                pinned,
-                likes,
-                shares,
-                comments,
-                bookmarks,
-                hasLiked,
-                hasBookmarked,
-                isEdited,
-                lang,
-                tags,
-                mentions,
-                permissions,
-                audio,
-                meta,
-                createdAt,
-              ],
-              [
-                other.id,
-                other.account,
-                other.caption,
-                other.url,
-                other.shortcode,
-                other.isOwner,
-                other.isSensitive,
-                other.isLocal,
-                other.media,
-                other.pinned,
-                other.likes,
-                other.shares,
-                other.comments,
-                other.bookmarks,
-                other.hasLiked,
-                other.hasBookmarked,
-                other.isEdited,
-                other.lang,
-                other.tags,
-                other.mentions,
-                other.permissions,
-                other.audio,
-                other.meta,
-                other.createdAt,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoResource &&
+          other.id == id &&
+          other.account == account &&
+          other.caption == caption &&
+          other.url == url &&
+          other.shortcode == shortcode &&
+          other.isOwner == isOwner &&
+          other.isSensitive == isSensitive &&
+          other.isLocal == isLocal &&
+          other.media == media &&
+          other.pinned == pinned &&
+          other.likes == likes &&
+          other.shares == shares &&
+          other.comments == comments &&
+          other.bookmarks == bookmarks &&
+          other.hasLiked == hasLiked &&
+          other.hasBookmarked == hasBookmarked &&
+          other.isEdited == isEdited &&
+          other.lang == lang &&
+          other.tags == tags &&
+          other.mentions == mentions &&
+          other.permissions == permissions &&
+          other.audio == audio &&
+          other.meta == meta &&
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        id,
-        account,
-        caption,
-        url,
-        shortcode,
-        isOwner,
-        isSensitive,
-        isLocal,
-        media,
-        pinned,
-        likes,
-        shares,
-        comments,
-        bookmarks,
-        hasLiked,
-        hasBookmarked,
-        isEdited,
-        lang,
-        tags,
-        mentions,
-        permissions,
-        audio,
-        meta,
-        createdAt,
-      ]);
+      id.hashCode +
+      account.hashCode +
+      (caption == null ? 0 : caption.hashCode) +
+      url.hashCode +
+      shortcode.hashCode +
+      isOwner.hashCode +
+      isSensitive.hashCode +
+      isLocal.hashCode +
+      media.hashCode +
+      pinned.hashCode +
+      likes.hashCode +
+      shares.hashCode +
+      comments.hashCode +
+      bookmarks.hashCode +
+      hasLiked.hashCode +
+      hasBookmarked.hashCode +
+      isEdited.hashCode +
+      (lang == null ? 0 : lang.hashCode) +
+      tags.hashCode +
+      mentions.hashCode +
+      permissions.hashCode +
+      audio.hashCode +
+      meta.hashCode +
+      createdAt.hashCode;
 
   factory VideoResource.fromJson(Map<String, dynamic> json) =>
       _$VideoResourceFromJson(json);

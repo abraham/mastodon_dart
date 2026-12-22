@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/starter_kit_resource.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_get_my_kits200_response.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -25,15 +26,15 @@ class StarterKitGetMyKits200Response {
   @JsonKey(name: r'stats', required: true, includeIfNull: true)
   final Object? stats;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitGetMyKits200Response &&
-            runtimeType == other.runtimeType &&
-            equals([data, stats], [other.data, other.stats]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitGetMyKits200Response &&
+          other.data == data &&
+          other.stats == stats;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([data, stats]);
+  int get hashCode => data.hashCode + (stats == null ? 0 : stats.hashCode);
 
   factory StarterKitGetMyKits200Response.fromJson(Map<String, dynamic> json) =>
       _$StarterKitGetMyKits200ResponseFromJson(json);

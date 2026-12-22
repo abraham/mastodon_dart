@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'video_like200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -28,19 +29,15 @@ class VideoLike200ResponseMeta {
   @JsonKey(name: r'contains_ad', required: true, includeIfNull: false)
   final bool containsAd;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is VideoLike200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [containsAi, containsAd],
-              [other.containsAi, other.containsAd],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is VideoLike200ResponseMeta &&
+          other.containsAi == containsAi &&
+          other.containsAd == containsAd;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([containsAi, containsAd]);
+  int get hashCode => containsAi.hashCode + containsAd.hashCode;
 
   factory VideoLike200ResponseMeta.fromJson(Map<String, dynamic> json) =>
       _$VideoLike200ResponseMetaFromJson(json);

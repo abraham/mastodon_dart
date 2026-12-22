@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'email_change_verify_email_change_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -30,16 +31,15 @@ class EmailChangeVerifyEmailChangeRequest {
   @JsonKey(name: r'token', required: true, includeIfNull: false)
   final String token;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is EmailChangeVerifyEmailChangeRequest &&
-            runtimeType == other.runtimeType &&
-            equals([userId, token], [other.userId, other.token]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is EmailChangeVerifyEmailChangeRequest &&
+          other.userId == userId &&
+          other.token == token;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([userId, token]);
+  int get hashCode => userId.hashCode + token.hashCode;
 
   factory EmailChangeVerifyEmailChangeRequest.fromJson(
     Map<String, dynamic> json,

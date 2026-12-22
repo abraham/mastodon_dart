@@ -4,11 +4,12 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response_data_changes_value.dart';
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'starter_kit_get_kit_pending_changes200_response_data.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -23,15 +24,14 @@ class StarterKitGetKitPendingChanges200ResponseData {
   final Map<String, StarterKitGetKitPendingChanges200ResponseDataChangesValue>
   changes;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StarterKitGetKitPendingChanges200ResponseData &&
-            runtimeType == other.runtimeType &&
-            equals([changes], [other.changes]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StarterKitGetKitPendingChanges200ResponseData &&
+          other.changes == changes;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([changes]);
+  int get hashCode => changes.hashCode;
 
   factory StarterKitGetKitPendingChanges200ResponseData.fromJson(
     Map<String, dynamic> json,

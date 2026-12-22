@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'change_email_request.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -24,16 +25,15 @@ class ChangeEmailRequest {
   @JsonKey(name: r'password', required: true, includeIfNull: false)
   final String password;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is ChangeEmailRequest &&
-            runtimeType == other.runtimeType &&
-            equals([email, password], [other.email, other.password]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ChangeEmailRequest &&
+          other.email == email &&
+          other.password == password;
 
   @override
-  int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([email, password]);
+  int get hashCode => email.hashCode + password.hashCode;
 
   factory ChangeEmailRequest.fromJson(Map<String, dynamic> json) =>
       _$ChangeEmailRequestFromJson(json);

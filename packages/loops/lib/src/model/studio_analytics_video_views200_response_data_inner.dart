@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'studio_analytics_video_views200_response_data_inner.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -21,15 +22,14 @@ class StudioAnalyticsVideoViews200ResponseDataInner {
   @JsonKey(name: r'date', required: true, includeIfNull: false)
   final String date;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is StudioAnalyticsVideoViews200ResponseDataInner &&
-            runtimeType == other.runtimeType &&
-            equals([date], [other.date]);
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StudioAnalyticsVideoViews200ResponseDataInner &&
+          other.date == date;
 
   @override
-  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([date]);
+  int get hashCode => date.hashCode;
 
   factory StudioAnalyticsVideoViews200ResponseDataInner.fromJson(
     Map<String, dynamic> json,

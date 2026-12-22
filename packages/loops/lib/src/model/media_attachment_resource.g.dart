@@ -3,6 +3,170 @@
 part of 'media_attachment_resource.dart';
 
 // **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$MediaAttachmentResourceCWProxy {
+  MediaAttachmentResource id(String id);
+
+  MediaAttachmentResource mime(String mime);
+
+  MediaAttachmentResource url(String? url);
+
+  MediaAttachmentResource description(String? description);
+
+  MediaAttachmentResource width(int? width);
+
+  MediaAttachmentResource height(int? height);
+
+  MediaAttachmentResource order(int order);
+
+  MediaAttachmentResource blurhash(String? blurhash);
+
+  MediaAttachmentResource isSensitive(bool isSensitive);
+
+  MediaAttachmentResource provider(String? provider);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaAttachmentResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// MediaAttachmentResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  MediaAttachmentResource call({
+    String id,
+    String mime,
+    String? url,
+    String? description,
+    int? width,
+    int? height,
+    int order,
+    String? blurhash,
+    bool isSensitive,
+    String? provider,
+  });
+}
+
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfMediaAttachmentResource.copyWith(...)` or call `instanceOfMediaAttachmentResource.copyWith.fieldName(value)` for a single field.
+class _$MediaAttachmentResourceCWProxyImpl
+    implements _$MediaAttachmentResourceCWProxy {
+  const _$MediaAttachmentResourceCWProxyImpl(this._value);
+
+  final MediaAttachmentResource _value;
+
+  @override
+  MediaAttachmentResource id(String id) => call(id: id);
+
+  @override
+  MediaAttachmentResource mime(String mime) => call(mime: mime);
+
+  @override
+  MediaAttachmentResource url(String? url) => call(url: url);
+
+  @override
+  MediaAttachmentResource description(String? description) =>
+      call(description: description);
+
+  @override
+  MediaAttachmentResource width(int? width) => call(width: width);
+
+  @override
+  MediaAttachmentResource height(int? height) => call(height: height);
+
+  @override
+  MediaAttachmentResource order(int order) => call(order: order);
+
+  @override
+  MediaAttachmentResource blurhash(String? blurhash) =>
+      call(blurhash: blurhash);
+
+  @override
+  MediaAttachmentResource isSensitive(bool isSensitive) =>
+      call(isSensitive: isSensitive);
+
+  @override
+  MediaAttachmentResource provider(String? provider) =>
+      call(provider: provider);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MediaAttachmentResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// MediaAttachmentResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  @override
+  MediaAttachmentResource call({
+    Object? id = const $CopyWithPlaceholder(),
+    Object? mime = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? description = const $CopyWithPlaceholder(),
+    Object? width = const $CopyWithPlaceholder(),
+    Object? height = const $CopyWithPlaceholder(),
+    Object? order = const $CopyWithPlaceholder(),
+    Object? blurhash = const $CopyWithPlaceholder(),
+    Object? isSensitive = const $CopyWithPlaceholder(),
+    Object? provider = const $CopyWithPlaceholder(),
+  }) {
+    return MediaAttachmentResource(
+      id: id == const $CopyWithPlaceholder() || id == null
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as String,
+      mime: mime == const $CopyWithPlaceholder() || mime == null
+          ? _value.mime
+          // ignore: cast_nullable_to_non_nullable
+          : mime as String,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as String?,
+      description: description == const $CopyWithPlaceholder()
+          ? _value.description
+          // ignore: cast_nullable_to_non_nullable
+          : description as String?,
+      width: width == const $CopyWithPlaceholder()
+          ? _value.width
+          // ignore: cast_nullable_to_non_nullable
+          : width as int?,
+      height: height == const $CopyWithPlaceholder()
+          ? _value.height
+          // ignore: cast_nullable_to_non_nullable
+          : height as int?,
+      order: order == const $CopyWithPlaceholder() || order == null
+          ? _value.order
+          // ignore: cast_nullable_to_non_nullable
+          : order as int,
+      blurhash: blurhash == const $CopyWithPlaceholder()
+          ? _value.blurhash
+          // ignore: cast_nullable_to_non_nullable
+          : blurhash as String?,
+      isSensitive:
+          isSensitive == const $CopyWithPlaceholder() || isSensitive == null
+          ? _value.isSensitive
+          // ignore: cast_nullable_to_non_nullable
+          : isSensitive as bool,
+      provider: provider == const $CopyWithPlaceholder()
+          ? _value.provider
+          // ignore: cast_nullable_to_non_nullable
+          : provider as String?,
+    );
+  }
+}
+
+extension $MediaAttachmentResourceCopyWith on MediaAttachmentResource {
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfMediaAttachmentResource.copyWith(...)` or `instanceOfMediaAttachmentResource.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$MediaAttachmentResourceCWProxy get copyWith =>
+      _$MediaAttachmentResourceCWProxyImpl(this);
+}
+
+// **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 

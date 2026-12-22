@@ -3,11 +3,12 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:equatable/src/equatable_utils.dart';
 
 part 'web_public_get_video_tags200_response_meta.g.dart';
 
+@CopyWith()
 @JsonSerializable(
   checked: true,
   createToJson: true,
@@ -63,50 +64,31 @@ class WebPublicGetVideoTags200ResponseMeta {
   @JsonKey(name: r'is_nsfw', required: false, includeIfNull: false)
   final bool? isNsfw;
 
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is WebPublicGetVideoTags200ResponseMeta &&
-            runtimeType == other.runtimeType &&
-            equals(
-              [
-                path,
-                perPage,
-                nextCursor,
-                prevCursor,
-                totalResults,
-                limit,
-                hasMore,
-                isGuest,
-                isNsfw,
-              ],
-              [
-                other.path,
-                other.perPage,
-                other.nextCursor,
-                other.prevCursor,
-                other.totalResults,
-                other.limit,
-                other.hasMore,
-                other.isGuest,
-                other.isNsfw,
-              ],
-            );
-  }
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is WebPublicGetVideoTags200ResponseMeta &&
+          other.path == path &&
+          other.perPage == perPage &&
+          other.nextCursor == nextCursor &&
+          other.prevCursor == prevCursor &&
+          other.totalResults == totalResults &&
+          other.limit == limit &&
+          other.hasMore == hasMore &&
+          other.isGuest == isGuest &&
+          other.isNsfw == isNsfw;
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^
-      mapPropsToHashCode([
-        path,
-        perPage,
-        nextCursor,
-        prevCursor,
-        totalResults,
-        limit,
-        hasMore,
-        isGuest,
-        isNsfw,
-      ]);
+      path.hashCode +
+      perPage.hashCode +
+      (nextCursor == null ? 0 : nextCursor.hashCode) +
+      (prevCursor == null ? 0 : prevCursor.hashCode) +
+      totalResults.hashCode +
+      limit.hashCode +
+      hasMore.hashCode +
+      isGuest.hashCode +
+      isNsfw.hashCode;
 
   factory WebPublicGetVideoTags200ResponseMeta.fromJson(
     Map<String, dynamic> json,
