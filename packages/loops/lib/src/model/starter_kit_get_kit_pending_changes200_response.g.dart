@@ -14,11 +14,16 @@ _$StarterKitGetKitPendingChanges200ResponseFromJson(
 ) {
   $checkKeys(json, requiredKeys: const ['data']);
   final val = StarterKitGetKitPendingChanges200Response(
-    data: $checkedConvert('data', (v) => v as Object),
+    data: $checkedConvert(
+      'data',
+      (v) => StarterKitGetKitPendingChanges200ResponseData.fromJson(
+        v as Map<String, dynamic>,
+      ),
+    ),
   );
   return val;
 });
 
 Map<String, dynamic> _$StarterKitGetKitPendingChanges200ResponseToJson(
   StarterKitGetKitPendingChanges200Response instance,
-) => <String, dynamic>{'data': instance.data};
+) => <String, dynamic>{'data': instance.data.toJson()};

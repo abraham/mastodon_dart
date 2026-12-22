@@ -31,7 +31,7 @@ class VideoStore500Response {
   final String message;
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final VideoStore500ResponseErrorEnum error;
+  final String error;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -56,16 +56,4 @@ class VideoStore500Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum VideoStore500ResponseErrorEnum {
-  @JsonValue(r'Upload failed')
-  uploadFailed(r'Upload failed');
-
-  const VideoStore500ResponseErrorEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

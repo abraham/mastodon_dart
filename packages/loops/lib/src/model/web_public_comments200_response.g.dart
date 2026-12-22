@@ -9,7 +9,7 @@ part of 'web_public_comments200_response.dart';
 WebPublicComments200Response _$WebPublicComments200ResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('WebPublicComments200Response', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['data', 'meta']);
+  $checkKeys(json, requiredKeys: const ['data']);
   final val = WebPublicComments200Response(
     data: $checkedConvert(
       'data',
@@ -19,9 +19,11 @@ WebPublicComments200Response _$WebPublicComments200ResponseFromJson(
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => WebPublicComments200ResponseAnyOfMeta.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : WebPublicComments200ResponseMeta.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
   );
   return val;
@@ -31,5 +33,5 @@ Map<String, dynamic> _$WebPublicComments200ResponseToJson(
   WebPublicComments200Response instance,
 ) => <String, dynamic>{
   'data': instance.data.map((e) => e.toJson()).toList(),
-  'meta': instance.meta.toJson(),
+  'meta': ?instance.meta?.toJson(),
 };

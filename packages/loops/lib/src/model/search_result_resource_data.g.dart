@@ -22,23 +22,13 @@ SearchResultResourceData _$SearchResultResourceDataFromJson(
     ),
     users: $checkedConvert(
       'users',
-      (v) => (v as List<dynamic>)
-          .map(
-            (e) => (e as Map<String, dynamic>).map(
-              (k, e) => MapEntry(k, e as Object),
-            ),
-          )
-          .toList(),
+      (v) =>
+          (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
     ),
     videos: $checkedConvert(
       'videos',
-      (v) => (v as List<dynamic>)
-          .map(
-            (e) => (e as Map<String, dynamic>).map(
-              (k, e) => MapEntry(k, e as Object),
-            ),
-          )
-          .toList(),
+      (v) =>
+          (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
     ),
     starterKits: $checkedConvert(
       'starter_kits',

@@ -8,9 +8,9 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | **List&lt;String&gt;** |  | 
-**links** | [**AccountAccountVideoLikes200ResponseAnyOfLinks**](AccountAccountVideoLikes200ResponseAnyOfLinks.md) |  | 
-**meta** | [**AccountAccountVideoLikes200ResponseAnyOf1Meta**](AccountAccountVideoLikes200ResponseAnyOf1Meta.md) |  | 
+**data** | [**List&lt;Map&lt;String, Object?&gt;&gt;**](Map.md) |  | 
+**links** | [**AccountAccountFollowers200ResponseLinks**](AccountAccountFollowers200ResponseLinks.md) |  | [optional] 
+**meta** | [**AccountAccountVideoLikes200ResponseMeta**](AccountAccountVideoLikes200ResponseMeta.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -17,13 +17,7 @@ _$WebPublicGetReplyById200ResponseMetaFromJson(Map<String, dynamic> json) =>
           requiredKeys: const ['type', 'video_id', 'parent_comment'],
         );
         final val = WebPublicGetReplyById200ResponseMeta(
-          type: $checkedConvert(
-            'type',
-            (v) => $enumDecode(
-              _$WebPublicGetReplyById200ResponseMetaTypeEnumEnumMap,
-              v,
-            ),
-          ),
+          type: $checkedConvert('type', (v) => v as String),
           videoId: $checkedConvert('video_id', (v) => v as String),
           parentComment: $checkedConvert(
             'parent_comment',
@@ -41,11 +35,7 @@ _$WebPublicGetReplyById200ResponseMetaFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$WebPublicGetReplyById200ResponseMetaToJson(
   WebPublicGetReplyById200ResponseMeta instance,
 ) => <String, dynamic>{
-  'type': _$WebPublicGetReplyById200ResponseMetaTypeEnumEnumMap[instance.type]!,
+  'type': instance.type,
   'video_id': instance.videoId,
   'parent_comment': instance.parentComment.toJson(),
-};
-
-const _$WebPublicGetReplyById200ResponseMetaTypeEnumEnumMap = {
-  WebPublicGetReplyById200ResponseMetaTypeEnum.reply: 'reply',
 };

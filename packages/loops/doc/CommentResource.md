@@ -10,19 +10,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **vId** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAnyOf1Account**](VideoStoreCommentLike200ResponseAnyOf1Account.md) |  | 
+**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
 **caption** | **String** |  | 
 **replies** | **int** |  | 
-**children** | **List&lt;String&gt;** |  | 
+**children** | **List&lt;Object&gt;** |  | 
 **tags** | **List&lt;String&gt;** |  | 
-**mentions** | **List&lt;String&gt;** |  | 
+**mentions** | [**List&lt;Mention&gt;**](Mention.md) |  | 
 **likes** | **int** |  | 
 **shares** | **int** |  | 
 **liked** | **bool** |  | 
-**url** | **Object** |  | 
+**url** | **String** |  | 
 **mediaCount** | **int** |  | 
-**media** | **List&lt;String&gt;** |  | 
-**remoteUrl** | **Object** |  | 
+**media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | 
+**remoteUrl** | **String** |  | 
 **tombstone** | **bool** |  | 
 **isEdited** | **bool** |  | 
 **isHidden** | **bool** |  | 

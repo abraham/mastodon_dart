@@ -22,10 +22,7 @@ StarterKitUse200Response _$StarterKitUse200ResponseFromJson(
       ],
     );
     final val = StarterKitUse200Response(
-      message: $checkedConvert(
-        'message',
-        (v) => $enumDecode(_$StarterKitUse200ResponseMessageEnumEnumMap, v),
-      ),
+      message: $checkedConvert('message', (v) => v as String),
       followedCount: $checkedConvert(
         'followed_count',
         (v) => (v as num).toInt(),
@@ -48,13 +45,8 @@ StarterKitUse200Response _$StarterKitUse200ResponseFromJson(
 Map<String, dynamic> _$StarterKitUse200ResponseToJson(
   StarterKitUse200Response instance,
 ) => <String, dynamic>{
-  'message': _$StarterKitUse200ResponseMessageEnumEnumMap[instance.message]!,
+  'message': instance.message,
   'followed_count': instance.followedCount,
   'already_following_count': instance.alreadyFollowingCount,
   'total_accounts': instance.totalAccounts,
-};
-
-const _$StarterKitUse200ResponseMessageEnumEnumMap = {
-  StarterKitUse200ResponseMessageEnum.starterKitAppliedSuccessfully:
-      'Starter kit applied successfully',
 };

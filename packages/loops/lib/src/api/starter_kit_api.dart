@@ -9,13 +9,13 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/model/account_hide_suggestion200_response.dart';
 import 'package:loops/src/model/account_hide_suggestion_request.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read200_response.dart';
 import 'package:loops/src/model/starter_kit_account_search200_response.dart';
 import 'package:loops/src/model/starter_kit_account_search_request.dart';
 import 'package:loops/src/model/starter_kit_add_account200_response.dart';
 import 'package:loops/src/model/starter_kit_delete_icon200_response.dart';
-import 'package:loops/src/model/starter_kit_destroy200_response.dart';
 import 'package:loops/src/model/starter_kit_edit_kit_account_search_request.dart';
 import 'package:loops/src/model/starter_kit_get_joined_kits200_response.dart';
 import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response.dart';
@@ -23,8 +23,6 @@ import 'package:loops/src/model/starter_kit_get_my_kits200_response.dart';
 import 'package:loops/src/model/starter_kit_handle_kit_membership_request.dart';
 import 'package:loops/src/model/starter_kit_hashtag_search200_response.dart';
 import 'package:loops/src/model/starter_kit_hashtag_search_request.dart';
-import 'package:loops/src/model/starter_kit_remove_account200_response.dart';
-import 'package:loops/src/model/starter_kit_reuse200_response.dart';
 import 'package:loops/src/model/starter_kit_store200_response.dart';
 import 'package:loops/src/model/starter_kit_store_request.dart';
 import 'package:loops/src/model/starter_kit_update_request.dart';
@@ -228,9 +226,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> starterKitCheckKitMembership({
+  Future<Response<Object>> starterKitCheckKitMembership({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -260,17 +258,11 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -281,7 +273,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -457,9 +449,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StarterKitDestroy200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StarterKitDestroy200Response>> starterKitDestroy({
+  Future<Response<AccountHideSuggestion200Response>> starterKitDestroy({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -489,16 +481,16 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StarterKitDestroy200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              StarterKitDestroy200Response,
-              StarterKitDestroy200Response
-            >(rawData, 'StarterKitDestroy200Response', growable: true);
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -509,7 +501,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<StarterKitDestroy200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -872,9 +864,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> starterKitGetSelfConfig({
+  Future<Response<Object>> starterKitGetSelfConfig({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -898,17 +890,11 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -919,7 +905,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1042,9 +1028,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> starterKitHasUsedKit({
+  Future<Response<Object>> starterKitHasUsedKit({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1074,17 +1060,11 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1095,7 +1075,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1206,9 +1186,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StarterKitRemoveAccount200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StarterKitRemoveAccount200Response>> starterKitRemoveAccount({
+  Future<Response<AccountHideSuggestion200Response>> starterKitRemoveAccount({
     required String id,
     required String accountId,
     CancelToken? cancelToken,
@@ -1246,16 +1226,16 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StarterKitRemoveAccount200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              StarterKitRemoveAccount200Response,
-              StarterKitRemoveAccount200Response
-            >(rawData, 'StarterKitRemoveAccount200Response', growable: true);
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1266,7 +1246,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<StarterKitRemoveAccount200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1290,9 +1270,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StarterKitReuse200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StarterKitUse200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StarterKitReuse200Response>> starterKitReuse({
+  Future<Response<StarterKitUse200Response>> starterKitReuse({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1322,15 +1302,15 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StarterKitReuse200Response? _responseData;
+    StarterKitUse200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StarterKitReuse200Response, StarterKitReuse200Response>(
+          : deserialize<StarterKitUse200Response, StarterKitUse200Response>(
               rawData,
-              'StarterKitReuse200Response',
+              'StarterKitUse200Response',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1343,7 +1323,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<StarterKitReuse200Response>(
+    return Response<StarterKitUse200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1448,9 +1428,9 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> starterKitShowKitAccounts({
+  Future<Response<Object>> starterKitShowKitAccounts({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1480,17 +1460,11 @@ class StarterKitApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1501,7 +1475,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1735,7 +1709,9 @@ class StarterKitApi {
 
     dynamic _bodyData;
 
-    try {} catch (error, stackTrace) {
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{r'header': header});
+    } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),
         type: DioExceptionType.unknown,
@@ -1826,7 +1802,9 @@ class StarterKitApi {
 
     dynamic _bodyData;
 
-    try {} catch (error, stackTrace) {
+    try {
+      _bodyData = FormData.fromMap(<String, dynamic>{r'icon': icon});
+    } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),
         type: DioExceptionType.unknown,

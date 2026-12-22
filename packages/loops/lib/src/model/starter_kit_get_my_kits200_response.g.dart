@@ -17,7 +17,7 @@ StarterKitGetMyKits200Response _$StarterKitGetMyKits200ResponseFromJson(
           .map((e) => StarterKitResource.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
-    stats: $checkedConvert('stats', (v) => v as String),
+    stats: $checkedConvert('stats', (v) => v),
   );
   return val;
 });

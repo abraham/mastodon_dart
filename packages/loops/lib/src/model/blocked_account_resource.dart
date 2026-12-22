@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_store_comment_like200_response_any_of_account.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -20,7 +20,7 @@ class BlockedAccountResource {
   BlockedAccountResource({required this.account, required this.blockedAt});
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOfAccount account;
+  final VideoStoreCommentLike200ResponseAccount account;
 
   @JsonKey(name: r'blocked_at', required: true, includeIfNull: true)
   final DateTime? blockedAt;

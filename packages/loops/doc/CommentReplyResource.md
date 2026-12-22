@@ -10,18 +10,18 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **vId** | **String** |  | 
-**pId** | **Object** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAnyOf1Account**](VideoStoreCommentLike200ResponseAnyOf1Account.md) |  | 
+**pId** | **String** |  | 
+**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
 **caption** | **String** |  | 
 **likes** | **int** |  | 
 **shares** | **int** |  | 
 **tags** | **List&lt;String&gt;** |  | 
-**mentions** | **List&lt;String&gt;** |  | 
+**mentions** | [**List&lt;Mention&gt;**](Mention.md) |  | 
 **liked** | **bool** |  | 
-**url** | **Object** |  | 
+**url** | **String** |  | 
 **mediaCount** | **int** |  | 
-**media** | **List&lt;String&gt;** |  | 
-**remoteUrl** | **Object** |  | 
+**media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | 
+**remoteUrl** | **String** |  | 
 **tombstone** | **bool** |  | 
 **isEdited** | **bool** |  | 
 **isHidden** | **bool** |  | 

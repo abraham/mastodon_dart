@@ -9,7 +9,7 @@ part of 'account_notifications200_response.dart';
 AccountNotifications200Response _$AccountNotifications200ResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('AccountNotifications200Response', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['data', 'meta']);
+  $checkKeys(json, requiredKeys: const ['data']);
   final val = AccountNotifications200Response(
     data: $checkedConvert(
       'data',
@@ -19,9 +19,11 @@ AccountNotifications200Response _$AccountNotifications200ResponseFromJson(
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountNotifications200ResponseAnyOfMeta.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : AccountNotifications200ResponseMeta.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
   );
   return val;
@@ -31,5 +33,5 @@ Map<String, dynamic> _$AccountNotifications200ResponseToJson(
   AccountNotifications200Response instance,
 ) => <String, dynamic>{
   'data': instance.data.map((e) => e.toJson()).toList(),
-  'meta': instance.meta.toJson(),
+  'meta': ?instance.meta?.toJson(),
 };

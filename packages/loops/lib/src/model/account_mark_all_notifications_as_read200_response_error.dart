@@ -23,7 +23,7 @@ class AccountMarkAllNotificationsAsRead200ResponseError {
   });
 
   @JsonKey(name: r'code', required: true, includeIfNull: false)
-  final AccountMarkAllNotificationsAsRead200ResponseErrorCodeEnum code;
+  final String code;
 
   @JsonKey(name: r'message', required: true, includeIfNull: false)
   final String message;
@@ -50,16 +50,4 @@ class AccountMarkAllNotificationsAsRead200ResponseError {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum AccountMarkAllNotificationsAsRead200ResponseErrorCodeEnum {
-  @JsonValue(r'ok')
-  ok(r'ok');
-
-  const AccountMarkAllNotificationsAsRead200ResponseErrorCodeEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

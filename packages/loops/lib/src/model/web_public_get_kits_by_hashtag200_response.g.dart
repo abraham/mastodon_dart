@@ -23,13 +23,13 @@ _$WebPublicGetKitsByHashtag200ResponseFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
+          (v) => AccountAccountFollowers200ResponseLinks.fromJson(
             v as Map<String, dynamic>,
           ),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => AccountAccountFollowers200ResponseAnyOfMeta.fromJson(
+          (v) => AccountAccountFollowers200ResponseMeta.fromJson(
             v as Map<String, dynamic>,
           ),
         ),

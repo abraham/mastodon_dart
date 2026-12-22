@@ -11,16 +11,13 @@ SearchRemoteVideoStatus200Response _$SearchRemoteVideoStatus200ResponseFromJson(
 ) => $checkedCreate('SearchRemoteVideoStatus200Response', json, (
   $checkedConvert,
 ) {
-  $checkKeys(json, requiredKeys: const ['status', 'video']);
+  $checkKeys(json, requiredKeys: const ['status']);
   final val = SearchRemoteVideoStatus200Response(
-    status: $checkedConvert(
-      'status',
-      (v) =>
-          $enumDecode(_$SearchRemoteVideoStatus200ResponseStatusEnumEnumMap, v),
-    ),
+    status: $checkedConvert('status', (v) => v as String),
     video: $checkedConvert(
       'video',
-      (v) => VideoResource.fromJson(v as Map<String, dynamic>),
+      (v) =>
+          v == null ? null : VideoResource.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;
@@ -29,11 +26,6 @@ SearchRemoteVideoStatus200Response _$SearchRemoteVideoStatus200ResponseFromJson(
 Map<String, dynamic> _$SearchRemoteVideoStatus200ResponseToJson(
   SearchRemoteVideoStatus200Response instance,
 ) => <String, dynamic>{
-  'status':
-      _$SearchRemoteVideoStatus200ResponseStatusEnumEnumMap[instance.status]!,
-  'video': instance.video.toJson(),
-};
-
-const _$SearchRemoteVideoStatus200ResponseStatusEnumEnumMap = {
-  SearchRemoteVideoStatus200ResponseStatusEnum.pending: 'pending',
+  'status': instance.status,
+  'video': ?instance.video?.toJson(),
 };

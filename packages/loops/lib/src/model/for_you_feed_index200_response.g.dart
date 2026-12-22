@@ -19,7 +19,7 @@ ForYouFeedIndex200Response _$ForYouFeedIndex200ResponseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountVideoLikes200ResponseAnyOfLinks.fromJson(
+      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
         v as Map<String, dynamic>,
       ),
     ),

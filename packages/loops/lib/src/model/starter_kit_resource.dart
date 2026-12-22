@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_store_comment_like200_response_any_of_account.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -97,10 +97,10 @@ class StarterKitResource {
   final String updatedAt;
 
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
-  final String isOwner;
+  final bool isOwner;
 
   @JsonKey(name: r'creator', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOfAccount creator;
+  final VideoStoreCommentLike200ResponseAccount creator;
 
   @JsonKey(name: r'uses', required: true, includeIfNull: false)
   final int uses;
@@ -112,7 +112,7 @@ class StarterKitResource {
   final int approvedAccounts;
 
   @JsonKey(name: r'accounts', required: true, includeIfNull: false)
-  final List<String> accounts;
+  final List<Object> accounts;
 
   @JsonKey(name: r'header_url', required: true, includeIfNull: true)
   final String? headerUrl;

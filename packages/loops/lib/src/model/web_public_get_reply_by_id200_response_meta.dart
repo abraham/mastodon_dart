@@ -26,7 +26,7 @@ class WebPublicGetReplyById200ResponseMeta {
   });
 
   @JsonKey(name: r'type', required: true, includeIfNull: false)
-  final WebPublicGetReplyById200ResponseMetaTypeEnum type;
+  final String type;
 
   @JsonKey(name: r'video_id', required: true, includeIfNull: false)
   final String videoId;
@@ -59,16 +59,4 @@ class WebPublicGetReplyById200ResponseMeta {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum WebPublicGetReplyById200ResponseMetaTypeEnum {
-  @JsonValue(r'reply')
-  reply(r'reply');
-
-  const WebPublicGetReplyById200ResponseMetaTypeEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

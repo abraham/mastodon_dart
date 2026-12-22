@@ -1,0 +1,8 @@
+{{#hasFormParams}}
+_bodyData = {{#isMultipart}}FormData.fromMap({{/isMultipart}}<String, dynamic>{
+  {{#formParams}}
+  {{^required}}if ({{{paramName}}} != null) {{/required}}r'{{{baseName}}}': {{{paramName}}},
+  {{/formParams}}
+}{{#isMultipart}}){{/isMultipart}};
+{{/hasFormParams}}
+{{#bodyParam}}_bodyData=jsonEncode({{{paramName}}});{{/bodyParam}}

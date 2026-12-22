@@ -16,7 +16,7 @@ _$AccountMarkAllNotificationsAsRead200ResponseFromJson(
   final val = AccountMarkAllNotificationsAsRead200Response(
     data: $checkedConvert(
       'data',
-      (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
     ),
     error: $checkedConvert(
       'error',

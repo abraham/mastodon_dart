@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # Keep in sync with .github/workflows/publish.yml.
+  DART_SDK_VERSION: 3.14.3
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.4.1
+      - run: gh actions-lock --verify
+      - uses: dart-lang/setup-dart@v1.8.2
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
+      - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1.8.2
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
+      - run: dart pub get
+      - run: dart test
+        working-directory: packages/loops_generator
+      - run: dart test
+        working-directory: packages/loops
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1.8.2
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
+      - run: dart pub get
+      - run: ./scripts/build
+      - name: Check that generated code is up to date
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status
+            git --no-pager diff
+            exit 1
+          fi
+      - run: dart pub publish --dry-run
+        working-directory: packages/loops
+
+  ci-required:
+    if: ${{ !cancelled() }}
+    needs: [lint, test, build]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1

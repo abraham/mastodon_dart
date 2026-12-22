@@ -17,17 +17,13 @@ part 'search_remote_video_status200_response.g.dart';
 )
 class SearchRemoteVideoStatus200Response {
   /// Returns a new [SearchRemoteVideoStatus200Response] instance.
-  SearchRemoteVideoStatus200Response({
-    required this.status,
-
-    required this.video,
-  });
+  SearchRemoteVideoStatus200Response({required this.status, this.video});
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
-  final SearchRemoteVideoStatus200ResponseStatusEnum status;
+  final String status;
 
-  @JsonKey(name: r'video', required: true, includeIfNull: false)
-  final VideoResource video;
+  @JsonKey(name: r'video', required: false, includeIfNull: false)
+  final VideoResource? video;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -51,16 +47,4 @@ class SearchRemoteVideoStatus200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum SearchRemoteVideoStatus200ResponseStatusEnum {
-  @JsonValue(r'pending')
-  pending(r'pending');
-
-  const SearchRemoteVideoStatus200ResponseStatusEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

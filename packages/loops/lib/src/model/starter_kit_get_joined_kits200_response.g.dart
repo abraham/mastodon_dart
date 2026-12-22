@@ -21,17 +21,17 @@ StarterKitGetJoinedKits200Response _$StarterKitGetJoinedKits200ResponseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
+      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
         v as Map<String, dynamic>,
       ),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountAccountFollowers200ResponseAnyOfMeta.fromJson(
+      (v) => AccountAccountFollowers200ResponseMeta.fromJson(
         v as Map<String, dynamic>,
       ),
     ),
-    stats: $checkedConvert('stats', (v) => v as String),
+    stats: $checkedConvert('stats', (v) => v),
   );
   return val;
 });

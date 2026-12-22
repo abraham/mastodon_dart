@@ -1,0 +1,44 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      # Must match the tag pattern on pub.dev: v{{version}}
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: read
+
+env:
+  # Keep in sync with .github/workflows/ci.yml.
+  DART_SDK_VERSION: 3.14.3
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: pub.dev
+      url: https://pub.dev/packages/loops/versions/${{ steps.version.outputs.version }}
+    concurrency:
+      group: deploy-pub.dev
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/loops
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1.8.2
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
+      - id: version
+        run: |
+          version=$(sed -n 's/^version: *//p' pubspec.yaml)
+          test "v$version" = "$GITHUB_REF_NAME"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: dart pub get
+      - run: dart pub publish --force

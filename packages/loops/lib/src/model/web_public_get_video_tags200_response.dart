@@ -3,7 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/web_public_get_video_tags200_response_any_of3_meta.dart';
+import 'package:loops/src/model/web_public_get_video_tags200_response_meta.dart';
+import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -20,30 +22,30 @@ class WebPublicGetVideoTags200Response {
   WebPublicGetVideoTags200Response({
     required this.data,
 
-    required this.links,
-
     required this.meta,
+
+    this.links,
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
-
-  @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final List<String> links;
+  final List<Map<String, Object?>> data;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final WebPublicGetVideoTags200ResponseAnyOf3Meta meta;
+  final WebPublicGetVideoTags200ResponseMeta meta;
+
+  @JsonKey(name: r'links', required: false, includeIfNull: false)
+  final AccountAccountFollowers200ResponseLinks? links;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is WebPublicGetVideoTags200Response &&
             runtimeType == other.runtimeType &&
-            equals([data, links, meta], [other.data, other.links, other.meta]);
+            equals([data, meta, links], [other.data, other.meta, other.links]);
   }
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([data, links, meta]);
+      runtimeType.hashCode ^ mapPropsToHashCode([data, meta, links]);
 
   factory WebPublicGetVideoTags200Response.fromJson(
     Map<String, dynamic> json,

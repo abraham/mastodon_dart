@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **canDownload** | **bool** |  | 
 **canDuet** | **bool** |  | 
 **canStitch** | **bool** |  | 
-**canEmbed** | **String** |  | 
+**canEmbed** | **bool** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

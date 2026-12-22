@@ -204,7 +204,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsSummary**
-> String studioAnalyticsSummary()
+> Object studioAnalyticsSummary()
 
 
 
@@ -227,7 +227,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+**Object**
 
 ### Authorization
 

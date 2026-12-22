@@ -27,7 +27,7 @@ class StarterKitUse200Response {
   });
 
   @JsonKey(name: r'message', required: true, includeIfNull: false)
-  final StarterKitUse200ResponseMessageEnum message;
+  final String message;
 
   @JsonKey(name: r'followed_count', required: true, includeIfNull: false)
   final int followedCount;
@@ -76,16 +76,4 @@ class StarterKitUse200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum StarterKitUse200ResponseMessageEnum {
-  @JsonValue(r'Starter kit applied successfully')
-  starterKitAppliedSuccessfully(r'Starter kit applied successfully');
-
-  const StarterKitUse200ResponseMessageEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

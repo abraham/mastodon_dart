@@ -3,7 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_store_comment_like200_response_any_of1_account.dart';
+import 'package:loops/src/model/media_attachment_resource.dart';
+import 'package:loops/src/model/mention.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -63,14 +65,14 @@ class CommentReplyResource {
   @JsonKey(name: r'v_id', required: true, includeIfNull: false)
   final String vId;
 
-  @JsonKey(name: r'p_id', required: true, includeIfNull: false)
-  final Object pId;
+  @JsonKey(name: r'p_id', required: true, includeIfNull: true)
+  final String? pId;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOf1Account account;
+  final VideoStoreCommentLike200ResponseAccount account;
 
-  @JsonKey(name: r'caption', required: true, includeIfNull: false)
-  final CommentReplyResourceCaptionEnum caption;
+  @JsonKey(name: r'caption', required: true, includeIfNull: true)
+  final String? caption;
 
   @JsonKey(name: r'likes', required: true, includeIfNull: false)
   final int likes;
@@ -82,22 +84,22 @@ class CommentReplyResource {
   final List<String> tags;
 
   @JsonKey(name: r'mentions', required: true, includeIfNull: false)
-  final List<String> mentions;
+  final List<Mention> mentions;
 
   @JsonKey(name: r'liked', required: true, includeIfNull: false)
   final bool liked;
 
-  @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final Object url;
+  @JsonKey(name: r'url', required: true, includeIfNull: true)
+  final String? url;
 
   @JsonKey(name: r'media_count', required: true, includeIfNull: false)
   final int mediaCount;
 
   @JsonKey(name: r'media', required: true, includeIfNull: false)
-  final List<String> media;
+  final List<MediaAttachmentResource> media;
 
-  @JsonKey(name: r'remote_url', required: true, includeIfNull: false)
-  final Object remoteUrl;
+  @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
+  final String? remoteUrl;
 
   @JsonKey(name: r'tombstone', required: true, includeIfNull: false)
   final bool tombstone;
@@ -198,24 +200,4 @@ class CommentReplyResource {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum CommentReplyResourceCaptionEnum {
-  @JsonValue(r'This comment was deleted by the user')
-  thisCommentWasDeletedByTheUser(r'This comment was deleted by the user'),
-  @JsonValue(r'This comment was deleted by admins')
-  thisCommentWasDeletedByAdmins(r'This comment was deleted by admins'),
-  @JsonValue(r'This comment was made by a disabled account')
-  thisCommentWasMadeByADisabledAccount(
-    r'This comment was made by a disabled account',
-  ),
-  @JsonValue(r'This comment is not available')
-  thisCommentIsNotAvailable(r'This comment is not available');
-
-  const CommentReplyResourceCaptionEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

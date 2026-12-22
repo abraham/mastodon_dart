@@ -50,10 +50,10 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
           createdAt: $checkedConvert('created_at', (v) => v as String),
           updatedAt: $checkedConvert('updated_at', (v) => v as String),
-          isOwner: $checkedConvert('is_owner', (v) => v as String),
+          isOwner: $checkedConvert('is_owner', (v) => v as bool),
           creator: $checkedConvert(
             'creator',
-            (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),
@@ -68,7 +68,7 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
           ),
           accounts: $checkedConvert(
             'accounts',
-            (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+            (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
           headerUrl: $checkedConvert('header_url', (v) => v as String?),
           iconUrl: $checkedConvert('icon_url', (v) => v as String?),

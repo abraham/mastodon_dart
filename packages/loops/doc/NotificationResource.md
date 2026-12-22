@@ -10,17 +10,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **type** | **String** |  | 
-**videoPid** | **Object** |  | 
-**videoId** | **String** |  | 
-**videoThumbnail** | **Object** |  | 
-**actor** | [**NotificationResourceAnyOfActor**](NotificationResourceAnyOfActor.md) |  | 
 **readAt** | [**DateTime**](DateTime.md) |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
-**kit** | **String** |  | 
-**url** | **String** |  | 
-**systemType** | **String** |  | 
-**systemMessage** | **String** |  | 
-**newMember** | **String** |  | 
+**videoPid** | **Object** |  | [optional] 
+**videoId** | **String** |  | [optional] 
+**videoThumbnail** | **Object** |  | [optional] 
+**actor** | [**NotificationResourceActor**](NotificationResourceActor.md) |  | [optional] 
+**kit** | **String** |  | [optional] 
+**url** | **String** |  | [optional] 
+**systemType** | **String** |  | [optional] 
+**systemMessage** | **String** |  | [optional] 
+**newMember** | **String** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

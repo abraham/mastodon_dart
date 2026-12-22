@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:loops/src/model/account_account_followers200_response_meta.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
-import 'package:loops/src/model/account_account_followers200_response_any_of_links.dart';
-import 'package:loops/src/model/account_account_followers200_response_any_of_meta.dart';
+import 'package:loops/src/model/account_account_followers200_response_links.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -26,25 +26,25 @@ class WebPublicGetStarterKitsBrowse200Response {
 
     required this.meta,
 
-    required this.hashtags,
+    this.hashtags,
 
-    required this.stats,
+    this.stats,
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<StarterKitResource> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseAnyOfLinks links;
+  final AccountAccountFollowers200ResponseLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseAnyOfMeta meta;
+  final AccountAccountFollowers200ResponseMeta meta;
 
-  @JsonKey(name: r'hashtags', required: true, includeIfNull: false)
-  final String hashtags;
+  @JsonKey(name: r'hashtags', required: false, includeIfNull: false)
+  final Object? hashtags;
 
-  @JsonKey(name: r'stats', required: true, includeIfNull: false)
-  final String stats;
+  @JsonKey(name: r'stats', required: false, includeIfNull: false)
+  final Object? stats;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

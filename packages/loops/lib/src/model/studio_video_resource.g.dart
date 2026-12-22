@@ -39,12 +39,9 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           hid: $checkedConvert('hid', (v) => v as String),
           url: $checkedConvert('url', (v) => v as String),
           pinned: $checkedConvert('pinned', (v) => v as bool),
-          privacy: $checkedConvert(
-            'privacy',
-            (v) => $enumDecode(_$StudioVideoResourcePrivacyEnumEnumMap, v),
-          ),
+          privacy: $checkedConvert('privacy', (v) => v as String),
           viewsCount: $checkedConvert('views_count', (v) => (v as num).toInt()),
-          hasLiked: $checkedConvert('has_liked', (v) => v as Object),
+          hasLiked: $checkedConvert('has_liked', (v) => v as bool?),
           permissions: $checkedConvert(
             'permissions',
             (v) => StudioVideoResourcePermissions.fromJson(
@@ -58,7 +55,7 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           id: $checkedConvert('id', (v) => v as String),
           account: $checkedConvert(
             'account',
-            (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),
@@ -67,10 +64,7 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
             'media',
             (v) => StudioVideoResourceMedia.fromJson(v as Map<String, dynamic>),
           ),
-          status: $checkedConvert(
-            'status',
-            (v) => $enumDecode(_$StudioVideoResourceStatusEnumEnumMap, v),
-          ),
+          status: $checkedConvert('status', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           likes: $checkedConvert('likes', (v) => (v as num).toInt()),
           shares: $checkedConvert('shares', (v) => (v as num).toInt()),
@@ -95,7 +89,7 @@ Map<String, dynamic> _$StudioVideoResourceToJson(
   'hid': instance.hid,
   'url': instance.url,
   'pinned': instance.pinned,
-  'privacy': _$StudioVideoResourcePrivacyEnumEnumMap[instance.privacy]!,
+  'privacy': instance.privacy,
   'views_count': instance.viewsCount,
   'has_liked': instance.hasLiked,
   'permissions': instance.permissions.toJson(),
@@ -104,22 +98,11 @@ Map<String, dynamic> _$StudioVideoResourceToJson(
   'account': instance.account.toJson(),
   'caption': instance.caption,
   'media': instance.media.toJson(),
-  'status': _$StudioVideoResourceStatusEnumEnumMap[instance.status]!,
+  'status': instance.status,
   'is_owner': instance.isOwner,
   'likes': instance.likes,
   'shares': instance.shares,
   'comments': instance.comments,
   'is_sensitive': instance.isSensitive,
   'created_at': instance.createdAt,
-};
-
-const _$StudioVideoResourcePrivacyEnumEnumMap = {
-  StudioVideoResourcePrivacyEnum.everyone: 'everyone',
-};
-
-const _$StudioVideoResourceStatusEnumEnumMap = {
-  StudioVideoResourceStatusEnum.processing: 'processing',
-  StudioVideoResourceStatusEnum.published: 'published',
-  StudioVideoResourceStatusEnum.archived: 'archived',
-  StudioVideoResourceStatusEnum.pending: 'Pending',
 };

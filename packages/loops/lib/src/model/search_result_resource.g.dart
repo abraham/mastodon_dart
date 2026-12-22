@@ -17,13 +17,13 @@ SearchResultResource _$SearchResultResourceFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
+      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
         v as Map<String, dynamic>,
       ),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountAccountVideoLikes200ResponseAnyOfMeta.fromJson(
+      (v) => AccountAccountVideoLikes200ResponseMeta.fromJson(
         v as Map<String, dynamic>,
       ),
     ),

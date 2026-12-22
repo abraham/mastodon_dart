@@ -11,20 +11,11 @@ StarterKitUse404Response _$StarterKitUse404ResponseFromJson(
 ) => $checkedCreate('StarterKitUse404Response', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['error']);
   final val = StarterKitUse404Response(
-    error: $checkedConvert(
-      'error',
-      (v) => $enumDecode(_$StarterKitUse404ResponseErrorEnumEnumMap, v),
-    ),
+    error: $checkedConvert('error', (v) => v as String),
   );
   return val;
 });
 
 Map<String, dynamic> _$StarterKitUse404ResponseToJson(
   StarterKitUse404Response instance,
-) => <String, dynamic>{
-  'error': _$StarterKitUse404ResponseErrorEnumEnumMap[instance.error]!,
-};
-
-const _$StarterKitUse404ResponseErrorEnumEnumMap = {
-  StarterKitUse404ResponseErrorEnum.notFound: 'Not found',
-};
+) => <String, dynamic>{'error': instance.error};

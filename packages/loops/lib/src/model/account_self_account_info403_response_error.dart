@@ -23,10 +23,10 @@ class AccountSelfAccountInfo403ResponseError {
   });
 
   @JsonKey(name: r'code', required: true, includeIfNull: false)
-  final AccountSelfAccountInfo403ResponseErrorCodeEnum code;
+  final int code;
 
   @JsonKey(name: r'message', required: true, includeIfNull: false)
-  final AccountSelfAccountInfo403ResponseErrorMessageEnum message;
+  final String message;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -50,28 +50,4 @@ class AccountSelfAccountInfo403ResponseError {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum AccountSelfAccountInfo403ResponseErrorCodeEnum {
-  @JsonValue(403)
-  number403('403');
-
-  const AccountSelfAccountInfo403ResponseErrorCodeEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum AccountSelfAccountInfo403ResponseErrorMessageEnum {
-  @JsonValue(r'This resource is not available')
-  thisResourceIsNotAvailable(r'This resource is not available');
-
-  const AccountSelfAccountInfo403ResponseErrorMessageEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

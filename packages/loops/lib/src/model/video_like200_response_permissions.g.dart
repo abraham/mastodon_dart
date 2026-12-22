@@ -27,7 +27,7 @@ VideoLike200ResponsePermissions _$VideoLike200ResponsePermissionsFromJson(
       canDownload: $checkedConvert('can_download', (v) => v as bool),
       canDuet: $checkedConvert('can_duet', (v) => v as bool),
       canStitch: $checkedConvert('can_stitch', (v) => v as bool),
-      canEmbed: $checkedConvert('can_embed', (v) => v as String),
+      canEmbed: $checkedConvert('can_embed', (v) => v as bool),
     );
     return val;
   },

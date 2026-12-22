@@ -19,7 +19,7 @@ class KlipySearch502Response {
   KlipySearch502Response({required this.message, required this.status});
 
   @JsonKey(name: r'message', required: true, includeIfNull: false)
-  final KlipySearch502ResponseMessageEnum message;
+  final String message;
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
   final String status;
@@ -44,16 +44,4 @@ class KlipySearch502Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum KlipySearch502ResponseMessageEnum {
-  @JsonValue(r'Klipy search failed.')
-  klipySearchFailedPeriod(r'Klipy search failed.');
-
-  const KlipySearch502ResponseMessageEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

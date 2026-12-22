@@ -28,9 +28,9 @@ class VideoSoundApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> videoSoundGetSoundDetails({
+  Future<Response<Object>> videoSoundGetSoundDetails({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -60,17 +60,11 @@ class VideoSoundApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -81,7 +75,7 @@ class VideoSoundApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

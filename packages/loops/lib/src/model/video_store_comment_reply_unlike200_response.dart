@@ -3,8 +3,10 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_store_comment_like200_response_any_of1_account.dart';
+import 'package:loops/src/model/media_attachment_resource.dart';
+import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read200_response_error.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -19,111 +21,111 @@ part 'video_store_comment_reply_unlike200_response.g.dart';
 class VideoStoreCommentReplyUnlike200Response {
   /// Returns a new [VideoStoreCommentReplyUnlike200Response] instance.
   VideoStoreCommentReplyUnlike200Response({
-    required this.id,
+    this.id,
 
-    required this.vId,
+    this.vId,
 
-    required this.pId,
+    this.pId,
 
-    required this.account,
+    this.account,
 
-    required this.caption,
+    this.caption,
 
-    required this.likes,
+    this.likes,
 
-    required this.shares,
+    this.shares,
 
-    required this.tags,
+    this.tags,
 
-    required this.mentions,
+    this.mentions,
 
-    required this.liked,
+    this.liked,
 
-    required this.url,
+    this.url,
 
-    required this.mediaCount,
+    this.mediaCount,
 
-    required this.media,
+    this.media,
 
-    required this.remoteUrl,
+    this.remoteUrl,
 
-    required this.tombstone,
+    this.tombstone,
 
-    required this.isEdited,
+    this.isEdited,
 
-    required this.isHidden,
+    this.isHidden,
 
-    required this.isOwner,
+    this.isOwner,
 
-    required this.createdAt,
+    this.createdAt,
 
-    required this.data,
+    this.data,
 
-    required this.error,
+    this.error,
   });
 
-  @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
+  @JsonKey(name: r'id', required: false, includeIfNull: false)
+  final String? id;
 
-  @JsonKey(name: r'v_id', required: true, includeIfNull: false)
-  final String vId;
+  @JsonKey(name: r'v_id', required: false, includeIfNull: false)
+  final String? vId;
 
-  @JsonKey(name: r'p_id', required: true, includeIfNull: false)
-  final Object pId;
+  @JsonKey(name: r'p_id', required: false, includeIfNull: false)
+  final String? pId;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOf1Account account;
+  @JsonKey(name: r'account', required: false, includeIfNull: false)
+  final VideoStoreCommentLike200ResponseAccount? account;
 
-  @JsonKey(name: r'caption', required: true, includeIfNull: false)
-  final VideoStoreCommentReplyUnlike200ResponseCaptionEnum caption;
+  @JsonKey(name: r'caption', required: false, includeIfNull: false)
+  final String? caption;
 
-  @JsonKey(name: r'likes', required: true, includeIfNull: false)
-  final int likes;
+  @JsonKey(name: r'likes', required: false, includeIfNull: false)
+  final int? likes;
 
-  @JsonKey(name: r'shares', required: true, includeIfNull: false)
-  final int shares;
+  @JsonKey(name: r'shares', required: false, includeIfNull: false)
+  final int? shares;
 
-  @JsonKey(name: r'tags', required: true, includeIfNull: false)
-  final List<String> tags;
+  @JsonKey(name: r'tags', required: false, includeIfNull: false)
+  final List<String>? tags;
 
-  @JsonKey(name: r'mentions', required: true, includeIfNull: false)
-  final List<String> mentions;
+  @JsonKey(name: r'mentions', required: false, includeIfNull: false)
+  final List<Mention>? mentions;
 
-  @JsonKey(name: r'liked', required: true, includeIfNull: false)
-  final bool liked;
+  @JsonKey(name: r'liked', required: false, includeIfNull: false)
+  final bool? liked;
 
-  @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final Object url;
+  @JsonKey(name: r'url', required: false, includeIfNull: false)
+  final String? url;
 
-  @JsonKey(name: r'media_count', required: true, includeIfNull: false)
-  final int mediaCount;
+  @JsonKey(name: r'media_count', required: false, includeIfNull: false)
+  final int? mediaCount;
 
-  @JsonKey(name: r'media', required: true, includeIfNull: false)
-  final List<String> media;
+  @JsonKey(name: r'media', required: false, includeIfNull: false)
+  final List<MediaAttachmentResource>? media;
 
-  @JsonKey(name: r'remote_url', required: true, includeIfNull: false)
-  final Object remoteUrl;
+  @JsonKey(name: r'remote_url', required: false, includeIfNull: false)
+  final String? remoteUrl;
 
-  @JsonKey(name: r'tombstone', required: true, includeIfNull: false)
-  final bool tombstone;
+  @JsonKey(name: r'tombstone', required: false, includeIfNull: false)
+  final bool? tombstone;
 
-  @JsonKey(name: r'is_edited', required: true, includeIfNull: false)
-  final bool isEdited;
+  @JsonKey(name: r'is_edited', required: false, includeIfNull: false)
+  final bool? isEdited;
 
-  @JsonKey(name: r'is_hidden', required: true, includeIfNull: false)
-  final bool isHidden;
+  @JsonKey(name: r'is_hidden', required: false, includeIfNull: false)
+  final bool? isHidden;
 
-  @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
-  final bool isOwner;
+  @JsonKey(name: r'is_owner', required: false, includeIfNull: false)
+  final bool? isOwner;
 
-  @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  @JsonKey(name: r'created_at', required: false, includeIfNull: false)
+  final String? createdAt;
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
+  @JsonKey(name: r'data', required: false, includeIfNull: false)
+  final List<Object>? data;
 
-  @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final AccountMarkAllNotificationsAsRead200ResponseError error;
+  @JsonKey(name: r'error', required: false, includeIfNull: false)
+  final AccountMarkAllNotificationsAsRead200ResponseError? error;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -217,24 +219,4 @@ class VideoStoreCommentReplyUnlike200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum VideoStoreCommentReplyUnlike200ResponseCaptionEnum {
-  @JsonValue(r'This comment was deleted by the user')
-  thisCommentWasDeletedByTheUser(r'This comment was deleted by the user'),
-  @JsonValue(r'This comment was deleted by admins')
-  thisCommentWasDeletedByAdmins(r'This comment was deleted by admins'),
-  @JsonValue(r'This comment was made by a disabled account')
-  thisCommentWasMadeByADisabledAccount(
-    r'This comment was made by a disabled account',
-  ),
-  @JsonValue(r'This comment is not available')
-  thisCommentIsNotAvailable(r'This comment is not available');
-
-  const VideoStoreCommentReplyUnlike200ResponseCaptionEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

@@ -161,7 +161,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAppConfiguration**
-> String webPublicAppConfiguration()
+> Object webPublicAppConfiguration()
 
 
 
@@ -184,7 +184,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**String**
+**Object**
 
 ### Authorization
 
@@ -409,7 +409,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetContactInfo**
-> List<Object> webPublicGetContactInfo()
+> Object webPublicGetContactInfo()
 
 
 
@@ -432,7 +432,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -491,7 +491,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetLanguagesList**
-> List<Object> webPublicGetLanguagesList()
+> Object webPublicGetLanguagesList()
 
 
 
@@ -514,7 +514,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -528,7 +528,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetPageContent**
-> List<Object> webPublicGetPageContent(slug)
+> Object webPublicGetPageContent(slug)
 
 
 
@@ -555,7 +555,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -653,7 +653,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitLatestKits**
-> List<Object> webPublicGetStarterKitLatestKits()
+> Object webPublicGetStarterKitLatestKits()
 
 
 
@@ -676,7 +676,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -690,7 +690,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitPopularHashtags**
-> List<Object> webPublicGetStarterKitPopularHashtags()
+> Object webPublicGetStarterKitPopularHashtags()
 
 
 
@@ -713,7 +713,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -727,7 +727,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitPopularKits**
-> List<Object> webPublicGetStarterKitPopularKits()
+> Object webPublicGetStarterKitPopularKits()
 
 
 
@@ -750,7 +750,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -764,7 +764,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitStats**
-> List<Object> webPublicGetStarterKitStats()
+> Object webPublicGetStarterKitStats()
 
 
 
@@ -787,7 +787,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -801,7 +801,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitTopCreators**
-> List<Object> webPublicGetStarterKitTopCreators()
+> Object webPublicGetStarterKitTopCreators()
 
 
 
@@ -824,7 +824,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -887,7 +887,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitsConfig**
-> List<Object> webPublicGetStarterKitsConfig()
+> Object webPublicGetStarterKitsConfig()
 
 
 
@@ -910,7 +910,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -969,7 +969,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicReportTypes**
-> List<Object> webPublicReportTypes()
+> Object webPublicReportTypes()
 
 
 
@@ -992,7 +992,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1006,7 +1006,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicShowStarterKit**
-> List<Object> webPublicShowStarterKit(id)
+> Object webPublicShowStarterKit(id)
 
 
 
@@ -1033,7 +1033,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

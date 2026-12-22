@@ -1,0 +1,12 @@
+final rawData = _response.data;
+{{#isResponseFile}}
+_responseData = rawData == null ? null : rawData as {{{returnType}}};
+{{/isResponseFile}}
+{{^isResponseFile}}
+{{#returnProperty.isAnyType}}
+_responseData = rawData;
+{{/returnProperty.isAnyType}}
+{{^returnProperty.isAnyType}}
+_responseData = rawData == null ? null : deserialize<{{{returnType}}}, {{{returnBaseType}}}>(rawData, '{{{returnType}}}', growable: true);
+{{/returnProperty.isAnyType}}
+{{/isResponseFile}}

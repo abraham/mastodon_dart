@@ -1,7 +1,8 @@
 name: loops
 version: 0.1.0
-description: Dart client for the Loops API.
-homepage: https://joinloops.org/developers
+description: Unofficial Dart client for the Loops API, generated from its OpenAPI specification.
+repository: https://github.com/abraham/loops_dart
+documentation: https://joinloops.org/developers
 topics:
   - loops
   - fediverse

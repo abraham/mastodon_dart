@@ -40,7 +40,7 @@ Method | HTTP request | Description
 
 
 # **videoBookmark**
-> VideoUnlike200ResponseAnyOf videoBookmark(id)
+> VideoLike200Response videoBookmark(id)
 
 
 
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnlike200ResponseAnyOf**](VideoUnlike200ResponseAnyOf.md)
+[**VideoLike200Response**](VideoLike200Response.md)
 
 ### Authorization
 
@@ -339,7 +339,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowAutocompleteAccounts**
-> SearchGetUsers200ResponseAnyOf1 videoShowAutocompleteAccounts(q, limit)
+> SettingsBlockedAccountSearch200Response videoShowAutocompleteAccounts(q, limit)
 
 
 
@@ -368,7 +368,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchGetUsers200ResponseAnyOf1**](SearchGetUsers200ResponseAnyOf1.md)
+[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
 
 ### Authorization
 
@@ -687,7 +687,7 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final MultipartFile video = BINARY_DATA_HERE; // MultipartFile | 
-final String thumbnail = thumbnail_example; // String | 
+final MultipartFile thumbnail = BINARY_DATA_HERE; // MultipartFile | 
 final String description = description_example; // String | 
 final String commentState = commentState_example; // String | 
 final bool canDownload = true; // bool | 
@@ -714,7 +714,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **video** | **MultipartFile**|  | 
- **thumbnail** | **String**|  | [optional] 
+ **thumbnail** | **MultipartFile**|  | [optional] 
  **description** | **String**|  | [optional] 
  **commentState** | **String**|  | [optional] 
  **canDownload** | **bool**|  | [optional] 
@@ -1092,7 +1092,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnbookmark**
-> VideoUnlike200ResponseAnyOf videoUnbookmark(id)
+> VideoLike200Response videoUnbookmark(id)
 
 
 
@@ -1119,7 +1119,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnlike200ResponseAnyOf**](VideoUnlike200ResponseAnyOf.md)
+[**VideoLike200Response**](VideoLike200Response.md)
 
 ### Authorization
 
@@ -1176,7 +1176,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnlike**
-> VideoUnlike200Response videoUnlike(id)
+> VideoLike200Response videoUnlike(id)
 
 Unlike a video
 
@@ -1203,7 +1203,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnlike200Response**](VideoUnlike200Response.md)
+[**VideoLike200Response**](VideoLike200Response.md)
 
 ### Authorization
 

@@ -19,7 +19,7 @@ class SearchRemoteVideoStatus404Response {
   SearchRemoteVideoStatus404Response({required this.status});
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
-  final SearchRemoteVideoStatus404ResponseStatusEnum status;
+  final String status;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -42,16 +42,4 @@ class SearchRemoteVideoStatus404Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum SearchRemoteVideoStatus404ResponseStatusEnum {
-  @JsonValue(r'unavailable')
-  unavailable(r'unavailable');
-
-  const SearchRemoteVideoStatus404ResponseStatusEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

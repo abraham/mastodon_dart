@@ -19,12 +19,12 @@ Name | Type | Description | Notes
 **isSensitive** | **bool** |  | 
 **createdAt** | **String** |  | 
 **updatedAt** | **String** |  | 
-**isOwner** | **String** |  | 
-**creator** | [**VideoStoreCommentLike200ResponseAnyOfAccount**](VideoStoreCommentLike200ResponseAnyOfAccount.md) |  | 
+**isOwner** | **bool** |  | 
+**creator** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
 **uses** | **int** |  | 
 **totalAccounts** | **int** |  | 
 **approvedAccounts** | **int** |  | 
-**accounts** | **List&lt;String&gt;** |  | 
+**accounts** | **List&lt;Object&gt;** |  | 
 **headerUrl** | **String** |  | 
 **iconUrl** | **String** |  | 
 **status** | **int** |  | 

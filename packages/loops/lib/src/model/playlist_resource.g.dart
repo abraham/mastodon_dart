@@ -47,7 +47,7 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
           ),
           profile: $checkedConvert(
             'profile',
-            (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),

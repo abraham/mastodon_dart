@@ -13,39 +13,12 @@ _$AccountSelfAccountInfo403ResponseErrorFromJson(Map<String, dynamic> json) =>
     ) {
       $checkKeys(json, requiredKeys: const ['code', 'message']);
       final val = AccountSelfAccountInfo403ResponseError(
-        code: $checkedConvert(
-          'code',
-          (v) => $enumDecode(
-            _$AccountSelfAccountInfo403ResponseErrorCodeEnumEnumMap,
-            v,
-          ),
-        ),
-        message: $checkedConvert(
-          'message',
-          (v) => $enumDecode(
-            _$AccountSelfAccountInfo403ResponseErrorMessageEnumEnumMap,
-            v,
-          ),
-        ),
+        code: $checkedConvert('code', (v) => (v as num).toInt()),
+        message: $checkedConvert('message', (v) => v as String),
       );
       return val;
     });
 
 Map<String, dynamic> _$AccountSelfAccountInfo403ResponseErrorToJson(
   AccountSelfAccountInfo403ResponseError instance,
-) => <String, dynamic>{
-  'code':
-      _$AccountSelfAccountInfo403ResponseErrorCodeEnumEnumMap[instance.code]!,
-  'message':
-      _$AccountSelfAccountInfo403ResponseErrorMessageEnumEnumMap[instance
-          .message]!,
-};
-
-const _$AccountSelfAccountInfo403ResponseErrorCodeEnumEnumMap = {
-  AccountSelfAccountInfo403ResponseErrorCodeEnum.number403: 403,
-};
-
-const _$AccountSelfAccountInfo403ResponseErrorMessageEnumEnumMap = {
-  AccountSelfAccountInfo403ResponseErrorMessageEnum.thisResourceIsNotAvailable:
-      'This resource is not available',
-};
+) => <String, dynamic>{'code': instance.code, 'message': instance.message};

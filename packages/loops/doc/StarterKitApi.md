@@ -119,7 +119,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitCheckKitMembership**
-> List<Object> starterKitCheckKitMembership(id)
+> Object starterKitCheckKitMembership(id)
 
 
 
@@ -146,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -242,7 +242,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitDestroy**
-> StarterKitDestroy200Response starterKitDestroy(id)
+> AccountHideSuggestion200Response starterKitDestroy(id)
 
 Remove the specified starter kit
 
@@ -269,7 +269,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitDestroy200Response**](StarterKitDestroy200Response.md)
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 
@@ -457,7 +457,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitGetSelfConfig**
-> List<Object> starterKitGetSelfConfig()
+> Object starterKitGetSelfConfig()
 
 
 
@@ -480,7 +480,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -537,7 +537,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitHasUsedKit**
-> List<Object> starterKitHasUsedKit(id)
+> Object starterKitHasUsedKit(id)
 
 
 
@@ -564,7 +564,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -619,7 +619,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitRemoveAccount**
-> StarterKitRemoveAccount200Response starterKitRemoveAccount(id, accountId)
+> AccountHideSuggestion200Response starterKitRemoveAccount(id, accountId)
 
 Remove an account from a starter kit
 
@@ -648,7 +648,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitRemoveAccount200Response**](StarterKitRemoveAccount200Response.md)
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 
@@ -662,7 +662,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitReuse**
-> StarterKitReuse200Response starterKitReuse(id)
+> StarterKitUse200Response starterKitReuse(id)
 
 
 
@@ -689,7 +689,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitReuse200Response**](StarterKitReuse200Response.md)
+[**StarterKitUse200Response**](StarterKitUse200Response.md)
 
 ### Authorization
 
@@ -744,7 +744,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitShowKitAccounts**
-> List<Object> starterKitShowKitAccounts(id)
+> Object starterKitShowKitAccounts(id)
 
 
 
@@ -771,7 +771,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

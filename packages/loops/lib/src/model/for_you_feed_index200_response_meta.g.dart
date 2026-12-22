@@ -26,7 +26,7 @@ ForYouFeedIndex200ResponseMeta _$ForYouFeedIndex200ResponseMetaFromJson(
       path: $checkedConvert('path', (v) => v as String),
       perPage: $checkedConvert('per_page', (v) => v),
       nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
-      prevCursor: $checkedConvert('prev_cursor', (v) => v as Object),
+      prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
       hasMore: $checkedConvert('has_more', (v) => v as bool),
     );
     return val;

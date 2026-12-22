@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **videoSoundGetSoundDetails**
-> List<Object> videoSoundGetSoundDetails(id)
+> Object videoSoundGetSoundDetails(id)
 
 
 
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:loops/loops.dart';
 import 'package:loops/loops_instance.dart';
@@ -107,6 +109,89 @@ void main() {
     expect(requests.single.headers['Authorization'], 'Bearer test-token');
   });
 
+  test('decodes search results containing null fields', () async {
+    final response = await _client([]).getSearchApi().searchSearch(query: 'a');
+
+    expect(response.data?.data.users.single['username'], 'alice');
+    expect(response.data?.data.users.single['remote_url'], isNull);
+  });
+
+  test('decodes both published and deleted comments', () async {
+    final response = await _client(
+      [],
+    ).getWebPublicApi().webPublicComments(id: 'video-123');
+
+    final [published, deleted] = response.data!.data;
+    expect(published.account.name, 'Alice');
+    expect(published.mentions.single.username, 'bob');
+    expect(deleted.tombstone, isTrue);
+    expect(deleted.url, isNull);
+  });
+
+  test('returns bodies the spec does not describe as decoded JSON', () async {
+    final response = await _client(
+      [],
+    ).getWebPublicApi().webPublicGetContactInfo();
+
+    expect(response.data, {'admin_email': 'admin@instance.example'});
+  });
+
+  test('uploads a video and thumbnail as multipart form data', () async {
+    final requests = <RequestOptions>[];
+    final client = _client(requests, accessToken: 'test-token');
+
+    await client.getVideoApi().videoStore(
+      video: MultipartFile.fromString('video-bytes', filename: 'clip.mp4'),
+      thumbnail: MultipartFile.fromString('image-bytes', filename: 'thumb.jpg'),
+      description: 'Hello',
+      canDuet: false,
+    );
+
+    final request = requests.single;
+    expect(request.method, 'POST');
+    expect(request.uri.path, '/api/v1/studio/upload');
+    expect(request.contentType, startsWith('multipart/form-data'));
+
+    final form = request.data as FormData;
+    expect(Map.fromEntries(form.fields), {
+      'description': 'Hello',
+      'can_duet': 'false',
+    });
+    final body = utf8.decode(await form.readAsBytes());
+    expect(body, contains('name="video"; filename="clip.mp4"'));
+    expect(body, contains('video-bytes'));
+    expect(body, contains('name="thumbnail"; filename="thumb.jpg"'));
+    expect(body, contains('image-bytes'));
+  });
+
+  for (final (status, body) in [
+    (401, {'message': 'Unauthenticated.'}),
+    (
+      422,
+      {
+        'message': 'The query field is required.',
+        'errors': {
+          'query': ['The query field is required.'],
+        },
+      },
+    ),
+  ]) {
+    test('surfaces a $status response with its body', () async {
+      final dio = Dio()..httpClientAdapter = _StatusAdapter(status, body);
+      final client = loopsForInstance(Uri.parse(instanceOrigin), dio: dio);
+
+      await expectLater(
+        client.getSearchApi().searchSearch(query: ''),
+        throwsA(
+          isA<DioException>()
+              .having((e) => e.type, 'type', DioExceptionType.badResponse)
+              .having((e) => e.response?.statusCode, 'status', status)
+              .having((e) => e.response?.data, 'body', body),
+        ),
+      );
+    });
+  }
+
   test('rejects instance URLs that are not origins', () {
     expect(
       () => loopsForInstance(Uri.parse('$instanceOrigin/path')),
@@ -131,6 +216,12 @@ Loops _client(List<RequestOptions> requests, {String? accessToken}) {
           '/v1/account/info/self' => _selfAccountResponse,
           '/v1/feed/following' => _feedResponse,
           '/v1/search' => _searchResponse,
+          '/v1/video/comments/video-123' => _commentsResponse,
+          '/v1/platform/contact' => {'admin_email': 'admin@instance.example'},
+          '/v1/studio/upload' => {
+            'data': <Object>[],
+            'error': {'code': 'ok', 'message': 'Uploaded'},
+          },
           '/v1/account/favourites' => _bookmarksResponse,
           _ => throw StateError('Unexpected request path: ${options.path}'),
         };
@@ -143,6 +234,29 @@ Loops _client(List<RequestOptions> requests, {String? accessToken}) {
     dio: dio,
     accessToken: accessToken,
   );
+}
+
+class _StatusAdapter implements HttpClientAdapter {
+  _StatusAdapter(this.status, this.body);
+
+  final int status;
+  final Object body;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<List<int>>? requestStream,
+    Future<void>? cancelFuture,
+  ) async => ResponseBody.fromString(
+    jsonEncode(body),
+    status,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
+
+  @override
+  void close({bool force = false}) {}
 }
 
 const _publicAccountResponse = {
@@ -191,7 +305,7 @@ const _videoResponse = {
     'caption': null,
     'url': 'https://instance.example/video.mp4',
     'shortcode': 'video-123',
-    'is_owner': 'false',
+    'is_owner': false,
     'is_sensitive': false,
     'is_local': true,
     'media': {
@@ -219,7 +333,7 @@ const _videoResponse = {
       'can_download': false,
       'can_duet': false,
       'can_stitch': false,
-      'can_embed': 'false',
+      'can_embed': false,
     },
     'audio': {
       'has_audio': false,
@@ -247,7 +361,7 @@ const _feedResponse = {
 const _searchResponse = {
   'data': {
     'hashtags': <Object>[],
-    'users': <Object>[],
+    'users': [_accountFields],
     'videos': <Object>[],
     'starter_kits': <Object>[],
   },
@@ -273,6 +387,62 @@ const _bookmarksResponse = {
     'path': '/v1/account/favourites',
     'per_page': 20,
     'next_cursor': 'bookmark-cursor',
+    'prev_cursor': null,
+  },
+};
+
+const _commentFields = {
+  'id': 'comment-1',
+  'v_id': 'video-123',
+  'account': {
+    'id': 'account-1',
+    'name': 'Alice',
+    'username': 'alice',
+    'avatar': 'https://instance.example/avatar.png',
+  },
+  'caption': 'Hi @bob',
+  'replies': 0,
+  'children': <Object>[],
+  'tags': <String>[],
+  'mentions': [
+    {
+      'username': 'bob',
+      'start_index': 3,
+      'end_index': 7,
+      'is_local': true,
+      'profile_id': 'account-2',
+    },
+  ],
+  'likes': 0,
+  'shares': 0,
+  'liked': false,
+  'url': 'https://instance.example/v/video-123?cid=1',
+  'media_count': 0,
+  'media': <Object>[],
+  'remote_url': null,
+  'tombstone': false,
+  'is_edited': false,
+  'is_hidden': false,
+  'is_owner': false,
+  'created_at': '2026-01-01T00:00:00Z',
+};
+
+final _commentsResponse = {
+  'data': [
+    _commentFields,
+    {
+      ..._commentFields,
+      'caption': 'This comment was deleted by the user',
+      'mentions': <Object>[],
+      'url': null,
+      'tombstone': true,
+    },
+  ],
+  'links': {'first': null, 'last': null, 'prev': null, 'next': null},
+  'meta': {
+    'path': '/v1/video/comments/video-123',
+    'per_page': 10,
+    'next_cursor': null,
     'prev_cursor': null,
   },
 };

@@ -24,7 +24,7 @@ class AccountMarkAllNotificationsAsRead200Response {
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
+  final List<Object> data;
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
   final AccountMarkAllNotificationsAsRead200ResponseError error;

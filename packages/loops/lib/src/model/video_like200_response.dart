@@ -4,11 +4,11 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_like200_response_audio.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_any_of_account.dart';
 import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/video_like200_response_media.dart';
 import 'package:loops/src/model/video_like200_response_permissions.dart';
 import 'package:loops/src/model/video_like200_response_meta.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -76,7 +76,7 @@ class VideoLike200Response {
   final String id;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOfAccount account;
+  final VideoStoreCommentLike200ResponseAccount account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
@@ -88,7 +88,7 @@ class VideoLike200Response {
   final String shortcode;
 
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
-  final String isOwner;
+  final bool isOwner;
 
   @JsonKey(name: r'is_sensitive', required: true, includeIfNull: false)
   final bool isSensitive;
@@ -103,7 +103,7 @@ class VideoLike200Response {
   final bool pinned;
 
   @JsonKey(name: r'likes', required: true, includeIfNull: false)
-  final String likes;
+  final int likes;
 
   @JsonKey(name: r'shares', required: true, includeIfNull: false)
   final int shares;

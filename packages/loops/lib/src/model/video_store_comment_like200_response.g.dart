@@ -42,21 +42,15 @@ VideoStoreCommentLike200Response _$VideoStoreCommentLike200ResponseFromJson(
       vId: $checkedConvert('v_id', (v) => v as String),
       account: $checkedConvert(
         'account',
-        (v) => VideoStoreCommentLike200ResponseAnyOf1Account.fromJson(
+        (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
           v as Map<String, dynamic>,
         ),
       ),
-      caption: $checkedConvert(
-        'caption',
-        (v) => $enumDecode(
-          _$VideoStoreCommentLike200ResponseCaptionEnumEnumMap,
-          v,
-        ),
-      ),
+      caption: $checkedConvert('caption', (v) => v as String?),
       replies: $checkedConvert('replies', (v) => (v as num).toInt()),
       children: $checkedConvert(
         'children',
-        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+        (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
       ),
       tags: $checkedConvert(
         'tags',
@@ -64,18 +58,25 @@ VideoStoreCommentLike200Response _$VideoStoreCommentLike200ResponseFromJson(
       ),
       mentions: $checkedConvert(
         'mentions',
-        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+        (v) => (v as List<dynamic>)
+            .map((e) => Mention.fromJson(e as Map<String, dynamic>))
+            .toList(),
       ),
       likes: $checkedConvert('likes', (v) => (v as num).toInt()),
       shares: $checkedConvert('shares', (v) => (v as num).toInt()),
       liked: $checkedConvert('liked', (v) => v as bool),
-      url: $checkedConvert('url', (v) => v as Object),
+      url: $checkedConvert('url', (v) => v as String?),
       mediaCount: $checkedConvert('media_count', (v) => (v as num).toInt()),
       media: $checkedConvert(
         'media',
-        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+        (v) => (v as List<dynamic>)
+            .map(
+              (e) =>
+                  MediaAttachmentResource.fromJson(e as Map<String, dynamic>),
+            )
+            .toList(),
       ),
-      remoteUrl: $checkedConvert('remote_url', (v) => v as Object),
+      remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
       tombstone: $checkedConvert('tombstone', (v) => v as bool),
       isEdited: $checkedConvert('is_edited', (v) => v as bool),
       isHidden: $checkedConvert('is_hidden', (v) => v as bool),
@@ -101,34 +102,21 @@ Map<String, dynamic> _$VideoStoreCommentLike200ResponseToJson(
   'id': instance.id,
   'v_id': instance.vId,
   'account': instance.account.toJson(),
-  'caption':
-      _$VideoStoreCommentLike200ResponseCaptionEnumEnumMap[instance.caption]!,
+  'caption': instance.caption,
   'replies': instance.replies,
   'children': instance.children,
   'tags': instance.tags,
-  'mentions': instance.mentions,
+  'mentions': instance.mentions.map((e) => e.toJson()).toList(),
   'likes': instance.likes,
   'shares': instance.shares,
   'liked': instance.liked,
   'url': instance.url,
   'media_count': instance.mediaCount,
-  'media': instance.media,
+  'media': instance.media.map((e) => e.toJson()).toList(),
   'remote_url': instance.remoteUrl,
   'tombstone': instance.tombstone,
   'is_edited': instance.isEdited,
   'is_hidden': instance.isHidden,
   'is_owner': instance.isOwner,
   'created_at': instance.createdAt,
-};
-
-const _$VideoStoreCommentLike200ResponseCaptionEnumEnumMap = {
-  VideoStoreCommentLike200ResponseCaptionEnum.thisCommentWasDeletedByTheUser:
-      'This comment was deleted by the user',
-  VideoStoreCommentLike200ResponseCaptionEnum.thisCommentWasDeletedByAdmins:
-      'This comment was deleted by admins',
-  VideoStoreCommentLike200ResponseCaptionEnum
-          .thisCommentWasMadeByADisabledAccount:
-      'This comment was made by a disabled account',
-  VideoStoreCommentLike200ResponseCaptionEnum.thisCommentIsNotAvailable:
-      'This comment is not available',
 };

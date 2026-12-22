@@ -15,7 +15,7 @@ AccountSelfAccountInfo403Response _$AccountSelfAccountInfo403ResponseFromJson(
   final val = AccountSelfAccountInfo403Response(
     data: $checkedConvert(
       'data',
-      (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
     ),
     error: $checkedConvert(
       'error',

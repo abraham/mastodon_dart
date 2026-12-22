@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_store_comment_like200_response_any_of_account.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -67,7 +67,7 @@ class PlaylistResource {
   final DateTime? updatedAt;
 
   @JsonKey(name: r'profile', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOfAccount profile;
+  final VideoStoreCommentLike200ResponseAccount profile;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

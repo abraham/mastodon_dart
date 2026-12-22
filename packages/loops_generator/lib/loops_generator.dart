@@ -3,7 +3,7 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
 @Openapi(
   additionalProperties: DioProperties(
     pubName: 'loops',
-    pubDescription: 'Dart client for the Loops API.',
+    pubDescription: 'Unofficial Dart client for the Loops API.',
     pubHomepage: 'https://joinloops.org/developers',
     pubVersion: '0.1.0',
     pubAuthor: 'Abraham Williams',
@@ -13,7 +13,9 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
   apiPackage: 'loops',
   generatorName: Generator.dio,
   runSourceGenOnOutput: false,
-  typeMappings: {'null': 'Object'},
+  typeMappings: {'null': 'Object?'},
+  importMappings: {'Object?': 'dart:core'},
+  templateDirectory: 'templates',
   outputDirectory: '../loops',
   cleanSubOutputDirectory: ['lib/src', 'doc'],
 )

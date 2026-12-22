@@ -24,14 +24,14 @@ class SearchRemoteLookup404Response {
     required this.error,
   });
 
-  @JsonKey(name: r'type', required: true, includeIfNull: false)
-  final Object type;
+  @JsonKey(name: r'type', required: true, includeIfNull: true)
+  final Object? type;
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final Object data;
+  @JsonKey(name: r'data', required: true, includeIfNull: true)
+  final Object? data;
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final SearchRemoteLookup404ResponseErrorEnum error;
+  final String error;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -53,16 +53,4 @@ class SearchRemoteLookup404Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum SearchRemoteLookup404ResponseErrorEnum {
-  @JsonValue(r'Could not resolve this URL')
-  couldNotResolveThisURL(r'Could not resolve this URL');
-
-  const SearchRemoteLookup404ResponseErrorEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

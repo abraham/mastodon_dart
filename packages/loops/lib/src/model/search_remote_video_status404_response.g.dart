@@ -13,22 +13,11 @@ SearchRemoteVideoStatus404Response _$SearchRemoteVideoStatus404ResponseFromJson(
 ) {
   $checkKeys(json, requiredKeys: const ['status']);
   final val = SearchRemoteVideoStatus404Response(
-    status: $checkedConvert(
-      'status',
-      (v) =>
-          $enumDecode(_$SearchRemoteVideoStatus404ResponseStatusEnumEnumMap, v),
-    ),
+    status: $checkedConvert('status', (v) => v as String),
   );
   return val;
 });
 
 Map<String, dynamic> _$SearchRemoteVideoStatus404ResponseToJson(
   SearchRemoteVideoStatus404Response instance,
-) => <String, dynamic>{
-  'status':
-      _$SearchRemoteVideoStatus404ResponseStatusEnumEnumMap[instance.status]!,
-};
-
-const _$SearchRemoteVideoStatus404ResponseStatusEnumEnumMap = {
-  SearchRemoteVideoStatus404ResponseStatusEnum.unavailable: 'unavailable',
-};
+) => <String, dynamic>{'status': instance.status};

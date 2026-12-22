@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/comment_resource.dart';
-import 'package:loops/src/model/web_public_comments200_response_any_of_meta.dart';
+import 'package:loops/src/model/web_public_comments200_response_meta.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -18,13 +18,13 @@ part 'web_public_comments200_response.g.dart';
 )
 class WebPublicComments200Response {
   /// Returns a new [WebPublicComments200Response] instance.
-  WebPublicComments200Response({required this.data, required this.meta});
+  WebPublicComments200Response({required this.data, this.meta});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<CommentResource> data;
 
-  @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final WebPublicComments200ResponseAnyOfMeta meta;
+  @JsonKey(name: r'meta', required: false, includeIfNull: false)
+  final WebPublicComments200ResponseMeta? meta;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

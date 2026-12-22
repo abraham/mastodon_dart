@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:loops/src/model/klipy_trending200_response_items_inner.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -25,14 +26,14 @@ class KlipySearch200Response {
 
     required this.hasNext,
 
-    required this.meta,
+    this.meta,
   });
 
   @JsonKey(name: r'items', required: true, includeIfNull: false)
-  final List<String> items;
+  final List<KlipyTrending200ResponseItemsInner> items;
 
   @JsonKey(name: r'page', required: true, includeIfNull: false)
-  final KlipySearch200ResponsePageEnum page;
+  final int page;
 
   @JsonKey(name: r'per_page', required: true, includeIfNull: false)
   final int perPage;
@@ -40,8 +41,8 @@ class KlipySearch200Response {
   @JsonKey(name: r'has_next', required: true, includeIfNull: false)
   final bool hasNext;
 
-  @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final String meta;
+  @JsonKey(name: r'meta', required: false, includeIfNull: false)
+  final String? meta;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -73,16 +74,4 @@ class KlipySearch200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum KlipySearch200ResponsePageEnum {
-  @JsonValue(1)
-  number1('1');
-
-  const KlipySearch200ResponsePageEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

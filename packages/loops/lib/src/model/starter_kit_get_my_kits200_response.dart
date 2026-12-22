@@ -22,8 +22,8 @@ class StarterKitGetMyKits200Response {
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<StarterKitResource> data;
 
-  @JsonKey(name: r'stats', required: true, includeIfNull: false)
-  final String stats;
+  @JsonKey(name: r'stats', required: true, includeIfNull: true)
+  final Object? stats;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **userPreferencesShow**
-> List<Object> userPreferencesShow()
+> Object userPreferencesShow()
 
 
 
@@ -37,7 +37,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -51,7 +51,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **userPreferencesUpdate**
-> List<Object> userPreferencesUpdate(userPreferencesUpdateRequest)
+> Object userPreferencesUpdate(userPreferencesUpdateRequest)
 
 
 
@@ -78,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

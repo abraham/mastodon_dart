@@ -3,8 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/account_account_video_likes200_response_any_of_links.dart';
-import 'package:loops/src/model/search_remote_lookup200_response_any_of1_meta.dart';
+import 'package:loops/src/model/account_account_video_likes200_response_meta.dart';
+import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -27,13 +28,13 @@ class VideoSoundGetSoundFeed200Response {
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
+  final List<Map<String, Object?>> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final AccountAccountVideoLikes200ResponseAnyOfLinks links;
+  final AccountAccountFollowers200ResponseLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final SearchRemoteLookup200ResponseAnyOf1Meta meta;
+  final AccountAccountVideoLikes200ResponseMeta meta;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

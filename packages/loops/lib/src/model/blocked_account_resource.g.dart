@@ -13,7 +13,7 @@ BlockedAccountResource _$BlockedAccountResourceFromJson(
   final val = BlockedAccountResource(
     account: $checkedConvert(
       'account',
-      (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+      (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
         v as Map<String, dynamic>,
       ),
     ),

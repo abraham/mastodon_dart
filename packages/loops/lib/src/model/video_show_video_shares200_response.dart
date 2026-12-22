@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -19,7 +20,7 @@ class VideoShowVideoShares200Response {
   VideoShowVideoShares200Response({required this.data});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<Map<String, Object>> data;
+  final List<Map<String, Object?>> data;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

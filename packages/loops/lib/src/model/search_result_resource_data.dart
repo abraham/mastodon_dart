@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/hashtag_resource.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
+import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -32,10 +33,10 @@ class SearchResultResourceData {
   final List<HashtagResource> hashtags;
 
   @JsonKey(name: r'users', required: true, includeIfNull: false)
-  final List<Map<String, Object>> users;
+  final List<Map<String, Object?>> users;
 
   @JsonKey(name: r'videos', required: true, includeIfNull: false)
-  final List<Map<String, Object>> videos;
+  final List<Map<String, Object?>> videos;
 
   @JsonKey(name: r'starter_kits', required: true, includeIfNull: false)
   final List<StarterKitResource> starterKits;

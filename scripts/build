@@ -2,6 +2,7 @@
 set -euo pipefail
 
 cd packages/loops_generator
+dart run tool/normalize_spec.dart
 dart run build_runner clean
 dart run build_runner build
 cd ../..

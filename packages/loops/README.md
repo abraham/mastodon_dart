@@ -32,13 +32,33 @@ print(feed.data?.data);
 The following feed requires an access token; the public video endpoint does
 not. OAuth authorization and token storage are left to the calling application.
 
-## Tested API flows
+## Uploads
 
-Fixture-backed tests cover public video and profile requests, the authenticated
-self account and following feed, search with an opaque cursor passed back
-unchanged, and the bookmarks response envelope. These tests validate client
-request construction and response decoding; no live Loops instance has been
-tested. Multipart video upload also remains unvalidated.
+Pass files as Dio `MultipartFile`s:
+
+```dart
+await loops.getVideoApi().videoStore(
+  video: await MultipartFile.fromFile('clip.mp4'),
+  description: 'Hello from Dart',
+);
+```
+
+## Errors
+
+Non-2xx responses throw a `DioException`. The status and decoded body, such as
+the `errors` map of a 422, are in `exception.response`.
+
+## API coverage
+
+Every operation in the spec is generated, but the published spec is incomplete:
+
+- About 50 operations have no usable response type. They return the decoded
+  JSON as an `Object`, for example `webPublicGetContactInfo`.
+- Most public reads are checked against `loops.video`.
+- Authenticated reads, uploads, and other writes are only tested with fixtures.
+
+If a response fails to decode, please
+[open an issue](https://github.com/abraham/loops_dart/issues).
 
 ## OAuth authorization code flow
 

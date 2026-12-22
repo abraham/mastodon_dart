@@ -44,14 +44,14 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           id: $checkedConvert('id', (v) => v as String),
           account: $checkedConvert(
             'account',
-            (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),
           caption: $checkedConvert('caption', (v) => v as String?),
           url: $checkedConvert('url', (v) => v as String),
           shortcode: $checkedConvert('shortcode', (v) => v as String),
-          isOwner: $checkedConvert('is_owner', (v) => v as String),
+          isOwner: $checkedConvert('is_owner', (v) => v as bool),
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
           isLocal: $checkedConvert('is_local', (v) => v as bool),
           media: $checkedConvert(

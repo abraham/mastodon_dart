@@ -13,23 +13,18 @@ PlaylistVideos200Response _$PlaylistVideos200ResponseFromJson(
   final val = PlaylistVideos200Response(
     data: $checkedConvert(
       'data',
-      (v) => (v as List<dynamic>)
-          .map(
-            (e) => (e as Map<String, dynamic>).map(
-              (k, e) => MapEntry(k, e as Object),
-            ),
-          )
-          .toList(),
+      (v) =>
+          (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
+      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
         v as Map<String, dynamic>,
       ),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountAccountFollowers200ResponseAnyOfMeta.fromJson(
+      (v) => AccountAccountFollowers200ResponseMeta.fromJson(
         v as Map<String, dynamic>,
       ),
     ),

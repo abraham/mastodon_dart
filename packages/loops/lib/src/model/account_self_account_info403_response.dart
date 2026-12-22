@@ -20,7 +20,7 @@ class AccountSelfAccountInfo403Response {
   AccountSelfAccountInfo403Response({required this.data, required this.error});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
+  final List<Object> data;
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
   final AccountSelfAccountInfo403ResponseError error;

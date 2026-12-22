@@ -15,17 +15,18 @@ VideoSoundGetSoundFeed200Response _$VideoSoundGetSoundFeed200ResponseFromJson(
   final val = VideoSoundGetSoundFeed200Response(
     data: $checkedConvert(
       'data',
-      (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+      (v) =>
+          (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountVideoLikes200ResponseAnyOfLinks.fromJson(
+      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
         v as Map<String, dynamic>,
       ),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => SearchRemoteLookup200ResponseAnyOf1Meta.fromJson(
+      (v) => AccountAccountVideoLikes200ResponseMeta.fromJson(
         v as Map<String, dynamic>,
       ),
     ),

@@ -423,7 +423,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountFollow**
-> List<Object> accountFollow(id)
+> Object accountFollow(id)
 
 
 
@@ -450,7 +450,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -464,7 +464,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetAccountInfo**
-> AccountGetAccountInfo200Response accountGetAccountInfo(id)
+> AccountSelfAccountInfo200Response accountGetAccountInfo(id)
 
 
 
@@ -491,7 +491,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountGetAccountInfo200Response**](AccountGetAccountInfo200Response.md)
+[**AccountSelfAccountInfo200Response**](AccountSelfAccountInfo200Response.md)
 
 ### Authorization
 
@@ -505,7 +505,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetContentSettings**
-> List<Object> accountGetContentSettings()
+> Object accountGetContentSettings()
 
 
 
@@ -528,7 +528,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -542,7 +542,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetProfileLinks**
-> List<Object> accountGetProfileLinks()
+> Object accountGetProfileLinks()
 
 
 
@@ -565,7 +565,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -579,7 +579,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetPushNotificationStatus**
-> List<Object> accountGetPushNotificationStatus()
+> Object accountGetPushNotificationStatus()
 
 
 
@@ -602,7 +602,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -616,7 +616,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetRelationshipState**
-> List<Object> accountGetRelationshipState(id)
+> Object accountGetRelationshipState(id)
 
 
 
@@ -643,7 +643,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -657,7 +657,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetStarterKitsStatus**
-> List<Object> accountGetStarterKitsStatus()
+> Object accountGetStarterKitsStatus()
 
 
 
@@ -680,7 +680,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -694,7 +694,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetSuggestedAccounts**
-> List<Object> accountGetSuggestedAccounts(limit)
+> Object accountGetSuggestedAccounts(limit)
 
 
 
@@ -721,7 +721,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -899,7 +899,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountNotificationUnreadCount**
-> List<Object> accountNotificationUnreadCount()
+> Object accountNotificationUnreadCount()
 
 
 
@@ -922,7 +922,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -977,7 +977,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountProfileLinkStore**
-> List<Object> accountProfileLinkStore(accountProfileLinkStoreRequest)
+> Object accountProfileLinkStore(accountProfileLinkStoreRequest)
 
 
 
@@ -1004,7 +1004,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1018,7 +1018,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountRemoveProfileLink**
-> List<Object> accountRemoveProfileLink(id)
+> Object accountRemoveProfileLink(id)
 
 
 
@@ -1045,7 +1045,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1096,7 +1096,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUndoFollowRequest**
-> List<Object> accountUndoFollowRequest(id)
+> Object accountUndoFollowRequest(id)
 
 
 
@@ -1123,7 +1123,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1137,7 +1137,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUnfollow**
-> List<Object> accountUnfollow(id)
+> Object accountUnfollow(id)
 
 
 
@@ -1164,7 +1164,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1178,7 +1178,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUnhideSuggestion**
-> AccountUnhideSuggestion200Response accountUnhideSuggestion(accountHideSuggestionRequest)
+> AccountHideSuggestion200Response accountUnhideSuggestion(accountHideSuggestionRequest)
 
 
 
@@ -1205,7 +1205,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountUnhideSuggestion200Response**](AccountUnhideSuggestion200Response.md)
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 
@@ -1219,7 +1219,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUpdateContentSettings**
-> List<Object> accountUpdateContentSettings(accountUpdateContentSettingsRequest)
+> Object accountUpdateContentSettings(accountUpdateContentSettingsRequest)
 
 
 
@@ -1246,7 +1246,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1260,7 +1260,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUpdateEmbedSettings**
-> List<Object> accountUpdateEmbedSettings(accountUpdateEmbedSettingsRequest)
+> Object accountUpdateEmbedSettings(accountUpdateEmbedSettingsRequest)
 
 
 
@@ -1287,7 +1287,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -1301,7 +1301,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUpdateStarterKitsStatus**
-> List<Object> accountUpdateStarterKitsStatus(accountUpdateStarterKitsStatusRequest)
+> Object accountUpdateStarterKitsStatus(accountUpdateStarterKitsStatusRequest)
 
 
 
@@ -1328,7 +1328,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

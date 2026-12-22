@@ -9,7 +9,7 @@ part of 'search_get_users200_response.dart';
 SearchGetUsers200Response _$SearchGetUsers200ResponseFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('SearchGetUsers200Response', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
+  $checkKeys(json, requiredKeys: const ['data']);
   final val = SearchGetUsers200Response(
     data: $checkedConvert(
       'data',
@@ -19,15 +19,19 @@ SearchGetUsers200Response _$SearchGetUsers200ResponseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : AccountAccountFollowers200ResponseLinks.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountAccountFollowers200ResponseAnyOfMeta.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : AccountAccountFollowers200ResponseMeta.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
   );
   return val;
@@ -37,6 +41,6 @@ Map<String, dynamic> _$SearchGetUsers200ResponseToJson(
   SearchGetUsers200Response instance,
 ) => <String, dynamic>{
   'data': instance.data.map((e) => e.toJson()).toList(),
-  'links': instance.links.toJson(),
-  'meta': instance.meta.toJson(),
+  'links': ?instance.links?.toJson(),
+  'meta': ?instance.meta?.toJson(),
 };

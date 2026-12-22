@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response_data.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -19,7 +20,7 @@ class StarterKitGetKitPendingChanges200Response {
   StarterKitGetKitPendingChanges200Response({required this.data});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final Object data;
+  final StarterKitGetKitPendingChanges200ResponseData data;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

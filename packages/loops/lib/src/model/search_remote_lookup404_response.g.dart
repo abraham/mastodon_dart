@@ -11,12 +11,9 @@ SearchRemoteLookup404Response _$SearchRemoteLookup404ResponseFromJson(
 ) => $checkedCreate('SearchRemoteLookup404Response', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['type', 'data', 'error']);
   final val = SearchRemoteLookup404Response(
-    type: $checkedConvert('type', (v) => v as Object),
-    data: $checkedConvert('data', (v) => v as Object),
-    error: $checkedConvert(
-      'error',
-      (v) => $enumDecode(_$SearchRemoteLookup404ResponseErrorEnumEnumMap, v),
-    ),
+    type: $checkedConvert('type', (v) => v),
+    data: $checkedConvert('data', (v) => v),
+    error: $checkedConvert('error', (v) => v as String),
   );
   return val;
 });
@@ -26,10 +23,5 @@ Map<String, dynamic> _$SearchRemoteLookup404ResponseToJson(
 ) => <String, dynamic>{
   'type': instance.type,
   'data': instance.data,
-  'error': _$SearchRemoteLookup404ResponseErrorEnumEnumMap[instance.error]!,
-};
-
-const _$SearchRemoteLookup404ResponseErrorEnumEnumMap = {
-  SearchRemoteLookup404ResponseErrorEnum.couldNotResolveThisURL:
-      'Could not resolve this URL',
+  'error': instance.error,
 };

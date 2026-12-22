@@ -45,14 +45,14 @@ VideoLike200Response _$VideoLike200ResponseFromJson(
       id: $checkedConvert('id', (v) => v as String),
       account: $checkedConvert(
         'account',
-        (v) => VideoStoreCommentLike200ResponseAnyOfAccount.fromJson(
+        (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
           v as Map<String, dynamic>,
         ),
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
       url: $checkedConvert('url', (v) => v as String),
       shortcode: $checkedConvert('shortcode', (v) => v as String),
-      isOwner: $checkedConvert('is_owner', (v) => v as String),
+      isOwner: $checkedConvert('is_owner', (v) => v as bool),
       isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
       isLocal: $checkedConvert('is_local', (v) => v as bool),
       media: $checkedConvert(
@@ -60,7 +60,7 @@ VideoLike200Response _$VideoLike200ResponseFromJson(
         (v) => VideoLike200ResponseMedia.fromJson(v as Map<String, dynamic>),
       ),
       pinned: $checkedConvert('pinned', (v) => v as bool),
-      likes: $checkedConvert('likes', (v) => v as String),
+      likes: $checkedConvert('likes', (v) => (v as num).toInt()),
       shares: $checkedConvert('shares', (v) => (v as num).toInt()),
       comments: $checkedConvert('comments', (v) => (v as num).toInt()),
       bookmarks: $checkedConvert('bookmarks', (v) => (v as num).toInt()),

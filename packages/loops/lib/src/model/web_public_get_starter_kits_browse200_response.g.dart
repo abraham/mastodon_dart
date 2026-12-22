@@ -11,10 +11,7 @@ _$WebPublicGetStarterKitsBrowse200ResponseFromJson(Map<String, dynamic> json) =>
     $checkedCreate('WebPublicGetStarterKitsBrowse200Response', json, (
       $checkedConvert,
     ) {
-      $checkKeys(
-        json,
-        requiredKeys: const ['data', 'links', 'meta', 'hashtags', 'stats'],
-      );
+      $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
       final val = WebPublicGetStarterKitsBrowse200Response(
         data: $checkedConvert(
           'data',
@@ -26,18 +23,18 @@ _$WebPublicGetStarterKitsBrowse200ResponseFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => AccountAccountFollowers200ResponseAnyOfLinks.fromJson(
+          (v) => AccountAccountFollowers200ResponseLinks.fromJson(
             v as Map<String, dynamic>,
           ),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => AccountAccountFollowers200ResponseAnyOfMeta.fromJson(
+          (v) => AccountAccountFollowers200ResponseMeta.fromJson(
             v as Map<String, dynamic>,
           ),
         ),
-        hashtags: $checkedConvert('hashtags', (v) => v as String),
-        stats: $checkedConvert('stats', (v) => v as String),
+        hashtags: $checkedConvert('hashtags', (v) => v),
+        stats: $checkedConvert('stats', (v) => v),
       );
       return val;
     });
@@ -48,6 +45,6 @@ Map<String, dynamic> _$WebPublicGetStarterKitsBrowse200ResponseToJson(
   'data': instance.data.map((e) => e.toJson()).toList(),
   'links': instance.links.toJson(),
   'meta': instance.meta.toJson(),
-  'hashtags': instance.hashtags,
-  'stats': instance.stats,
+  'hashtags': ?instance.hashtags,
+  'stats': ?instance.stats,
 };

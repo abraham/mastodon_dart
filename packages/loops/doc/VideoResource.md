@@ -9,11 +9,11 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAnyOfAccount**](VideoStoreCommentLike200ResponseAnyOfAccount.md) |  | 
+**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
 **caption** | **String** |  | 
 **url** | **String** |  | 
 **shortcode** | **String** |  | 
-**isOwner** | **String** |  | 
+**isOwner** | **bool** |  | 
 **isSensitive** | **bool** |  | 
 **isLocal** | **bool** |  | 
 **media** | [**VideoLike200ResponseMedia**](VideoLike200ResponseMedia.md) |  | 

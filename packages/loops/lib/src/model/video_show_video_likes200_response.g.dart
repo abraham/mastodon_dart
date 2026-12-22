@@ -13,13 +13,8 @@ VideoShowVideoLikes200Response _$VideoShowVideoLikes200ResponseFromJson(
   final val = VideoShowVideoLikes200Response(
     data: $checkedConvert(
       'data',
-      (v) => (v as List<dynamic>)
-          .map(
-            (e) => (e as Map<String, dynamic>).map(
-              (k, e) => MapEntry(k, e as Object),
-            ),
-          )
-          .toList(),
+      (v) =>
+          (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
     ),
   );
   return val;

@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/studio_video_resource_audio.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_any_of_account.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
+import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
@@ -70,13 +70,13 @@ class StudioVideoResource {
   final bool pinned;
 
   @JsonKey(name: r'privacy', required: true, includeIfNull: false)
-  final StudioVideoResourcePrivacyEnum privacy;
+  final String privacy;
 
   @JsonKey(name: r'views_count', required: true, includeIfNull: false)
   final int viewsCount;
 
-  @JsonKey(name: r'has_liked', required: true, includeIfNull: false)
-  final Object hasLiked;
+  @JsonKey(name: r'has_liked', required: true, includeIfNull: true)
+  final bool? hasLiked;
 
   @JsonKey(name: r'permissions', required: true, includeIfNull: false)
   final StudioVideoResourcePermissions permissions;
@@ -88,7 +88,7 @@ class StudioVideoResource {
   final String id;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAnyOfAccount account;
+  final VideoStoreCommentLike200ResponseAccount account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
@@ -97,7 +97,7 @@ class StudioVideoResource {
   final StudioVideoResourceMedia media;
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
-  final StudioVideoResourceStatusEnum status;
+  final String status;
 
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
   final bool isOwner;
@@ -201,34 +201,4 @@ class StudioVideoResource {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum StudioVideoResourcePrivacyEnum {
-  @JsonValue(r'everyone')
-  everyone(r'everyone');
-
-  const StudioVideoResourcePrivacyEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
-}
-
-enum StudioVideoResourceStatusEnum {
-  @JsonValue(r'processing')
-  processing(r'processing'),
-  @JsonValue(r'published')
-  published(r'published'),
-  @JsonValue(r'archived')
-  archived(r'archived'),
-  @JsonValue(r'Pending')
-  pending(r'Pending');
-
-  const StudioVideoResourceStatusEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

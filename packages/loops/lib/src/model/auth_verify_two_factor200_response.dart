@@ -17,31 +17,31 @@ part 'auth_verify_two_factor200_response.g.dart';
 class AuthVerifyTwoFactor200Response {
   /// Returns a new [AuthVerifyTwoFactor200Response] instance.
   AuthVerifyTwoFactor200Response({
-    required this.success,
+    this.success,
 
-    required this.error,
+    this.error,
 
-    required this.redirect,
+    this.redirect,
 
-    required this.mustChangePassword,
+    this.mustChangePassword,
 
-    required this.forceRelogin,
+    this.forceRelogin,
   });
 
-  @JsonKey(name: r'success', required: true, includeIfNull: false)
-  final bool success;
+  @JsonKey(name: r'success', required: false, includeIfNull: false)
+  final bool? success;
 
-  @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final AuthVerifyTwoFactor200ResponseErrorEnum error;
+  @JsonKey(name: r'error', required: false, includeIfNull: false)
+  final String? error;
 
-  @JsonKey(name: r'redirect', required: true, includeIfNull: false)
-  final String redirect;
+  @JsonKey(name: r'redirect', required: false, includeIfNull: false)
+  final String? redirect;
 
-  @JsonKey(name: r'must_change_password', required: true, includeIfNull: false)
-  final bool mustChangePassword;
+  @JsonKey(name: r'must_change_password', required: false, includeIfNull: false)
+  final bool? mustChangePassword;
 
-  @JsonKey(name: r'force_relogin', required: true, includeIfNull: false)
-  final bool forceRelogin;
+  @JsonKey(name: r'force_relogin', required: false, includeIfNull: false)
+  final bool? forceRelogin;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -79,16 +79,4 @@ class AuthVerifyTwoFactor200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum AuthVerifyTwoFactor200ResponseErrorEnum {
-  @JsonValue(r'Invalid session.')
-  invalidSessionPeriod(r'Invalid session.');
-
-  const AuthVerifyTwoFactor200ResponseErrorEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

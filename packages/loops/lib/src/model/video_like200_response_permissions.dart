@@ -41,7 +41,7 @@ class VideoLike200ResponsePermissions {
   final bool canStitch;
 
   @JsonKey(name: r'can_embed', required: true, includeIfNull: false)
-  final String canEmbed;
+  final bool canEmbed;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

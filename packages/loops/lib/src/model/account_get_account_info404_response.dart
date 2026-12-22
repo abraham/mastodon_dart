@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/account_get_account_info404_response_error.dart';
+import 'package:loops/src/model/account_self_account_info403_response_error.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -20,10 +20,10 @@ class AccountGetAccountInfo404Response {
   AccountGetAccountInfo404Response({required this.data, required this.error});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<String> data;
+  final List<Object> data;
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final AccountGetAccountInfo404ResponseError error;
+  final AccountSelfAccountInfo403ResponseError error;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

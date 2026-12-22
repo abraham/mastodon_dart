@@ -26,7 +26,7 @@ class StarterKitAddAccount200Response {
   });
 
   @JsonKey(name: r'message', required: true, includeIfNull: false)
-  final StarterKitAddAccount200ResponseMessageEnum message;
+  final String message;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
   final StarterKitAddAccount200ResponseAccount account;
@@ -59,18 +59,4 @@ class StarterKitAddAccount200Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum StarterKitAddAccount200ResponseMessageEnum {
-  @JsonValue(r'Account added, pending approval')
-  accountAddedCommaPendingApproval(r'Account added, pending approval'),
-  @JsonValue(r'Account added successfully')
-  accountAddedSuccessfully(r'Account added successfully');
-
-  const StarterKitAddAccount200ResponseMessageEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

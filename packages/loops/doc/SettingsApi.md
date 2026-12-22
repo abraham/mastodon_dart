@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 
 # **settingsBlockedAccountSearch**
-> SearchGetUsers200ResponseAnyOf1 settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
+> SettingsBlockedAccountSearch200Response settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
 
 
 
@@ -57,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchGetUsers200ResponseAnyOf1**](SearchGetUsers200ResponseAnyOf1.md)
+[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
 
 ### Authorization
 
@@ -112,7 +112,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsCheckBirthdate**
-> List<Object> settingsCheckBirthdate()
+> Object settingsCheckBirthdate()
 
 
 
@@ -135,7 +135,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -272,7 +272,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsDeleteAvatar**
-> List<Object> settingsDeleteAvatar()
+> Object settingsDeleteAvatar()
 
 
 
@@ -295,7 +295,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -346,7 +346,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsGetPrivacy**
-> List<Object> settingsGetPrivacy()
+> Object settingsGetPrivacy()
 
 
 
@@ -369,7 +369,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -383,7 +383,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsSecurityConfig**
-> List<Object> settingsSecurityConfig()
+> Object settingsSecurityConfig()
 
 
 
@@ -406,7 +406,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -461,7 +461,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsSetupTwoFactor**
-> List<Object> settingsSetupTwoFactor()
+> Object settingsSetupTwoFactor()
 
 
 
@@ -484,7 +484,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -498,7 +498,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsStoreBio**
-> List<Object> settingsStoreBio(updateProfileRequest)
+> Object settingsStoreBio(updateProfileRequest)
 
 
 
@@ -525,7 +525,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -539,7 +539,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsStoreProfileBio**
-> List<Object> settingsStoreProfileBio(updateProfileRequest)
+> Object settingsStoreProfileBio(updateProfileRequest)
 
 
 
@@ -566,7 +566,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -580,7 +580,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsTotalBlockedAccounts**
-> List<Object> settingsTotalBlockedAccounts()
+> Object settingsTotalBlockedAccounts()
 
 
 
@@ -603,7 +603,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -617,7 +617,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdateAvatar**
-> List<Object> settingsUpdateAvatar(avatar, coordinates)
+> Object settingsUpdateAvatar(avatar, coordinates)
 
 
 
@@ -646,7 +646,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -701,7 +701,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdatePrivacy**
-> List<Object> settingsUpdatePrivacy(settingsUpdatePrivacyRequest)
+> Object settingsUpdatePrivacy(settingsUpdatePrivacyRequest)
 
 
 
@@ -728,7 +728,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

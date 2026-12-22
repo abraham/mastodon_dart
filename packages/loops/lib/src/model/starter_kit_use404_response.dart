@@ -19,7 +19,7 @@ class StarterKitUse404Response {
   StarterKitUse404Response({required this.error});
 
   @JsonKey(name: r'error', required: true, includeIfNull: false)
-  final StarterKitUse404ResponseErrorEnum error;
+  final String error;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
@@ -40,16 +40,4 @@ class StarterKitUse404Response {
   String toString() {
     return toJson().toString();
   }
-}
-
-enum StarterKitUse404ResponseErrorEnum {
-  @JsonValue(r'Not found')
-  notFound(r'Not found');
-
-  const StarterKitUse404ResponseErrorEnum(this.value);
-
-  final String value;
-
-  @override
-  String toString() => value;
 }

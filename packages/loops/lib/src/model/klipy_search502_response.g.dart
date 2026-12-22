@@ -11,10 +11,7 @@ KlipySearch502Response _$KlipySearch502ResponseFromJson(
 ) => $checkedCreate('KlipySearch502Response', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['message', 'status']);
   final val = KlipySearch502Response(
-    message: $checkedConvert(
-      'message',
-      (v) => $enumDecode(_$KlipySearch502ResponseMessageEnumEnumMap, v),
-    ),
+    message: $checkedConvert('message', (v) => v as String),
     status: $checkedConvert('status', (v) => v as String),
   );
   return val;
@@ -22,12 +19,4 @@ KlipySearch502Response _$KlipySearch502ResponseFromJson(
 
 Map<String, dynamic> _$KlipySearch502ResponseToJson(
   KlipySearch502Response instance,
-) => <String, dynamic>{
-  'message': _$KlipySearch502ResponseMessageEnumEnumMap[instance.message]!,
-  'status': instance.status,
-};
-
-const _$KlipySearch502ResponseMessageEnumEnumMap = {
-  KlipySearch502ResponseMessageEnum.klipySearchFailedPeriod:
-      'Klipy search failed.',
-};
+) => <String, dynamic>{'message': instance.message, 'status': instance.status};

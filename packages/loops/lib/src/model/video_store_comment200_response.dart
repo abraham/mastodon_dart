@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/comment_resource.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -20,7 +19,7 @@ class VideoStoreComment200Response {
   VideoStoreComment200Response({required this.data});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final List<CommentResource> data;
+  final List<Object> data;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

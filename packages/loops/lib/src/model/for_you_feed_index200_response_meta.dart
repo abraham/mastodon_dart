@@ -37,8 +37,8 @@ class ForYouFeedIndex200ResponseMeta {
   @JsonKey(name: r'next_cursor', required: true, includeIfNull: true)
   final String? nextCursor;
 
-  @JsonKey(name: r'prev_cursor', required: true, includeIfNull: false)
-  final Object prevCursor;
+  @JsonKey(name: r'prev_cursor', required: true, includeIfNull: true)
+  final String? prevCursor;
 
   @JsonKey(name: r'has_more', required: true, includeIfNull: false)
   final bool hasMore;

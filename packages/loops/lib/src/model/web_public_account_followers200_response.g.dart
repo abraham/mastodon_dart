@@ -16,11 +16,7 @@ _$WebPublicAccountFollowers200ResponseFromJson(Map<String, dynamic> json) =>
         data: $checkedConvert(
           'data',
           (v) => (v as List<dynamic>)
-              .map(
-                (e) => (e as Map<String, dynamic>).map(
-                  (k, e) => MapEntry(k, e as Object),
-                ),
-              )
+              .map((e) => e as Map<String, dynamic>)
               .toList(),
         ),
       );

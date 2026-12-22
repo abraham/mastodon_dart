@@ -8,27 +8,27 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | 
-**vId** | **String** |  | 
-**pId** | **Object** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAnyOf1Account**](VideoStoreCommentLike200ResponseAnyOf1Account.md) |  | 
-**caption** | **String** |  | 
-**likes** | **int** |  | 
-**shares** | **int** |  | 
-**tags** | **List&lt;String&gt;** |  | 
-**mentions** | **List&lt;String&gt;** |  | 
-**liked** | **bool** |  | 
-**url** | **Object** |  | 
-**mediaCount** | **int** |  | 
-**media** | **List&lt;String&gt;** |  | 
-**remoteUrl** | **Object** |  | 
-**tombstone** | **bool** |  | 
-**isEdited** | **bool** |  | 
-**isHidden** | **bool** |  | 
-**isOwner** | **bool** |  | 
-**createdAt** | **String** |  | 
-**data** | **List&lt;String&gt;** |  | 
-**error** | [**AccountMarkAllNotificationsAsRead200ResponseError**](AccountMarkAllNotificationsAsRead200ResponseError.md) |  | 
+**id** | **String** |  | [optional] 
+**vId** | **String** |  | [optional] 
+**pId** | **String** |  | [optional] 
+**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | [optional] 
+**caption** | **String** |  | [optional] 
+**likes** | **int** |  | [optional] 
+**shares** | **int** |  | [optional] 
+**tags** | **List&lt;String&gt;** |  | [optional] 
+**mentions** | [**List&lt;Mention&gt;**](Mention.md) |  | [optional] 
+**liked** | **bool** |  | [optional] 
+**url** | **String** |  | [optional] 
+**mediaCount** | **int** |  | [optional] 
+**media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | [optional] 
+**remoteUrl** | **String** |  | [optional] 
+**tombstone** | **bool** |  | [optional] 
+**isEdited** | **bool** |  | [optional] 
+**isHidden** | **bool** |  | [optional] 
+**isOwner** | **bool** |  | [optional] 
+**createdAt** | **String** |  | [optional] 
+**data** | **List&lt;Object&gt;** |  | [optional] 
+**error** | [**AccountMarkAllNotificationsAsRead200ResponseError**](AccountMarkAllNotificationsAsRead200ResponseError.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

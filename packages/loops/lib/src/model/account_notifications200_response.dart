@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/notification_resource.dart';
-import 'package:loops/src/model/account_notifications200_response_any_of_meta.dart';
+import 'package:loops/src/model/account_notifications200_response_meta.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -18,13 +18,13 @@ part 'account_notifications200_response.g.dart';
 )
 class AccountNotifications200Response {
   /// Returns a new [AccountNotifications200Response] instance.
-  AccountNotifications200Response({required this.data, required this.meta});
+  AccountNotifications200Response({required this.data, this.meta});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<NotificationResource> data;
 
-  @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final AccountNotifications200ResponseAnyOfMeta meta;
+  @JsonKey(name: r'meta', required: false, includeIfNull: false)
+  final AccountNotifications200ResponseMeta? meta;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

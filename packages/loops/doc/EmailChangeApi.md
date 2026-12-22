@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **emailChangeCancelEmailChange**
-> EmailChangeCancelEmailChange200Response emailChangeCancelEmailChange()
+> AccountHideSuggestion200Response emailChangeCancelEmailChange()
 
 
 
@@ -40,7 +40,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**EmailChangeCancelEmailChange200Response**](EmailChangeCancelEmailChange200Response.md)
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 
@@ -95,7 +95,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **emailChangeGetEmailSettings**
-> List<Object> emailChangeGetEmailSettings()
+> Object emailChangeGetEmailSettings()
 
 
 
@@ -118,7 +118,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 
@@ -132,7 +132,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **emailChangeResendEmailChange**
-> EmailChangeResendEmailChange200Response emailChangeResendEmailChange(emailChangeResendEmailChangeRequest)
+> AccountHideSuggestion200Response emailChangeResendEmailChange(emailChangeResendEmailChangeRequest)
 
 
 
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**EmailChangeResendEmailChange200Response**](EmailChangeResendEmailChange200Response.md)
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 
@@ -173,7 +173,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **emailChangeVerifyEmailChange**
-> List<Object> emailChangeVerifyEmailChange(emailChangeVerifyEmailChangeRequest)
+> Object emailChangeVerifyEmailChange(emailChangeVerifyEmailChangeRequest)
 
 
 
@@ -200,7 +200,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**List&lt;Object&gt;**
+**Object**
 
 ### Authorization
 

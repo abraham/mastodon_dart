@@ -14,11 +14,7 @@ StarterKitAddAccount200Response _$StarterKitAddAccount200ResponseFromJson(
     requiredKeys: const ['message', 'account', 'requires_approval'],
   );
   final val = StarterKitAddAccount200Response(
-    message: $checkedConvert(
-      'message',
-      (v) =>
-          $enumDecode(_$StarterKitAddAccount200ResponseMessageEnumEnumMap, v),
-    ),
+    message: $checkedConvert('message', (v) => v as String),
     account: $checkedConvert(
       'account',
       (v) => StarterKitAddAccount200ResponseAccount.fromJson(
@@ -33,15 +29,7 @@ StarterKitAddAccount200Response _$StarterKitAddAccount200ResponseFromJson(
 Map<String, dynamic> _$StarterKitAddAccount200ResponseToJson(
   StarterKitAddAccount200Response instance,
 ) => <String, dynamic>{
-  'message':
-      _$StarterKitAddAccount200ResponseMessageEnumEnumMap[instance.message]!,
+  'message': instance.message,
   'account': instance.account.toJson(),
   'requires_approval': instance.requiresApproval,
-};
-
-const _$StarterKitAddAccount200ResponseMessageEnumEnumMap = {
-  StarterKitAddAccount200ResponseMessageEnum.accountAddedCommaPendingApproval:
-      'Account added, pending approval',
-  StarterKitAddAccount200ResponseMessageEnum.accountAddedSuccessfully:
-      'Account added successfully',
 };

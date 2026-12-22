@@ -9,12 +9,9 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/model/account_hide_suggestion200_response.dart';
 import 'package:loops/src/model/create_playlist_request.dart';
-import 'package:loops/src/model/playlist_add_video200_response.dart';
 import 'package:loops/src/model/playlist_add_video_request.dart';
-import 'package:loops/src/model/playlist_remove_video200_response.dart';
-import 'package:loops/src/model/playlist_reorder200_response.dart';
-import 'package:loops/src/model/playlist_reorder_playlist_order200_response.dart';
 import 'package:loops/src/model/playlist_reorder_playlist_order_request.dart';
 import 'package:loops/src/model/playlist_reorder_request.dart';
 import 'package:loops/src/model/playlist_videos200_response.dart';
@@ -40,9 +37,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistAddVideo200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistAddVideo200Response>> playlistAddVideo({
+  Future<Response<AccountHideSuggestion200Response>> playlistAddVideo({
     required int playlist,
     required PlaylistAddVideoRequest playlistAddVideoRequest,
     CancelToken? cancelToken,
@@ -88,16 +85,16 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistAddVideo200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              PlaylistAddVideo200Response,
-              PlaylistAddVideo200Response
-            >(rawData, 'PlaylistAddVideo200Response', growable: true);
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -108,7 +105,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistAddVideo200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -131,9 +128,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [List<Object>] as data
+  /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<List<Object>>> playlistGetLimits({
+  Future<Response<Object>> playlistGetLimits({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -157,17 +154,11 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    List<Object>? _responseData;
+    Object? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<List<Object>, Object>(
-              rawData,
-              'List<Object>',
-              growable: true,
-            );
+      _responseData = rawData;
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -178,7 +169,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<List<Object>>(
+    return Response<Object>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -203,9 +194,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistRemoveVideo200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistRemoveVideo200Response>> playlistRemoveVideo({
+  Future<Response<AccountHideSuggestion200Response>> playlistRemoveVideo({
     required int playlist,
     required int video,
     CancelToken? cancelToken,
@@ -243,16 +234,16 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistRemoveVideo200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              PlaylistRemoveVideo200Response,
-              PlaylistRemoveVideo200Response
-            >(rawData, 'PlaylistRemoveVideo200Response', growable: true);
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -263,7 +254,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistRemoveVideo200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -288,9 +279,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistReorder200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistReorder200Response>> playlistReorder({
+  Future<Response<AccountHideSuggestion200Response>> playlistReorder({
     required int playlist,
     required PlaylistReorderRequest playlistReorderRequest,
     CancelToken? cancelToken,
@@ -336,17 +327,16 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistReorder200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistReorder200Response, PlaylistReorder200Response>(
-              rawData,
-              'PlaylistReorder200Response',
-              growable: true,
-            );
+          : deserialize<
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -357,7 +347,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistReorder200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -381,9 +371,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistReorderPlaylistOrder200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistReorderPlaylistOrder200Response>>
+  Future<Response<AccountHideSuggestion200Response>>
   playlistReorderPlaylistOrder({
     required PlaylistReorderPlaylistOrderRequest
     playlistReorderPlaylistOrderRequest,
@@ -425,20 +415,16 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistReorderPlaylistOrder200Response? _responseData;
+    AccountHideSuggestion200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              PlaylistReorderPlaylistOrder200Response,
-              PlaylistReorderPlaylistOrder200Response
-            >(
-              rawData,
-              'PlaylistReorderPlaylistOrder200Response',
-              growable: true,
-            );
+              AccountHideSuggestion200Response,
+              AccountHideSuggestion200Response
+            >(rawData, 'AccountHideSuggestion200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -449,7 +435,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistReorderPlaylistOrder200Response>(
+    return Response<AccountHideSuggestion200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

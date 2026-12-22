@@ -14,11 +14,11 @@ AccountGetAccountInfo404Response _$AccountGetAccountInfo404ResponseFromJson(
       final val = AccountGetAccountInfo404Response(
         data: $checkedConvert(
           'data',
-          (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+          (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
         ),
         error: $checkedConvert(
           'error',
-          (v) => AccountGetAccountInfo404ResponseError.fromJson(
+          (v) => AccountSelfAccountInfo403ResponseError.fromJson(
             v as Map<String, dynamic>,
           ),
         ),

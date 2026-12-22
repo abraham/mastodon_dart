@@ -13,10 +13,7 @@ VideoStore500Response _$VideoStore500ResponseFromJson(
   final val = VideoStore500Response(
     success: $checkedConvert('success', (v) => v as bool),
     message: $checkedConvert('message', (v) => v as String),
-    error: $checkedConvert(
-      'error',
-      (v) => $enumDecode(_$VideoStore500ResponseErrorEnumEnumMap, v),
-    ),
+    error: $checkedConvert('error', (v) => v as String),
   );
   return val;
 });
@@ -26,9 +23,5 @@ Map<String, dynamic> _$VideoStore500ResponseToJson(
 ) => <String, dynamic>{
   'success': instance.success,
   'message': instance.message,
-  'error': _$VideoStore500ResponseErrorEnumEnumMap[instance.error]!,
-};
-
-const _$VideoStore500ResponseErrorEnumEnumMap = {
-  VideoStore500ResponseErrorEnum.uploadFailed: 'Upload failed',
+  'error': instance.error,
 };

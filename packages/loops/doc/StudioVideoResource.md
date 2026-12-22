@@ -13,11 +13,11 @@ Name | Type | Description | Notes
 **pinned** | **bool** |  | 
 **privacy** | **String** |  | 
 **viewsCount** | **int** |  | 
-**hasLiked** | **Object** |  | 
+**hasLiked** | **bool** |  | 
 **permissions** | [**StudioVideoResourcePermissions**](StudioVideoResourcePermissions.md) |  | 
 **audio** | [**StudioVideoResourceAudio**](StudioVideoResourceAudio.md) |  | 
 **id** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAnyOfAccount**](VideoStoreCommentLike200ResponseAnyOfAccount.md) |  | 
+**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
 **caption** | **String** |  | 
 **media** | [**StudioVideoResourceMedia**](StudioVideoResourceMedia.md) |  | 
 **status** | **String** |  | 
