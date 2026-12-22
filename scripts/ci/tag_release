@@ -1,13 +1,19 @@
 #!/bin/bash
-# Creates the tag for a merged release pull request and prints its name.
-# Usage: ./scripts/tag_release <client> <commit>
-# <commit> is the last commit of the pull request.
+# Tags the release from a merged release pull request, and pushes the tag.
+# Usage: ./scripts/ci/tag_release <branch> <commit>
+# <branch> and <commit> are the pull request's branch and its last commit.
 set -euo pipefail
 
-USAGE="Usage: ./scripts/tag_release <client> <commit>"
-CLIENT=${1:?$USAGE}
+USAGE="Usage: ./scripts/ci/tag_release <branch> <commit>"
+BRANCH=${1:?$USAGE}
 HEAD_COMMIT=${2:?$USAGE}
+CLIENT=${BRANCH#release-}
 PUBSPEC="packages/$CLIENT/pubspec.yaml"
+
+if [ ! -d "packages/${CLIENT}_generator" ]; then
+  echo "$BRANCH isn't a release branch"
+  exit 0
+fi
 
 if ! git merge-base --is-ancestor "$HEAD_COMMIT" HEAD; then
   echo "The release pull request was squashed or rebased, so its commit isn't on this branch." >&2
@@ -23,4 +29,4 @@ VERSION=$(git show "$RELEASE_COMMIT:$PUBSPEC" | sed -n 's/^version: *//p')
 TAG="$CLIENT-v$VERSION"
 
 git tag "$TAG" "$RELEASE_COMMIT"
-echo "$TAG"
+git push origin "refs/tags/$TAG"

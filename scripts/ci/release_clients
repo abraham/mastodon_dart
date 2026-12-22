@@ -1,0 +1,19 @@
+#!/bin/bash
+# Prints the clients to release as a JSON array, for a job matrix.
+# Usage: ./scripts/ci/release_clients <client|all> <bump>
+set -euo pipefail
+
+USAGE="Usage: ./scripts/ci/release_clients <client|all> <bump>"
+CLIENT=${1:?$USAGE}
+BUMP=${2:?$USAGE}
+
+if [ "$CLIENT" != all ]; then
+  CLIENTS=$CLIENT
+elif [ "$BUMP" = auto ]; then
+  CLIENTS=$(./scripts/clients)
+else
+  echo "::error::Pick one client to use a $BUMP bump" >&2
+  exit 1
+fi
+
+jq --raw-input --null-input --compact-output '[inputs]' <<< "$CLIENTS"

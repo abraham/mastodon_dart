@@ -1,0 +1,30 @@
+#!/bin/bash
+# Commits a spec update that has been built, and opens a pull request for it.
+# Usage: ./scripts/ci/open_update_pr <client>
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/ci/open_update_pr <client>}
+BRANCH="update-$CLIENT-$(date +%Y%m%d-%H%M%S)"
+MESSAGE=$(./scripts/update_message "$CLIENT")
+TITLE=$(head -n 1 <<< "$MESSAGE")
+DETAILS=$(tail -n +3 <<< "$MESSAGE")
+
+if [[ "$TITLE" == feat* ]]; then
+  NOTE="This changes the client's code, so it leads to a new version. If it removes or renames part of the API, pick a larger \`bump\` when you run Release."
+else
+  NOTE="This doesn't change the client's code, so it doesn't need a release."
+fi
+
+git config user.name 'github-actions[bot]'
+git config user.email 'github-actions[bot]@users.noreply.github.com'
+git switch --create "$BRANCH"
+git add --all
+git commit --message "$MESSAGE"
+git push origin "$BRANCH"
+
+gh pr create \
+  --title "$TITLE" \
+  --body "$NOTE"$'\n\n'"$DETAILS" \
+  --base main \
+  --head "$BRANCH" \
+  --reviewer abraham

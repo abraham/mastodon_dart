@@ -1,0 +1,22 @@
+#!/bin/bash
+# Creates the GitHub release for a published version, unless it already exists.
+# Usage: ./scripts/ci/create_github_release <client> <version>
+set -euo pipefail
+
+USAGE="Usage: ./scripts/ci/create_github_release <client> <version>"
+CLIENT=${1:?$USAGE}
+VERSION=${2:?$USAGE}
+TAG="$CLIENT-v$VERSION"
+
+if gh release view "$TAG" > /dev/null 2>&1; then
+  echo "The $TAG release already exists"
+  exit 0
+fi
+
+NOTES=$(./scripts/release_notes "$CLIENT" "$VERSION")
+OPTIONS=(--verify-tag --title "$CLIENT $VERSION" --notes "$NOTES")
+if [[ "$VERSION" == *-* ]]; then
+  OPTIONS+=(--prerelease)
+fi
+
+gh release create "$TAG" "${OPTIONS[@]}"
