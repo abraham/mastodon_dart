@@ -11,6 +11,8 @@ abstract class _$NotificationCWProxy {
 
   Notification type(String? type);
 
+  Notification createdAt(DateTime? createdAt);
+
   Notification account(Account? account);
 
   Notification status(Status? status);
@@ -25,6 +27,7 @@ abstract class _$NotificationCWProxy {
   Notification call({
     String id,
     String? type,
+    DateTime? createdAt,
     Account? account,
     Status? status,
   });
@@ -44,6 +47,9 @@ class _$NotificationCWProxyImpl implements _$NotificationCWProxy {
   Notification type(String? type) => call(type: type);
 
   @override
+  Notification createdAt(DateTime? createdAt) => call(createdAt: createdAt);
+
+  @override
   Notification account(Account? account) => call(account: account);
 
   @override
@@ -60,6 +66,7 @@ class _$NotificationCWProxyImpl implements _$NotificationCWProxy {
   Notification call({
     Object? id = const $CopyWithPlaceholder(),
     Object? type = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
     Object? account = const $CopyWithPlaceholder(),
     Object? status = const $CopyWithPlaceholder(),
   }) {
@@ -72,6 +79,10 @@ class _$NotificationCWProxyImpl implements _$NotificationCWProxy {
           ? _value.type
           // ignore: cast_nullable_to_non_nullable
           : type as String?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
       account: account == const $CopyWithPlaceholder()
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
@@ -101,6 +112,10 @@ Notification _$NotificationFromJson(Map<String, dynamic> json) =>
       final val = Notification(
         id: $checkedConvert('id', (v) => v as String),
         type: $checkedConvert('type', (v) => v as String?),
+        createdAt: $checkedConvert(
+          'created_at',
+          (v) => v == null ? null : DateTime.parse(v as String),
+        ),
         account: $checkedConvert(
           'account',
           (v) => v == null ? null : Account.fromJson(v as Map<String, dynamic>),
@@ -111,12 +126,13 @@ Notification _$NotificationFromJson(Map<String, dynamic> json) =>
         ),
       );
       return val;
-    });
+    }, fieldKeyMap: const {'createdAt': 'created_at'});
 
 Map<String, dynamic> _$NotificationToJson(Notification instance) =>
     <String, dynamic>{
       'id': instance.id,
       'type': ?instance.type,
+      'created_at': ?instance.createdAt?.toIso8601String(),
       'account': ?instance.account?.toJson(),
       'status': ?instance.status?.toJson(),
     };

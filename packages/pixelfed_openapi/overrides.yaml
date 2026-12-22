@@ -11,6 +11,11 @@ operations:
     reason: >-
       The route accepts POST and PATCH, and POST does not depend on the server
       parsing multipart PATCH bodies.
+  direct/lookup-recipient:
+    pe: false
+    reason: >-
+      `_pe` returns accounts in place of recipients, a different object. The
+      default already has the same account in its `account` field.
 
 # Parameters the docs describe only in prose. Written as file/endpoint#name.
 add:

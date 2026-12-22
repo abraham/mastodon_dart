@@ -6,9 +6,12 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/create_filter_v2_request.dart';
+import 'package:pixelfed/src/model/filter.dart';
 import 'package:pixelfed/src/model/update_filter_v2_request.dart';
 
 class FiltersApi {
@@ -28,11 +31,11 @@ class FiltersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Filter] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Create a filter Documentation](https://developers.pixelfed.org/api/safety#create-filter)
-  Future<Response<void>> createFilterV2({
+  Future<Response<Filter>> createFilterV2({
     required CreateFilterV2Request createFilterV2Request,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -77,7 +80,33 @@ class FiltersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Filter? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Filter, Filter>(rawData, 'Filter', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Filter>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Delete a filter
@@ -146,11 +175,11 @@ class FiltersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Filter] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a filter Documentation](https://developers.pixelfed.org/api/safety#get-filter)
-  Future<Response<void>> getFilterV2({
+  Future<Response<Filter>> getFilterV2({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -185,7 +214,33 @@ class FiltersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Filter? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Filter, Filter>(rawData, 'Filter', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Filter>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List filters (v1)
@@ -246,11 +301,11 @@ class FiltersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Filter>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List filters Documentation](https://developers.pixelfed.org/api/safety#list-filters)
-  Future<Response<void>> getFiltersV2({
+  Future<Response<List<Filter>>> getFiltersV2({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -279,7 +334,37 @@ class FiltersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Filter>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Filter>, Filter>(
+              rawData,
+              'List<Filter>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Filter>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update a filter
@@ -295,11 +380,11 @@ class FiltersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Filter] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update a filter Documentation](https://developers.pixelfed.org/api/safety#update-filter)
-  Future<Response<void>> updateFilterV2({
+  Future<Response<Filter>> updateFilterV2({
     required String id,
     UpdateFilterV2Request? updateFilterV2Request,
     CancelToken? cancelToken,
@@ -350,6 +435,32 @@ class FiltersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Filter? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Filter, Filter>(rawData, 'Filter', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Filter>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

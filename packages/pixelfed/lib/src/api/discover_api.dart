@@ -6,9 +6,17 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/account.dart';
+import 'package:pixelfed/src/model/directory_listing.dart';
+import 'package:pixelfed/src/model/directory_page.dart';
+import 'package:pixelfed/src/model/discover_posts.dart';
+import 'package:pixelfed/src/model/status.dart';
 import 'package:pixelfed/src/model/trending_range.dart';
+import 'package:pixelfed/src/model/trending_tag.dart';
 
 class DiscoverApi {
   final Dio _dio;
@@ -27,11 +35,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [DirectoryListing] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get the server directory listing Documentation](https://developers.pixelfed.org/api/discover#get-directory-listing)
-  Future<Response<void>> getDirectoryListing({
+  Future<Response<DirectoryListing>> getDirectoryListing({
     required String sk,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -59,7 +67,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    DirectoryListing? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<DirectoryListing, DirectoryListing>(
+              rawData,
+              'DirectoryListing',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<DirectoryListing>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get suggested posts
@@ -74,11 +112,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [DiscoverPosts] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get suggested posts Documentation](https://developers.pixelfed.org/api/discover#get-discover-posts)
-  Future<Response<void>> getDiscoverPosts({
+  Future<Response<DiscoverPosts>> getDiscoverPosts({
     int? limit,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -113,7 +151,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    DiscoverPosts? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<DiscoverPosts, DiscoverPosts>(
+              rawData,
+              'DiscoverPosts',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<DiscoverPosts>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get the profile directory
@@ -128,11 +196,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [DirectoryPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get the profile directory Documentation](https://developers.pixelfed.org/api/discover#get-landing-directory)
-  Future<Response<void>> getLandingDirectory({
+  Future<Response<DirectoryPage>> getLandingDirectory({
     String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -162,7 +230,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    DirectoryPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<DirectoryPage, DirectoryPage>(
+              rawData,
+              'DirectoryPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<DirectoryPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get network trending posts
@@ -176,11 +274,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get network trending posts Documentation](https://developers.pixelfed.org/api/discover#get-network-trending)
-  Future<Response<void>> getNetworkTrending({
+  Future<Response<List<Status>>> getNetworkTrending({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -209,7 +307,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get popular accounts
@@ -225,11 +353,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get popular accounts Documentation](https://developers.pixelfed.org/api/discover#get-popular-accounts)
-  Future<Response<void>> getPopularAccounts({
+  Future<Response<List<Account>>> getPopularAccounts({
     int? limit,
     String? cursor,
     CancelToken? cancelToken,
@@ -266,7 +394,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get popular accounts (v1.1)
@@ -280,11 +438,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get popular accounts (v1.1) Documentation](https://developers.pixelfed.org/api/discover#get-popular-accounts-v1)
-  Future<Response<void>> getPopularAccountsV1({
+  Future<Response<List<Account>>> getPopularAccountsV1({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -313,7 +471,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get trending hashtags
@@ -327,11 +515,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<TrendingTag>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get trending hashtags Documentation](https://developers.pixelfed.org/api/discover#get-trending-hashtags)
-  Future<Response<void>> getTrendingHashtags({
+  Future<Response<List<TrendingTag>>> getTrendingHashtags({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -360,7 +548,37 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<TrendingTag>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<TrendingTag>, TrendingTag>(
+              rawData,
+              'List<TrendingTag>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<TrendingTag>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get trending posts
@@ -375,11 +593,11 @@ class DiscoverApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get trending posts Documentation](https://developers.pixelfed.org/api/discover#get-trending-posts)
-  Future<Response<void>> getTrendingPosts({
+  Future<Response<List<Status>>> getTrendingPosts({
     TrendingRange? range,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -414,6 +632,36 @@ class DiscoverApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

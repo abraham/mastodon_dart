@@ -55,7 +55,7 @@ class DocsEndpoint {
   final List<String> scopes;
 
   /// Whether the endpoint supports `_pe`.
-  final bool pixelfedEntity;
+  bool pixelfedEntity;
 
   final List<DocsParam> params;
   final List<int> statuses;

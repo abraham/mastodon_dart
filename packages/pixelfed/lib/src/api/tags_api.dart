@@ -6,7 +6,11 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
+
+import 'package:pixelfed/src/model/tag.dart';
 
 class TagsApi {
   final Dio _dio;
@@ -26,11 +30,11 @@ class TagsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Tag] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a hashtag Documentation](https://developers.pixelfed.org/api/search#get-hashtag)
-  Future<Response<void>> getTag({
+  Future<Response<Tag>> getTag({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -71,7 +75,33 @@ class TagsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Tag? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Tag, Tag>(rawData, 'Tag', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Tag>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Follow a hashtag
@@ -86,11 +116,11 @@ class TagsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Tag] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Follow a hashtag Documentation](https://developers.pixelfed.org/api/search#follow-hashtag)
-  Future<Response<void>> postTagFollow({
+  Future<Response<Tag>> postTagFollow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -125,7 +155,33 @@ class TagsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Tag? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Tag, Tag>(rawData, 'Tag', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Tag>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unfollow a hashtag
@@ -140,11 +196,11 @@ class TagsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Tag] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unfollow a hashtag Documentation](https://developers.pixelfed.org/api/search#unfollow-hashtag)
-  Future<Response<void>> postTagUnfollow({
+  Future<Response<Tag>> postTagUnfollow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -179,6 +235,32 @@ class TagsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Tag? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Tag, Tag>(rawData, 'Tag', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Tag>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

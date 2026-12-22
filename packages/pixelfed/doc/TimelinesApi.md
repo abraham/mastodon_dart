@@ -69,7 +69,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTimelineHomeV1Dot1**
-> getTimelineHomeV1Dot1(limit, maxId, minId, includeReblogs, photosReblogsOnly, pixelfedEntity)
+> List<Status> getTimelineHomeV1Dot1(limit, maxId, minId, includeReblogs, photosReblogsOnly, pixelfedEntity)
 
 Home timeline (Pixelfed path)
 
@@ -88,7 +88,8 @@ final bool photosReblogsOnly = true; // bool |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getTimelineHomeV1Dot1(limit, maxId, minId, includeReblogs, photosReblogsOnly, pixelfedEntity);
+    final response = api.getTimelineHomeV1Dot1(limit, maxId, minId, includeReblogs, photosReblogsOnly, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TimelinesApi->getTimelineHomeV1Dot1: $e\n');
 }
@@ -107,7 +108,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -121,7 +122,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTimelinePublic**
-> getTimelinePublic(local, remote, limit, maxId, minId, pixelfedEntity)
+> List<Status> getTimelinePublic(local, remote, limit, maxId, minId, pixelfedEntity)
 
 Public timeline
 
@@ -140,7 +141,8 @@ final String minId = minId_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getTimelinePublic(local, remote, limit, maxId, minId, pixelfedEntity);
+    final response = api.getTimelinePublic(local, remote, limit, maxId, minId, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TimelinesApi->getTimelinePublic: $e\n');
 }
@@ -159,7 +161,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -173,7 +175,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTimelineTagByHashtag**
-> getTimelineTagByHashtag(hashtag, limit, onlyMedia, cursor, minId, maxId, pixelfedEntity)
+> List<Status> getTimelineTagByHashtag(hashtag, limit, onlyMedia, cursor, minId, maxId, pixelfedEntity)
 
 Hashtag timeline
 
@@ -193,7 +195,8 @@ final String maxId = maxId_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getTimelineTagByHashtag(hashtag, limit, onlyMedia, cursor, minId, maxId, pixelfedEntity);
+    final response = api.getTimelineTagByHashtag(hashtag, limit, onlyMedia, cursor, minId, maxId, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TimelinesApi->getTimelineTagByHashtag: $e\n');
 }
@@ -213,7 +216,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 

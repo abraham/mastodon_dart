@@ -8,7 +8,7 @@ void main() {
   group(MediaApi, () {
     // Upload media (v1)
     //
-    //Future createMedia(MultipartFile file, { String description, String filterName, String filterClass }) async
+    //Future<MediaAttachment> createMedia(MultipartFile file, { String description, String filterName, String filterClass }) async
     test('test createMedia', () async {
       // TODO
     });
@@ -22,14 +22,14 @@ void main() {
 
     // Get an upload
     //
-    //Future getMedia(String id) async
+    //Future<MediaAttachment> getMedia(String id) async
     test('test getMedia', () async {
       // TODO
     });
 
     // Update alt text
     //
-    //Future updateMedia(String id, { UpdateMediaRequest updateMediaRequest }) async
+    //Future<MediaAttachment> updateMedia(String id, { UpdateMediaRequest updateMediaRequest }) async
     test('test updateMedia', () async {
       // TODO
     });

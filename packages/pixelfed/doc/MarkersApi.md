@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **createMarker**
-> Markers createMarker(createMarkerRequest)
+> Marker createMarker(createMarkerRequest)
 
 Save a read marker
 
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Markers**](Markers.md)
+[**Marker**](Marker.md)
 
 ### Authorization
 
@@ -57,7 +57,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getMarkers**
-> getMarkers(timelines)
+> Marker getMarkers(timelines)
 
 Get a read marker
 
@@ -71,7 +71,8 @@ final api = Pixelfed().getMarkersApi();
 final List<MarkerTimeline> timelines = ; // List<MarkerTimeline> | 
 
 try {
-    api.getMarkers(timelines);
+    final response = api.getMarkers(timelines);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling MarkersApi->getMarkers: $e\n');
 }
@@ -85,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Marker**](Marker.md)
 
 ### Authorization
 

@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 
 # **addCollectionItem**
-> addCollectionItem(addCollectionItemRequest)
+> Status addCollectionItem(addCollectionItemRequest)
 
 Add a post to a collection (v1.1)
 
@@ -50,7 +50,8 @@ final api = Pixelfed().getCollectionsApi();
 final AddCollectionItemRequest addCollectionItemRequest = ; // AddCollectionItemRequest | 
 
 try {
-    api.addCollectionItem(addCollectionItemRequest);
+    final response = api.addCollectionItem(addCollectionItemRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->addCollectionItem: $e\n');
 }
@@ -64,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -78,7 +79,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **addCollectionItemsV1Dot2**
-> addCollectionItemsV1Dot2(id, addCollectionItemsV1Dot2Request)
+> CollectionItemsAdded addCollectionItemsV1Dot2(id, addCollectionItemsV1Dot2Request)
 
 Add posts to a collection
 
@@ -95,7 +96,8 @@ final String id = id_example; // String |
 final AddCollectionItemsV1Dot2Request addCollectionItemsV1Dot2Request = ; // AddCollectionItemsV1Dot2Request | 
 
 try {
-    api.addCollectionItemsV1Dot2(id, addCollectionItemsV1Dot2Request);
+    final response = api.addCollectionItemsV1Dot2(id, addCollectionItemsV1Dot2Request);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->addCollectionItemsV1Dot2: $e\n');
 }
@@ -110,7 +112,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionItemsAdded**](CollectionItemsAdded.md)
 
 ### Authorization
 
@@ -124,7 +126,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **createCollection**
-> createCollection(createCollectionRequest)
+> CollectionV1Dot2 createCollection(createCollectionRequest)
 
 Create a collection
 
@@ -140,7 +142,8 @@ final api = Pixelfed().getCollectionsApi();
 final CreateCollectionRequest createCollectionRequest = ; // CreateCollectionRequest | 
 
 try {
-    api.createCollection(createCollectionRequest);
+    final response = api.createCollection(createCollectionRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->createCollection: $e\n');
 }
@@ -154,7 +157,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionV1Dot2**](CollectionV1Dot2.md)
 
 ### Authorization
 
@@ -254,7 +257,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCollection**
-> getCollection(id)
+> Collection getCollection(id)
 
 Get a collection (v1.1)
 
@@ -268,7 +271,8 @@ final api = Pixelfed().getCollectionsApi();
 final String id = id_example; // String | 
 
 try {
-    api.getCollection(id);
+    final response = api.getCollection(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->getCollection: $e\n');
 }
@@ -282,7 +286,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Collection**](Collection.md)
 
 ### Authorization
 
@@ -296,7 +300,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCollectionSettings**
-> getCollectionSettings()
+> CollectionSettings getCollectionSettings()
 
 Get your collection settings
 
@@ -311,7 +315,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getCollectionsApi();
 
 try {
-    api.getCollectionSettings();
+    final response = api.getCollectionSettings();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->getCollectionSettings: $e\n');
 }
@@ -322,7 +327,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**CollectionSettings**](CollectionSettings.md)
 
 ### Authorization
 
@@ -331,12 +336,12 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCollectionV1Dot2**
-> getCollectionV1Dot2(id)
+> CollectionV1Dot2 getCollectionV1Dot2(id)
 
 Get a collection
 
@@ -352,7 +357,8 @@ final api = Pixelfed().getCollectionsApi();
 final String id = id_example; // String | 
 
 try {
-    api.getCollectionV1Dot2(id);
+    final response = api.getCollectionV1Dot2(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->getCollectionV1Dot2: $e\n');
 }
@@ -366,7 +372,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionV1Dot2**](CollectionV1Dot2.md)
 
 ### Authorization
 
@@ -380,7 +386,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPostCollections**
-> getPostCollections(id, limit, cursor)
+> CollectionsPage getPostCollections(id, limit, cursor)
 
 List your collections for a post
 
@@ -398,7 +404,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.getPostCollections(id, limit, cursor);
+    final response = api.getPostCollections(id, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->getPostCollections: $e\n');
 }
@@ -414,7 +421,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionsPage**](CollectionsPage.md)
 
 ### Authorization
 
@@ -428,7 +435,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCollectedBy**
-> listCollectedBy(id, limit, cursor)
+> CollectionsPage listCollectedBy(id, limit, cursor)
 
 List collections holding your post
 
@@ -446,7 +453,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listCollectedBy(id, limit, cursor);
+    final response = api.listCollectedBy(id, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listCollectedBy: $e\n');
 }
@@ -462,7 +470,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionsPage**](CollectionsPage.md)
 
 ### Authorization
 
@@ -476,7 +484,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCollectionItems**
-> listCollectionItems(id, page)
+> List<Status> listCollectionItems(id, page)
 
 List collection posts (v1.1)
 
@@ -491,7 +499,8 @@ final String id = id_example; // String |
 final int page = 56; // int | 
 
 try {
-    api.listCollectionItems(id, page);
+    final response = api.listCollectionItems(id, page);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listCollectionItems: $e\n');
 }
@@ -506,7 +515,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -520,7 +529,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCollectionItemsV1Dot2**
-> listCollectionItemsV1Dot2(id, sort, limit, cursor)
+> CollectionItemsPage listCollectionItemsV1Dot2(id, sort, limit, cursor)
 
 List collection posts
 
@@ -539,7 +548,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listCollectionItemsV1Dot2(id, sort, limit, cursor);
+    final response = api.listCollectionItemsV1Dot2(id, sort, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listCollectionItemsV1Dot2: $e\n');
 }
@@ -556,7 +566,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionItemsPage**](CollectionItemsPage.md)
 
 ### Authorization
 
@@ -570,7 +580,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCollections**
-> listCollections(id, page)
+> List<Collection> listCollections(id, page)
 
 List an account's collections (v1.1)
 
@@ -585,7 +595,8 @@ final String id = id_example; // String |
 final int page = 56; // int | 
 
 try {
-    api.listCollections(id, page);
+    final response = api.listCollections(id, page);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listCollections: $e\n');
 }
@@ -600,7 +611,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Collection&gt;**](Collection.md)
 
 ### Authorization
 
@@ -614,7 +625,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listCollectionsV1Dot2**
-> listCollectionsV1Dot2(id, limit, cursor)
+> CollectionsPage listCollectionsV1Dot2(id, limit, cursor)
 
 List an account's collections
 
@@ -632,7 +643,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listCollectionsV1Dot2(id, limit, cursor);
+    final response = api.listCollectionsV1Dot2(id, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listCollectionsV1Dot2: $e\n');
 }
@@ -648,7 +660,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionsPage**](CollectionsPage.md)
 
 ### Authorization
 
@@ -662,7 +674,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listOwnCollections**
-> listOwnCollections(page)
+> List<Collection> listOwnCollections(page)
 
 List your collections (v1.1)
 
@@ -676,7 +688,8 @@ final api = Pixelfed().getCollectionsApi();
 final int page = 56; // int | 
 
 try {
-    api.listOwnCollections(page);
+    final response = api.listOwnCollections(page);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listOwnCollections: $e\n');
 }
@@ -690,7 +703,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Collection&gt;**](Collection.md)
 
 ### Authorization
 
@@ -699,12 +712,12 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listOwnCollectionsV1Dot2**
-> listOwnCollectionsV1Dot2(limit, cursor)
+> CollectionsPage listOwnCollectionsV1Dot2(limit, cursor)
 
 List your collections
 
@@ -721,7 +734,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listOwnCollectionsV1Dot2(limit, cursor);
+    final response = api.listOwnCollectionsV1Dot2(limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->listOwnCollectionsV1Dot2: $e\n');
 }
@@ -736,7 +750,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionsPage**](CollectionsPage.md)
 
 ### Authorization
 
@@ -745,12 +759,12 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **removeAllCollectedBy**
-> removeAllCollectedBy(id)
+> CollectedByRemoved removeAllCollectedBy(id)
 
 Remove your post from every collection
 
@@ -766,7 +780,8 @@ final api = Pixelfed().getCollectionsApi();
 final String id = id_example; // String | 
 
 try {
-    api.removeAllCollectedBy(id);
+    final response = api.removeAllCollectedBy(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->removeAllCollectedBy: $e\n');
 }
@@ -780,7 +795,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectedByRemoved**](CollectedByRemoved.md)
 
 ### Authorization
 
@@ -794,7 +809,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **removeCollectedBy**
-> removeCollectedBy(id, collectionId)
+> CollectedByRemoved removeCollectedBy(id, collectionId)
 
 Remove your post from a collection
 
@@ -811,7 +826,8 @@ final String id = id_example; // String |
 final String collectionId = collectionId_example; // String | 
 
 try {
-    api.removeCollectedBy(id, collectionId);
+    final response = api.removeCollectedBy(id, collectionId);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->removeCollectedBy: $e\n');
 }
@@ -826,7 +842,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectedByRemoved**](CollectedByRemoved.md)
 
 ### Authorization
 
@@ -882,7 +898,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **removeCollectionItemV1Dot2**
-> removeCollectionItemV1Dot2(id, statusId)
+> CollectionItemRemoved removeCollectionItemV1Dot2(id, statusId)
 
 Remove a post from a collection
 
@@ -899,7 +915,8 @@ final String id = id_example; // String |
 final String statusId = statusId_example; // String | 
 
 try {
-    api.removeCollectionItemV1Dot2(id, statusId);
+    final response = api.removeCollectionItemV1Dot2(id, statusId);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->removeCollectionItemV1Dot2: $e\n');
 }
@@ -914,7 +931,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionItemRemoved**](CollectionItemRemoved.md)
 
 ### Authorization
 
@@ -928,7 +945,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateCollection**
-> updateCollection(id, updateCollectionRequest)
+> Collection updateCollection(id, updateCollectionRequest)
 
 Update a collection (v1.1)
 
@@ -943,7 +960,8 @@ final String id = id_example; // String |
 final UpdateCollectionRequest updateCollectionRequest = ; // UpdateCollectionRequest | 
 
 try {
-    api.updateCollection(id, updateCollectionRequest);
+    final response = api.updateCollection(id, updateCollectionRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->updateCollection: $e\n');
 }
@@ -958,7 +976,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Collection**](Collection.md)
 
 ### Authorization
 
@@ -972,7 +990,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateCollectionSettings**
-> updateCollectionSettings(updateCollectionSettingsRequest)
+> CollectionSettings updateCollectionSettings(updateCollectionSettingsRequest)
 
 Update your collection settings
 
@@ -988,7 +1006,8 @@ final api = Pixelfed().getCollectionsApi();
 final UpdateCollectionSettingsRequest updateCollectionSettingsRequest = ; // UpdateCollectionSettingsRequest | 
 
 try {
-    api.updateCollectionSettings(updateCollectionSettingsRequest);
+    final response = api.updateCollectionSettings(updateCollectionSettingsRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->updateCollectionSettings: $e\n');
 }
@@ -1002,7 +1021,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionSettings**](CollectionSettings.md)
 
 ### Authorization
 
@@ -1016,7 +1035,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateCollectionV1Dot2**
-> updateCollectionV1Dot2(id, updateCollectionV1Dot2Request)
+> CollectionV1Dot2 updateCollectionV1Dot2(id, updateCollectionV1Dot2Request)
 
 Update a collection
 
@@ -1033,7 +1052,8 @@ final String id = id_example; // String |
 final UpdateCollectionV1Dot2Request updateCollectionV1Dot2Request = ; // UpdateCollectionV1Dot2Request | 
 
 try {
-    api.updateCollectionV1Dot2(id, updateCollectionV1Dot2Request);
+    final response = api.updateCollectionV1Dot2(id, updateCollectionV1Dot2Request);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->updateCollectionV1Dot2: $e\n');
 }
@@ -1048,7 +1068,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CollectionV1Dot2**](CollectionV1Dot2.md)
 
 ### Authorization
 
@@ -1062,7 +1082,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updatePostCollections**
-> updatePostCollections(id, updatePostCollectionsRequest)
+> PostCollectionsUpdated updatePostCollections(id, updatePostCollectionsRequest)
 
 Add a post to several collections
 
@@ -1079,7 +1099,8 @@ final String id = id_example; // String |
 final UpdatePostCollectionsRequest updatePostCollectionsRequest = ; // UpdatePostCollectionsRequest | 
 
 try {
-    api.updatePostCollections(id, updatePostCollectionsRequest);
+    final response = api.updatePostCollections(id, updatePostCollectionsRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CollectionsApi->updatePostCollections: $e\n');
 }
@@ -1094,7 +1115,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**PostCollectionsUpdated**](PostCollectionsUpdated.md)
 
 ### Authorization
 

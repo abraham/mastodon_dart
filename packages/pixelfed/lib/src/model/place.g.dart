@@ -15,6 +15,12 @@ abstract class _$PlaceCWProxy {
 
   Place country(String? country);
 
+  Place url(Uri? url);
+
+  Place lat(String? lat);
+
+  Place long(String? long);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Place(...).copyWith.fieldName(value)`.
   ///
@@ -22,7 +28,15 @@ abstract class _$PlaceCWProxy {
   /// ```dart
   /// Place(...).copyWith(id: 12, name: "My name")
   /// ```
-  Place call({int id, String? slug, String? name, String? country});
+  Place call({
+    int id,
+    String? slug,
+    String? name,
+    String? country,
+    Uri? url,
+    String? lat,
+    String? long,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -44,6 +58,15 @@ class _$PlaceCWProxyImpl implements _$PlaceCWProxy {
   @override
   Place country(String? country) => call(country: country);
 
+  @override
+  Place url(Uri? url) => call(url: url);
+
+  @override
+  Place lat(String? lat) => call(lat: lat);
+
+  @override
+  Place long(String? long) => call(long: long);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Place(...).copyWith.fieldName(value)`.
   ///
@@ -57,6 +80,9 @@ class _$PlaceCWProxyImpl implements _$PlaceCWProxy {
     Object? slug = const $CopyWithPlaceholder(),
     Object? name = const $CopyWithPlaceholder(),
     Object? country = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? lat = const $CopyWithPlaceholder(),
+    Object? long = const $CopyWithPlaceholder(),
   }) {
     return Place(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -75,6 +101,18 @@ class _$PlaceCWProxyImpl implements _$PlaceCWProxy {
           ? _value.country
           // ignore: cast_nullable_to_non_nullable
           : country as String?,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as Uri?,
+      lat: lat == const $CopyWithPlaceholder()
+          ? _value.lat
+          // ignore: cast_nullable_to_non_nullable
+          : lat as String?,
+      long: long == const $CopyWithPlaceholder()
+          ? _value.long
+          // ignore: cast_nullable_to_non_nullable
+          : long as String?,
     );
   }
 }
@@ -98,6 +136,12 @@ Place _$PlaceFromJson(Map<String, dynamic> json) =>
         slug: $checkedConvert('slug', (v) => v as String?),
         name: $checkedConvert('name', (v) => v as String?),
         country: $checkedConvert('country', (v) => v as String?),
+        url: $checkedConvert(
+          'url',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
+        lat: $checkedConvert('lat', (v) => v as String?),
+        long: $checkedConvert('long', (v) => v as String?),
       );
       return val;
     });
@@ -107,4 +151,7 @@ Map<String, dynamic> _$PlaceToJson(Place instance) => <String, dynamic>{
   'slug': ?instance.slug,
   'name': ?instance.name,
   'country': ?instance.country,
+  'url': ?instance.url?.toString(),
+  'lat': ?instance.lat,
+  'long': ?instance.long,
 };

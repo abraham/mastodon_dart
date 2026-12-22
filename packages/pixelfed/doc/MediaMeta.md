@@ -8,7 +8,8 @@ import 'package:pixelfed/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**original** | [**MediaMetaDimensions**](MediaMetaDimensions.md) |  | [optional] 
+**focus** | [**MediaFocus**](MediaFocus.md) |  | [optional] 
+**original** | [**MediaDimensions**](MediaDimensions.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

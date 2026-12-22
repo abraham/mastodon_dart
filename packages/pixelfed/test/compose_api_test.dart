@@ -8,21 +8,21 @@ void main() {
   group(ComposeApi, () {
     // Get compose settings
     //
-    //Future getComposeSettings() async
+    //Future<ComposeSettings> getComposeSettings() async
     test('test getComposeSettings', () async {
       // TODO
     });
 
     // Get posts for a place
     //
-    //Future getPlacePosts(String id, String slug) async
+    //Future<PlacePosts> getPlacePosts(String id, String slug) async
     test('test getPlacePosts', () async {
       // TODO
     });
 
     // Search locations
     //
-    //Future searchLocations(String q) async
+    //Future<List<Place>> searchLocations(String q) async
     test('test searchLocations', () async {
       // TODO
     });

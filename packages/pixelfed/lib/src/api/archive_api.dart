@@ -6,7 +6,11 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
+
+import 'package:pixelfed/src/model/archived_posts_page.dart';
 
 class ArchiveApi {
   final Dio _dio;
@@ -79,11 +83,11 @@ class ArchiveApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [ArchivedPostsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List archived posts Documentation](https://developers.pixelfed.org/api/archive#list-archived-posts)
-  Future<Response<void>> listArchivedPosts({
+  Future<Response<ArchivedPostsPage>> listArchivedPosts({
     String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -118,7 +122,37 @@ class ArchiveApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    ArchivedPostsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<ArchivedPostsPage, ArchivedPostsPage>(
+              rawData,
+              'ArchivedPostsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ArchivedPostsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unarchive a post

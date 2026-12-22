@@ -8,7 +8,7 @@ void main() {
   group(FavouritesApi, () {
     // List liked posts
     //
-    //Future getFavourites({ int limit, String maxId, String minId }) async
+    //Future<List<Status>> getFavourites({ int limit, String maxId, String minId }) async
     test('test getFavourites', () async {
       // TODO
     });

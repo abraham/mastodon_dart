@@ -8,7 +8,7 @@ void main() {
   group(DirectApi, () {
     // Accept a message request
     //
-    //Future acceptRequest(String id) async
+    //Future<DirectConversationState> acceptRequest(String id) async
     test('test acceptRequest', () async {
       // TODO
     });
@@ -29,84 +29,84 @@ void main() {
 
     // Get a conversation
     //
-    //Future getConversation(String id) async
+    //Future<DirectConversation> getConversation(String id) async
     test('test getConversation', () async {
       // TODO
     });
 
     // Get a 1:1 thread (legacy)
     //
-    //Future getThread(String pid, { String maxId, String minId }) async
+    //Future<DirectThread> getThread(String pid, { String maxId, String minId }) async
     test('test getThread', () async {
       // TODO
     });
 
     // Get unread counts
     //
-    //Future getUnreadCount() async
+    //Future<DirectUnreadCount> getUnreadCount() async
     test('test getUnreadCount', () async {
       // TODO
     });
 
     // Hide a conversation
     //
-    //Future hideConversation(String id) async
+    //Future<DirectConversationState> hideConversation(String id) async
     test('test hideConversation', () async {
       // TODO
     });
 
     // Leave a group
     //
-    //Future leaveConversation(String id) async
+    //Future<DirectConversationState> leaveConversation(String id) async
     test('test leaveConversation', () async {
       // TODO
     });
 
     // List conversations
     //
-    //Future listDirectConversations({ ConversationFilter filter, int limit, String cursor }) async
+    //Future<DirectConversationsPage> listDirectConversations({ ConversationFilter filter, int limit, String cursor }) async
     test('test listDirectConversations', () async {
       // TODO
     });
 
     // List messages
     //
-    //Future listMessages(String id, { int limit, String maxId, String minId }) async
+    //Future<DirectMessagesPage> listMessages(String id, { int limit, String maxId, String minId }) async
     test('test listMessages', () async {
       // TODO
     });
 
     // List mutuals to message
     //
-    //Future listMutuals({ int cursor }) async
+    //Future<DirectMutualsPage> listMutuals({ int cursor }) async
     test('test listMutuals', () async {
       // TODO
     });
 
     // Look up a recipient
     //
-    //Future lookupRecipient(LookupRecipientRequest lookupRecipientRequest, { bool pixelfedEntity }) async
+    //Future<List<DirectRecipient>> lookupRecipient(LookupRecipientRequest lookupRecipientRequest) async
     test('test lookupRecipient', () async {
       // TODO
     });
 
     // Mark a conversation read
     //
-    //Future markDirectConversationRead(String id, { MarkDirectConversationReadRequest markDirectConversationReadRequest }) async
+    //Future<DirectConversationState> markDirectConversationRead(String id, { MarkDirectConversationReadRequest markDirectConversationReadRequest }) async
     test('test markDirectConversationRead', () async {
       // TODO
     });
 
     // Mark a 1:1 thread read (legacy)
     //
-    //Future markThreadRead(MarkThreadReadRequest markThreadReadRequest) async
+    //Future<List<String>> markThreadRead(MarkThreadReadRequest markThreadReadRequest) async
     test('test markThreadRead', () async {
       // TODO
     });
 
     // Mute a conversation
     //
-    //Future muteConversation(String id) async
+    //Future<DirectConversationState> muteConversation(String id) async
     test('test muteConversation', () async {
       // TODO
     });
@@ -120,35 +120,35 @@ void main() {
 
     // Send a message
     //
-    //Future sendMessage(String id, { SendMessageRequest sendMessageRequest }) async
+    //Future<DirectMessage> sendMessage(String id, { SendMessageRequest sendMessageRequest }) async
     test('test sendMessage', () async {
       // TODO
     });
 
     // Send a 1:1 message (legacy)
     //
-    //Future sendThreadMessage(SendThreadMessageRequest sendThreadMessageRequest) async
+    //Future<DirectThreadMessage> sendThreadMessage(SendThreadMessageRequest sendThreadMessageRequest) async
     test('test sendThreadMessage', () async {
       // TODO
     });
 
     // Start a conversation
     //
-    //Future startConversation(StartConversationRequest startConversationRequest) async
+    //Future<DirectConversation> startConversation(StartConversationRequest startConversationRequest) async
     test('test startConversation', () async {
       // TODO
     });
 
     // Unhide a conversation
     //
-    //Future unhideConversation(String id) async
+    //Future<DirectConversationState> unhideConversation(String id) async
     test('test unhideConversation', () async {
       // TODO
     });
 
     // Unmute a conversation
     //
-    //Future unmuteConversation(String id) async
+    //Future<DirectConversationState> unmuteConversation(String id) async
     test('test unmuteConversation', () async {
       // TODO
     });
@@ -162,7 +162,7 @@ void main() {
 
     // Send a photo or video (legacy)
     //
-    //Future uploadThreadMedia(MultipartFile file, String toId, { String message }) async
+    //Future<DirectThreadMedia> uploadThreadMedia(MultipartFile file, String toId, { String message }) async
     test('test uploadThreadMedia', () async {
       // TODO
     });

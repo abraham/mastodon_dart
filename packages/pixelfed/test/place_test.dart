@@ -26,5 +26,20 @@ void main() {
     test('to test the property `country`', () async {
       // TODO
     });
+
+    // Uri url
+    test('to test the property `url`', () async {
+      // TODO
+    });
+
+    // String lat
+    test('to test the property `lat`', () async {
+      // TODO
+    });
+
+    // String long
+    test('to test the property `long`', () async {
+      // TODO
+    });
   });
 }

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **type** | **String** |  | [optional] 
+**createdAt** | [**DateTime**](DateTime.md) |  | [optional] 
 **account** | [**Account**](Account.md) |  | [optional] 
 **status** | [**Status**](Status.md) |  | [optional] 
 

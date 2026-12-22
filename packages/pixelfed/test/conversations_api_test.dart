@@ -15,14 +15,14 @@ void main() {
 
     // List conversations
     //
-    //Future getConversations({ int limit, String maxId, String minId, String sinceId, ConversationScope scope, bool includeGroups }) async
+    //Future<List<Conversation>> getConversations({ int limit, String maxId, String minId, String sinceId, ConversationScope scope, bool includeGroups }) async
     test('test getConversations', () async {
       // TODO
     });
 
     // Mark a conversation as read
     //
-    //Future postConversationRead(String id) async
+    //Future<Conversation> postConversationRead(String id) async
     test('test postConversationRead', () async {
       // TODO
     });

@@ -28,13 +28,12 @@ endpoints:
     $extra
 ''';
 
-ConverterResult _convert({
+Json _convert({
   String? docs,
   String operations = _operation,
   String overrides = '{}',
   String schemas = 'Error: {error: string}',
   Map<String, String> parameterNames = const {},
-  bool allowUnmapped = false,
 }) => convert(
   ConverterInput(
     docs: {'posts': docs ?? _docs()},
@@ -44,16 +43,15 @@ ConverterResult _convert({
     schemas: [schemas],
     parameterNames: parameterNames,
   ),
-  allowUnmapped: allowUnmapped,
 );
 
-Json _edit(ConverterResult result) =>
-    ((result.spec['paths']! as Json)['/posts']! as Json)['post']! as Json;
+Json _edit(Json result) =>
+    ((result['paths']! as Json)['/posts']! as Json)['post']! as Json;
 
-Json _schemas(ConverterResult result) =>
-    (result.spec['components']! as Json)['schemas']! as Json;
+Json _schemas(Json result) =>
+    (result['components']! as Json)['schemas']! as Json;
 
-Object? _bodySchema(ConverterResult result, String contentType) =>
+Object? _bodySchema(Json result, String contentType) =>
     (((_edit(result)['requestBody']! as Json)['content']! as Json)[contentType]!
         as Json)['schema'];
 
@@ -129,7 +127,7 @@ void main() {
           params: '{query: [{name: q, type: string, desc: Prose.}]}',
           extra: 'returns: Prose.',
         ),
-      ).spec;
+      );
       expect('$spec', isNot(contains('Prose')));
     });
   });
@@ -274,6 +272,29 @@ Post:
     });
   });
 
+  test('a schema has the fields of the one it extends', () {
+    final result = _convert(
+      operations: 'posts/edit: {name: editPost, tag: posts, response: Pinned}',
+      schemas: '''
+Error: {error: string}
+Pinned: {extends: Post, post: Post}
+Post: {extends: Base, base: Base}
+Base: {id: string!}
+''',
+    );
+    final schema = _schemas(result)['Pinned']! as Json;
+    expect((schema['properties']! as Json).keys, ['id', 'base', 'post']);
+    expect(schema['required'], ['id']);
+  });
+
+  test('an override can turn off _pe', () {
+    final result = _convert(
+      docs: _docs(extra: 'pe: true'),
+      overrides: 'operations: {posts/edit: {pe: false, reason: Other object}}',
+    );
+    expect(_edit(result), isNot(contains('parameters')));
+  });
+
   test('overrides change methods, add, retype, relax and drop', () {
     final edit = _docs(
       params: '{body: [{name: ids, type: array, required: true}]}',
@@ -290,7 +311,7 @@ params:
   - {reason: Bare, type: "string[]", required: false, params: [posts/edit#ids]}
 ''',
     );
-    expect((result.spec['paths']! as Json).keys, ['/posts']);
+    expect((result['paths']! as Json).keys, ['/posts']);
     expect(_schemas(result)['EditPostRequest'], {
       'type': 'object',
       'properties': {
@@ -304,7 +325,7 @@ params:
   });
 
   group('fails on', () {
-    void fails(String name, ConverterResult Function() run, String message) =>
+    void fails(String name, Json Function() run, String message) =>
         test(name, () => expect(run, _failsWith(message)));
 
     fails(
@@ -401,7 +422,7 @@ params:
     );
 
     test('duplicate names and paths, reporting both', () {
-      ConverterResult run() => convert(
+      Json run() => convert(
         ConverterInput(
           docs: {'posts': _docs(), 'more': _docs()},
           sha: '0123456789',
@@ -416,13 +437,5 @@ params:
       expect(run, _failsWith('editPost is used by two operations'));
       expect(run, _failsWith('POST /posts is documented twice'));
     });
-  });
-
-  test('allowUnmapped reports operations without a response', () {
-    final result = _convert(
-      operations: 'posts/edit: {name: editPost, tag: posts}',
-      allowUnmapped: true,
-    );
-    expect(result.unmapped, ['posts/edit']);
   });
 }

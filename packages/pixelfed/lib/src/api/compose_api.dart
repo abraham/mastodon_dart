@@ -6,7 +6,13 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
+
+import 'package:pixelfed/src/model/compose_settings.dart';
+import 'package:pixelfed/src/model/place.dart';
+import 'package:pixelfed/src/model/place_posts.dart';
 
 class ComposeApi {
   final Dio _dio;
@@ -24,11 +30,11 @@ class ComposeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [ComposeSettings] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get compose settings Documentation](https://developers.pixelfed.org/api/compose#get-compose-settings)
-  Future<Response<void>> getComposeSettings({
+  Future<Response<ComposeSettings>> getComposeSettings({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -57,7 +63,37 @@ class ComposeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    ComposeSettings? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<ComposeSettings, ComposeSettings>(
+              rawData,
+              'ComposeSettings',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ComposeSettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get posts for a place
@@ -73,11 +109,11 @@ class ComposeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [PlacePosts] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get posts for a place Documentation](https://developers.pixelfed.org/api/compose#get-place-posts)
-  Future<Response<void>> getPlacePosts({
+  Future<Response<PlacePosts>> getPlacePosts({
     required String id,
     required String slug,
     CancelToken? cancelToken,
@@ -120,7 +156,37 @@ class ComposeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    PlacePosts? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<PlacePosts, PlacePosts>(
+              rawData,
+              'PlacePosts',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PlacePosts>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Search locations
@@ -135,11 +201,11 @@ class ComposeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Place>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Search locations Documentation](https://developers.pixelfed.org/api/compose#search-locations)
-  Future<Response<void>> searchLocations({
+  Future<Response<List<Place>>> searchLocations({
     required String q,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -172,6 +238,36 @@ class ComposeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Place>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Place>, Place>(
+              rawData,
+              'List<Place>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Place>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

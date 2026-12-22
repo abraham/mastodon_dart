@@ -7,7 +7,12 @@ void main() {
   // TODO add properties to the entity
 
   group(MediaMeta, () {
-    // MediaMetaDimensions original
+    // MediaFocus focus
+    test('to test the property `focus`', () async {
+      // TODO
+    });
+
+    // MediaDimensions original
     test('to test the property `original`', () async {
       // TODO
     });

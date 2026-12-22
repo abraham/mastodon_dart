@@ -8,11 +8,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/account.dart';
+import 'package:pixelfed/src/model/credential_account.dart';
 import 'package:pixelfed/src/model/post_media_type.dart';
 import 'package:pixelfed/src/model/post_visibility.dart';
 import 'package:pixelfed/src/model/relationship.dart';
+import 'package:pixelfed/src/model/status.dart';
 
 class AccountsApi {
   final Dio _dio;
@@ -32,11 +35,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Account] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get an account Documentation](https://developers.pixelfed.org/api/accounts#get-account)
-  Future<Response<void>> getAccount({
+  Future<Response<Account>> getAccount({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -77,7 +80,33 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Account? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Account, Account>(rawData, 'Account', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Account>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List followers
@@ -97,11 +126,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List followers Documentation](https://developers.pixelfed.org/api/accounts#get-account-followers)
-  Future<Response<void>> getAccountFollowers({
+  Future<Response<List<Account>>> getAccountFollowers({
     required String id,
     int? limit,
     String? maxId,
@@ -150,7 +179,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List following
@@ -170,11 +229,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List following Documentation](https://developers.pixelfed.org/api/accounts#get-account-following)
-  Future<Response<void>> getAccountFollowing({
+  Future<Response<List<Account>>> getAccountFollowing({
     required String id,
     int? limit,
     String? maxId,
@@ -223,7 +282,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List lists containing an account
@@ -293,11 +382,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Account] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Look up an account Documentation](https://developers.pixelfed.org/api/accounts#lookup-account)
-  Future<Response<void>> getAccountLookup({
+  Future<Response<Account>> getAccountLookup({
     required String acct,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -329,7 +418,33 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Account? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Account, Account>(rawData, 'Account', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Account>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Check relationships
@@ -433,11 +548,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Search accounts Documentation](https://developers.pixelfed.org/api/accounts#search-accounts)
-  Future<Response<void>> getAccountSearch({
+  Future<Response<List<Account>>> getAccountSearch({
     required String q,
     int? limit,
     bool? resolve,
@@ -476,7 +591,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List an account&#39;s posts
@@ -501,11 +646,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List an account&#39;s posts Documentation](https://developers.pixelfed.org/api/accounts#get-account-statuses)
-  Future<Response<void>> getAccountStatuses({
+  Future<Response<List<Status>>> getAccountStatuses({
     required String id,
     int? limit,
     String? maxId,
@@ -564,7 +709,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Verify credentials
@@ -579,11 +754,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CredentialAccount] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Verify credentials Documentation](https://developers.pixelfed.org/api/accounts#verify-credentials)
-  Future<Response<void>> getAccountVerifyCredentials({
+  Future<Response<CredentialAccount>> getAccountVerifyCredentials({
     bool? pixelfedEntity,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -618,7 +793,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CredentialAccount? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CredentialAccount, CredentialAccount>(
+              rawData,
+              'CredentialAccount',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CredentialAccount>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update profile
@@ -653,11 +858,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Account] as data
+  /// Returns a [Future] containing a [Response] with a [CredentialAccount] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update profile Documentation](https://developers.pixelfed.org/api/accounts#update-credentials)
-  Future<Response<Account>> patchAccountUpdateCredentials({
+  Future<Response<CredentialAccount>> patchAccountUpdateCredentials({
     bool? pixelfedEntity,
     String? displayName,
     String? note,
@@ -754,13 +959,17 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Account? _responseData;
+    CredentialAccount? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
+      _responseData = (rawData == null || isEmptyList(rawData))
           ? null
-          : deserialize<Account, Account>(rawData, 'Account', growable: true);
+          : deserialize<CredentialAccount, CredentialAccount>(
+              rawData,
+              'CredentialAccount',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -771,7 +980,7 @@ class AccountsApi {
       );
     }
 
-    return Response<Account>(
+    return Response<CredentialAccount>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -795,11 +1004,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Block an account Documentation](https://developers.pixelfed.org/api/accounts#block-account)
-  Future<Response<void>> postAccountBlock({
+  Future<Response<Relationship>> postAccountBlock({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -834,7 +1043,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Follow an account
@@ -849,11 +1088,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Follow an account Documentation](https://developers.pixelfed.org/api/accounts#follow-account)
-  Future<Response<void>> postAccountFollow({
+  Future<Response<Relationship>> postAccountFollow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -888,7 +1127,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Mute an account
@@ -903,11 +1172,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Mute an account Documentation](https://developers.pixelfed.org/api/accounts#mute-account)
-  Future<Response<void>> postAccountMute({
+  Future<Response<Relationship>> postAccountMute({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -942,7 +1211,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Feature an account
@@ -1011,11 +1310,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Remove a follower Documentation](https://developers.pixelfed.org/api/accounts#remove-from-followers)
-  Future<Response<void>> postAccountRemoveFromFollowers({
+  Future<Response<Relationship>> postAccountRemoveFromFollowers({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1050,7 +1349,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unblock an account
@@ -1065,11 +1394,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unblock an account Documentation](https://developers.pixelfed.org/api/accounts#unblock-account)
-  Future<Response<void>> postAccountUnblock({
+  Future<Response<Relationship>> postAccountUnblock({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1104,7 +1433,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unfollow an account
@@ -1119,11 +1478,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unfollow an account Documentation](https://developers.pixelfed.org/api/accounts#unfollow-account)
-  Future<Response<void>> postAccountUnfollow({
+  Future<Response<Relationship>> postAccountUnfollow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1158,7 +1517,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unmute an account
@@ -1173,11 +1562,11 @@ class AccountsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Relationship] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unmute an account Documentation](https://developers.pixelfed.org/api/accounts#unmute-account)
-  Future<Response<void>> postAccountUnmute({
+  Future<Response<Relationship>> postAccountUnmute({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1212,7 +1601,37 @@ class AccountsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Relationship? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Relationship, Relationship>(
+              rawData,
+              'Relationship',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Relationship>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unfeature an account

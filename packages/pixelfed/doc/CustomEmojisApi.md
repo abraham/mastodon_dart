@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getCustomEmojis**
-> getCustomEmojis()
+> List<CustomEmoji> getCustomEmojis()
 
 List custom emoji
 
@@ -24,7 +24,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getCustomEmojisApi();
 
 try {
-    api.getCustomEmojis();
+    final response = api.getCustomEmojis();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling CustomEmojisApi->getCustomEmojis: $e\n');
 }
@@ -35,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;CustomEmoji&gt;**](CustomEmoji.md)
 
 ### Authorization
 
@@ -44,7 +45,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

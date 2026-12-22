@@ -132,11 +132,11 @@ class TimelinesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Home timeline (Pixelfed path) Documentation](https://developers.pixelfed.org/api/timelines#home-timeline-v1-1)
-  Future<Response<void>> getTimelineHomeV1Dot1({
+  Future<Response<List<Status>>> getTimelineHomeV1Dot1({
     int? limit,
     String? maxId,
     String? minId,
@@ -181,7 +181,37 @@ class TimelinesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Public timeline
@@ -201,11 +231,11 @@ class TimelinesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Public timeline Documentation](https://developers.pixelfed.org/api/timelines#public-timeline)
-  Future<Response<void>> getTimelinePublic({
+  Future<Response<List<Status>>> getTimelinePublic({
     bool? local,
     bool? remote,
     int? limit,
@@ -250,7 +280,37 @@ class TimelinesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Hashtag timeline
@@ -271,11 +331,11 @@ class TimelinesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Hashtag timeline Documentation](https://developers.pixelfed.org/api/timelines#hashtag-timeline)
-  Future<Response<void>> getTimelineTagByHashtag({
+  Future<Response<List<Status>>> getTimelineTagByHashtag({
     required String hashtag,
     int? limit,
     bool? onlyMedia,
@@ -326,6 +386,36 @@ class TimelinesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

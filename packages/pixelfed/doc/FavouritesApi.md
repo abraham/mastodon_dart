@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getFavourites**
-> getFavourites(limit, maxId, minId)
+> List<Status> getFavourites(limit, maxId, minId)
 
 List liked posts
 
@@ -29,7 +29,8 @@ final String maxId = maxId_example; // String |
 final String minId = minId_example; // String | 
 
 try {
-    api.getFavourites(limit, maxId, minId);
+    final response = api.getFavourites(limit, maxId, minId);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FavouritesApi->getFavourites: $e\n');
 }
@@ -45,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -54,7 +55,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

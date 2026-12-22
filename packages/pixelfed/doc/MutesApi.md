@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getMutes**
-> getMutes(limit, page)
+> List<Account> getMutes(limit, page)
 
 List muted accounts
 
@@ -28,7 +28,8 @@ final int limit = 56; // int |
 final int page = 56; // int | 
 
 try {
-    api.getMutes(limit, page);
+    final response = api.getMutes(limit, page);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling MutesApi->getMutes: $e\n');
 }
@@ -43,7 +44,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 

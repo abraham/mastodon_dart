@@ -17,6 +17,11 @@ void main() {
       // TODO
     });
 
+    // DateTime createdAt
+    test('to test the property `createdAt`', () async {
+      // TODO
+    });
+
     // Account account
     test('to test the property `account`', () async {
       // TODO

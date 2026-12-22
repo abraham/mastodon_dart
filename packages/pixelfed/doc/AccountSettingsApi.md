@@ -26,7 +26,7 @@ Method | HTTP request | Description
 
 
 # **changePassword**
-> changePassword(changePasswordRequest)
+> Account changePassword(changePasswordRequest)
 
 Change password
 
@@ -40,7 +40,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final ChangePasswordRequest changePasswordRequest = ; // ChangePasswordRequest | 
 
 try {
-    api.changePassword(changePasswordRequest);
+    final response = api.changePassword(changePasswordRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->changePassword: $e\n');
 }
@@ -54,7 +55,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Account**](Account.md)
 
 ### Authorization
 
@@ -110,7 +111,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteAvatar**
-> deleteAvatar()
+> Account deleteAvatar()
 
 Remove avatar
 
@@ -123,7 +124,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountSettingsApi();
 
 try {
-    api.deleteAvatar();
+    final response = api.deleteAvatar();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->deleteAvatar: $e\n');
 }
@@ -134,7 +136,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**Account**](Account.md)
 
 ### Authorization
 
@@ -148,7 +150,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountPosts**
-> getAccountPosts(id, username)
+> List<Status> getAccountPosts(id, username)
 
 Get recent posts by account
 
@@ -163,7 +165,8 @@ final String id = id_example; // String |
 final String username = username_example; // String | 
 
 try {
-    api.getAccountPosts(id, username);
+    final response = api.getAccountPosts(id, username);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->getAccountPosts: $e\n');
 }
@@ -178,7 +181,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -192,7 +195,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getLoginActivity**
-> getLoginActivity()
+> List<LoginActivity> getLoginActivity()
 
 Get login activity
 
@@ -205,7 +208,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountSettingsApi();
 
 try {
-    api.getLoginActivity();
+    final response = api.getLoginActivity();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->getLoginActivity: $e\n');
 }
@@ -216,7 +220,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;LoginActivity&gt;**](LoginActivity.md)
 
 ### Authorization
 
@@ -230,7 +234,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getMutualAccounts**
-> getMutualAccounts(id)
+> List<Account> getMutualAccounts(id)
 
 Get mutual accounts
 
@@ -244,7 +248,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final String id = id_example; // String | 
 
 try {
-    api.getMutualAccounts(id);
+    final response = api.getMutualAccounts(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->getMutualAccounts: $e\n');
 }
@@ -258,7 +263,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -272,7 +277,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTimelineSettings**
-> getTimelineSettings()
+> TimelineSettings getTimelineSettings()
 
 Get timeline settings
 
@@ -285,7 +290,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountSettingsApi();
 
 try {
-    api.getTimelineSettings();
+    final response = api.getTimelineSettings();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->getTimelineSettings: $e\n');
 }
@@ -296,7 +302,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**TimelineSettings**](TimelineSettings.md)
 
 ### Authorization
 
@@ -310,7 +316,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTwoFactor**
-> getTwoFactor()
+> TwoFactorStatus getTwoFactor()
 
 Get two-factor status
 
@@ -323,7 +329,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountSettingsApi();
 
 try {
-    api.getTwoFactor();
+    final response = api.getTwoFactor();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->getTwoFactor: $e\n');
 }
@@ -334,7 +341,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**TwoFactorStatus**](TwoFactorStatus.md)
 
 ### Authorization
 
@@ -348,7 +355,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listAuthorizedApps**
-> listAuthorizedApps(filter, limit, cursor)
+> List<AuthorizedApp> listAuthorizedApps(filter, limit, cursor)
 
 List authorized apps
 
@@ -364,7 +371,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listAuthorizedApps(filter, limit, cursor);
+    final response = api.listAuthorizedApps(filter, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->listAuthorizedApps: $e\n');
 }
@@ -380,7 +388,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;AuthorizedApp&gt;**](AuthorizedApp.md)
 
 ### Authorization
 
@@ -394,7 +402,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listEmailsFromPixelfed**
-> listEmailsFromPixelfed()
+> List<SentEmail> listEmailsFromPixelfed()
 
 List security emails
 
@@ -407,7 +415,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountSettingsApi();
 
 try {
-    api.listEmailsFromPixelfed();
+    final response = api.listEmailsFromPixelfed();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->listEmailsFromPixelfed: $e\n');
 }
@@ -418,7 +427,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;SentEmail&gt;**](SentEmail.md)
 
 ### Authorization
 
@@ -432,7 +441,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lookupUsername**
-> lookupUsername(username)
+> Account lookupUsername(username)
 
 Look up an account by username
 
@@ -446,7 +455,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final String username = username_example; // String | 
 
 try {
-    api.lookupUsername(username);
+    final response = api.lookupUsername(username);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->lookupUsername: $e\n');
 }
@@ -460,7 +470,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Account**](Account.md)
 
 ### Authorization
 
@@ -474,7 +484,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **revokeAuthorizedApp**
-> revokeAuthorizedApp(id)
+> AuthorizedApp revokeAuthorizedApp(id)
 
 Revoke an app
 
@@ -488,7 +498,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final String id = id_example; // String | 
 
 try {
-    api.revokeAuthorizedApp(id);
+    final response = api.revokeAuthorizedApp(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->revokeAuthorizedApp: $e\n');
 }
@@ -502,7 +513,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**AuthorizedApp**](AuthorizedApp.md)
 
 ### Authorization
 
@@ -516,7 +527,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateAvatar**
-> updateAvatar(upload)
+> Confirmation updateAvatar(upload)
 
 Update avatar
 
@@ -530,7 +541,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final MultipartFile upload = BINARY_DATA_HERE; // MultipartFile | 
 
 try {
-    api.updateAvatar(upload);
+    final response = api.updateAvatar(upload);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->updateAvatar: $e\n');
 }
@@ -544,7 +556,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 
@@ -558,7 +570,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateTimelineSettings**
-> updateTimelineSettings(updateTimelineSettingsRequest)
+> TimelineSettings updateTimelineSettings(updateTimelineSettingsRequest)
 
 Update timeline settings
 
@@ -572,7 +584,8 @@ final api = Pixelfed().getAccountSettingsApi();
 final UpdateTimelineSettingsRequest updateTimelineSettingsRequest = ; // UpdateTimelineSettingsRequest | 
 
 try {
-    api.updateTimelineSettings(updateTimelineSettingsRequest);
+    final response = api.updateTimelineSettings(updateTimelineSettingsRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->updateTimelineSettings: $e\n');
 }
@@ -586,7 +599,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**TimelineSettings**](TimelineSettings.md)
 
 ### Authorization
 

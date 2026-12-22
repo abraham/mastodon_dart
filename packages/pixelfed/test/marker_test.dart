@@ -16,5 +16,10 @@ void main() {
     test('to test the property `version`', () async {
       // TODO
     });
+
+    // DateTime updatedAt
+    test('to test the property `updatedAt`', () async {
+      // TODO
+    });
   });
 }

@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **comparePushToken**
-> comparePushToken(comparePushTokenRequest)
+> PushTokenComparison comparePushToken(comparePushTokenRequest)
 
 Compare push token
 
@@ -30,7 +30,8 @@ final api = Pixelfed().getPushApi();
 final ComparePushTokenRequest comparePushTokenRequest = ; // ComparePushTokenRequest | 
 
 try {
-    api.comparePushToken(comparePushTokenRequest);
+    final response = api.comparePushToken(comparePushTokenRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling PushApi->comparePushToken: $e\n');
 }
@@ -44,7 +45,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**PushTokenComparison**](PushTokenComparison.md)
 
 ### Authorization
 
@@ -58,7 +59,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **disablePush**
-> disablePush()
+> PushState disablePush()
 
 Disable push
 
@@ -71,7 +72,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getPushApi();
 
 try {
-    api.disablePush();
+    final response = api.disablePush();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling PushApi->disablePush: $e\n');
 }
@@ -82,7 +84,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**PushState**](PushState.md)
 
 ### Authorization
 
@@ -96,7 +98,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPushState**
-> getPushState()
+> PushState getPushState()
 
 Get push state
 
@@ -109,7 +111,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getPushApi();
 
 try {
-    api.getPushState();
+    final response = api.getPushState();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling PushApi->getPushState: $e\n');
 }
@@ -120,7 +123,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**PushState**](PushState.md)
 
 ### Authorization
 
@@ -134,7 +137,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updatePush**
-> updatePush(updatePushRequest)
+> PushState updatePush(updatePushRequest)
 
 Update push settings
 
@@ -148,7 +151,8 @@ final api = Pixelfed().getPushApi();
 final UpdatePushRequest updatePushRequest = ; // UpdatePushRequest | 
 
 try {
-    api.updatePush(updatePushRequest);
+    final response = api.updatePush(updatePushRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling PushApi->updatePush: $e\n');
 }
@@ -162,7 +166,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**PushState**](PushState.md)
 
 ### Authorization
 

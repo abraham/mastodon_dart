@@ -8,7 +8,7 @@ void main() {
   group(CustomEmojisApi, () {
     // List custom emoji
     //
-    //Future getCustomEmojis() async
+    //Future<List<CustomEmoji>> getCustomEmojis() async
     test('test getCustomEmojis', () async {
       // TODO
     });

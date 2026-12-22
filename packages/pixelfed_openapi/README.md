@@ -17,6 +17,6 @@ The docs are AGPL-3.0, so descriptions and samples are not copied into the spec.
 
 Change the commit in `pixelfed_docs.json` and run the build. It fails, listing everything to fix at once, when:
 
-- an endpoint is new, removed or has no response type (missing response types are allowed for now, through `--allow-unmapped` in `scripts/build`)
+- an endpoint is new, removed or has no response type
 - the docs use a key, parameter type or scope the converter does not know
 - an override, schema or parameter name mapping is no longer needed

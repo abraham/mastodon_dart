@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 
 # **createPostWithFile**
-> createPostWithFile(file, status, description, visibility, sensitive, spoilerText)
+> Status createPostWithFile(file, status, description, visibility, sensitive, spoilerText)
 
 Create a post in one request
 
@@ -50,7 +50,8 @@ final bool sensitive = true; // bool |
 final String spoilerText = spoilerText_example; // String | 
 
 try {
-    api.createPostWithFile(file, status, description, visibility, sensitive, spoilerText);
+    final response = api.createPostWithFile(file, status, description, visibility, sensitive, spoilerText);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->createPostWithFile: $e\n');
 }
@@ -69,7 +70,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -128,7 +129,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteStatus**
-> deleteStatus(id)
+> Status deleteStatus(id)
 
 Delete a post
 
@@ -142,7 +143,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.deleteStatus(id);
+    final response = api.deleteStatus(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->deleteStatus: $e\n');
 }
@@ -156,7 +158,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -170,7 +172,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatus**
-> getStatus(id, pixelfedEntity)
+> Status getStatus(id, pixelfedEntity)
 
 Get a post
 
@@ -185,7 +187,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getStatus(id, pixelfedEntity);
+    final response = api.getStatus(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->getStatus: $e\n');
 }
@@ -200,7 +203,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -256,7 +259,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatusContext**
-> getStatusContext(id, pixelfedEntity)
+> Context getStatusContext(id, pixelfedEntity)
 
 Get comments and parent
 
@@ -271,7 +274,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getStatusContext(id, pixelfedEntity);
+    final response = api.getStatusContext(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->getStatusContext: $e\n');
 }
@@ -286,7 +290,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Context**](Context.md)
 
 ### Authorization
 
@@ -300,7 +304,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatusFavouritedBy**
-> getStatusFavouritedBy(id, limit, cursor, pixelfedEntity)
+> List<Account> getStatusFavouritedBy(id, limit, cursor, pixelfedEntity)
 
 List who liked a post
 
@@ -317,7 +321,8 @@ final String cursor = cursor_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getStatusFavouritedBy(id, limit, cursor, pixelfedEntity);
+    final response = api.getStatusFavouritedBy(id, limit, cursor, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->getStatusFavouritedBy: $e\n');
 }
@@ -334,7 +339,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -348,7 +353,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatusHistory**
-> getStatusHistory(id)
+> List<StatusEdit> getStatusHistory(id)
 
 Get edit history
 
@@ -362,7 +367,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.getStatusHistory(id);
+    final response = api.getStatusHistory(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->getStatusHistory: $e\n');
 }
@@ -376,7 +382,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;StatusEdit&gt;**](StatusEdit.md)
 
 ### Authorization
 
@@ -390,7 +396,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStatusRebloggedBy**
-> getStatusRebloggedBy(id, limit, cursor, pixelfedEntity)
+> List<Account> getStatusRebloggedBy(id, limit, cursor, pixelfedEntity)
 
 List who shared a post
 
@@ -407,7 +413,8 @@ final String cursor = cursor_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getStatusRebloggedBy(id, limit, cursor, pixelfedEntity);
+    final response = api.getStatusRebloggedBy(id, limit, cursor, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->getStatusRebloggedBy: $e\n');
 }
@@ -424,7 +431,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -438,7 +445,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusBookmark**
-> postStatusBookmark(id)
+> Status postStatusBookmark(id)
 
 Bookmark a post
 
@@ -452,7 +459,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusBookmark(id);
+    final response = api.postStatusBookmark(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusBookmark: $e\n');
 }
@@ -466,7 +474,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -480,7 +488,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusFavourite**
-> postStatusFavourite(id, pixelfedEntity)
+> Status postStatusFavourite(id, pixelfedEntity)
 
 Like a post
 
@@ -495,7 +503,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.postStatusFavourite(id, pixelfedEntity);
+    final response = api.postStatusFavourite(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusFavourite: $e\n');
 }
@@ -510,7 +519,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -524,7 +533,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusPin**
-> postStatusPin(id)
+> Status postStatusPin(id)
 
 Pin a post to your profile
 
@@ -538,7 +547,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusPin(id);
+    final response = api.postStatusPin(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusPin: $e\n');
 }
@@ -552,7 +562,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -566,7 +576,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusReblog**
-> postStatusReblog(id)
+> Status postStatusReblog(id)
 
 Share a post
 
@@ -580,7 +590,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusReblog(id);
+    final response = api.postStatusReblog(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusReblog: $e\n');
 }
@@ -594,7 +605,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -608,7 +619,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusUnbookmark**
-> postStatusUnbookmark(id)
+> Status postStatusUnbookmark(id)
 
 Remove a bookmark
 
@@ -622,7 +633,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusUnbookmark(id);
+    final response = api.postStatusUnbookmark(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusUnbookmark: $e\n');
 }
@@ -636,7 +648,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -650,7 +662,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusUnfavourite**
-> postStatusUnfavourite(id, pixelfedEntity)
+> Status postStatusUnfavourite(id, pixelfedEntity)
 
 Unlike a post
 
@@ -665,7 +677,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.postStatusUnfavourite(id, pixelfedEntity);
+    final response = api.postStatusUnfavourite(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusUnfavourite: $e\n');
 }
@@ -680,7 +693,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -694,7 +707,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusUnpin**
-> postStatusUnpin(id)
+> Status postStatusUnpin(id)
 
 Unpin a post
 
@@ -708,7 +721,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusUnpin(id);
+    final response = api.postStatusUnpin(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusUnpin: $e\n');
 }
@@ -722,7 +736,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -736,7 +750,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postStatusUnreblog**
-> postStatusUnreblog(id)
+> Status postStatusUnreblog(id)
 
 Undo a share
 
@@ -750,7 +764,8 @@ final api = Pixelfed().getStatusesApi();
 final String id = id_example; // String | 
 
 try {
-    api.postStatusUnreblog(id);
+    final response = api.postStatusUnreblog(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->postStatusUnreblog: $e\n');
 }
@@ -764,7 +779,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -778,7 +793,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateStatus**
-> updateStatus(id, updateStatusRequest)
+> Status updateStatus(id, updateStatusRequest)
 
 Edit a post
 
@@ -793,7 +808,8 @@ final String id = id_example; // String |
 final UpdateStatusRequest updateStatusRequest = ; // UpdateStatusRequest | 
 
 try {
-    api.updateStatus(id, updateStatusRequest);
+    final response = api.updateStatus(id, updateStatusRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->updateStatus: $e\n');
 }
@@ -808,7 +824,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 
@@ -822,7 +838,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateStatusInteractionPolicy**
-> updateStatusInteractionPolicy(id, updateStatusInteractionPolicyRequest)
+> Status updateStatusInteractionPolicy(id, updateStatusInteractionPolicyRequest)
 
 Set who can quote a post
 
@@ -837,7 +853,8 @@ final String id = id_example; // String |
 final UpdateStatusInteractionPolicyRequest updateStatusInteractionPolicyRequest = ; // UpdateStatusInteractionPolicyRequest | 
 
 try {
-    api.updateStatusInteractionPolicy(id, updateStatusInteractionPolicyRequest);
+    final response = api.updateStatusInteractionPolicy(id, updateStatusInteractionPolicyRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StatusesApi->updateStatusInteractionPolicy: $e\n');
 }
@@ -852,7 +869,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Status**](Status.md)
 
 ### Authorization
 

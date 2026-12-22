@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getSearchV2**
-> getSearchV2(q, type, resolve, limit, offset, accountId, pixelfedEntity)
+> Search getSearchV2(q, type, resolve, limit, offset, accountId, pixelfedEntity)
 
 Search
 
@@ -35,7 +35,8 @@ final String accountId = accountId_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getSearchV2(q, type, resolve, limit, offset, accountId, pixelfedEntity);
+    final response = api.getSearchV2(q, type, resolve, limit, offset, accountId, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling SearchApi->getSearchV2: $e\n');
 }
@@ -55,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Search**](Search.md)
 
 ### Authorization
 
@@ -107,7 +108,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **relatedHashtags**
-> relatedHashtags(id)
+> List<RelatedTag> relatedHashtags(id)
 
 Related hashtags
 
@@ -121,7 +122,8 @@ final api = Pixelfed().getSearchApi();
 final String id = id_example; // String | 
 
 try {
-    api.relatedHashtags(id);
+    final response = api.relatedHashtags(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling SearchApi->relatedHashtags: $e\n');
 }
@@ -135,7 +137,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;RelatedTag&gt;**](RelatedTag.md)
 
 ### Authorization
 

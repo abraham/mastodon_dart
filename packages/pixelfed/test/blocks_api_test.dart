@@ -8,7 +8,7 @@ void main() {
   group(BlocksApi, () {
     // List blocked accounts
     //
-    //Future getBlocks({ int limit, int page }) async
+    //Future<List<Account>> getBlocks({ int limit, int page }) async
     test('test getBlocks', () async {
       // TODO
     });

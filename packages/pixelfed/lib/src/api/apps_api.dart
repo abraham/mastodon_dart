@@ -6,9 +6,13 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/application.dart';
 import 'package:pixelfed/src/model/create_app_request.dart';
+import 'package:pixelfed/src/model/credential_application.dart';
 
 class AppsApi {
   final Dio _dio;
@@ -27,11 +31,11 @@ class AppsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CredentialApplication] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Register an app Documentation](https://developers.pixelfed.org/api/authentication#register-app)
-  Future<Response<void>> createApp({
+  Future<Response<CredentialApplication>> createApp({
     required CreateAppRequest createAppRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -71,7 +75,37 @@ class AppsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CredentialApplication? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CredentialApplication, CredentialApplication>(
+              rawData,
+              'CredentialApplication',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CredentialApplication>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Verify app credentials
@@ -85,11 +119,11 @@ class AppsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Application] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Verify app credentials Documentation](https://developers.pixelfed.org/api/account-settings#verify-app)
-  Future<Response<void>> getAppVerifyCredentials({
+  Future<Response<Application>> getAppVerifyCredentials({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -118,6 +152,36 @@ class AppsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Application? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Application, Application>(
+              rawData,
+              'Application',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Application>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

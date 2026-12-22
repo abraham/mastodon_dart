@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/media_attachment.dart';
 import 'package:pixelfed/src/model/update_media_request.dart';
@@ -32,11 +33,11 @@ class MediaApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [MediaAttachment] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Upload media (v1) Documentation](https://developers.pixelfed.org/api/media#upload-media-v1)
-  Future<Response<void>> createMedia({
+  Future<Response<MediaAttachment>> createMedia({
     required MultipartFile file,
     String? description,
     String? filterName,
@@ -89,7 +90,37 @@ class MediaApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    MediaAttachment? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<MediaAttachment, MediaAttachment>(
+              rawData,
+              'MediaAttachment',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MediaAttachment>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Upload media
@@ -171,7 +202,7 @@ class MediaApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
+      _responseData = (rawData == null || isEmptyList(rawData))
           ? null
           : deserialize<MediaAttachment, MediaAttachment>(
               rawData,
@@ -212,11 +243,11 @@ class MediaApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [MediaAttachment] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get an upload Documentation](https://developers.pixelfed.org/api/media#get-media)
-  Future<Response<void>> getMedia({
+  Future<Response<MediaAttachment>> getMedia({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -251,7 +282,37 @@ class MediaApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    MediaAttachment? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<MediaAttachment, MediaAttachment>(
+              rawData,
+              'MediaAttachment',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MediaAttachment>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update alt text
@@ -267,11 +328,11 @@ class MediaApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [MediaAttachment] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update alt text Documentation](https://developers.pixelfed.org/api/media#update-media)
-  Future<Response<void>> updateMedia({
+  Future<Response<MediaAttachment>> updateMedia({
     required String id,
     UpdateMediaRequest? updateMediaRequest,
     CancelToken? cancelToken,
@@ -322,6 +383,36 @@ class MediaApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    MediaAttachment? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<MediaAttachment, MediaAttachment>(
+              rawData,
+              'MediaAttachment',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<MediaAttachment>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

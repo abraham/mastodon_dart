@@ -6,14 +6,21 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/check_invite_email_request.dart';
 import 'package:pixelfed/src/model/check_invite_request.dart';
 import 'package:pixelfed/src/model/check_invite_username_request.dart';
 import 'package:pixelfed/src/model/complete_app_registration_request.dart';
 import 'package:pixelfed/src/model/confirm_legacy_registration_request.dart';
+import 'package:pixelfed/src/model/invite.dart';
+import 'package:pixelfed/src/model/registration_preflight.dart';
+import 'package:pixelfed/src/model/registration_session.dart';
 import 'package:pixelfed/src/model/start_legacy_registration_request.dart';
+import 'package:pixelfed/src/model/token.dart';
+import 'package:pixelfed/src/model/verification_result.dart';
 import 'package:pixelfed/src/model/verify_email_code_request.dart';
 
 class RegistrationApi {
@@ -32,11 +39,11 @@ class RegistrationApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [RegistrationPreflight] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Check legacy app sign up Documentation](https://developers.pixelfed.org/api/registration#app-registration-preflight)
-  Future<Response<void>> appRegistrationPreflight({
+  Future<Response<RegistrationPreflight>> appRegistrationPreflight({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -60,7 +67,37 @@ class RegistrationApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    RegistrationPreflight? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<RegistrationPreflight, RegistrationPreflight>(
+              rawData,
+              'RegistrationPreflight',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<RegistrationPreflight>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Check an invite
@@ -75,11 +112,11 @@ class RegistrationApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Invite] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Check an invite Documentation](https://developers.pixelfed.org/api/registration#check-invite)
-  Future<Response<void>> checkInvite({
+  Future<Response<Invite>> checkInvite({
     required CheckInviteRequest checkInviteRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -119,7 +156,33 @@ class RegistrationApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Invite? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Invite, Invite>(rawData, 'Invite', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Invite>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Check an email for an invite
@@ -252,11 +315,11 @@ class RegistrationApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [RegistrationSession] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Complete in-app sign up Documentation](https://developers.pixelfed.org/api/registration#complete-app-registration)
-  Future<Response<void>> completeAppRegistration({
+  Future<Response<RegistrationSession>> completeAppRegistration({
     required CompleteAppRegistrationRequest completeAppRegistrationRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -296,7 +359,37 @@ class RegistrationApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    RegistrationSession? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<RegistrationSession, RegistrationSession>(
+              rawData,
+              'RegistrationSession',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<RegistrationSession>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Confirm legacy sign up
@@ -311,11 +404,11 @@ class RegistrationApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Token] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Confirm legacy sign up Documentation](https://developers.pixelfed.org/api/registration#confirm-legacy-registration)
-  Future<Response<void>> confirmLegacyRegistration({
+  Future<Response<Token>> confirmLegacyRegistration({
     required ConfirmLegacyRegistrationRequest confirmLegacyRegistrationRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -355,7 +448,33 @@ class RegistrationApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Token? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Token, Token>(rawData, 'Token', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Token>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Start legacy sign up
@@ -429,11 +548,11 @@ class RegistrationApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [VerificationResult] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Check an email code Documentation](https://developers.pixelfed.org/api/registration#verify-email-code)
-  Future<Response<void>> verifyEmailCode({
+  Future<Response<VerificationResult>> verifyEmailCode({
     required VerifyEmailCodeRequest verifyEmailCodeRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -473,6 +592,36 @@ class RegistrationApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    VerificationResult? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<VerificationResult, VerificationResult>(
+              rawData,
+              'VerificationResult',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<VerificationResult>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

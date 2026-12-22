@@ -8,7 +8,7 @@ void main() {
   group(FollowedTagsApi, () {
     // List followed hashtags
     //
-    //Future getFollowedTags({ int limit, String cursor }) async
+    //Future<List<Tag>> getFollowedTags({ int limit, String cursor }) async
     test('test getFollowedTags', () async {
       // TODO
     });

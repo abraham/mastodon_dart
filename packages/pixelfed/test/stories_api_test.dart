@@ -8,35 +8,35 @@ void main() {
   group(StoriesApi, () {
     // Autocomplete mentions
     //
-    //Future autocompleteMentions(String q) async
+    //Future<List<Account>> autocompleteMentions(String q) async
     test('test autocompleteMentions', () async {
       // TODO
     });
 
     // Delete a story
     //
-    //Future deleteStory(String id) async
+    //Future<Confirmation> deleteStory(String id) async
     test('test deleteStory', () async {
       // TODO
     });
 
     // Get the stories carousel
     //
-    //Future getCarousel() async
+    //Future<StoryCarousel> getCarousel() async
     test('test getCarousel', () async {
       // TODO
     });
 
     // Get the stories carousel (v1.1)
     //
-    //Future getCarouselV1() async
+    //Future<StoryCarouselV1> getCarouselV1() async
     test('test getCarouselV1', () async {
       // TODO
     });
 
     // List story viewers
     //
-    //Future listStoryViewers(String sid, { String cursor }) async
+    //Future<StoryViewersPage> listStoryViewers(String sid, { String cursor }) async
     test('test listStoryViewers', () async {
       // TODO
     });
@@ -50,28 +50,28 @@ void main() {
 
     // Publish a story
     //
-    //Future<Story> publishStory(MultipartFile image, { List<StoryOverlay> overlays }) async
+    //Future<Confirmation> publishStory(MultipartFile image, { List<StoryOverlay> overlays }) async
     test('test publishStory', () async {
       // TODO
     });
 
     // Publish a story (v1.1)
     //
-    //Future publishStoryV1(PublishStoryV1Request publishStoryV1Request) async
+    //Future<Confirmation> publishStoryV1(PublishStoryV1Request publishStoryV1Request) async
     test('test publishStoryV1', () async {
       // TODO
     });
 
     // Reply to a story
     //
-    //Future replyToStory(ReplyToStoryRequest replyToStoryRequest) async
+    //Future<Confirmation> replyToStory(ReplyToStoryRequest replyToStoryRequest) async
     test('test replyToStory', () async {
       // TODO
     });
 
     // Upload story media (v1.1)
     //
-    //Future uploadStory(MultipartFile file, { int duration }) async
+    //Future<StoryUpload> uploadStory(MultipartFile file, { int duration }) async
     test('test uploadStory', () async {
       // TODO
     });

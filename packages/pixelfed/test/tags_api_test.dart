@@ -8,21 +8,21 @@ void main() {
   group(TagsApi, () {
     // Get a hashtag
     //
-    //Future getTag(String id, { bool pixelfedEntity }) async
+    //Future<Tag> getTag(String id, { bool pixelfedEntity }) async
     test('test getTag', () async {
       // TODO
     });
 
     // Follow a hashtag
     //
-    //Future postTagFollow(String id) async
+    //Future<Tag> postTagFollow(String id) async
     test('test postTagFollow', () async {
       // TODO
     });
 
     // Unfollow a hashtag
     //
-    //Future postTagUnfollow(String id) async
+    //Future<Tag> postTagUnfollow(String id) async
     test('test postTagUnfollow', () async {
       // TODO
     });

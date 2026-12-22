@@ -45,6 +45,12 @@ List<DocsEndpoint> applyOverrides(
       endpoint.method,
       (value) => endpoint.method = value,
     );
+    replace(
+      key,
+      entry['pe'] as bool?,
+      endpoint.pixelfedEntity,
+      (value) => endpoint.pixelfedEntity = value,
+    );
   });
 
   for (final entry

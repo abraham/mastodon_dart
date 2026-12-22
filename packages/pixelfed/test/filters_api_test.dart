@@ -8,7 +8,7 @@ void main() {
   group(FiltersApi, () {
     // Create a filter
     //
-    //Future createFilterV2(CreateFilterV2Request createFilterV2Request) async
+    //Future<Filter> createFilterV2(CreateFilterV2Request createFilterV2Request) async
     test('test createFilterV2', () async {
       // TODO
     });
@@ -22,7 +22,7 @@ void main() {
 
     // Get a filter
     //
-    //Future getFilterV2(String id) async
+    //Future<Filter> getFilterV2(String id) async
     test('test getFilterV2', () async {
       // TODO
     });
@@ -36,14 +36,14 @@ void main() {
 
     // List filters
     //
-    //Future getFiltersV2() async
+    //Future<List<Filter>> getFiltersV2() async
     test('test getFiltersV2', () async {
       // TODO
     });
 
     // Update a filter
     //
-    //Future updateFilterV2(String id, { UpdateFilterV2Request updateFilterV2Request }) async
+    //Future<Filter> updateFilterV2(String id, { UpdateFilterV2Request updateFilterV2Request }) async
     test('test updateFilterV2', () async {
       // TODO
     });

@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getPreferences**
-> getPreferences()
+> Preferences getPreferences()
 
 Get preferences
 
@@ -26,7 +26,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getPreferencesApi();
 
 try {
-    api.getPreferences();
+    final response = api.getPreferences();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling PreferencesApi->getPreferences: $e\n');
 }
@@ -37,7 +38,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**Preferences**](Preferences.md)
 
 ### Authorization
 
@@ -46,7 +47,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

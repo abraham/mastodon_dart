@@ -38,7 +38,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -89,7 +96,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -133,7 +147,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -167,7 +188,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineSettings"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -209,7 +237,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineSettings"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -253,7 +288,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -287,7 +329,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TwoFactorStatus"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -321,7 +370,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoginActivity"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -355,7 +414,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SentEmail"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -415,7 +484,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuthorizedApp"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -459,7 +538,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizedApp"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -513,7 +599,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
           },
           "429": {
             "description": "Error",
@@ -565,7 +658,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -609,7 +712,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -708,7 +821,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialAccount"
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -829,7 +949,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Account"
+                  "$ref": "#/components/schemas/CredentialAccount"
                 }
               }
             }
@@ -884,7 +1004,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -930,7 +1057,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -1000,7 +1134,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -1124,7 +1268,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1208,7 +1362,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1292,7 +1456,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1399,7 +1573,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -1443,7 +1624,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -1497,7 +1685,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1541,7 +1736,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -1585,7 +1790,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1639,7 +1851,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1683,7 +1902,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -1737,7 +1963,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -1781,7 +2014,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -1825,7 +2065,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Relationship"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -1859,7 +2106,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Preferences"
+                }
+              }
+            }
           }
         }
       }
@@ -2101,7 +2355,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArchivedPostsPage"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -2232,7 +2493,14 @@
         },
         "responses": {
           "201": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionV1Dot2"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -2283,7 +2551,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsPage"
+                }
+              }
+            }
           }
         }
       }
@@ -2332,7 +2607,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2375,7 +2657,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionV1Dot2"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2426,7 +2715,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionV1Dot2"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2544,7 +2840,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionItemsPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2595,7 +2898,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionItemsAdded"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2656,7 +2966,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionItemRemoved"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2715,7 +3032,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2766,7 +3090,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostCollectionsUpdated"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2835,7 +3166,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2876,7 +3214,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectedByRemoved"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2927,7 +3272,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectedByRemoved"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -2960,7 +3312,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionSettings"
+                }
+              }
+            }
           }
         }
       },
@@ -2991,7 +3350,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionSettings"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -3041,7 +3407,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Collection"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3083,7 +3459,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Collection"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -3115,7 +3501,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3165,7 +3558,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3217,7 +3620,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3269,7 +3679,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -3405,7 +3822,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComposeSettings"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -3447,7 +3871,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Place"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -3499,7 +3933,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacePosts"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3583,7 +4024,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Conversation"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -3627,7 +4078,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Conversation"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3705,7 +4163,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectUnreadCount"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -3765,7 +4230,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationsPage"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -3807,7 +4279,14 @@
         },
         "responses": {
           "201": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversation"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -3861,7 +4340,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversation"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3929,7 +4415,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectMessagesPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -3981,7 +4474,14 @@
         },
         "responses": {
           "201": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectMessage"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -4097,7 +4597,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4141,7 +4648,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4185,7 +4699,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4229,7 +4750,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4273,7 +4801,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4317,7 +4852,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4361,7 +4903,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectConversationState"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -4403,7 +4952,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectMutualsPage"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -4433,16 +4989,6 @@
             "OAuth2": []
           }
         ],
-        "parameters": [
-          {
-            "name": "_pe",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -4455,7 +5001,17 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DirectRecipient"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -4513,7 +5069,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectThread"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -4565,7 +5128,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectThreadMessage"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -4633,7 +5203,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectThreadMedia"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -4685,7 +5262,17 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -4853,7 +5440,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -4885,7 +5482,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrendingTag"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -4917,7 +5524,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -4961,7 +5578,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoverPosts"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -5013,7 +5637,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -5047,7 +5681,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -5085,7 +5729,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5123,7 +5774,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirectoryListing"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -5161,7 +5819,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Instance"
+                }
+              }
+            }
           }
         }
       }
@@ -5179,7 +5844,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/V1Instance"
+                }
+              }
+            }
           }
         }
       }
@@ -5197,7 +5869,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Config"
+                }
+              }
+            }
           }
         }
       }
@@ -5243,7 +5922,17 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomEmoji"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -5295,7 +5984,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamingConfig"
+                }
+              }
+            }
           }
         }
       }
@@ -5313,7 +6009,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushGatewayState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5341,7 +6044,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }
@@ -5485,7 +6195,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaAttachment"
+                }
+              }
+            }
           },
           "451": {
             "description": "Error",
@@ -5529,10 +6246,24 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaAttachment"
+                }
+              }
+            }
           },
           "206": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaAttachment"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5584,7 +6315,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaAttachment"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5721,7 +6459,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CredentialApplication"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -5759,7 +6504,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -5793,7 +6545,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5847,7 +6606,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushTokenComparison"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -5891,7 +6657,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushState"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -5935,7 +6708,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushState"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -5973,7 +6753,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationResult"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -6021,7 +6808,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationSession"
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -6069,7 +6863,14 @@
         "security": [],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationPreflight"
+                }
+              }
+            }
           }
         }
       }
@@ -6155,7 +6956,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -6193,7 +7001,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invite"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -6341,7 +7156,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -6393,7 +7218,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -6443,7 +7278,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -6601,7 +7446,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Filter"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -6643,7 +7498,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filter"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -6697,7 +7559,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filter"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -6759,7 +7628,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filter"
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -6865,7 +7741,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -6957,7 +7840,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Search"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -7041,7 +7931,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -7085,7 +7982,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RelatedTag"
+                  }
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -7135,7 +8042,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Tag"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -7177,7 +8094,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -7219,7 +8143,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -7271,7 +8202,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -7331,7 +8269,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -7383,7 +8328,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -7435,7 +8387,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Context"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -7511,7 +8470,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusEdit"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -7650,7 +8619,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "400": {
             "description": "Error",
@@ -7712,7 +8688,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -7782,7 +8765,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -7840,7 +8833,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -7902,7 +8905,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -7964,7 +8974,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8032,7 +9049,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -8076,7 +9103,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8130,7 +9164,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8190,7 +9231,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -8224,7 +9275,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8278,7 +9336,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8322,7 +9387,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8376,7 +9448,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8418,7 +9497,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryCarousel"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8450,7 +9536,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryCarouselV1"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8511,7 +9604,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Story"
+                  "$ref": "#/components/schemas/Confirmation"
                 }
               }
             }
@@ -8566,7 +9659,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Account"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -8620,7 +9723,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryUpload"
+                }
+              }
+            }
           },
           "418": {
             "description": "Error",
@@ -8662,7 +9772,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8774,7 +9891,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoryViewersPage"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -8816,7 +9940,14 @@
         },
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -8868,7 +9999,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Confirmation"
+                }
+              }
+            }
           },
           "404": {
             "description": "Error",
@@ -9059,7 +10197,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -9141,7 +10289,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "422": {
             "description": "Error",
@@ -9233,7 +10391,17 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Status"
+                  }
+                }
+              }
+            }
           },
           "403": {
             "description": "Error",
@@ -9280,7 +10448,14 @@
         ],
         "responses": {
           "200": {
-            "description": "Success"
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Marker"
+                }
+              }
+            }
           },
           "401": {
             "description": "Error",
@@ -9326,7 +10501,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Markers"
+                  "$ref": "#/components/schemas/Marker"
                 }
               }
             }
@@ -9362,6 +10537,65 @@
               "null"
             ]
           },
+          "acct": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_bg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "note_text": {
             "type": [
               "string",
@@ -9374,15 +10608,9 @@
               "null"
             ]
           },
-          "header_bg": {
+          "location": {
             "type": [
               "string",
-              "null"
-            ]
-          },
-          "local": {
-            "type": [
-              "boolean",
               "null"
             ]
           },
@@ -9395,9 +10623,75 @@
               "type": "string"
             }
           },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "locked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "bot": {
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "discoverable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_admin": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_story": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "followers_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "statuses_count": {
+            "type": [
+              "integer",
               "null"
             ]
           },
@@ -9418,12 +10712,108 @@
             ],
             "format": "date-time"
           },
-          "url": {
+          "last_fetched_at": {
             "type": [
               "string",
               "null"
             ],
-            "format": "uri"
+            "format": "date-time"
+          },
+          "last_status_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "AccountSettings": {
+        "type": "object",
+        "properties": {
+          "reduce_motion": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "high_contrast_mode": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "video_autoplay": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "media_descriptions": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "default_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "default_license": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "crawlable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "show_profile_follower_count": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "show_profile_following_count": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "public_dm": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "disable_embeds": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "show_atom": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_suggestable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "indexable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         }
       },
@@ -9453,6 +10843,119 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "Application": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vapid_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ArchivedPostsPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "AuthorizedApp": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "current_session": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scopes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "revoked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -9527,12 +11030,466 @@
           }
         }
       },
+      "CollectedByRemoved": {
+        "type": "object",
+        "properties": {
+          "status_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "removed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Collection": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thumb": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "post_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "CollectionItem": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "added_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Status"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CollectionItemRemoved": {
+        "type": "object",
+        "properties": {
+          "removed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "collection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CollectionV1Dot2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CollectionItemsAdded": {
+        "type": "object",
+        "properties": {
+          "added": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "existing": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "rejected": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CollectionRejection"
+            }
+          },
+          "collection": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CollectionV1Dot2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CollectionItemsPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CollectionItem"
+            }
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CollectionItemsPageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CollectionItemsPageMeta": {
+        "type": "object",
+        "properties": {
+          "sort": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prev_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CollectionRejection": {
+        "type": "object",
+        "properties": {
+          "status_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "collection_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CollectionSettings": {
+        "type": "object",
+        "properties": {
+          "can_collect": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "policies": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "CollectionSort": {
         "type": "string",
         "enum": [
           "oldest",
           "recent"
         ]
+      },
+      "CollectionThumbnail": {
+        "type": "object",
+        "properties": {
+          "status_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "preview_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "blurhash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CollectionV1Dot2": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sort": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "post_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_posts": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "thumbnail": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CollectionThumbnail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "is_owner": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contains": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "removed_by_author": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rejected": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CollectionRejection"
+            }
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
       },
       "CollectionVisibility": {
         "type": "string",
@@ -9541,6 +11498,71 @@
           "private",
           "draft"
         ]
+      },
+      "CollectionsPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CollectionV1Dot2"
+            }
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CollectionsPageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "CollectionsPageMeta": {
+        "type": "object",
+        "properties": {
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prev_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "can_collect": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
       },
       "ComparePushTokenRequest": {
         "type": "object",
@@ -9588,6 +11610,347 @@
           }
         }
       },
+      "ComposeSettings": {
+        "type": "object",
+        "properties": {
+          "allowed_media_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_caption_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_file_size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_media_attachments": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_altext_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "default_scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "default_license": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "media_descriptions": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "Config": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oauth": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "signup": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigSignup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "features": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigFeatures"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limits": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigLimits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ConfigFeatures": {
+        "type": "object",
+        "properties": {
+          "stories": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "video": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "timelines": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigFeaturesTimelines"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collections": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigFeaturesCollections"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ConfigFeaturesCollections": {
+        "type": "object",
+        "properties": {
+          "api_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "add_others_posts": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfigFeaturesTimelines": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "network": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfigLimits": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigLimitsAccount"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "collections": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigLimitsCollections"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direct_messages": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectMessageLimits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigLimitsMedia"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statuses": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ConfigLimitsStatuses"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ConfigLimitsAccount": {
+        "type": "object",
+        "properties": {
+          "max_avatar_size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_bio_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_name_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_password_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfigLimitsCollections": {
+        "type": "object",
+        "properties": {
+          "max_collection_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_collections_per_post": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfigLimitsMedia": {
+        "type": "object",
+        "properties": {
+          "image_size_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_size_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_album_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_alt_text_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "supported_mime_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ConfigLimitsStatuses": {
+        "type": "object",
+        "properties": {
+          "max_characters": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "ConfigSignup": {
+        "type": "object",
+        "properties": {
+          "curated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mobile_registration": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
       "ConfirmLegacyRegistrationRequest": {
         "type": "object",
         "required": [
@@ -9604,6 +11967,82 @@
           },
           "email": {
             "type": "string"
+          }
+        }
+      },
+      "Confirmation": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "msg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Context": {
+        "type": "object",
+        "properties": {
+          "ancestors": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          },
+          "descendants": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          }
+        }
+      },
+      "Conversation": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "unread": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "accounts": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "last_status": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Status"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -9797,6 +12236,408 @@
           }
         }
       },
+      "CredentialAccount": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acct": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_bg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pronouns": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "locked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "bot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "discoverable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_admin": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_story": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "followers_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "statuses_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "moved": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_fetched_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_status_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CredentialAccountSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settings": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AccountSettings"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "advanced_atom": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "disable_embeds": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mutual_mention_notifications": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hide_collections": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hide_like_counts": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hide_groups": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hide_stories": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "disable_cw": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "CredentialAccountSource": {
+        "type": "object",
+        "properties": {
+          "privacy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          }
+        }
+      },
+      "CredentialApplication": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vapid_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "redirect_uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "client_secret": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CustomEmoji": {
+        "type": "object",
+        "properties": {
+          "shortcode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "static_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "visible_in_picker": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "DeleteAccountPermanentlyRequest": {
         "type": "object",
         "required": [
@@ -9827,6 +12668,976 @@
         "properties": {
           "id": {
             "type": "string"
+          }
+        }
+      },
+      "DirectConversation": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "participants": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "participant_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unread_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "muted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hidden": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "last_read_message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_message": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectMessage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DirectConversationState": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unread_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "muted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hidden": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "last_read_message_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectConversationsPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DirectConversation"
+            }
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectConversationsPageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectConversationsPageMeta": {
+        "type": "object",
+        "properties": {
+          "filter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prev_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectMessage": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sender_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_author": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "media": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MediaAttachment"
+            }
+          },
+          "meta": {},
+          "sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "in_reply_to_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DirectMessageLimits": {
+        "type": "object",
+        "properties": {
+          "max_characters": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_media_attachments": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "group_chats": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GroupChatLimits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectMessagesPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DirectMessage"
+            }
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectMessagesPageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectMessagesPageMeta": {
+        "type": "object",
+        "properties": {
+          "has_more": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "newest_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "oldest_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectMutualsPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "has_more": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "total_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectRecipient": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "privacy": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectThread": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isLocal": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "muted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "timeAgo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastMessage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "messages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DirectThreadMessage"
+            }
+          },
+          "conversation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DirectThreadMedia": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "DirectThreadMessage": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reportId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "media": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "carousel": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MediaAttachment"
+            }
+          },
+          "meta": {},
+          "isAuthor": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hidden": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "seen": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "timeAgo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "DirectUnreadCount": {
+        "type": "object",
+        "properties": {
+          "primary": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "requests": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryAccount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "followers_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "statuses_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryFeatureConfig": {
+        "type": "object",
+        "properties": {
+          "media_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "image_quality": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "optimize_image": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "max_photo_size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_caption_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_altext_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_account_size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_album_length": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "enforce_account_limit": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "account_deletion": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryFeatures": {
+        "type": "object",
+        "properties": {
+          "stories": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "DirectoryListing": {
+        "type": "object",
+        "properties": {
+          "_domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_sk": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "_ts": {},
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "admin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contact_email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primary_locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activitypub_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "curated_onboarding": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "oauth_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "open_registration": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_eligible": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "features_enabled": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectoryFeatures"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feature_config": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectoryFeatureConfig"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectoryStats"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectoryPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/DirectoryAccount"
+            }
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "DirectoryStats": {
+        "type": "object",
+        "properties": {
+          "user_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "post_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "DiscoverPosts": {
+        "type": "object",
+        "properties": {
+          "posts": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
           }
         }
       },
@@ -9865,6 +13676,85 @@
           }
         }
       },
+      "Field": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Filter": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "filter_action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "keywords": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/FilterKeyword"
+            }
+          },
+          "statuses": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {}
+          }
+        }
+      },
       "FilterAction": {
         "type": "string",
         "enum": [
@@ -9881,12 +13771,668 @@
           "tags"
         ]
       },
+      "FilterKeyword": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "keyword": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whole_word": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
       "GrantType": {
         "type": "string",
         "enum": [
           "authorization_code",
           "refresh_token"
         ]
+      },
+      "GroupChatLimits": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "max_participants": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Instance": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "usage": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceUsage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thumbnail": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceThumbnail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "languages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "configuration": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfiguration"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "registrations": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceRegistrations"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contact": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceContact"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rules": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            }
+          }
+        }
+      },
+      "InstanceConfiguration": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationUrls"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vapid": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationVapid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "accounts": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationAccounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direct_messages": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/DirectMessageLimits"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statuses": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationStatuses"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media_attachments": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationMediaAttachments"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polls": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationPolls"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "translation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationTranslation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationAccounts": {
+        "type": "object",
+        "properties": {
+          "max_featured_tags": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationMediaAttachments": {
+        "type": "object",
+        "properties": {
+          "supported_mime_types": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "image_size_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "image_matrix_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_size_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_frame_rate_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "video_matrix_limit": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationPolls": {
+        "type": "object",
+        "properties": {
+          "max_options": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_characters_per_option": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "min_expiration": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_expiration": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationStatuses": {
+        "type": "object",
+        "properties": {
+          "max_characters": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_media_attachments": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "characters_reserved_per_url": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationTranslation": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceConfigurationUrls": {
+        "type": "object",
+        "properties": {
+          "streaming": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "InstanceConfigurationVapid": {
+        "type": "object",
+        "properties": {
+          "public_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceContact": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "InstanceRegistrations": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "approval_required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "min_age": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "InstanceThumbnail": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "blurhash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "versions": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceThumbnailVersions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "InstanceThumbnailVersions": {
+        "type": "object",
+        "properties": {
+          "@1x": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "@2x": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "InstanceUsage": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceUsageUsers"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "InstanceUsageUsers": {
+        "type": "object",
+        "properties": {
+          "active_month": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "Invite": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "max_uses": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sev": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "License": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "LikedBy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "others": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "total_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "total_count_pretty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "LoginActivity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip_current": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_mobile": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "device": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "browser": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platform": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
       },
       "LookupRecipientRequest": {
         "type": "object",
@@ -9950,6 +14496,13 @@
               "integer",
               "null"
             ]
+          },
+          "updated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -9959,31 +14512,6 @@
           "home",
           "notifications"
         ]
-      },
-      "Markers": {
-        "type": "object",
-        "properties": {
-          "home": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Marker"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "notifications": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Marker"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
       },
       "MediaAttachment": {
         "type": "object",
@@ -10014,7 +14542,81 @@
             ],
             "format": "uri"
           },
+          "remote_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "optimized_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "text_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "hls_manifest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blurhash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "mime": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/License"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_nsfw": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "orientation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filter_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filter_class": {
             "type": [
               "string",
               "null"
@@ -10032,22 +14634,7 @@
           }
         }
       },
-      "MediaMeta": {
-        "type": "object",
-        "properties": {
-          "original": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/MediaMetaDimensions"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        }
-      },
-      "MediaMetaDimensions": {
+      "MediaDimensions": {
         "type": "object",
         "properties": {
           "width": {
@@ -10062,10 +14649,58 @@
               "null"
             ]
           },
+          "size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "aspect": {
             "type": [
               "number",
               "null"
+            ]
+          }
+        }
+      },
+      "MediaFocus": {
+        "type": "object",
+        "properties": {
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "MediaMeta": {
+        "type": "object",
+        "properties": {
+          "focus": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MediaFocus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "original": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MediaDimensions"
+              },
+              {
+                "type": "null"
+              }
             ]
           }
         }
@@ -10102,6 +14737,13 @@
               "string",
               "null"
             ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           },
           "account": {
             "oneOf": [
@@ -10146,6 +14788,69 @@
           "hashtag"
         ]
       },
+      "PageLinks": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "last": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "prev": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "PageMeta": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "per_page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prev_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "Place": {
         "type": "object",
         "required": [
@@ -10172,6 +14877,188 @@
               "string",
               "null"
             ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "lat": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "long": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "PlacePosts": {
+        "type": "object",
+        "properties": {
+          "place": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Place"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "posts": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          }
+        }
+      },
+      "Poll": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "expired": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "multiple": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "votes_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "voters_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "voted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "own_votes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer"
+            }
+          },
+          "options": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PollOption"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          }
+        }
+      },
+      "PollOption": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "votes_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "PostCollectionsUpdated": {
+        "type": "object",
+        "properties": {
+          "status_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "added": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "removed": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "rejected": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CollectionRejection"
+            }
+          },
+          "collection_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
@@ -10218,6 +15105,41 @@
           "private"
         ]
       },
+      "Preferences": {
+        "type": "object",
+        "properties": {
+          "posting:default:visibility": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "posting:default:sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "posting:default:language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reading:expand:media": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reading:expand:spoilers": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
       "PublishStoryV1Request": {
         "type": "object",
         "required": [
@@ -10241,6 +15163,117 @@
           }
         }
       },
+      "PushGatewayState": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "PushState": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "profile_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notify_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_token": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "notify_like": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "notify_follow": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "notify_mention": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "notify_comment": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "PushTokenComparison": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "profile_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notify_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "match": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_existing": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
       "QuoteApprovalPolicy": {
         "type": "string",
         "enum": [
@@ -10248,6 +15281,151 @@
           "followers",
           "nobody"
         ]
+      },
+      "RegistrationPreflight": {
+        "type": "object",
+        "properties": {
+          "open": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "iara": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "min_age": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "RegistrationSession": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "access_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refresh_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_in": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RegistrationUser"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "RegistrationUser": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RelatedTag": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "related_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
       },
       "Relationship": {
         "type": "object",
@@ -10259,6 +15437,54 @@
             "type": "string"
           },
           "following": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "followed_by": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "blocking": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "muting": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "muting_notifications": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "requested": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "domain_blocking": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "showing_reblogs": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "endorsed": {
             "type": [
               "boolean",
               "null"
@@ -10341,6 +15567,55 @@
           "terrorism"
         ]
       },
+      "Rule": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Search": {
+        "type": "object",
+        "properties": {
+          "accounts": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "hashtags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
+          },
+          "statuses": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Status"
+            }
+          }
+        }
+      },
       "SearchType": {
         "type": "string",
         "enum": [
@@ -10388,6 +15663,41 @@
           },
           "type": {
             "$ref": "#/components/schemas/MessageType"
+          }
+        }
+      },
+      "SentEmail": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "from_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },
@@ -10439,6 +15749,58 @@
           "id": {
             "type": "string"
           },
+          "shortcode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "in_reply_to_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "in_reply_to_account_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reblog": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Status"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "content": {
             "type": [
               "string",
@@ -10451,9 +15813,21 @@
               "null"
             ]
           },
-          "pf_type": {
+          "text": {
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "spoiler_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitive": {
+            "type": [
+              "boolean",
               "null"
             ]
           },
@@ -10463,22 +15837,73 @@
               "null"
             ]
           },
-          "reply_count": {
+          "language": {
             "type": [
-              "integer",
+              "string",
               "null"
             ]
           },
-          "replies_count": {
+          "pf_type": {
             "type": [
-              "integer",
+              "string",
               "null"
             ]
           },
-          "favourited": {
+          "media_attachments": {
             "type": [
-              "boolean",
+              "array",
               "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/MediaAttachment"
+            }
+          },
+          "mentions": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Account"
+            }
+          },
+          "tags": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "poll": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Poll"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "card": {},
+          "application": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Application"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "place": {
@@ -10497,17 +15922,147 @@
               "null"
             ],
             "items": {
-              "$ref": "#/components/schemas/Account"
+              "$ref": "#/components/schemas/TaggedPerson"
             }
           },
-          "media_attachments": {
+          "liked_by": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LikedBy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "replies_count": {
             "type": [
-              "array",
+              "integer",
+              "null"
+            ]
+          },
+          "reply_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "reblogs_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "favourites_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "favourited": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "reblogged": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "bookmarked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "muted": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "pinned": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "comments_disabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "quote_approval_policy": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "like_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "liked_at": {
+            "type": [
+              "string",
               "null"
             ],
-            "items": {
-              "$ref": "#/components/schemas/MediaAttachment"
-            }
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "edited_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "StatusEdit": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "spoiler_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           },
           "account": {
             "oneOf": [
@@ -10519,22 +16074,23 @@
               }
             ]
           },
-          "reblog": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Status"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "created_at": {
+          "media_attachments": {
             "type": [
-              "string",
+              "array",
               "null"
             ],
-            "format": "date-time"
+            "items": {
+              "$ref": "#/components/schemas/MediaAttachment"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
           }
         }
       },
@@ -10565,6 +16121,317 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "overlays": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryItemOverlay"
+            }
+          },
+          "duration": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "viewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "can_reply": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "view_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "StoryCarousel": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryCarouselNode"
+            }
+          }
+        }
+      },
+      "StoryCarouselNode": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "profile_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username_acct": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "is_author": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hasViewed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "stories": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Story"
+            }
+          }
+        }
+      },
+      "StoryCarouselV1": {
+        "type": "object",
+        "properties": {
+          "self": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryCarouselV1Node"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nodes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryCarouselV1Node"
+            }
+          }
+        }
+      },
+      "StoryCarouselV1Node": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryCarouselV1User"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "seen": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "nodes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryV1"
+            }
+          }
+        }
+      },
+      "StoryCarouselV1User": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username_acct": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_author": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "StoryItemOverlay": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fontSize": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "absoluteX": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "absoluteY": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rotation": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "scale": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "absoluteScale": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         }
       },
@@ -10649,6 +16516,474 @@
           }
         }
       },
+      "StoryUpload": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "msg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "media_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "media_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "StoryV1": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "src": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "duration": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seen": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "StoryViewer": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acct": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "avatar_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_static": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "header_bg": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pronouns": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "fields": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Field"
+            }
+          },
+          "emojis": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/CustomEmoji"
+            }
+          },
+          "locked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "bot": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "discoverable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "local": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "is_admin": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "has_story": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "followers_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "following_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "statuses_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "moved": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_fetched_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_status_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "viewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "StoryViewersPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryViewer"
+            }
+          },
+          "links": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageLinks"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PageMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "StreamingConfig": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "port": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cluster": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Tag": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "history": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {}
+          },
+          "following": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "TaggedPerson": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "avatar": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "TimelineSettings": {
+        "type": "object",
+        "properties": {
+          "reblogs_enabled": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "photo_reblogs_only": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      },
+      "Token": {
+        "type": "object",
+        "required": [
+          "access_token"
+        ],
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refresh_token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_in": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
       "TokenFilter": {
         "type": "string",
         "enum": [
@@ -10664,6 +16999,60 @@
           "monthly",
           "yearly"
         ]
+      },
+      "TrendingTag": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hashtag": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "TwoFactorStatus": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "setup_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
       },
       "UnmuteThreadRequest": {
         "type": "object",
@@ -10868,6 +17257,211 @@
           },
           "photo_reblogs_only": {
             "type": "boolean"
+          }
+        }
+      },
+      "V1Instance": {
+        "type": "object",
+        "properties": {
+          "uri": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "short_description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "urls": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/V1InstanceUrls"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/V1InstanceStats"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "languages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "registrations": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "approval_required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mobile_registration": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "contact_account": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Account"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rules": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Rule"
+            }
+          },
+          "configuration": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/V1InstanceConfiguration"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "V1InstanceConfiguration": {
+        "type": "object",
+        "properties": {
+          "statuses": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationStatuses"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "media_attachments": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationMediaAttachments"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polls": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceConfigurationPolls"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "V1InstanceStats": {
+        "type": "object",
+        "properties": {
+          "user_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "status_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "domain_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        }
+      },
+      "V1InstanceUrls": {
+        "type": "object",
+        "properties": {
+          "streaming_api": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          }
+        }
+      },
+      "VerificationResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       },

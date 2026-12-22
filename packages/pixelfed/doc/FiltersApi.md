@@ -18,7 +18,7 @@ Method | HTTP request | Description
 
 
 # **createFilterV2**
-> createFilterV2(createFilterV2Request)
+> Filter createFilterV2(createFilterV2Request)
 
 Create a filter
 
@@ -32,7 +32,8 @@ final api = Pixelfed().getFiltersApi();
 final CreateFilterV2Request createFilterV2Request = ; // CreateFilterV2Request | 
 
 try {
-    api.createFilterV2(createFilterV2Request);
+    final response = api.createFilterV2(createFilterV2Request);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FiltersApi->createFilterV2: $e\n');
 }
@@ -46,7 +47,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Filter**](Filter.md)
 
 ### Authorization
 
@@ -102,7 +103,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFilterV2**
-> getFilterV2(id)
+> Filter getFilterV2(id)
 
 Get a filter
 
@@ -116,7 +117,8 @@ final api = Pixelfed().getFiltersApi();
 final String id = id_example; // String | 
 
 try {
-    api.getFilterV2(id);
+    final response = api.getFilterV2(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FiltersApi->getFilterV2: $e\n');
 }
@@ -130,7 +132,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Filter**](Filter.md)
 
 ### Authorization
 
@@ -182,7 +184,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFiltersV2**
-> getFiltersV2()
+> List<Filter> getFiltersV2()
 
 List filters
 
@@ -195,7 +197,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getFiltersApi();
 
 try {
-    api.getFiltersV2();
+    final response = api.getFiltersV2();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FiltersApi->getFiltersV2: $e\n');
 }
@@ -206,7 +209,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Filter&gt;**](Filter.md)
 
 ### Authorization
 
@@ -220,7 +223,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateFilterV2**
-> updateFilterV2(id, updateFilterV2Request)
+> Filter updateFilterV2(id, updateFilterV2Request)
 
 Update a filter
 
@@ -235,7 +238,8 @@ final String id = id_example; // String |
 final UpdateFilterV2Request updateFilterV2Request = ; // UpdateFilterV2Request | 
 
 try {
-    api.updateFilterV2(id, updateFilterV2Request);
+    final response = api.updateFilterV2(id, updateFilterV2Request);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FiltersApi->updateFilterV2: $e\n');
 }
@@ -250,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Filter**](Filter.md)
 
 ### Authorization
 

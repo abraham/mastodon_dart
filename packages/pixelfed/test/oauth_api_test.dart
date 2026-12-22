@@ -8,7 +8,7 @@ void main() {
   group(OauthApi, () {
     // Get a token
     //
-    //Future postOauthToken(PostOauthTokenRequest postOauthTokenRequest) async
+    //Future<Token> postOauthToken(PostOauthTokenRequest postOauthTokenRequest) async
     test('test postOauthToken', () async {
       // TODO
     });

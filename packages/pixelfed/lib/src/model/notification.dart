@@ -19,13 +19,26 @@ part 'notification.g.dart';
 )
 class Notification {
   /// Returns a new [Notification] instance.
-  Notification({required this.id, this.type, this.account, this.status});
+  Notification({
+    required this.id,
+
+    this.type,
+
+    this.createdAt,
+
+    this.account,
+
+    this.status,
+  });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
   @JsonKey(name: r'type', required: false, includeIfNull: false)
   final String? type;
+
+  @JsonKey(name: r'created_at', required: false, includeIfNull: false)
+  final DateTime? createdAt;
 
   @JsonKey(name: r'account', required: false, includeIfNull: false)
   final Account? account;
@@ -39,6 +52,7 @@ class Notification {
       other is Notification &&
           other.id == id &&
           other.type == type &&
+          other.createdAt == createdAt &&
           other.account == account &&
           other.status == status;
 
@@ -46,6 +60,7 @@ class Notification {
   int get hashCode =>
       id.hashCode +
       (type == null ? 0 : type.hashCode) +
+      (createdAt == null ? 0 : createdAt.hashCode) +
       (account == null ? 0 : account.hashCode) +
       (status == null ? 0 : status.hashCode);
 

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **createApp**
-> createApp(createAppRequest)
+> CredentialApplication createApp(createAppRequest)
 
 Register an app
 
@@ -26,7 +26,8 @@ final api = Pixelfed().getAppsApi();
 final CreateAppRequest createAppRequest = ; // CreateAppRequest | 
 
 try {
-    api.createApp(createAppRequest);
+    final response = api.createApp(createAppRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AppsApi->createApp: $e\n');
 }
@@ -40,7 +41,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CredentialApplication**](CredentialApplication.md)
 
 ### Authorization
 
@@ -54,7 +55,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAppVerifyCredentials**
-> getAppVerifyCredentials()
+> Application getAppVerifyCredentials()
 
 Verify app credentials
 
@@ -67,7 +68,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAppsApi();
 
 try {
-    api.getAppVerifyCredentials();
+    final response = api.getAppVerifyCredentials();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AppsApi->getAppVerifyCredentials: $e\n');
 }
@@ -78,7 +80,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**Application**](Application.md)
 
 ### Authorization
 

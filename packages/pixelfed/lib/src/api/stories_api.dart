@@ -8,12 +8,18 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/account.dart';
+import 'package:pixelfed/src/model/confirmation.dart';
 import 'package:pixelfed/src/model/mark_story_seen_request.dart';
 import 'package:pixelfed/src/model/publish_story_v1_request.dart';
 import 'package:pixelfed/src/model/reply_to_story_request.dart';
-import 'package:pixelfed/src/model/story.dart';
+import 'package:pixelfed/src/model/story_carousel.dart';
+import 'package:pixelfed/src/model/story_carousel_v1.dart';
 import 'package:pixelfed/src/model/story_overlay.dart';
+import 'package:pixelfed/src/model/story_upload.dart';
+import 'package:pixelfed/src/model/story_viewers_page.dart';
 
 class StoriesApi {
   final Dio _dio;
@@ -32,11 +38,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Autocomplete mentions Documentation](https://developers.pixelfed.org/api/stories#autocomplete-mentions)
-  Future<Response<void>> autocompleteMentions({
+  Future<Response<List<Account>>> autocompleteMentions({
     required String q,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -69,7 +75,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Delete a story
@@ -84,11 +120,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Confirmation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Delete a story Documentation](https://developers.pixelfed.org/api/stories#delete-story)
-  Future<Response<void>> deleteStory({
+  Future<Response<Confirmation>> deleteStory({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -123,7 +159,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Confirmation? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Confirmation, Confirmation>(
+              rawData,
+              'Confirmation',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Confirmation>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get the stories carousel
@@ -137,11 +203,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StoryCarousel] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get the stories carousel Documentation](https://developers.pixelfed.org/api/stories#get-carousel)
-  Future<Response<void>> getCarousel({
+  Future<Response<StoryCarousel>> getCarousel({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -170,7 +236,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StoryCarousel? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<StoryCarousel, StoryCarousel>(
+              rawData,
+              'StoryCarousel',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StoryCarousel>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get the stories carousel (v1.1)
@@ -184,11 +280,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StoryCarouselV1] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get the stories carousel (v1.1) Documentation](https://developers.pixelfed.org/api/stories#get-carousel-v1)
-  Future<Response<void>> getCarouselV1({
+  Future<Response<StoryCarouselV1>> getCarouselV1({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -217,7 +313,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StoryCarouselV1? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<StoryCarouselV1, StoryCarouselV1>(
+              rawData,
+              'StoryCarouselV1',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StoryCarouselV1>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List story viewers
@@ -233,11 +359,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StoryViewersPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List story viewers Documentation](https://developers.pixelfed.org/api/stories#list-story-viewers)
-  Future<Response<void>> listStoryViewers({
+  Future<Response<StoryViewersPage>> listStoryViewers({
     required String sid,
     String? cursor,
     CancelToken? cancelToken,
@@ -274,7 +400,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StoryViewersPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<StoryViewersPage, StoryViewersPage>(
+              rawData,
+              'StoryViewersPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StoryViewersPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Mark a story as seen
@@ -354,11 +510,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Story] as data
+  /// Returns a [Future] containing a [Response] with a [Confirmation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Publish a story Documentation](https://developers.pixelfed.org/api/stories#publish-story)
-  Future<Response<Story>> publishStory({
+  Future<Response<Confirmation>> publishStory({
     required MultipartFile image,
     List<StoryOverlay>? overlays,
     CancelToken? cancelToken,
@@ -408,13 +564,17 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Story? _responseData;
+    Confirmation? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
+      _responseData = (rawData == null || isEmptyList(rawData))
           ? null
-          : deserialize<Story, Story>(rawData, 'Story', growable: true);
+          : deserialize<Confirmation, Confirmation>(
+              rawData,
+              'Confirmation',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -425,7 +585,7 @@ class StoriesApi {
       );
     }
 
-    return Response<Story>(
+    return Response<Confirmation>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -449,11 +609,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Confirmation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Publish a story (v1.1) Documentation](https://developers.pixelfed.org/api/stories#publish-story-v1)
-  Future<Response<void>> publishStoryV1({
+  Future<Response<Confirmation>> publishStoryV1({
     required PublishStoryV1Request publishStoryV1Request,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -498,7 +658,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Confirmation? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Confirmation, Confirmation>(
+              rawData,
+              'Confirmation',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Confirmation>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Reply to a story
@@ -513,11 +703,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Confirmation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Reply to a story Documentation](https://developers.pixelfed.org/api/stories#reply-to-story)
-  Future<Response<void>> replyToStory({
+  Future<Response<Confirmation>> replyToStory({
     required ReplyToStoryRequest replyToStoryRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -562,7 +752,37 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Confirmation? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Confirmation, Confirmation>(
+              rawData,
+              'Confirmation',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Confirmation>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Upload story media (v1.1)
@@ -578,11 +798,11 @@ class StoriesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [StoryUpload] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Upload story media (v1.1) Documentation](https://developers.pixelfed.org/api/stories#upload-story)
-  Future<Response<void>> uploadStory({
+  Future<Response<StoryUpload>> uploadStory({
     required MultipartFile file,
     int? duration,
     CancelToken? cancelToken,
@@ -631,6 +851,36 @@ class StoriesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    StoryUpload? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<StoryUpload, StoryUpload>(
+              rawData,
+              'StoryUpload',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<StoryUpload>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

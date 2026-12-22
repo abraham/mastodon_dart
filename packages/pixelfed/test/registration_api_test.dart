@@ -8,14 +8,14 @@ void main() {
   group(RegistrationApi, () {
     // Check legacy app sign up
     //
-    //Future appRegistrationPreflight() async
+    //Future<RegistrationPreflight> appRegistrationPreflight() async
     test('test appRegistrationPreflight', () async {
       // TODO
     });
 
     // Check an invite
     //
-    //Future checkInvite(CheckInviteRequest checkInviteRequest) async
+    //Future<Invite> checkInvite(CheckInviteRequest checkInviteRequest) async
     test('test checkInvite', () async {
       // TODO
     });
@@ -36,14 +36,14 @@ void main() {
 
     // Complete in-app sign up
     //
-    //Future completeAppRegistration(CompleteAppRegistrationRequest completeAppRegistrationRequest) async
+    //Future<RegistrationSession> completeAppRegistration(CompleteAppRegistrationRequest completeAppRegistrationRequest) async
     test('test completeAppRegistration', () async {
       // TODO
     });
 
     // Confirm legacy sign up
     //
-    //Future confirmLegacyRegistration(ConfirmLegacyRegistrationRequest confirmLegacyRegistrationRequest) async
+    //Future<Token> confirmLegacyRegistration(ConfirmLegacyRegistrationRequest confirmLegacyRegistrationRequest) async
     test('test confirmLegacyRegistration', () async {
       // TODO
     });
@@ -57,7 +57,7 @@ void main() {
 
     // Check an email code
     //
-    //Future verifyEmailCode(VerifyEmailCodeRequest verifyEmailCodeRequest) async
+    //Future<VerificationResult> verifyEmailCode(VerifyEmailCodeRequest verifyEmailCodeRequest) async
     test('test verifyEmailCode', () async {
       // TODO
     });

@@ -8,7 +8,7 @@ void main() {
   group(BookmarksApi, () {
     // List bookmarks
     //
-    //Future getBookmarks({ int limit, String cursor, bool pixelfedEntity }) async
+    //Future<List<Status>> getBookmarks({ int limit, String cursor, bool pixelfedEntity }) async
     test('test getBookmarks', () async {
       // TODO
     });

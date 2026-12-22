@@ -22,7 +22,7 @@ void main() {
 
     // List blocked domains
     //
-    //Future getDomainBlocks({ int limit, String cursor }) async
+    //Future<List<String>> getDomainBlocks({ int limit, String cursor }) async
     test('test getDomainBlocks', () async {
       // TODO
     });

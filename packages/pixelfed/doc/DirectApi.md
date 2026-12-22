@@ -35,7 +35,7 @@ Method | HTTP request | Description
 
 
 # **acceptRequest**
-> acceptRequest(id)
+> DirectConversationState acceptRequest(id)
 
 Accept a message request
 
@@ -49,7 +49,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.acceptRequest(id);
+    final response = api.acceptRequest(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->acceptRequest: $e\n');
 }
@@ -63,7 +64,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -163,7 +164,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getConversation**
-> getConversation(id)
+> DirectConversation getConversation(id)
 
 Get a conversation
 
@@ -177,7 +178,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.getConversation(id);
+    final response = api.getConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->getConversation: $e\n');
 }
@@ -191,7 +193,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversation**](DirectConversation.md)
 
 ### Authorization
 
@@ -205,7 +207,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getThread**
-> getThread(pid, maxId, minId)
+> DirectThread getThread(pid, maxId, minId)
 
 Get a 1:1 thread (legacy)
 
@@ -221,7 +223,8 @@ final String maxId = maxId_example; // String |
 final String minId = minId_example; // String | 
 
 try {
-    api.getThread(pid, maxId, minId);
+    final response = api.getThread(pid, maxId, minId);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->getThread: $e\n');
 }
@@ -237,7 +240,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectThread**](DirectThread.md)
 
 ### Authorization
 
@@ -251,7 +254,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getUnreadCount**
-> getUnreadCount()
+> DirectUnreadCount getUnreadCount()
 
 Get unread counts
 
@@ -264,7 +267,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getDirectApi();
 
 try {
-    api.getUnreadCount();
+    final response = api.getUnreadCount();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->getUnreadCount: $e\n');
 }
@@ -275,7 +279,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**DirectUnreadCount**](DirectUnreadCount.md)
 
 ### Authorization
 
@@ -289,7 +293,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **hideConversation**
-> hideConversation(id)
+> DirectConversationState hideConversation(id)
 
 Hide a conversation
 
@@ -303,7 +307,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.hideConversation(id);
+    final response = api.hideConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->hideConversation: $e\n');
 }
@@ -317,7 +322,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -331,7 +336,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **leaveConversation**
-> leaveConversation(id)
+> DirectConversationState leaveConversation(id)
 
 Leave a group
 
@@ -345,7 +350,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.leaveConversation(id);
+    final response = api.leaveConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->leaveConversation: $e\n');
 }
@@ -359,7 +365,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -373,7 +379,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listDirectConversations**
-> listDirectConversations(filter, limit, cursor)
+> DirectConversationsPage listDirectConversations(filter, limit, cursor)
 
 List conversations
 
@@ -389,7 +395,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listDirectConversations(filter, limit, cursor);
+    final response = api.listDirectConversations(filter, limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->listDirectConversations: $e\n');
 }
@@ -405,7 +412,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationsPage**](DirectConversationsPage.md)
 
 ### Authorization
 
@@ -419,7 +426,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listMessages**
-> listMessages(id, limit, maxId, minId)
+> DirectMessagesPage listMessages(id, limit, maxId, minId)
 
 List messages
 
@@ -436,7 +443,8 @@ final String maxId = maxId_example; // String |
 final String minId = minId_example; // String | 
 
 try {
-    api.listMessages(id, limit, maxId, minId);
+    final response = api.listMessages(id, limit, maxId, minId);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->listMessages: $e\n');
 }
@@ -453,7 +461,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectMessagesPage**](DirectMessagesPage.md)
 
 ### Authorization
 
@@ -467,7 +475,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listMutuals**
-> listMutuals(cursor)
+> DirectMutualsPage listMutuals(cursor)
 
 List mutuals to message
 
@@ -481,7 +489,8 @@ final api = Pixelfed().getDirectApi();
 final int cursor = 56; // int | 
 
 try {
-    api.listMutuals(cursor);
+    final response = api.listMutuals(cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->listMutuals: $e\n');
 }
@@ -495,7 +504,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectMutualsPage**](DirectMutualsPage.md)
 
 ### Authorization
 
@@ -509,7 +518,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **lookupRecipient**
-> lookupRecipient(lookupRecipientRequest, pixelfedEntity)
+> List<DirectRecipient> lookupRecipient(lookupRecipientRequest)
 
 Look up a recipient
 
@@ -521,10 +530,10 @@ import 'package:pixelfed/api.dart';
 
 final api = Pixelfed().getDirectApi();
 final LookupRecipientRequest lookupRecipientRequest = ; // LookupRecipientRequest | 
-final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.lookupRecipient(lookupRecipientRequest, pixelfedEntity);
+    final response = api.lookupRecipient(lookupRecipientRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->lookupRecipient: $e\n');
 }
@@ -535,11 +544,10 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **lookupRecipientRequest** | [**LookupRecipientRequest**](LookupRecipientRequest.md)|  | 
- **pixelfedEntity** | **bool**|  | [optional] 
 
 ### Return type
 
-void (empty response body)
+[**List&lt;DirectRecipient&gt;**](DirectRecipient.md)
 
 ### Authorization
 
@@ -553,7 +561,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **markDirectConversationRead**
-> markDirectConversationRead(id, markDirectConversationReadRequest)
+> DirectConversationState markDirectConversationRead(id, markDirectConversationReadRequest)
 
 Mark a conversation read
 
@@ -568,7 +576,8 @@ final String id = id_example; // String |
 final MarkDirectConversationReadRequest markDirectConversationReadRequest = ; // MarkDirectConversationReadRequest | 
 
 try {
-    api.markDirectConversationRead(id, markDirectConversationReadRequest);
+    final response = api.markDirectConversationRead(id, markDirectConversationReadRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->markDirectConversationRead: $e\n');
 }
@@ -583,7 +592,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -597,7 +606,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **markThreadRead**
-> markThreadRead(markThreadReadRequest)
+> List<String> markThreadRead(markThreadReadRequest)
 
 Mark a 1:1 thread read (legacy)
 
@@ -611,7 +620,8 @@ final api = Pixelfed().getDirectApi();
 final MarkThreadReadRequest markThreadReadRequest = ; // MarkThreadReadRequest | 
 
 try {
-    api.markThreadRead(markThreadReadRequest);
+    final response = api.markThreadRead(markThreadReadRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->markThreadRead: $e\n');
 }
@@ -625,7 +635,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+**List&lt;String&gt;**
 
 ### Authorization
 
@@ -639,7 +649,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **muteConversation**
-> muteConversation(id)
+> DirectConversationState muteConversation(id)
 
 Mute a conversation
 
@@ -653,7 +663,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.muteConversation(id);
+    final response = api.muteConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->muteConversation: $e\n');
 }
@@ -667,7 +678,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -723,7 +734,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sendMessage**
-> sendMessage(id, sendMessageRequest)
+> DirectMessage sendMessage(id, sendMessageRequest)
 
 Send a message
 
@@ -738,7 +749,8 @@ final String id = id_example; // String |
 final SendMessageRequest sendMessageRequest = ; // SendMessageRequest | 
 
 try {
-    api.sendMessage(id, sendMessageRequest);
+    final response = api.sendMessage(id, sendMessageRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->sendMessage: $e\n');
 }
@@ -753,7 +765,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectMessage**](DirectMessage.md)
 
 ### Authorization
 
@@ -767,7 +779,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **sendThreadMessage**
-> sendThreadMessage(sendThreadMessageRequest)
+> DirectThreadMessage sendThreadMessage(sendThreadMessageRequest)
 
 Send a 1:1 message (legacy)
 
@@ -781,7 +793,8 @@ final api = Pixelfed().getDirectApi();
 final SendThreadMessageRequest sendThreadMessageRequest = ; // SendThreadMessageRequest | 
 
 try {
-    api.sendThreadMessage(sendThreadMessageRequest);
+    final response = api.sendThreadMessage(sendThreadMessageRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->sendThreadMessage: $e\n');
 }
@@ -795,7 +808,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectThreadMessage**](DirectThreadMessage.md)
 
 ### Authorization
 
@@ -809,7 +822,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **startConversation**
-> startConversation(startConversationRequest)
+> DirectConversation startConversation(startConversationRequest)
 
 Start a conversation
 
@@ -823,7 +836,8 @@ final api = Pixelfed().getDirectApi();
 final StartConversationRequest startConversationRequest = ; // StartConversationRequest | 
 
 try {
-    api.startConversation(startConversationRequest);
+    final response = api.startConversation(startConversationRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->startConversation: $e\n');
 }
@@ -837,7 +851,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversation**](DirectConversation.md)
 
 ### Authorization
 
@@ -851,7 +865,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **unhideConversation**
-> unhideConversation(id)
+> DirectConversationState unhideConversation(id)
 
 Unhide a conversation
 
@@ -865,7 +879,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.unhideConversation(id);
+    final response = api.unhideConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->unhideConversation: $e\n');
 }
@@ -879,7 +894,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -893,7 +908,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **unmuteConversation**
-> unmuteConversation(id)
+> DirectConversationState unmuteConversation(id)
 
 Unmute a conversation
 
@@ -907,7 +922,8 @@ final api = Pixelfed().getDirectApi();
 final String id = id_example; // String | 
 
 try {
-    api.unmuteConversation(id);
+    final response = api.unmuteConversation(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->unmuteConversation: $e\n');
 }
@@ -921,7 +937,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectConversationState**](DirectConversationState.md)
 
 ### Authorization
 
@@ -977,7 +993,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **uploadThreadMedia**
-> uploadThreadMedia(file, toId, message)
+> DirectThreadMedia uploadThreadMedia(file, toId, message)
 
 Send a photo or video (legacy)
 
@@ -993,7 +1009,8 @@ final String toId = toId_example; // String |
 final String message = message_example; // String | 
 
 try {
-    api.uploadThreadMedia(file, toId, message);
+    final response = api.uploadThreadMedia(file, toId, message);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DirectApi->uploadThreadMedia: $e\n');
 }
@@ -1009,7 +1026,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectThreadMedia**](DirectThreadMedia.md)
 
 ### Authorization
 

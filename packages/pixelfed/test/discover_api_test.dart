@@ -8,56 +8,56 @@ void main() {
   group(DiscoverApi, () {
     // Get the server directory listing
     //
-    //Future getDirectoryListing(String sk) async
+    //Future<DirectoryListing> getDirectoryListing(String sk) async
     test('test getDirectoryListing', () async {
       // TODO
     });
 
     // Get suggested posts
     //
-    //Future getDiscoverPosts({ int limit }) async
+    //Future<DiscoverPosts> getDiscoverPosts({ int limit }) async
     test('test getDiscoverPosts', () async {
       // TODO
     });
 
     // Get the profile directory
     //
-    //Future getLandingDirectory({ String cursor }) async
+    //Future<DirectoryPage> getLandingDirectory({ String cursor }) async
     test('test getLandingDirectory', () async {
       // TODO
     });
 
     // Get network trending posts
     //
-    //Future getNetworkTrending() async
+    //Future<List<Status>> getNetworkTrending() async
     test('test getNetworkTrending', () async {
       // TODO
     });
 
     // Get popular accounts
     //
-    //Future getPopularAccounts({ int limit, String cursor }) async
+    //Future<List<Account>> getPopularAccounts({ int limit, String cursor }) async
     test('test getPopularAccounts', () async {
       // TODO
     });
 
     // Get popular accounts (v1.1)
     //
-    //Future getPopularAccountsV1() async
+    //Future<List<Account>> getPopularAccountsV1() async
     test('test getPopularAccountsV1', () async {
       // TODO
     });
 
     // Get trending hashtags
     //
-    //Future getTrendingHashtags() async
+    //Future<List<TrendingTag>> getTrendingHashtags() async
     test('test getTrendingHashtags', () async {
       // TODO
     });
 
     // Get trending posts
     //
-    //Future getTrendingPosts({ TrendingRange range }) async
+    //Future<List<Status>> getTrendingPosts({ TrendingRange range }) async
     test('test getTrendingPosts', () async {
       // TODO
     });

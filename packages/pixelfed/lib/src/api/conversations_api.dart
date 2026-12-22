@@ -6,8 +6,11 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/conversation.dart';
 import 'package:pixelfed/src/model/conversation_scope.dart';
 
 class ConversationsApi {
@@ -86,11 +89,11 @@ class ConversationsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Conversation>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List conversations Documentation](https://developers.pixelfed.org/api/conversations#list-conversations)
-  Future<Response<void>> getConversations({
+  Future<Response<List<Conversation>>> getConversations({
     int? limit,
     String? maxId,
     String? minId,
@@ -135,7 +138,37 @@ class ConversationsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Conversation>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Conversation>, Conversation>(
+              rawData,
+              'List<Conversation>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Conversation>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Mark a conversation as read
@@ -150,11 +183,11 @@ class ConversationsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Conversation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Mark a conversation as read Documentation](https://developers.pixelfed.org/api/conversations#mark-conversation-read)
-  Future<Response<void>> postConversationRead({
+  Future<Response<Conversation>> postConversationRead({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -189,6 +222,36 @@ class ConversationsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Conversation? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Conversation, Conversation>(
+              rawData,
+              'Conversation',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Conversation>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

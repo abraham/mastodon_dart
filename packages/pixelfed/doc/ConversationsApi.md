@@ -57,7 +57,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getConversations**
-> getConversations(limit, maxId, minId, sinceId, scope, includeGroups)
+> List<Conversation> getConversations(limit, maxId, minId, sinceId, scope, includeGroups)
 
 List conversations
 
@@ -76,7 +76,8 @@ final ConversationScope scope = ; // ConversationScope |
 final bool includeGroups = true; // bool | 
 
 try {
-    api.getConversations(limit, maxId, minId, sinceId, scope, includeGroups);
+    final response = api.getConversations(limit, maxId, minId, sinceId, scope, includeGroups);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ConversationsApi->getConversations: $e\n');
 }
@@ -95,7 +96,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Conversation&gt;**](Conversation.md)
 
 ### Authorization
 
@@ -109,7 +110,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postConversationRead**
-> postConversationRead(id)
+> Conversation postConversationRead(id)
 
 Mark a conversation as read
 
@@ -123,7 +124,8 @@ final api = Pixelfed().getConversationsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postConversationRead(id);
+    final response = api.postConversationRead(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ConversationsApi->postConversationRead: $e\n');
 }
@@ -137,7 +139,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Conversation**](Conversation.md)
 
 ### Authorization
 

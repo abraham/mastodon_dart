@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **report**
-> report(reportRequest)
+> Confirmation report(reportRequest)
 
 Report content
 
@@ -27,7 +27,8 @@ final api = Pixelfed().getSafetyApi();
 final ReportRequest reportRequest = ; // ReportRequest | 
 
 try {
-    api.report(reportRequest);
+    final response = api.report(reportRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling SafetyApi->report: $e\n');
 }
@@ -41,7 +42,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 

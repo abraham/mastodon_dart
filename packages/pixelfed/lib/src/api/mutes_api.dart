@@ -6,7 +6,10 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+
+import 'package:pixelfed/src/model/account.dart';
 
 class MutesApi {
   final Dio _dio;
@@ -26,11 +29,11 @@ class MutesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List muted accounts Documentation](https://developers.pixelfed.org/api/safety#list-mutes)
-  Future<Response<void>> getMutes({
+  Future<Response<List<Account>>> getMutes({
     int? limit,
     int? page,
     CancelToken? cancelToken,
@@ -67,6 +70,36 @@ class MutesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

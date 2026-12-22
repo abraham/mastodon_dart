@@ -31,7 +31,7 @@ Method | HTTP request | Description
 
 
 # **getAccount**
-> getAccount(id, pixelfedEntity)
+> Account getAccount(id, pixelfedEntity)
 
 Get an account
 
@@ -46,7 +46,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccount(id, pixelfedEntity);
+    final response = api.getAccount(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccount: $e\n');
 }
@@ -61,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Account**](Account.md)
 
 ### Authorization
 
@@ -75,7 +76,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountFollowers**
-> getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity)
+> List<Account> getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity)
 
 List followers
 
@@ -94,7 +95,8 @@ final int page = 56; // int |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity);
+    final response = api.getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountFollowers: $e\n');
 }
@@ -113,7 +115,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -127,7 +129,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountFollowing**
-> getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity)
+> List<Account> getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity)
 
 List following
 
@@ -146,7 +148,8 @@ final int page = 56; // int |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity);
+    final response = api.getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountFollowing: $e\n');
 }
@@ -165,7 +168,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -221,7 +224,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountLookup**
-> getAccountLookup(acct, pixelfedEntity)
+> Account getAccountLookup(acct, pixelfedEntity)
 
 Look up an account
 
@@ -234,7 +237,8 @@ final String acct = acct_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccountLookup(acct, pixelfedEntity);
+    final response = api.getAccountLookup(acct, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountLookup: $e\n');
 }
@@ -249,7 +253,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Account**](Account.md)
 
 ### Authorization
 
@@ -308,7 +312,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountSearch**
-> getAccountSearch(q, limit, resolve)
+> List<Account> getAccountSearch(q, limit, resolve)
 
 Search accounts
 
@@ -324,7 +328,8 @@ final int limit = 56; // int |
 final bool resolve = true; // bool | 
 
 try {
-    api.getAccountSearch(q, limit, resolve);
+    final response = api.getAccountSearch(q, limit, resolve);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountSearch: $e\n');
 }
@@ -340,7 +345,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -354,7 +359,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountStatuses**
-> getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity)
+> List<Status> getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity)
 
 List an account's posts
 
@@ -378,7 +383,8 @@ final bool onlyReposts = true; // bool |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity);
+    final response = api.getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountStatuses: $e\n');
 }
@@ -402,7 +408,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -416,7 +422,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountVerifyCredentials**
-> getAccountVerifyCredentials(pixelfedEntity)
+> CredentialAccount getAccountVerifyCredentials(pixelfedEntity)
 
 Verify credentials
 
@@ -430,7 +436,8 @@ final api = Pixelfed().getAccountsApi();
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getAccountVerifyCredentials(pixelfedEntity);
+    final response = api.getAccountVerifyCredentials(pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountVerifyCredentials: $e\n');
 }
@@ -444,7 +451,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**CredentialAccount**](CredentialAccount.md)
 
 ### Authorization
 
@@ -458,7 +465,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **patchAccountUpdateCredentials**
-> Account patchAccountUpdateCredentials(pixelfedEntity, displayName, note, avatar, locked, website, sourcePrivacy, sourceLanguage, license, syncLicenses, mediaDescriptions, crawlable, isSuggestable, showProfileFollowerCount, showProfileFollowingCount, publicDm, disableEmbeds, showAtom, reduceMotion, highContrastMode, videoAutoplay)
+> CredentialAccount patchAccountUpdateCredentials(pixelfedEntity, displayName, note, avatar, locked, website, sourcePrivacy, sourceLanguage, license, syncLicenses, mediaDescriptions, crawlable, isSuggestable, showProfileFollowerCount, showProfileFollowingCount, publicDm, disableEmbeds, showAtom, reduceMotion, highContrastMode, videoAutoplay)
 
 Update profile
 
@@ -527,7 +534,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Account**](Account.md)
+[**CredentialAccount**](CredentialAccount.md)
 
 ### Authorization
 
@@ -541,7 +548,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountBlock**
-> postAccountBlock(id)
+> Relationship postAccountBlock(id)
 
 Block an account
 
@@ -555,7 +562,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountBlock(id);
+    final response = api.postAccountBlock(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountBlock: $e\n');
 }
@@ -569,7 +577,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -583,7 +591,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountFollow**
-> postAccountFollow(id)
+> Relationship postAccountFollow(id)
 
 Follow an account
 
@@ -597,7 +605,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountFollow(id);
+    final response = api.postAccountFollow(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountFollow: $e\n');
 }
@@ -611,7 +620,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -625,7 +634,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountMute**
-> postAccountMute(id)
+> Relationship postAccountMute(id)
 
 Mute an account
 
@@ -639,7 +648,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountMute(id);
+    final response = api.postAccountMute(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountMute: $e\n');
 }
@@ -653,7 +663,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -709,7 +719,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountRemoveFromFollowers**
-> postAccountRemoveFromFollowers(id)
+> Relationship postAccountRemoveFromFollowers(id)
 
 Remove a follower
 
@@ -723,7 +733,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountRemoveFromFollowers(id);
+    final response = api.postAccountRemoveFromFollowers(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountRemoveFromFollowers: $e\n');
 }
@@ -737,7 +748,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -751,7 +762,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountUnblock**
-> postAccountUnblock(id)
+> Relationship postAccountUnblock(id)
 
 Unblock an account
 
@@ -765,7 +776,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountUnblock(id);
+    final response = api.postAccountUnblock(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountUnblock: $e\n');
 }
@@ -779,7 +791,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -793,7 +805,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountUnfollow**
-> postAccountUnfollow(id)
+> Relationship postAccountUnfollow(id)
 
 Unfollow an account
 
@@ -807,7 +819,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountUnfollow(id);
+    final response = api.postAccountUnfollow(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountUnfollow: $e\n');
 }
@@ -821,7 +834,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -835,7 +848,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postAccountUnmute**
-> postAccountUnmute(id)
+> Relationship postAccountUnmute(id)
 
 Unmute an account
 
@@ -849,7 +862,8 @@ final api = Pixelfed().getAccountsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postAccountUnmute(id);
+    final response = api.postAccountUnmute(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->postAccountUnmute: $e\n');
 }
@@ -863,7 +877,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 

@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 
 # **appRegistrationPreflight**
-> appRegistrationPreflight()
+> RegistrationPreflight appRegistrationPreflight()
 
 Check legacy app sign up
 
@@ -31,7 +31,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getRegistrationApi();
 
 try {
-    api.appRegistrationPreflight();
+    final response = api.appRegistrationPreflight();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling RegistrationApi->appRegistrationPreflight: $e\n');
 }
@@ -42,7 +43,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**RegistrationPreflight**](RegistrationPreflight.md)
 
 ### Authorization
 
@@ -51,12 +52,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **checkInvite**
-> checkInvite(checkInviteRequest)
+> Invite checkInvite(checkInviteRequest)
 
 Check an invite
 
@@ -68,7 +69,8 @@ final api = Pixelfed().getRegistrationApi();
 final CheckInviteRequest checkInviteRequest = ; // CheckInviteRequest | 
 
 try {
-    api.checkInvite(checkInviteRequest);
+    final response = api.checkInvite(checkInviteRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling RegistrationApi->checkInvite: $e\n');
 }
@@ -82,7 +84,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Invite**](Invite.md)
 
 ### Authorization
 
@@ -176,7 +178,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **completeAppRegistration**
-> completeAppRegistration(completeAppRegistrationRequest)
+> RegistrationSession completeAppRegistration(completeAppRegistrationRequest)
 
 Complete in-app sign up
 
@@ -188,7 +190,8 @@ final api = Pixelfed().getRegistrationApi();
 final CompleteAppRegistrationRequest completeAppRegistrationRequest = ; // CompleteAppRegistrationRequest | 
 
 try {
-    api.completeAppRegistration(completeAppRegistrationRequest);
+    final response = api.completeAppRegistration(completeAppRegistrationRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling RegistrationApi->completeAppRegistration: $e\n');
 }
@@ -202,7 +205,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**RegistrationSession**](RegistrationSession.md)
 
 ### Authorization
 
@@ -216,7 +219,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **confirmLegacyRegistration**
-> confirmLegacyRegistration(confirmLegacyRegistrationRequest)
+> Token confirmLegacyRegistration(confirmLegacyRegistrationRequest)
 
 Confirm legacy sign up
 
@@ -228,7 +231,8 @@ final api = Pixelfed().getRegistrationApi();
 final ConfirmLegacyRegistrationRequest confirmLegacyRegistrationRequest = ; // ConfirmLegacyRegistrationRequest | 
 
 try {
-    api.confirmLegacyRegistration(confirmLegacyRegistrationRequest);
+    final response = api.confirmLegacyRegistration(confirmLegacyRegistrationRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling RegistrationApi->confirmLegacyRegistration: $e\n');
 }
@@ -242,7 +246,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Token**](Token.md)
 
 ### Authorization
 
@@ -296,7 +300,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **verifyEmailCode**
-> verifyEmailCode(verifyEmailCodeRequest)
+> VerificationResult verifyEmailCode(verifyEmailCodeRequest)
 
 Check an email code
 
@@ -308,7 +312,8 @@ final api = Pixelfed().getRegistrationApi();
 final VerifyEmailCodeRequest verifyEmailCodeRequest = ; // VerifyEmailCodeRequest | 
 
 try {
-    api.verifyEmailCode(verifyEmailCodeRequest);
+    final response = api.verifyEmailCode(verifyEmailCodeRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling RegistrationApi->verifyEmailCode: $e\n');
 }
@@ -322,7 +327,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**VerificationResult**](VerificationResult.md)
 
 ### Authorization
 

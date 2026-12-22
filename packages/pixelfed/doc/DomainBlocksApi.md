@@ -99,7 +99,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getDomainBlocks**
-> getDomainBlocks(limit, cursor)
+> List<String> getDomainBlocks(limit, cursor)
 
 List blocked domains
 
@@ -114,7 +114,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.getDomainBlocks(limit, cursor);
+    final response = api.getDomainBlocks(limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DomainBlocksApi->getDomainBlocks: $e\n');
 }
@@ -129,7 +130,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+**List&lt;String&gt;**
 
 ### Authorization
 

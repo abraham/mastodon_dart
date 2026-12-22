@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getFollowedTags**
-> getFollowedTags(limit, cursor)
+> List<Tag> getFollowedTags(limit, cursor)
 
 List followed hashtags
 
@@ -28,7 +28,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.getFollowedTags(limit, cursor);
+    final response = api.getFollowedTags(limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FollowedTagsApi->getFollowedTags: $e\n');
 }
@@ -43,7 +44,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Tag&gt;**](Tag.md)
 
 ### Authorization
 

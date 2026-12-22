@@ -42,21 +42,10 @@ class ConverterInput {
   final Map<String, String> parameterNames;
 }
 
-class ConverterResult {
-  ConverterResult(this.spec, this.unmapped);
-
-  final Json spec;
-
-  /// Operations without a response schema.
-  final List<String> unmapped;
-}
-
 /// Converts the Pixelfed docs into an OpenAPI document.
 ///
-/// Throws a [ConversionException] listing every problem found. Operations
-/// without a response are a problem unless [allowUnmapped] is set, in which
-/// case their response body is left undescribed.
-ConverterResult convert(ConverterInput input, {bool allowUnmapped = false}) {
+/// Throws a [ConversionException] listing every problem found.
+Json convert(ConverterInput input) {
   final problems = Problems();
   final schemas = Schemas(problems);
   input.schemas.forEach(schemas.load);
@@ -78,7 +67,6 @@ ConverterResult convert(ConverterInput input, {bool allowUnmapped = false}) {
 
   final paths = <String, Json>{};
   final names = <String>{};
-  final unmapped = <String>[];
   final usedNames = <String>{};
 
   for (final endpoint in endpoints) {
@@ -99,10 +87,7 @@ ConverterResult convert(ConverterInput input, {bool allowUnmapped = false}) {
     if (!names.add(name)) problems.add('$name is used by two operations');
     final response = operation['response'] as String?;
     if (response == null) {
-      unmapped.add(endpoint.key);
-      if (!allowUnmapped) {
-        problems.add('operations.yaml: ${endpoint.key} has no response');
-      }
+      problems.add('operations.yaml: ${endpoint.key} has no response');
     }
     final since = operation['since'] as String?;
 
@@ -148,7 +133,7 @@ ConverterResult convert(ConverterInput input, {bool allowUnmapped = false}) {
 
   final components = schemas.build();
   problems.throwIfAny();
-  return ConverterResult({
+  return {
     'openapi': '3.1.0',
     'info': {
       'title': 'Pixelfed API',
@@ -184,7 +169,7 @@ ConverterResult convert(ConverterInput input, {bool allowUnmapped = false}) {
         },
       },
     },
-  }, unmapped);
+  };
 }
 
 List<Json> _parameters(

@@ -57,7 +57,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listArchivedPosts**
-> listArchivedPosts(cursor)
+> ArchivedPostsPage listArchivedPosts(cursor)
 
 List archived posts
 
@@ -71,7 +71,8 @@ final api = Pixelfed().getArchiveApi();
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listArchivedPosts(cursor);
+    final response = api.listArchivedPosts(cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ArchiveApi->listArchivedPosts: $e\n');
 }
@@ -85,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**ArchivedPostsPage**](ArchivedPostsPage.md)
 
 ### Authorization
 

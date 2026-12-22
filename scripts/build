@@ -9,8 +9,7 @@ fi
 git -C "$DOCS" cat-file -e "$SHA^{commit}" 2>/dev/null || git -C "$DOCS" fetch --quiet origin
 git -C "$DOCS" checkout --quiet --force "$SHA"
 
-# TODO: drop --allow-unmapped once every operation has a response
-dart packages/pixelfed_openapi/bin/generate.dart --allow-unmapped
+dart packages/pixelfed_openapi/bin/generate.dart
 
 cd packages/pixelfed_generator
 

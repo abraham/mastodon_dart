@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **postOauthToken**
-> postOauthToken(postOauthTokenRequest)
+> Token postOauthToken(postOauthTokenRequest)
 
 Get a token
 
@@ -25,7 +25,8 @@ final api = Pixelfed().getOauthApi();
 final PostOauthTokenRequest postOauthTokenRequest = ; // PostOauthTokenRequest | 
 
 try {
-    api.postOauthToken(postOauthTokenRequest);
+    final response = api.postOauthToken(postOauthTokenRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling OauthApi->postOauthToken: $e\n');
 }
@@ -39,7 +40,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Token**](Token.md)
 
 ### Authorization
 

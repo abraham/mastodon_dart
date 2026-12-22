@@ -8,10 +8,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/create_marker_request.dart';
+import 'package:pixelfed/src/model/marker.dart';
 import 'package:pixelfed/src/model/marker_timeline.dart';
-import 'package:pixelfed/src/model/markers.dart';
 
 class MarkersApi {
   final Dio _dio;
@@ -30,11 +31,11 @@ class MarkersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [Markers] as data
+  /// Returns a [Future] containing a [Response] with a [Marker] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Save a read marker Documentation](https://developers.pixelfed.org/api/timelines#save-markers)
-  Future<Response<Markers>> createMarker({
+  Future<Response<Marker>> createMarker({
     CreateMarkerRequest? createMarkerRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -79,13 +80,13 @@ class MarkersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    Markers? _responseData;
+    Marker? _responseData;
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
+      _responseData = (rawData == null || isEmptyList(rawData))
           ? null
-          : deserialize<Markers, Markers>(rawData, 'Markers', growable: true);
+          : deserialize<Marker, Marker>(rawData, 'Marker', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -96,7 +97,7 @@ class MarkersApi {
       );
     }
 
-    return Response<Markers>(
+    return Response<Marker>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -120,11 +121,11 @@ class MarkersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Marker] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a read marker Documentation](https://developers.pixelfed.org/api/timelines#get-markers)
-  Future<Response<void>> getMarkers({
+  Future<Response<Marker>> getMarkers({
     required List<MarkerTimeline> timelines,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -157,6 +158,32 @@ class MarkersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Marker? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Marker, Marker>(rawData, 'Marker', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Marker>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

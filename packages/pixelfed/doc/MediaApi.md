@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **createMedia**
-> createMedia(file, description, filterName, filterClass)
+> MediaAttachment createMedia(file, description, filterName, filterClass)
 
 Upload media (v1)
 
@@ -33,7 +33,8 @@ final String filterName = filterName_example; // String |
 final String filterClass = filterClass_example; // String | 
 
 try {
-    api.createMedia(file, description, filterName, filterClass);
+    final response = api.createMedia(file, description, filterName, filterClass);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling MediaApi->createMedia: $e\n');
 }
@@ -50,7 +51,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**MediaAttachment**](MediaAttachment.md)
 
 ### Authorization
 
@@ -115,7 +116,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getMedia**
-> getMedia(id)
+> MediaAttachment getMedia(id)
 
 Get an upload
 
@@ -129,7 +130,8 @@ final api = Pixelfed().getMediaApi();
 final String id = id_example; // String | 
 
 try {
-    api.getMedia(id);
+    final response = api.getMedia(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling MediaApi->getMedia: $e\n');
 }
@@ -143,7 +145,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**MediaAttachment**](MediaAttachment.md)
 
 ### Authorization
 
@@ -157,7 +159,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **updateMedia**
-> updateMedia(id, updateMediaRequest)
+> MediaAttachment updateMedia(id, updateMediaRequest)
 
 Update alt text
 
@@ -172,7 +174,8 @@ final String id = id_example; // String |
 final UpdateMediaRequest updateMediaRequest = ; // UpdateMediaRequest | 
 
 try {
-    api.updateMedia(id, updateMediaRequest);
+    final response = api.updateMedia(id, updateMediaRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling MediaApi->updateMedia: $e\n');
 }
@@ -187,7 +190,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**MediaAttachment**](MediaAttachment.md)
 
 ### Authorization
 

@@ -15,7 +15,7 @@ void main() {
 
     // List archived posts
     //
-    //Future listArchivedPosts({ String cursor }) async
+    //Future<ArchivedPostsPage> listArchivedPosts({ String cursor }) async
     test('test listArchivedPosts', () async {
       // TODO
     });

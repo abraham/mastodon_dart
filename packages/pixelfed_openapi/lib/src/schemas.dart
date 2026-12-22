@@ -25,18 +25,31 @@ class Schemas {
 
   /// Loads a map of names to either enum values or object fields.
   void load(String content) {
-    (loadYaml(content) as YamlMap).forEach((name, definition) {
+    final definitions = loadYaml(content) as YamlMap;
+    definitions.forEach((name, definition) {
       add(
         name as String,
         definition is YamlList
             ? {'type': 'string', 'enum': definition.cast<String>().toList()}
-            : object({
-                for (final MapEntry(:key, :value)
-                    in (definition as YamlMap).entries)
-                  key as String: _field(value as String, '$name.$key'),
-              }),
+            : object(_fields(name, definitions)),
       );
     });
+  }
+
+  /// The fields of [name], after those of the object it `extends`.
+  Map<String, (Json, bool)> _fields(String name, YamlMap definitions) {
+    final definition = definitions[name];
+    if (definition is! YamlMap) {
+      _problems.add('Schema $name is extended but is not an object');
+      return {};
+    }
+    final parent = definition['extends'] as String?;
+    return {
+      if (parent != null) ..._fields(parent, definitions),
+      for (final MapEntry(:key, :value) in definition.entries)
+        if (key != 'extends')
+          key as String: _field(value as String, '$name.$key'),
+    };
   }
 
   void add(String name, Json schema) {

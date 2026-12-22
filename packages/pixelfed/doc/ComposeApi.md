@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getComposeSettings**
-> getComposeSettings()
+> ComposeSettings getComposeSettings()
 
 Get compose settings
 
@@ -28,7 +28,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getComposeApi();
 
 try {
-    api.getComposeSettings();
+    final response = api.getComposeSettings();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ComposeApi->getComposeSettings: $e\n');
 }
@@ -39,7 +40,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**ComposeSettings**](ComposeSettings.md)
 
 ### Authorization
 
@@ -53,7 +54,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPlacePosts**
-> getPlacePosts(id, slug)
+> PlacePosts getPlacePosts(id, slug)
 
 Get posts for a place
 
@@ -68,7 +69,8 @@ final String id = id_example; // String |
 final String slug = slug_example; // String | 
 
 try {
-    api.getPlacePosts(id, slug);
+    final response = api.getPlacePosts(id, slug);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ComposeApi->getPlacePosts: $e\n');
 }
@@ -83,7 +85,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**PlacePosts**](PlacePosts.md)
 
 ### Authorization
 
@@ -97,7 +99,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchLocations**
-> searchLocations(q)
+> List<Place> searchLocations(q)
 
 Search locations
 
@@ -111,7 +113,8 @@ final api = Pixelfed().getComposeApi();
 final String q = q_example; // String | 
 
 try {
-    api.searchLocations(q);
+    final response = api.searchLocations(q);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling ComposeApi->searchLocations: $e\n');
 }
@@ -125,7 +128,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Place&gt;**](Place.md)
 
 ### Authorization
 

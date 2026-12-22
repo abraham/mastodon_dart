@@ -6,6 +6,7 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:pixelfed/src/model/create_domain_block_request.dart';
@@ -157,11 +158,11 @@ class DomainBlocksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<String>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List blocked domains Documentation](https://developers.pixelfed.org/api/safety#list-domain-blocks)
-  Future<Response<void>> getDomainBlocks({
+  Future<Response<List<String>>> getDomainBlocks({
     int? limit,
     String? cursor,
     CancelToken? cancelToken,
@@ -198,6 +199,36 @@ class DomainBlocksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<String>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<String>, String>(
+              rawData,
+              'List<String>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<String>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

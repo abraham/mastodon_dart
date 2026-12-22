@@ -8,21 +8,21 @@ void main() {
   group(FollowRequestsApi, () {
     // List follow requests
     //
-    //Future getFollowRequests({ int limit }) async
+    //Future<List<Account>> getFollowRequests({ int limit }) async
     test('test getFollowRequests', () async {
       // TODO
     });
 
     // Accept a follow request
     //
-    //Future postFollowRequestAuthorize(String id) async
+    //Future<Relationship> postFollowRequestAuthorize(String id) async
     test('test postFollowRequestAuthorize', () async {
       // TODO
     });
 
     // Reject a follow request
     //
-    //Future postFollowRequestReject(String id) async
+    //Future<Relationship> postFollowRequestReject(String id) async
     test('test postFollowRequestReject', () async {
       // TODO
     });

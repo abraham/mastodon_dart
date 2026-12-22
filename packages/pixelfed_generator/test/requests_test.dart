@@ -148,9 +148,7 @@ void main() {
   });
 
   test('nests JSON bodies', () async {
-    reply = {
-      'home': {'last_read_id': '9', 'version': 1},
-    };
+    reply = {'last_read_id': '9', 'version': 1};
     final response = await client.getMarkersApi().createMarker(
       createMarkerRequest: CreateMarkerRequest(
         home: CreateMarkerRequestHome(lastReadId: '9'),
@@ -159,8 +157,15 @@ void main() {
     expect(jsonDecode(body), {
       'home': {'last_read_id': '9'},
     });
-    expect(response.data!.home!.lastReadId, '9');
-    expect(response.data!.notifications, isNull);
+    expect(response.data!.lastReadId, '9');
+  });
+
+  test('returns no data for an empty object', () async {
+    reply = <Object?>[];
+    final response = await client.getAccountSettingsApi().lookupUsername(
+      username: 'nobody',
+    );
+    expect(response.data, isNull);
   });
 
   test('accepts acknowledgements of any shape', () async {

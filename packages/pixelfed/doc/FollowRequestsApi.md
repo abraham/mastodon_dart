@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getFollowRequests**
-> getFollowRequests(limit)
+> List<Account> getFollowRequests(limit)
 
 List follow requests
 
@@ -29,7 +29,8 @@ final api = Pixelfed().getFollowRequestsApi();
 final int limit = 56; // int | 
 
 try {
-    api.getFollowRequests(limit);
+    final response = api.getFollowRequests(limit);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FollowRequestsApi->getFollowRequests: $e\n');
 }
@@ -43,7 +44,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -57,7 +58,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postFollowRequestAuthorize**
-> postFollowRequestAuthorize(id)
+> Relationship postFollowRequestAuthorize(id)
 
 Accept a follow request
 
@@ -71,7 +72,8 @@ final api = Pixelfed().getFollowRequestsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postFollowRequestAuthorize(id);
+    final response = api.postFollowRequestAuthorize(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FollowRequestsApi->postFollowRequestAuthorize: $e\n');
 }
@@ -85,7 +87,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 
@@ -99,7 +101,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postFollowRequestReject**
-> postFollowRequestReject(id)
+> Relationship postFollowRequestReject(id)
 
 Reject a follow request
 
@@ -113,7 +115,8 @@ final api = Pixelfed().getFollowRequestsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postFollowRequestReject(id);
+    final response = api.postFollowRequestReject(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling FollowRequestsApi->postFollowRequestReject: $e\n');
 }
@@ -127,7 +130,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Relationship**](Relationship.md)
 
 ### Authorization
 

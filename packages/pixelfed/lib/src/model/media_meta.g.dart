@@ -7,7 +7,9 @@ part of 'media_meta.dart';
 // **************************************************************************
 
 abstract class _$MediaMetaCWProxy {
-  MediaMeta original(MediaMetaDimensions? original);
+  MediaMeta focus(MediaFocus? focus);
+
+  MediaMeta original(MediaDimensions? original);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaMeta(...).copyWith.fieldName(value)`.
@@ -16,7 +18,7 @@ abstract class _$MediaMetaCWProxy {
   /// ```dart
   /// MediaMeta(...).copyWith(id: 12, name: "My name")
   /// ```
-  MediaMeta call({MediaMetaDimensions? original});
+  MediaMeta call({MediaFocus? focus, MediaDimensions? original});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -27,7 +29,10 @@ class _$MediaMetaCWProxyImpl implements _$MediaMetaCWProxy {
   final MediaMeta _value;
 
   @override
-  MediaMeta original(MediaMetaDimensions? original) => call(original: original);
+  MediaMeta focus(MediaFocus? focus) => call(focus: focus);
+
+  @override
+  MediaMeta original(MediaDimensions? original) => call(original: original);
 
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MediaMeta(...).copyWith.fieldName(value)`.
@@ -37,12 +42,19 @@ class _$MediaMetaCWProxyImpl implements _$MediaMetaCWProxy {
   /// MediaMeta(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  MediaMeta call({Object? original = const $CopyWithPlaceholder()}) {
+  MediaMeta call({
+    Object? focus = const $CopyWithPlaceholder(),
+    Object? original = const $CopyWithPlaceholder(),
+  }) {
     return MediaMeta(
+      focus: focus == const $CopyWithPlaceholder()
+          ? _value.focus
+          // ignore: cast_nullable_to_non_nullable
+          : focus as MediaFocus?,
       original: original == const $CopyWithPlaceholder()
           ? _value.original
           // ignore: cast_nullable_to_non_nullable
-          : original as MediaMetaDimensions?,
+          : original as MediaDimensions?,
     );
   }
 }
@@ -61,16 +73,22 @@ extension $MediaMetaCopyWith on MediaMeta {
 MediaMeta _$MediaMetaFromJson(Map<String, dynamic> json) =>
     $checkedCreate('MediaMeta', json, ($checkedConvert) {
       final val = MediaMeta(
+        focus: $checkedConvert(
+          'focus',
+          (v) =>
+              v == null ? null : MediaFocus.fromJson(v as Map<String, dynamic>),
+        ),
         original: $checkedConvert(
           'original',
           (v) => v == null
               ? null
-              : MediaMetaDimensions.fromJson(v as Map<String, dynamic>),
+              : MediaDimensions.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;
     });
 
 Map<String, dynamic> _$MediaMetaToJson(MediaMeta instance) => <String, dynamic>{
+  'focus': ?instance.focus?.toJson(),
   'original': ?instance.original?.toJson(),
 };

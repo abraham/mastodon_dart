@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 
 # **getDirectoryListing**
-> getDirectoryListing(sk)
+> DirectoryListing getDirectoryListing(sk)
 
 Get the server directory listing
 
@@ -32,7 +32,8 @@ final api = Pixelfed().getDiscoverApi();
 final String sk = sk_example; // String | 
 
 try {
-    api.getDirectoryListing(sk);
+    final response = api.getDirectoryListing(sk);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getDirectoryListing: $e\n');
 }
@@ -46,7 +47,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectoryListing**](DirectoryListing.md)
 
 ### Authorization
 
@@ -60,7 +61,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getDiscoverPosts**
-> getDiscoverPosts(limit)
+> DiscoverPosts getDiscoverPosts(limit)
 
 Get suggested posts
 
@@ -74,7 +75,8 @@ final api = Pixelfed().getDiscoverApi();
 final int limit = 56; // int | 
 
 try {
-    api.getDiscoverPosts(limit);
+    final response = api.getDiscoverPosts(limit);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getDiscoverPosts: $e\n');
 }
@@ -88,7 +90,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DiscoverPosts**](DiscoverPosts.md)
 
 ### Authorization
 
@@ -102,7 +104,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getLandingDirectory**
-> getLandingDirectory(cursor)
+> DirectoryPage getLandingDirectory(cursor)
 
 Get the profile directory
 
@@ -114,7 +116,8 @@ final api = Pixelfed().getDiscoverApi();
 final String cursor = cursor_example; // String | 
 
 try {
-    api.getLandingDirectory(cursor);
+    final response = api.getLandingDirectory(cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getLandingDirectory: $e\n');
 }
@@ -128,7 +131,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**DirectoryPage**](DirectoryPage.md)
 
 ### Authorization
 
@@ -142,7 +145,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getNetworkTrending**
-> getNetworkTrending()
+> List<Status> getNetworkTrending()
 
 Get network trending posts
 
@@ -155,7 +158,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getDiscoverApi();
 
 try {
-    api.getNetworkTrending();
+    final response = api.getNetworkTrending();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getNetworkTrending: $e\n');
 }
@@ -166,7 +170,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -180,7 +184,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPopularAccounts**
-> getPopularAccounts(limit, cursor)
+> List<Account> getPopularAccounts(limit, cursor)
 
 Get popular accounts
 
@@ -195,7 +199,8 @@ final int limit = 56; // int |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.getPopularAccounts(limit, cursor);
+    final response = api.getPopularAccounts(limit, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getPopularAccounts: $e\n');
 }
@@ -210,7 +215,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -224,7 +229,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPopularAccountsV1**
-> getPopularAccountsV1()
+> List<Account> getPopularAccountsV1()
 
 Get popular accounts (v1.1)
 
@@ -237,7 +242,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getDiscoverApi();
 
 try {
-    api.getPopularAccountsV1();
+    final response = api.getPopularAccountsV1();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getPopularAccountsV1: $e\n');
 }
@@ -248,7 +254,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -262,7 +268,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTrendingHashtags**
-> getTrendingHashtags()
+> List<TrendingTag> getTrendingHashtags()
 
 Get trending hashtags
 
@@ -275,7 +281,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getDiscoverApi();
 
 try {
-    api.getTrendingHashtags();
+    final response = api.getTrendingHashtags();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getTrendingHashtags: $e\n');
 }
@@ -286,7 +293,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**List&lt;TrendingTag&gt;**](TrendingTag.md)
 
 ### Authorization
 
@@ -300,7 +307,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getTrendingPosts**
-> getTrendingPosts(range)
+> List<Status> getTrendingPosts(range)
 
 Get trending posts
 
@@ -314,7 +321,8 @@ final api = Pixelfed().getDiscoverApi();
 final TrendingRange range = ; // TrendingRange | 
 
 try {
-    api.getTrendingPosts(range);
+    final response = api.getTrendingPosts(range);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling DiscoverApi->getTrendingPosts: $e\n');
 }
@@ -328,7 +336,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 

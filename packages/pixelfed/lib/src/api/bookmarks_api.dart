@@ -6,7 +6,10 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+
+import 'package:pixelfed/src/model/status.dart';
 
 class BookmarksApi {
   final Dio _dio;
@@ -27,11 +30,11 @@ class BookmarksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List bookmarks Documentation](https://developers.pixelfed.org/api/statuses#list-bookmarks)
-  Future<Response<void>> getBookmarks({
+  Future<Response<List<Status>>> getBookmarks({
     int? limit,
     String? cursor,
     bool? pixelfedEntity,
@@ -70,6 +73,36 @@ class BookmarksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

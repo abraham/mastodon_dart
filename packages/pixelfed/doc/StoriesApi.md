@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 
 # **autocompleteMentions**
-> autocompleteMentions(q)
+> List<Account> autocompleteMentions(q)
 
 Autocomplete mentions
 
@@ -36,7 +36,8 @@ final api = Pixelfed().getStoriesApi();
 final String q = q_example; // String | 
 
 try {
-    api.autocompleteMentions(q);
+    final response = api.autocompleteMentions(q);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->autocompleteMentions: $e\n');
 }
@@ -50,7 +51,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Account&gt;**](Account.md)
 
 ### Authorization
 
@@ -64,7 +65,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **deleteStory**
-> deleteStory(id)
+> Confirmation deleteStory(id)
 
 Delete a story
 
@@ -78,7 +79,8 @@ final api = Pixelfed().getStoriesApi();
 final String id = id_example; // String | 
 
 try {
-    api.deleteStory(id);
+    final response = api.deleteStory(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->deleteStory: $e\n');
 }
@@ -92,7 +94,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 
@@ -106,7 +108,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCarousel**
-> getCarousel()
+> StoryCarousel getCarousel()
 
 Get the stories carousel
 
@@ -119,7 +121,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getStoriesApi();
 
 try {
-    api.getCarousel();
+    final response = api.getCarousel();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->getCarousel: $e\n');
 }
@@ -130,7 +133,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**StoryCarousel**](StoryCarousel.md)
 
 ### Authorization
 
@@ -144,7 +147,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getCarouselV1**
-> getCarouselV1()
+> StoryCarouselV1 getCarouselV1()
 
 Get the stories carousel (v1.1)
 
@@ -157,7 +160,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getStoriesApi();
 
 try {
-    api.getCarouselV1();
+    final response = api.getCarouselV1();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->getCarouselV1: $e\n');
 }
@@ -168,7 +172,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**StoryCarouselV1**](StoryCarouselV1.md)
 
 ### Authorization
 
@@ -182,7 +186,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **listStoryViewers**
-> listStoryViewers(sid, cursor)
+> StoryViewersPage listStoryViewers(sid, cursor)
 
 List story viewers
 
@@ -197,7 +201,8 @@ final String sid = sid_example; // String |
 final String cursor = cursor_example; // String | 
 
 try {
-    api.listStoryViewers(sid, cursor);
+    final response = api.listStoryViewers(sid, cursor);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->listStoryViewers: $e\n');
 }
@@ -212,7 +217,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**StoryViewersPage**](StoryViewersPage.md)
 
 ### Authorization
 
@@ -268,7 +273,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **publishStory**
-> Story publishStory(image, overlays)
+> Confirmation publishStory(image, overlays)
 
 Publish a story
 
@@ -299,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**Story**](Story.md)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 
@@ -313,7 +318,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **publishStoryV1**
-> publishStoryV1(publishStoryV1Request)
+> Confirmation publishStoryV1(publishStoryV1Request)
 
 Publish a story (v1.1)
 
@@ -327,7 +332,8 @@ final api = Pixelfed().getStoriesApi();
 final PublishStoryV1Request publishStoryV1Request = ; // PublishStoryV1Request | 
 
 try {
-    api.publishStoryV1(publishStoryV1Request);
+    final response = api.publishStoryV1(publishStoryV1Request);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->publishStoryV1: $e\n');
 }
@@ -341,7 +347,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 
@@ -355,7 +361,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **replyToStory**
-> replyToStory(replyToStoryRequest)
+> Confirmation replyToStory(replyToStoryRequest)
 
 Reply to a story
 
@@ -369,7 +375,8 @@ final api = Pixelfed().getStoriesApi();
 final ReplyToStoryRequest replyToStoryRequest = ; // ReplyToStoryRequest | 
 
 try {
-    api.replyToStory(replyToStoryRequest);
+    final response = api.replyToStory(replyToStoryRequest);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->replyToStory: $e\n');
 }
@@ -383,7 +390,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Confirmation**](Confirmation.md)
 
 ### Authorization
 
@@ -397,7 +404,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **uploadStory**
-> uploadStory(file, duration)
+> StoryUpload uploadStory(file, duration)
 
 Upload story media (v1.1)
 
@@ -412,7 +419,8 @@ final MultipartFile file = BINARY_DATA_HERE; // MultipartFile |
 final int duration = 56; // int | 
 
 try {
-    api.uploadStory(file, duration);
+    final response = api.uploadStory(file, duration);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling StoriesApi->uploadStory: $e\n');
 }
@@ -427,7 +435,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**StoryUpload**](StoryUpload.md)
 
 ### Authorization
 

@@ -8,7 +8,7 @@ void main() {
   group(SafetyApi, () {
     // Report content
     //
-    //Future report(ReportRequest reportRequest) async
+    //Future<Confirmation> report(ReportRequest reportRequest) async
     test('test report', () async {
       // TODO
     });

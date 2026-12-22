@@ -8,10 +8,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/account.dart';
+import 'package:pixelfed/src/model/context.dart';
 import 'package:pixelfed/src/model/create_status_request.dart';
 import 'package:pixelfed/src/model/post_visibility.dart';
 import 'package:pixelfed/src/model/status.dart';
+import 'package:pixelfed/src/model/status_edit.dart';
 import 'package:pixelfed/src/model/update_status_interaction_policy_request.dart';
 import 'package:pixelfed/src/model/update_status_request.dart';
 
@@ -37,11 +41,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Create a post in one request Documentation](https://developers.pixelfed.org/api/statuses#create-post-with-file)
-  Future<Response<void>> createPostWithFile({
+  Future<Response<Status>> createPostWithFile({
     required MultipartFile file,
     String? status,
     String? description,
@@ -98,7 +102,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Create a post
@@ -177,7 +207,7 @@ class StatusesApi {
 
     try {
       final rawData = _response.data;
-      _responseData = rawData == null
+      _responseData = (rawData == null || isEmptyList(rawData))
           ? null
           : deserialize<Status, Status>(rawData, 'Status', growable: true);
     } catch (error, stackTrace) {
@@ -214,11 +244,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Delete a post Documentation](https://developers.pixelfed.org/api/statuses#delete-post)
-  Future<Response<void>> deleteStatus({
+  Future<Response<Status>> deleteStatus({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -253,7 +283,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get a post
@@ -269,11 +325,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a post Documentation](https://developers.pixelfed.org/api/statuses#get-status)
-  Future<Response<void>> getStatus({
+  Future<Response<Status>> getStatus({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -314,7 +370,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get a link preview
@@ -384,11 +466,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Context] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get comments and parent Documentation](https://developers.pixelfed.org/api/statuses#get-status-context)
-  Future<Response<void>> getStatusContext({
+  Future<Response<Context>> getStatusContext({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -429,7 +511,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Context? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Context, Context>(rawData, 'Context', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Context>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List who liked a post
@@ -447,11 +555,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List who liked a post Documentation](https://developers.pixelfed.org/api/statuses#list-favourited-by)
-  Future<Response<void>> getStatusFavouritedBy({
+  Future<Response<List<Account>>> getStatusFavouritedBy({
     required String id,
     int? limit,
     String? cursor,
@@ -496,7 +604,37 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get edit history
@@ -511,11 +649,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<StatusEdit>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get edit history Documentation](https://developers.pixelfed.org/api/statuses#get-status-history)
-  Future<Response<void>> getStatusHistory({
+  Future<Response<List<StatusEdit>>> getStatusHistory({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -550,7 +688,37 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<StatusEdit>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<StatusEdit>, StatusEdit>(
+              rawData,
+              'List<StatusEdit>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<StatusEdit>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List who shared a post
@@ -568,11 +736,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Account>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List who shared a post Documentation](https://developers.pixelfed.org/api/statuses#list-reblogged-by)
-  Future<Response<void>> getStatusRebloggedBy({
+  Future<Response<List<Account>>> getStatusRebloggedBy({
     required String id,
     int? limit,
     String? cursor,
@@ -617,7 +785,37 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Account>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Account>, Account>(
+              rawData,
+              'List<Account>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Account>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Bookmark a post
@@ -632,11 +830,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Bookmark a post Documentation](https://developers.pixelfed.org/api/statuses#bookmark-post)
-  Future<Response<void>> postStatusBookmark({
+  Future<Response<Status>> postStatusBookmark({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -671,7 +869,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Like a post
@@ -687,11 +911,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Like a post Documentation](https://developers.pixelfed.org/api/statuses#like-post)
-  Future<Response<void>> postStatusFavourite({
+  Future<Response<Status>> postStatusFavourite({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -732,7 +956,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Pin a post to your profile
@@ -747,11 +997,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Pin a post to your profile Documentation](https://developers.pixelfed.org/api/statuses#pin-post)
-  Future<Response<void>> postStatusPin({
+  Future<Response<Status>> postStatusPin({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -786,7 +1036,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Share a post
@@ -801,11 +1077,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Share a post Documentation](https://developers.pixelfed.org/api/statuses#share-post)
-  Future<Response<void>> postStatusReblog({
+  Future<Response<Status>> postStatusReblog({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -840,7 +1116,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Remove a bookmark
@@ -855,11 +1157,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Remove a bookmark Documentation](https://developers.pixelfed.org/api/statuses#unbookmark-post)
-  Future<Response<void>> postStatusUnbookmark({
+  Future<Response<Status>> postStatusUnbookmark({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -894,7 +1196,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unlike a post
@@ -910,11 +1238,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unlike a post Documentation](https://developers.pixelfed.org/api/statuses#unlike-post)
-  Future<Response<void>> postStatusUnfavourite({
+  Future<Response<Status>> postStatusUnfavourite({
     required String id,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
@@ -955,7 +1283,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Unpin a post
@@ -970,11 +1324,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Unpin a post Documentation](https://developers.pixelfed.org/api/statuses#unpin-post)
-  Future<Response<void>> postStatusUnpin({
+  Future<Response<Status>> postStatusUnpin({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1009,7 +1363,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Undo a share
@@ -1024,11 +1404,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Undo a share Documentation](https://developers.pixelfed.org/api/statuses#unshare-post)
-  Future<Response<void>> postStatusUnreblog({
+  Future<Response<Status>> postStatusUnreblog({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1063,7 +1443,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Edit a post
@@ -1079,11 +1485,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Edit a post Documentation](https://developers.pixelfed.org/api/statuses#edit-post)
-  Future<Response<void>> updateStatus({
+  Future<Response<Status>> updateStatus({
     required String id,
     UpdateStatusRequest? updateStatusRequest,
     CancelToken? cancelToken,
@@ -1134,7 +1540,33 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Set who can quote a post
@@ -1150,11 +1582,11 @@ class StatusesApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Set who can quote a post Documentation](https://developers.pixelfed.org/api/statuses#set-interaction-policy)
-  Future<Response<void>> updateStatusInteractionPolicy({
+  Future<Response<Status>> updateStatusInteractionPolicy({
     required String id,
     required UpdateStatusInteractionPolicyRequest
     updateStatusInteractionPolicyRequest,
@@ -1206,6 +1638,32 @@ class StatusesApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

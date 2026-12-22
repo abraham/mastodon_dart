@@ -6,9 +6,12 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/post_oauth_token_request.dart';
+import 'package:pixelfed/src/model/token.dart';
 
 class OauthApi {
   final Dio _dio;
@@ -27,11 +30,11 @@ class OauthApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Token] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a token Documentation](https://developers.pixelfed.org/api/authentication#get-token)
-  Future<Response<void>> postOauthToken({
+  Future<Response<Token>> postOauthToken({
     required PostOauthTokenRequest postOauthTokenRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -71,6 +74,32 @@ class OauthApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Token? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Token, Token>(rawData, 'Token', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Token>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

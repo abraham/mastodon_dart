@@ -6,7 +6,10 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+
+import 'package:pixelfed/src/model/custom_emoji.dart';
 
 class CustomEmojisApi {
   final Dio _dio;
@@ -24,11 +27,11 @@ class CustomEmojisApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<CustomEmoji>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List custom emoji Documentation](https://developers.pixelfed.org/api/instance#list-custom-emojis)
-  Future<Response<void>> getCustomEmojis({
+  Future<Response<List<CustomEmoji>>> getCustomEmojis({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -52,6 +55,36 @@ class CustomEmojisApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<CustomEmoji>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<CustomEmoji>, CustomEmoji>(
+              rawData,
+              'List<CustomEmoji>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<CustomEmoji>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

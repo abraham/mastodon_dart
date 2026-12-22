@@ -8,7 +8,7 @@ void main() {
   group(PreferencesApi, () {
     // Get preferences
     //
-    //Future getPreferences() async
+    //Future<Preferences> getPreferences() async
     test('test getPreferences', () async {
       // TODO
     });

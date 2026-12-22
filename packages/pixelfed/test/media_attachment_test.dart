@@ -27,8 +27,63 @@ void main() {
       // TODO
     });
 
+    // Uri remoteUrl
+    test('to test the property `remoteUrl`', () async {
+      // TODO
+    });
+
+    // Uri optimizedUrl
+    test('to test the property `optimizedUrl`', () async {
+      // TODO
+    });
+
+    // Uri textUrl
+    test('to test the property `textUrl`', () async {
+      // TODO
+    });
+
+    // Uri hlsManifest
+    test('to test the property `hlsManifest`', () async {
+      // TODO
+    });
+
+    // String description
+    test('to test the property `description`', () async {
+      // TODO
+    });
+
+    // String blurhash
+    test('to test the property `blurhash`', () async {
+      // TODO
+    });
+
     // String mime
     test('to test the property `mime`', () async {
+      // TODO
+    });
+
+    // License license
+    test('to test the property `license`', () async {
+      // TODO
+    });
+
+    // bool isNsfw
+    test('to test the property `isNsfw`', () async {
+      // TODO
+    });
+
+    // String orientation
+    test('to test the property `orientation`', () async {
+      // TODO
+    });
+
+    // String filterName
+    test('to test the property `filterName`', () async {
+      // TODO
+    });
+
+    // String filterClass
+    test('to test the property `filterClass`', () async {
       // TODO
     });
 

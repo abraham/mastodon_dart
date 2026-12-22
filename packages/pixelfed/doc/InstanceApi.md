@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **getConfig**
-> getConfig()
+> Config getConfig()
 
 Get Pixelfed config
 
@@ -30,7 +30,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.getConfig();
+    final response = api.getConfig();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->getConfig: $e\n');
 }
@@ -41,7 +42,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**Config**](Config.md)
 
 ### Authorization
 
@@ -50,12 +51,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getInstance**
-> getInstance()
+> V1Instance getInstance()
 
 Get instance (v1)
 
@@ -66,7 +67,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.getInstance();
+    final response = api.getInstance();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->getInstance: $e\n');
 }
@@ -77,7 +79,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**V1Instance**](V1Instance.md)
 
 ### Authorization
 
@@ -86,7 +88,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -128,7 +130,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getInstanceV2**
-> getInstanceV2()
+> Instance getInstanceV2()
 
 Get instance (v2)
 
@@ -139,7 +141,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.getInstanceV2();
+    final response = api.getInstanceV2();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->getInstanceV2: $e\n');
 }
@@ -150,7 +153,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**Instance**](Instance.md)
 
 ### Authorization
 
@@ -159,12 +162,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getPushGatewayState**
-> getPushGatewayState()
+> PushGatewayState getPushGatewayState()
 
 Get push gateway state
 
@@ -175,7 +178,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.getPushGatewayState();
+    final response = api.getPushGatewayState();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->getPushGatewayState: $e\n');
 }
@@ -186,7 +190,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**PushGatewayState**](PushGatewayState.md)
 
 ### Authorization
 
@@ -200,7 +204,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getStreamingConfig**
-> getStreamingConfig()
+> StreamingConfig getStreamingConfig()
 
 Get streaming config
 
@@ -211,7 +215,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.getStreamingConfig();
+    final response = api.getStreamingConfig();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->getStreamingConfig: $e\n');
 }
@@ -222,7 +227,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+[**StreamingConfig**](StreamingConfig.md)
 
 ### Authorization
 
@@ -231,12 +236,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **healthCheck**
-> healthCheck()
+> String healthCheck()
 
 Health check
 
@@ -247,7 +252,8 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getInstanceApi();
 
 try {
-    api.healthCheck();
+    final response = api.healthCheck();
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling InstanceApi->healthCheck: $e\n');
 }
@@ -258,7 +264,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-void (empty response body)
+**String**
 
 ### Authorization
 
@@ -267,7 +273,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

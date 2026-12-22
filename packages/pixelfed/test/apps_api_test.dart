@@ -8,14 +8,14 @@ void main() {
   group(AppsApi, () {
     // Register an app
     //
-    //Future createApp(CreateAppRequest createAppRequest) async
+    //Future<CredentialApplication> createApp(CreateAppRequest createAppRequest) async
     test('test createApp', () async {
       // TODO
     });
 
     // Verify app credentials
     //
-    //Future getAppVerifyCredentials() async
+    //Future<Application> getAppVerifyCredentials() async
     test('test getAppVerifyCredentials', () async {
       // TODO
     });

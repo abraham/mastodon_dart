@@ -8,14 +8,14 @@ void main() {
   group(InstanceApi, () {
     // Get Pixelfed config
     //
-    //Future getConfig() async
+    //Future<Config> getConfig() async
     test('test getConfig', () async {
       // TODO
     });
 
     // Get instance (v1)
     //
-    //Future getInstance() async
+    //Future<V1Instance> getInstance() async
     test('test getInstance', () async {
       // TODO
     });
@@ -29,28 +29,28 @@ void main() {
 
     // Get instance (v2)
     //
-    //Future getInstanceV2() async
+    //Future<Instance> getInstanceV2() async
     test('test getInstanceV2', () async {
       // TODO
     });
 
     // Get push gateway state
     //
-    //Future getPushGatewayState() async
+    //Future<PushGatewayState> getPushGatewayState() async
     test('test getPushGatewayState', () async {
       // TODO
     });
 
     // Get streaming config
     //
-    //Future getStreamingConfig() async
+    //Future<StreamingConfig> getStreamingConfig() async
     test('test getStreamingConfig', () async {
       // TODO
     });
 
     // Health check
     //
-    //Future healthCheck() async
+    //Future<String> healthCheck() async
     test('test healthCheck', () async {
       // TODO
     });

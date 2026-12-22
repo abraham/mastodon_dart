@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getTag**
-> getTag(id, pixelfedEntity)
+> Tag getTag(id, pixelfedEntity)
 
 Get a hashtag
 
@@ -30,7 +30,8 @@ final String id = id_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getTag(id, pixelfedEntity);
+    final response = api.getTag(id, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TagsApi->getTag: $e\n');
 }
@@ -45,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Tag**](Tag.md)
 
 ### Authorization
 
@@ -59,7 +60,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postTagFollow**
-> postTagFollow(id)
+> Tag postTagFollow(id)
 
 Follow a hashtag
 
@@ -73,7 +74,8 @@ final api = Pixelfed().getTagsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postTagFollow(id);
+    final response = api.postTagFollow(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TagsApi->postTagFollow: $e\n');
 }
@@ -87,7 +89,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Tag**](Tag.md)
 
 ### Authorization
 
@@ -101,7 +103,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **postTagUnfollow**
-> postTagUnfollow(id)
+> Tag postTagUnfollow(id)
 
 Unfollow a hashtag
 
@@ -115,7 +117,8 @@ final api = Pixelfed().getTagsApi();
 final String id = id_example; // String | 
 
 try {
-    api.postTagUnfollow(id);
+    final response = api.postTagUnfollow(id);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling TagsApi->postTagUnfollow: $e\n');
 }
@@ -129,7 +132,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**Tag**](Tag.md)
 
 ### Authorization
 

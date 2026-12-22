@@ -11,6 +11,8 @@ abstract class _$MarkerCWProxy {
 
   Marker version(int? version);
 
+  Marker updatedAt(DateTime? updatedAt);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Marker(...).copyWith.fieldName(value)`.
   ///
@@ -18,7 +20,7 @@ abstract class _$MarkerCWProxy {
   /// ```dart
   /// Marker(...).copyWith(id: 12, name: "My name")
   /// ```
-  Marker call({String? lastReadId, int? version});
+  Marker call({String? lastReadId, int? version, DateTime? updatedAt});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -34,6 +36,9 @@ class _$MarkerCWProxyImpl implements _$MarkerCWProxy {
   @override
   Marker version(int? version) => call(version: version);
 
+  @override
+  Marker updatedAt(DateTime? updatedAt) => call(updatedAt: updatedAt);
+
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Marker(...).copyWith.fieldName(value)`.
   ///
@@ -45,6 +50,7 @@ class _$MarkerCWProxyImpl implements _$MarkerCWProxy {
   Marker call({
     Object? lastReadId = const $CopyWithPlaceholder(),
     Object? version = const $CopyWithPlaceholder(),
+    Object? updatedAt = const $CopyWithPlaceholder(),
   }) {
     return Marker(
       lastReadId: lastReadId == const $CopyWithPlaceholder()
@@ -55,6 +61,10 @@ class _$MarkerCWProxyImpl implements _$MarkerCWProxy {
           ? _value.version
           // ignore: cast_nullable_to_non_nullable
           : version as int?,
+      updatedAt: updatedAt == const $CopyWithPlaceholder()
+          ? _value.updatedAt
+          // ignore: cast_nullable_to_non_nullable
+          : updatedAt as DateTime?,
     );
   }
 }
@@ -70,16 +80,25 @@ extension $MarkerCopyWith on Marker {
 // JsonSerializableGenerator
 // **************************************************************************
 
-Marker _$MarkerFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('Marker', json, ($checkedConvert) {
-      final val = Marker(
-        lastReadId: $checkedConvert('last_read_id', (v) => v as String?),
-        version: $checkedConvert('version', (v) => (v as num?)?.toInt()),
-      );
-      return val;
-    }, fieldKeyMap: const {'lastReadId': 'last_read_id'});
+Marker _$MarkerFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'Marker',
+  json,
+  ($checkedConvert) {
+    final val = Marker(
+      lastReadId: $checkedConvert('last_read_id', (v) => v as String?),
+      version: $checkedConvert('version', (v) => (v as num?)?.toInt()),
+      updatedAt: $checkedConvert(
+        'updated_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'lastReadId': 'last_read_id', 'updatedAt': 'updated_at'},
+);
 
 Map<String, dynamic> _$MarkerToJson(Marker instance) => <String, dynamic>{
   'last_read_id': ?instance.lastReadId,
   'version': ?instance.version,
+  'updated_at': ?instance.updatedAt?.toIso8601String(),
 };

@@ -6,8 +6,11 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/model/confirmation.dart';
 import 'package:pixelfed/src/model/report_request.dart';
 
 class SafetyApi {
@@ -27,11 +30,11 @@ class SafetyApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Confirmation] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Report content Documentation](https://developers.pixelfed.org/api/safety#report)
-  Future<Response<void>> report({
+  Future<Response<Confirmation>> report({
     required ReportRequest reportRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -76,6 +79,36 @@ class SafetyApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Confirmation? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Confirmation, Confirmation>(
+              rawData,
+              'Confirmation',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Confirmation>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

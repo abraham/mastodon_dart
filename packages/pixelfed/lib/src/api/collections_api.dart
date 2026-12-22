@@ -6,13 +6,25 @@ import 'dart:async';
 
 // ignore: unused_import
 import 'dart:convert';
+import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
+import 'package:pixelfed/json_readers.dart';
 
 import 'package:pixelfed/src/model/add_collection_item_request.dart';
 import 'package:pixelfed/src/model/add_collection_items_v1_dot2_request.dart';
+import 'package:pixelfed/src/model/collected_by_removed.dart';
+import 'package:pixelfed/src/model/collection.dart';
+import 'package:pixelfed/src/model/collection_item_removed.dart';
+import 'package:pixelfed/src/model/collection_items_added.dart';
+import 'package:pixelfed/src/model/collection_items_page.dart';
+import 'package:pixelfed/src/model/collection_settings.dart';
 import 'package:pixelfed/src/model/collection_sort.dart';
+import 'package:pixelfed/src/model/collection_v1_dot2.dart';
+import 'package:pixelfed/src/model/collections_page.dart';
 import 'package:pixelfed/src/model/create_collection_request.dart';
+import 'package:pixelfed/src/model/post_collections_updated.dart';
 import 'package:pixelfed/src/model/remove_collection_item_request.dart';
+import 'package:pixelfed/src/model/status.dart';
 import 'package:pixelfed/src/model/update_collection_request.dart';
 import 'package:pixelfed/src/model/update_collection_settings_request.dart';
 import 'package:pixelfed/src/model/update_collection_v1_dot2_request.dart';
@@ -35,11 +47,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Status] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Add a post to a collection (v1.1) Documentation](https://developers.pixelfed.org/api/collections#add-collection-item)
-  Future<Response<void>> addCollectionItem({
+  Future<Response<Status>> addCollectionItem({
     required AddCollectionItemRequest addCollectionItemRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -84,7 +96,33 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Status? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Status, Status>(rawData, 'Status', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Status>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Add posts to a collection
@@ -100,11 +138,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionItemsAdded] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Add posts to a collection Documentation](https://developers.pixelfed.org/api/collections#add-collection-items-v1-2)
-  Future<Response<void>> addCollectionItemsV1Dot2({
+  Future<Response<CollectionItemsAdded>> addCollectionItemsV1Dot2({
     required String id,
     required AddCollectionItemsV1Dot2Request addCollectionItemsV1Dot2Request,
     CancelToken? cancelToken,
@@ -155,7 +193,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionItemsAdded? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionItemsAdded, CollectionItemsAdded>(
+              rawData,
+              'CollectionItemsAdded',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionItemsAdded>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Create a collection
@@ -170,11 +238,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionV1Dot2] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Create a collection Documentation](https://developers.pixelfed.org/api/collections#create-collection)
-  Future<Response<void>> createCollection({
+  Future<Response<CollectionV1Dot2>> createCollection({
     required CreateCollectionRequest createCollectionRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -219,7 +287,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionV1Dot2? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionV1Dot2, CollectionV1Dot2>(
+              rawData,
+              'CollectionV1Dot2',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionV1Dot2>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Delete a collection (v1.1)
@@ -342,11 +440,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Collection] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a collection (v1.1) Documentation](https://developers.pixelfed.org/api/collections#get-collection)
-  Future<Response<void>> getCollection({
+  Future<Response<Collection>> getCollection({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -381,7 +479,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Collection? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Collection, Collection>(
+              rawData,
+              'Collection',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Collection>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get your collection settings
@@ -395,11 +523,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionSettings] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get your collection settings Documentation](https://developers.pixelfed.org/api/collections#get-collection-settings)
-  Future<Response<void>> getCollectionSettings({
+  Future<Response<CollectionSettings>> getCollectionSettings({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -428,7 +556,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionSettings? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionSettings, CollectionSettings>(
+              rawData,
+              'CollectionSettings',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionSettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Get a collection
@@ -443,11 +601,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionV1Dot2] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Get a collection Documentation](https://developers.pixelfed.org/api/collections#get-collection-v1-2)
-  Future<Response<void>> getCollectionV1Dot2({
+  Future<Response<CollectionV1Dot2>> getCollectionV1Dot2({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -482,7 +640,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionV1Dot2? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionV1Dot2, CollectionV1Dot2>(
+              rawData,
+              'CollectionV1Dot2',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionV1Dot2>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List your collections for a post
@@ -499,11 +687,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List your collections for a post Documentation](https://developers.pixelfed.org/api/collections#get-post-collections)
-  Future<Response<void>> getPostCollections({
+  Future<Response<CollectionsPage>> getPostCollections({
     required String id,
     int? limit,
     String? cursor,
@@ -546,7 +734,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionsPage, CollectionsPage>(
+              rawData,
+              'CollectionsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List collections holding your post
@@ -563,11 +781,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List collections holding your post Documentation](https://developers.pixelfed.org/api/collections#list-collected-by)
-  Future<Response<void>> listCollectedBy({
+  Future<Response<CollectionsPage>> listCollectedBy({
     required String id,
     int? limit,
     String? cursor,
@@ -610,7 +828,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionsPage, CollectionsPage>(
+              rawData,
+              'CollectionsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List collection posts (v1.1)
@@ -626,11 +874,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Status>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List collection posts (v1.1) Documentation](https://developers.pixelfed.org/api/collections#list-collection-items)
-  Future<Response<void>> listCollectionItems({
+  Future<Response<List<Status>>> listCollectionItems({
     required String id,
     int? page,
     CancelToken? cancelToken,
@@ -669,7 +917,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Status>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Status>, Status>(
+              rawData,
+              'List<Status>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Status>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List collection posts
@@ -687,11 +965,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionItemsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List collection posts Documentation](https://developers.pixelfed.org/api/collections#list-collection-items-v1-2)
-  Future<Response<void>> listCollectionItemsV1Dot2({
+  Future<Response<CollectionItemsPage>> listCollectionItemsV1Dot2({
     required String id,
     CollectionSort? sort,
     int? limit,
@@ -736,7 +1014,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionItemsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionItemsPage, CollectionItemsPage>(
+              rawData,
+              'CollectionItemsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionItemsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List an account&#39;s collections (v1.1)
@@ -752,11 +1060,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Collection>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List an account&#39;s collections (v1.1) Documentation](https://developers.pixelfed.org/api/collections#list-collections)
-  Future<Response<void>> listCollections({
+  Future<Response<List<Collection>>> listCollections({
     required String id,
     int? page,
     CancelToken? cancelToken,
@@ -795,7 +1103,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Collection>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Collection>, Collection>(
+              rawData,
+              'List<Collection>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Collection>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List an account&#39;s collections
@@ -812,11 +1150,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List an account&#39;s collections Documentation](https://developers.pixelfed.org/api/collections#list-collections-v1-2)
-  Future<Response<void>> listCollectionsV1Dot2({
+  Future<Response<CollectionsPage>> listCollectionsV1Dot2({
     required String id,
     int? limit,
     String? cursor,
@@ -859,7 +1197,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionsPage, CollectionsPage>(
+              rawData,
+              'CollectionsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List your collections (v1.1)
@@ -874,11 +1242,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [List<Collection>] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List your collections (v1.1) Documentation](https://developers.pixelfed.org/api/collections#list-own-collections)
-  Future<Response<void>> listOwnCollections({
+  Future<Response<List<Collection>>> listOwnCollections({
     int? page,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -911,7 +1279,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    List<Collection>? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<List<Collection>, Collection>(
+              rawData,
+              'List<Collection>',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<List<Collection>>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// List your collections
@@ -927,11 +1325,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionsPage] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [List your collections Documentation](https://developers.pixelfed.org/api/collections#list-own-collections-v1-2)
-  Future<Response<void>> listOwnCollectionsV1Dot2({
+  Future<Response<CollectionsPage>> listOwnCollectionsV1Dot2({
     int? limit,
     String? cursor,
     CancelToken? cancelToken,
@@ -968,7 +1366,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionsPage? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionsPage, CollectionsPage>(
+              rawData,
+              'CollectionsPage',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionsPage>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Remove your post from every collection
@@ -983,11 +1411,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectedByRemoved] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Remove your post from every collection Documentation](https://developers.pixelfed.org/api/collections#remove-all-collected-by)
-  Future<Response<void>> removeAllCollectedBy({
+  Future<Response<CollectedByRemoved>> removeAllCollectedBy({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1022,7 +1450,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectedByRemoved? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectedByRemoved, CollectedByRemoved>(
+              rawData,
+              'CollectedByRemoved',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectedByRemoved>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Remove your post from a collection
@@ -1038,11 +1496,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectedByRemoved] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Remove your post from a collection Documentation](https://developers.pixelfed.org/api/collections#remove-collected-by)
-  Future<Response<void>> removeCollectedBy({
+  Future<Response<CollectedByRemoved>> removeCollectedBy({
     required String id,
     required String collectionId,
     CancelToken? cancelToken,
@@ -1085,7 +1543,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectedByRemoved? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectedByRemoved, CollectedByRemoved>(
+              rawData,
+              'CollectedByRemoved',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectedByRemoved>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Remove a post from a collection (v1.1)
@@ -1165,11 +1653,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionItemRemoved] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Remove a post from a collection Documentation](https://developers.pixelfed.org/api/collections#remove-collection-item-v1-2)
-  Future<Response<void>> removeCollectionItemV1Dot2({
+  Future<Response<CollectionItemRemoved>> removeCollectionItemV1Dot2({
     required String id,
     required String statusId,
     CancelToken? cancelToken,
@@ -1212,7 +1700,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionItemRemoved? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionItemRemoved, CollectionItemRemoved>(
+              rawData,
+              'CollectionItemRemoved',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionItemRemoved>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update a collection (v1.1)
@@ -1228,11 +1746,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [Collection] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update a collection (v1.1) Documentation](https://developers.pixelfed.org/api/collections#update-collection)
-  Future<Response<void>> updateCollection({
+  Future<Response<Collection>> updateCollection({
     required String id,
     required UpdateCollectionRequest updateCollectionRequest,
     CancelToken? cancelToken,
@@ -1283,7 +1801,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    Collection? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<Collection, Collection>(
+              rawData,
+              'Collection',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<Collection>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update your collection settings
@@ -1298,11 +1846,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionSettings] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update your collection settings Documentation](https://developers.pixelfed.org/api/collections#update-collection-settings)
-  Future<Response<void>> updateCollectionSettings({
+  Future<Response<CollectionSettings>> updateCollectionSettings({
     required UpdateCollectionSettingsRequest updateCollectionSettingsRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1347,7 +1895,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionSettings? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionSettings, CollectionSettings>(
+              rawData,
+              'CollectionSettings',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionSettings>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Update a collection
@@ -1363,11 +1941,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [CollectionV1Dot2] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Update a collection Documentation](https://developers.pixelfed.org/api/collections#update-collection-v1-2)
-  Future<Response<void>> updateCollectionV1Dot2({
+  Future<Response<CollectionV1Dot2>> updateCollectionV1Dot2({
     required String id,
     UpdateCollectionV1Dot2Request? updateCollectionV1Dot2Request,
     CancelToken? cancelToken,
@@ -1418,7 +1996,37 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    CollectionV1Dot2? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<CollectionV1Dot2, CollectionV1Dot2>(
+              rawData,
+              'CollectionV1Dot2',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CollectionV1Dot2>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 
   /// Add a post to several collections
@@ -1434,11 +2042,11 @@ class CollectionsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future]
+  /// Returns a [Future] containing a [Response] with a [PostCollectionsUpdated] as data
   /// Throws [DioException] if API call or serialization fails
   ///
   /// Also see [Add a post to several collections Documentation](https://developers.pixelfed.org/api/collections#update-post-collections)
-  Future<Response<void>> updatePostCollections({
+  Future<Response<PostCollectionsUpdated>> updatePostCollections({
     required String id,
     UpdatePostCollectionsRequest? updatePostCollectionsRequest,
     CancelToken? cancelToken,
@@ -1489,6 +2097,36 @@ class CollectionsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    return _response;
+    PostCollectionsUpdated? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = (rawData == null || isEmptyList(rawData))
+          ? null
+          : deserialize<PostCollectionsUpdated, PostCollectionsUpdated>(
+              rawData,
+              'PostCollectionsUpdated',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<PostCollectionsUpdated>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
   }
 }

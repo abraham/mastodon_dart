@@ -15,21 +15,21 @@ void main() {
 
     // Home timeline (Pixelfed path)
     //
-    //Future getTimelineHomeV1Dot1({ int limit, String maxId, String minId, bool includeReblogs, bool photosReblogsOnly, bool pixelfedEntity }) async
+    //Future<List<Status>> getTimelineHomeV1Dot1({ int limit, String maxId, String minId, bool includeReblogs, bool photosReblogsOnly, bool pixelfedEntity }) async
     test('test getTimelineHomeV1Dot1', () async {
       // TODO
     });
 
     // Public timeline
     //
-    //Future getTimelinePublic({ bool local, bool remote, int limit, String maxId, String minId, bool pixelfedEntity }) async
+    //Future<List<Status>> getTimelinePublic({ bool local, bool remote, int limit, String maxId, String minId, bool pixelfedEntity }) async
     test('test getTimelinePublic', () async {
       // TODO
     });
 
     // Hashtag timeline
     //
-    //Future getTimelineTagByHashtag(String hashtag, { int limit, bool onlyMedia, String cursor, String minId, String maxId, bool pixelfedEntity }) async
+    //Future<List<Status>> getTimelineTagByHashtag(String hashtag, { int limit, bool onlyMedia, String cursor, String minId, String maxId, bool pixelfedEntity }) async
     test('test getTimelineTagByHashtag', () async {
       // TODO
     });

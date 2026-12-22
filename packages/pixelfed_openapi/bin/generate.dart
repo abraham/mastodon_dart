@@ -7,7 +7,7 @@ import 'package:pixelfed_openapi/src/problems.dart';
 const _package = 'packages/pixelfed_openapi';
 
 /// Writes `openapi.json`. Run from the root of the repository.
-void main(List<String> args) {
+void main() {
   String read(String path) => File(path).readAsStringSync();
   Map<String, Object?> readJson(String path) =>
       jsonDecode(read(path)) as Map<String, Object?>;
@@ -41,19 +41,13 @@ void main(List<String> args) {
   );
 
   try {
-    final result = convert(
-      input,
-      allowUnmapped: args.contains('--allow-unmapped'),
-    );
+    final spec = convert(input);
     File('$_package/openapi.json').writeAsStringSync(
-      '${const JsonEncoder.withIndent('  ').convert(result.spec)}\n',
+      '${const JsonEncoder.withIndent('  ').convert(spec)}\n',
     );
-    final paths = result.spec['paths']! as Map<String, Map<String, Object?>>;
+    final paths = spec['paths']! as Map<String, Map<String, Object?>>;
     final count = paths.values.fold(0, (sum, methods) => sum + methods.length);
     print('Converted $count operations');
-    if (result.unmapped.isNotEmpty) {
-      print('${result.unmapped.length} have no response schema');
-    }
   } on ConversionException catch (error) {
     stderr.writeln(error);
     exit(1);

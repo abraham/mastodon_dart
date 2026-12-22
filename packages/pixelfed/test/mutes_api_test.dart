@@ -8,7 +8,7 @@ void main() {
   group(MutesApi, () {
     // List muted accounts
     //
-    //Future getMutes({ int limit, int page }) async
+    //Future<List<Account>> getMutes({ int limit, int page }) async
     test('test getMutes', () async {
       // TODO
     });

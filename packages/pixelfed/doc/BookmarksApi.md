@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **getBookmarks**
-> getBookmarks(limit, cursor, pixelfedEntity)
+> List<Status> getBookmarks(limit, cursor, pixelfedEntity)
 
 List bookmarks
 
@@ -29,7 +29,8 @@ final String cursor = cursor_example; // String |
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    api.getBookmarks(limit, cursor, pixelfedEntity);
+    final response = api.getBookmarks(limit, cursor, pixelfedEntity);
+    print(response);
 } on DioException catch (e) {
     print('Exception when calling BookmarksApi->getBookmarks: $e\n');
 }
@@ -45,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-void (empty response body)
+[**List&lt;Status&gt;**](Status.md)
 
 ### Authorization
 
@@ -54,7 +55,7 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

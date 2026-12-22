@@ -17,7 +17,7 @@ part 'marker.g.dart';
 )
 class Marker {
   /// Returns a new [Marker] instance.
-  Marker({this.lastReadId, this.version});
+  Marker({this.lastReadId, this.version, this.updatedAt});
 
   @JsonKey(name: r'last_read_id', required: false, includeIfNull: false)
   final String? lastReadId;
@@ -25,17 +25,22 @@ class Marker {
   @JsonKey(name: r'version', required: false, includeIfNull: false)
   final int? version;
 
+  @JsonKey(name: r'updated_at', required: false, includeIfNull: false)
+  final DateTime? updatedAt;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is Marker &&
           other.lastReadId == lastReadId &&
-          other.version == version;
+          other.version == version &&
+          other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
       (lastReadId == null ? 0 : lastReadId.hashCode) +
-      (version == null ? 0 : version.hashCode);
+      (version == null ? 0 : version.hashCode) +
+      (updatedAt == null ? 0 : updatedAt.hashCode);
 
   factory Marker.fromJson(Map<String, dynamic> json) => _$MarkerFromJson(json);
 
