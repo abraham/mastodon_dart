@@ -8,7 +8,7 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**SearchSearch200ResponseAnyOfData**](SearchSearch200ResponseAnyOfData.md) |  | 
+**data** | [**SearchRemoteLookup200ResponseAnyOf4Data**](SearchRemoteLookup200ResponseAnyOf4Data.md) |  |
 **type** | **Object** |  | 
 **links** | [**AccountAccountVideoLikes200ResponseAnyOfLinks**](AccountAccountVideoLikes200ResponseAnyOfLinks.md) |  | 
 **meta** | [**SearchRemoteLookup200ResponseAnyOf1Meta**](SearchRemoteLookup200ResponseAnyOf1Meta.md) |  | 

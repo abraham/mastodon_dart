@@ -234,7 +234,10 @@
                           ]
                         },
                         "is_blocking": {
-                          "type": "null"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "manually_approves_followers": {
                           "type": "boolean"
@@ -6085,114 +6088,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SearchResultResource"
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "data": {
-                          "type": "object",
-                          "properties": {
-                            "hashtags": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "minItems": 0,
-                              "maxItems": 0,
-                              "additionalItems": false
-                            },
-                            "users": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "minItems": 0,
-                              "maxItems": 0,
-                              "additionalItems": false
-                            },
-                            "videos": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "minItems": 0,
-                              "maxItems": 0,
-                              "additionalItems": false
-                            },
-                            "starter_kits": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "minItems": 0,
-                              "maxItems": 0,
-                              "additionalItems": false
-                            }
-                          },
-                          "required": [
-                            "hashtags",
-                            "users",
-                            "videos",
-                            "starter_kits"
-                          ]
-                        },
-                        "links": {
-                          "type": "object",
-                          "properties": {
-                            "first": {
-                              "type": "null"
-                            },
-                            "last": {
-                              "type": "null"
-                            },
-                            "prev": {
-                              "type": "null"
-                            },
-                            "next": {
-                              "type": "null"
-                            }
-                          },
-                          "required": [
-                            "first",
-                            "last",
-                            "prev",
-                            "next"
-                          ]
-                        },
-                        "meta": {
-                          "type": "object",
-                          "properties": {
-                            "path": {
-                              "type": "string"
-                            },
-                            "per_page": {
-                              "type": "integer"
-                            },
-                            "next_cursor": {
-                              "type": "null"
-                            },
-                            "prev_cursor": {
-                              "type": "null"
-                            }
-                          },
-                          "required": [
-                            "path",
-                            "per_page",
-                            "next_cursor",
-                            "prev_cursor"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "data",
-                        "links",
-                        "meta"
-                      ]
-                    }
-                  ]
+                  "$ref": "#/components/schemas/SearchResultResource"
                 }
               }
             }
@@ -16835,7 +16731,10 @@
                           ]
                         },
                         "is_blocking": {
-                          "type": "null"
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
                         },
                         "manually_approves_followers": {
                           "type": "boolean"
@@ -22549,16 +22448,28 @@
             "type": "object",
             "properties": {
               "first": {
-                "type": "null"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "last": {
-                "type": "null"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "prev": {
-                "type": "null"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "next": {
-                "type": "null"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -22575,7 +22486,7 @@
                 "type": "string"
               },
               "per_page": {
-                "type": "string"
+                "type": "integer"
               },
               "next_cursor": {
                 "type": [
@@ -22584,7 +22495,10 @@
                 ]
               },
               "prev_cursor": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [

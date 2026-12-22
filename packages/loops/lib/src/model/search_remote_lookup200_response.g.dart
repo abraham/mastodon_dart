@@ -16,8 +16,9 @@ SearchRemoteLookup200Response _$SearchRemoteLookup200ResponseFromJson(
   final val = SearchRemoteLookup200Response(
     data: $checkedConvert(
       'data',
-      (v) =>
-          SearchSearch200ResponseAnyOfData.fromJson(v as Map<String, dynamic>),
+      (v) => SearchRemoteLookup200ResponseAnyOf4Data.fromJson(
+        v as Map<String, dynamic>,
+      ),
     ),
     type: $checkedConvert('type', (v) => v as Object),
     links: $checkedConvert(

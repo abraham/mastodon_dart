@@ -58,7 +58,7 @@ _$WebPublicGetAccountInfoByUsername200ResponseDataFromJson(
       ),
       url: $checkedConvert('url', (v) => v as String),
       remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
-      isBlocking: $checkedConvert('is_blocking', (v) => v as Object),
+      isBlocking: $checkedConvert('is_blocking', (v) => v as bool?),
       manuallyApprovesFollowers: $checkedConvert(
         'manually_approves_followers',
         (v) => v as bool,

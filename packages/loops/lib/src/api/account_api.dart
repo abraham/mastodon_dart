@@ -15,6 +15,7 @@ import 'package:loops/src/model/account_account_following200_response.dart';
 import 'package:loops/src/model/account_account_suggested_follows200_response.dart';
 import 'package:loops/src/model/account_account_video_likes200_response.dart';
 import 'package:loops/src/model/account_enable_push_notifications_request.dart';
+import 'package:loops/src/model/account_get_account_info200_response.dart';
 import 'package:loops/src/model/account_get_system_notification200_response.dart';
 import 'package:loops/src/model/account_hide_suggestion200_response.dart';
 import 'package:loops/src/model/account_hide_suggestion_request.dart';
@@ -860,9 +861,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountSelfAccountInfo200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountGetAccountInfo200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountSelfAccountInfo200Response>> accountGetAccountInfo({
+  Future<Response<AccountGetAccountInfo200Response>> accountGetAccountInfo({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -892,16 +893,16 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountSelfAccountInfo200Response? _responseData;
+    AccountGetAccountInfo200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              AccountSelfAccountInfo200Response,
-              AccountSelfAccountInfo200Response
-            >(rawData, 'AccountSelfAccountInfo200Response', growable: true);
+              AccountGetAccountInfo200Response,
+              AccountGetAccountInfo200Response
+            >(rawData, 'AccountGetAccountInfo200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -912,7 +913,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountSelfAccountInfo200Response>(
+    return Response<AccountGetAccountInfo200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

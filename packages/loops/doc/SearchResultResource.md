@@ -9,8 +9,8 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**SearchResultResourceData**](SearchResultResourceData.md) |  | 
-**links** | [**AccountAccountVideoLikes200ResponseAnyOfLinks**](AccountAccountVideoLikes200ResponseAnyOfLinks.md) |  | 
-**meta** | [**SearchResultResourceMeta**](SearchResultResourceMeta.md) |  | 
+**links** | [**AccountAccountFollowers200ResponseAnyOfLinks**](AccountAccountFollowers200ResponseAnyOfLinks.md) |  |
+**meta** | [**AccountAccountVideoLikes200ResponseAnyOfMeta**](AccountAccountVideoLikes200ResponseAnyOfMeta.md) |  |
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

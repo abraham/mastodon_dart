@@ -1,20 +1,21 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'search_search200_response_any_of_data.dart';
+part of 'search_remote_lookup200_response_any_of4_data.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
-SearchSearch200ResponseAnyOfData _$SearchSearch200ResponseAnyOfDataFromJson(
-  Map<String, dynamic> json,
-) =>
-    $checkedCreate('SearchSearch200ResponseAnyOfData', json, ($checkedConvert) {
+SearchRemoteLookup200ResponseAnyOf4Data
+_$SearchRemoteLookup200ResponseAnyOf4DataFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('SearchRemoteLookup200ResponseAnyOf4Data', json, (
+      $checkedConvert,
+    ) {
       $checkKeys(
         json,
         requiredKeys: const ['hashtags', 'users', 'videos', 'starter_kits'],
       );
-      final val = SearchSearch200ResponseAnyOfData(
+      final val = SearchRemoteLookup200ResponseAnyOf4Data(
         hashtags: $checkedConvert(
           'hashtags',
           (v) => (v as List<dynamic>).map((e) => e as String).toList(),
@@ -35,8 +36,8 @@ SearchSearch200ResponseAnyOfData _$SearchSearch200ResponseAnyOfDataFromJson(
       return val;
     }, fieldKeyMap: const {'starterKits': 'starter_kits'});
 
-Map<String, dynamic> _$SearchSearch200ResponseAnyOfDataToJson(
-  SearchSearch200ResponseAnyOfData instance,
+Map<String, dynamic> _$SearchRemoteLookup200ResponseAnyOf4DataToJson(
+  SearchRemoteLookup200ResponseAnyOf4Data instance,
 ) => <String, dynamic>{
   'hashtags': instance.hashtags,
   'users': instance.users,

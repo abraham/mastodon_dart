@@ -5,7 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/account_account_video_likes200_response_any_of_links.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of1_meta.dart';
-import 'package:loops/src/model/search_search200_response_any_of_data.dart';
+import 'package:loops/src/model/search_remote_lookup200_response_any_of4_data.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -32,7 +32,7 @@ class SearchRemoteLookup200Response {
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final SearchSearch200ResponseAnyOfData data;
+  final SearchRemoteLookup200ResponseAnyOf4Data data;
 
   @JsonKey(name: r'type', required: true, includeIfNull: false)
   final Object type;

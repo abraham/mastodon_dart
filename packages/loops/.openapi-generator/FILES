@@ -27,6 +27,8 @@ doc/AccountDisablePushNotifications422ResponseAnyOfError.md
 doc/AccountEnablePushNotificationsRequest.md
 doc/AccountFollow422Response.md
 doc/AccountFollow422ResponseError.md
+doc/AccountGetAccountInfo200Response.md
+doc/AccountGetAccountInfo200ResponseData.md
 doc/AccountGetAccountInfo404Response.md
 doc/AccountGetAccountInfo404ResponseError.md
 doc/AccountGetRelationshipState403Response.md
@@ -182,6 +184,7 @@ doc/SearchRemoteLookup200ResponseAnyOf2.md
 doc/SearchRemoteLookup200ResponseAnyOf3.md
 doc/SearchRemoteLookup200ResponseAnyOf3Data.md
 doc/SearchRemoteLookup200ResponseAnyOf4.md
+doc/SearchRemoteLookup200ResponseAnyOf4Data.md
 doc/SearchRemoteLookup200ResponseAnyOfAnyOf.md
 doc/SearchRemoteLookup200ResponseAnyOfAnyOf1.md
 doc/SearchRemoteLookup200ResponseAnyOfAnyOf1Data.md
@@ -204,10 +207,6 @@ doc/SearchRemoteVideoStatus404Response.md
 doc/SearchRequest.md
 doc/SearchResultResource.md
 doc/SearchResultResourceData.md
-doc/SearchResultResourceMeta.md
-doc/SearchSearch200Response.md
-doc/SearchSearch200ResponseAnyOf.md
-doc/SearchSearch200ResponseAnyOfData.md
 doc/SettingsApi.md
 doc/SettingsBlockedAccountSearch403Response.md
 doc/SettingsBlockedAccountSearch403ResponseError.md
@@ -430,6 +429,8 @@ lib/src/model/account_disable_push_notifications422_response_any_of_error.dart
 lib/src/model/account_enable_push_notifications_request.dart
 lib/src/model/account_follow422_response.dart
 lib/src/model/account_follow422_response_error.dart
+lib/src/model/account_get_account_info200_response.dart
+lib/src/model/account_get_account_info200_response_data.dart
 lib/src/model/account_get_account_info404_response.dart
 lib/src/model/account_get_account_info404_response_error.dart
 lib/src/model/account_get_relationship_state403_response.dart
@@ -574,6 +575,7 @@ lib/src/model/search_remote_lookup200_response_any_of2.dart
 lib/src/model/search_remote_lookup200_response_any_of3.dart
 lib/src/model/search_remote_lookup200_response_any_of3_data.dart
 lib/src/model/search_remote_lookup200_response_any_of4.dart
+lib/src/model/search_remote_lookup200_response_any_of4_data.dart
 lib/src/model/search_remote_lookup200_response_any_of_any_of.dart
 lib/src/model/search_remote_lookup200_response_any_of_any_of1.dart
 lib/src/model/search_remote_lookup200_response_any_of_any_of1_data.dart
@@ -596,10 +598,6 @@ lib/src/model/search_remote_video_status404_response.dart
 lib/src/model/search_request.dart
 lib/src/model/search_result_resource.dart
 lib/src/model/search_result_resource_data.dart
-lib/src/model/search_result_resource_meta.dart
-lib/src/model/search_search200_response.dart
-lib/src/model/search_search200_response_any_of.dart
-lib/src/model/search_search200_response_any_of_data.dart
 lib/src/model/settings_blocked_account_search403_response.dart
 lib/src/model/settings_blocked_account_search403_response_error.dart
 lib/src/model/settings_blocked_account_search_request.dart

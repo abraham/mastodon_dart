@@ -96,8 +96,8 @@ class WebPublicGetAccountInfoByUsername200ResponseData {
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
   final String? remoteUrl;
 
-  @JsonKey(name: r'is_blocking', required: true, includeIfNull: false)
-  final Object isBlocking;
+  @JsonKey(name: r'is_blocking', required: true, includeIfNull: true)
+  final bool? isBlocking;
 
   @JsonKey(
     name: r'manually_approves_followers',

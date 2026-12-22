@@ -24,6 +24,8 @@ import 'package:loops/src/model/account_disable_push_notifications422_response_a
 import 'package:loops/src/model/account_enable_push_notifications_request.dart';
 import 'package:loops/src/model/account_follow422_response.dart';
 import 'package:loops/src/model/account_follow422_response_error.dart';
+import 'package:loops/src/model/account_get_account_info200_response.dart';
+import 'package:loops/src/model/account_get_account_info200_response_data.dart';
 import 'package:loops/src/model/account_get_account_info404_response.dart';
 import 'package:loops/src/model/account_get_account_info404_response_error.dart';
 import 'package:loops/src/model/account_get_relationship_state403_response.dart';
@@ -168,6 +170,7 @@ import 'package:loops/src/model/search_remote_lookup200_response_any_of2.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of3.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of3_data.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of4.dart';
+import 'package:loops/src/model/search_remote_lookup200_response_any_of4_data.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of_any_of.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of_any_of1.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_any_of_any_of1_data.dart';
@@ -190,10 +193,6 @@ import 'package:loops/src/model/search_remote_video_status404_response.dart';
 import 'package:loops/src/model/search_request.dart';
 import 'package:loops/src/model/search_result_resource.dart';
 import 'package:loops/src/model/search_result_resource_data.dart';
-import 'package:loops/src/model/search_result_resource_meta.dart';
-import 'package:loops/src/model/search_search200_response.dart';
-import 'package:loops/src/model/search_search200_response_any_of.dart';
-import 'package:loops/src/model/search_search200_response_any_of_data.dart';
 import 'package:loops/src/model/settings_blocked_account_search403_response.dart';
 import 'package:loops/src/model/settings_blocked_account_search403_response_error.dart';
 import 'package:loops/src/model/settings_blocked_account_search_request.dart';
@@ -498,6 +497,16 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'AccountFollow422ResponseError':
       return AccountFollow422ResponseError.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AccountGetAccountInfo200Response':
+      return AccountGetAccountInfo200Response.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'AccountGetAccountInfo200ResponseData':
+      return AccountGetAccountInfo200ResponseData.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -1111,6 +1120,11 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'SearchRemoteLookup200ResponseAnyOf4Data':
+      return SearchRemoteLookup200ResponseAnyOf4Data.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'SearchRemoteLookup200ResponseAnyOfAnyOf':
       return SearchRemoteLookup200ResponseAnyOfAnyOf.fromJson(
             value as Map<String, dynamic>,
@@ -1212,22 +1226,6 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'SearchResultResourceData':
       return SearchResultResourceData.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'SearchResultResourceMeta':
-      return SearchResultResourceMeta.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'SearchSearch200Response':
-      return SearchSearch200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'SearchSearch200ResponseAnyOf':
-      return SearchSearch200ResponseAnyOf.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'SearchSearch200ResponseAnyOfData':
-      return SearchSearch200ResponseAnyOfData.fromJson(
-            value as Map<String, dynamic>,
-          )
           as ReturnType;
     case 'SettingsBlockedAccountSearch403Response':
       return SettingsBlockedAccountSearch403Response.fromJson(

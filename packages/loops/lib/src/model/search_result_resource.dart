@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/account_account_video_likes200_response_any_of_links.dart';
 import 'package:loops/src/model/search_result_resource_data.dart';
-import 'package:loops/src/model/search_result_resource_meta.dart';
+import 'package:loops/src/model/account_account_video_likes200_response_any_of_meta.dart';
+import 'package:loops/src/model/account_account_followers200_response_any_of_links.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
@@ -31,10 +31,10 @@ class SearchResultResource {
   final SearchResultResourceData data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final AccountAccountVideoLikes200ResponseAnyOfLinks links;
+  final AccountAccountFollowers200ResponseAnyOfLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final SearchResultResourceMeta meta;
+  final AccountAccountVideoLikes200ResponseAnyOfMeta meta;
 
   bool operator ==(Object other) {
     return identical(this, other) ||

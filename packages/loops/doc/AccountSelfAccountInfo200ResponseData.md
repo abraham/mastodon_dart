@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **followingCount** | **int** |  | 
 **url** | **String** |  | 
 **remoteUrl** | **String** |  | 
-**isBlocking** | **Object** |  | 
+**isBlocking** | **bool** |  |
 **manuallyApprovesFollowers** | **bool** |  | 
 **links** | **List&lt;Object&gt;** |  | 
 **hasPlaylists** | **bool** |  | 

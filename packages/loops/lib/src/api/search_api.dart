@@ -14,7 +14,7 @@ import 'package:loops/src/model/search_remote_lookup200_response.dart';
 import 'package:loops/src/model/search_remote_lookup_request.dart';
 import 'package:loops/src/model/search_remote_video_status200_response.dart';
 import 'package:loops/src/model/search_request.dart';
-import 'package:loops/src/model/search_search200_response.dart';
+import 'package:loops/src/model/search_result_resource.dart';
 
 class SearchApi {
   final Dio _dio;
@@ -283,9 +283,9 @@ class SearchApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SearchSearch200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SearchResultResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SearchSearch200Response>> searchSearch({
+  Future<Response<SearchResultResource>> searchSearch({
     required String query,
     String? type,
     int? limit,
@@ -321,15 +321,15 @@ class SearchApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SearchSearch200Response? _responseData;
+    SearchResultResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SearchSearch200Response, SearchSearch200Response>(
+          : deserialize<SearchResultResource, SearchResultResource>(
               rawData,
-              'SearchSearch200Response',
+              'SearchResultResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -342,7 +342,7 @@ class SearchApi {
       );
     }
 
-    return Response<SearchSearch200Response>(
+    return Response<SearchResultResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -32,6 +32,14 @@ print(feed.data?.data);
 The following feed requires an access token; the public video endpoint does
 not. OAuth authorization and token storage are left to the calling application.
 
+## Tested API flows
+
+Fixture-backed tests cover public video and profile requests, the authenticated
+self account and following feed, search with an opaque cursor passed back
+unchanged, and the bookmarks response envelope. These tests validate client
+request construction and response decoding; no live Loops instance has been
+tested. Multipart video upload also remains unvalidated.
+
 ## OAuth authorization code flow
 
 ```dart

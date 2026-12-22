@@ -6,7 +6,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 
-part 'search_search200_response_any_of_data.g.dart';
+part 'search_remote_lookup200_response_any_of4_data.g.dart';
 
 @JsonSerializable(
   checked: true,
@@ -14,9 +14,9 @@ part 'search_search200_response_any_of_data.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class SearchSearch200ResponseAnyOfData {
-  /// Returns a new [SearchSearch200ResponseAnyOfData] instance.
-  SearchSearch200ResponseAnyOfData({
+class SearchRemoteLookup200ResponseAnyOf4Data {
+  /// Returns a new [SearchRemoteLookup200ResponseAnyOf4Data] instance.
+  SearchRemoteLookup200ResponseAnyOf4Data({
     required this.hashtags,
 
     required this.users,
@@ -40,7 +40,7 @@ class SearchSearch200ResponseAnyOfData {
 
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other is SearchSearch200ResponseAnyOfData &&
+        other is SearchRemoteLookup200ResponseAnyOf4Data &&
             runtimeType == other.runtimeType &&
             equals(
               [hashtags, users, videos, starterKits],
@@ -53,12 +53,12 @@ class SearchSearch200ResponseAnyOfData {
       runtimeType.hashCode ^
       mapPropsToHashCode([hashtags, users, videos, starterKits]);
 
-  factory SearchSearch200ResponseAnyOfData.fromJson(
+  factory SearchRemoteLookup200ResponseAnyOf4Data.fromJson(
     Map<String, dynamic> json,
-  ) => _$SearchSearch200ResponseAnyOfDataFromJson(json);
+  ) => _$SearchRemoteLookup200ResponseAnyOf4DataFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$SearchSearch200ResponseAnyOfDataToJson(this);
+      _$SearchRemoteLookup200ResponseAnyOf4DataToJson(this);
 
   @override
   String toString() {

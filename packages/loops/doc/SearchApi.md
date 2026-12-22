@@ -139,7 +139,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchSearch**
-> SearchSearch200Response searchSearch(query, type, limit, cursor)
+> SearchResultResource searchSearch(query, type, limit, cursor)
 
 
 
@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchSearch200Response**](SearchSearch200Response.md)
+[**SearchResultResource**](SearchResultResource.md)
 
 ### Authorization
 

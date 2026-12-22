@@ -21,7 +21,9 @@ dart pub get
 
 The snapshot is OpenAPI 3.1.0, Loops API version 1.0.0.12.
 The checked-in snapshot normalizes unnamed analytics fields, empty objects, and
-ambiguous unions in the published spec for Dart generator compatibility.
+ambiguous unions in the published spec for Dart generator compatibility. It
+also normalizes the search response and nullable account/pagination fields so
+the generated models preserve those response shapes.
 
 ## Example
 
