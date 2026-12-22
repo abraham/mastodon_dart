@@ -1,0 +1,12 @@
+{
+  "name": "fediverse-dart-tooling",
+  "private": true,
+  "description": "Commit message linting. The published packages are in packages/.",
+  "engines": {
+    "node": "26"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0"
+  }
+}

@@ -11,6 +11,20 @@ Mastodon API Dart client generated from [mastodon-openapi](https://github.com/ab
 - [mastodon](./packages/mastodon/README.md): The main package.
 - [mastodon_generator](./packages/mastodon_generator/README.md): The generator for building the API client from the OpenAPI spec.
 
+## Commits
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and CI checks the ones a pull request adds. When squash merging, use the same format for the pull request title.
+
+```
+feat(mastodon): add streaming events
+fix(mastodon_generator): correct list types
+ci(root): update the publish workflow
+```
+
+The scope is optional. Use a package name, or `root` for changes that don't belong to a package. Separate several scopes with commas.
+
+To check your branch locally, run `npm ci` once, then `./scripts/lint_commits`.
+
 ## Release
 
 1. Run the [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action and merge the resulting PR.

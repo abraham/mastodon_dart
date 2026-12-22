@@ -39,9 +39,22 @@ jobs:
       - run: dart pub get
       - run: ./scripts/analyze
 
+  commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm ci
+      - run: ./scripts/lint_commits "origin/$GITHUB_BASE_REF"
+
   main-required:
     if: ${{ !cancelled() }}
-    needs: [build, lint]
+    needs: [build, lint, commits]
     runs-on: ubuntu-latest
     permissions: {}
     steps:

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Checks the commits that are on this branch but not on the base branch.
+# Usage: ./scripts/lint_commits [base], where base defaults to origin/main.
+set -euo pipefail
+
+BASE=$(git merge-base "${1:-origin/main}" HEAD)
+
+if [ "$(git rev-list --no-merges --count "$BASE..HEAD")" -eq 0 ]; then
+  echo "No commits to check"
+  exit 0
+fi
+
+npx --no-install commitlint --from "$BASE" --to HEAD --verbose
