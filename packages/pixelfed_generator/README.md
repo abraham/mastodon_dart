@@ -4,7 +4,14 @@ Uses [openapi_generator](https://pub.dev/packages/openapi_generator) to generate
 
 ## Usage
 
-Run `./scripts/build` from the root of this repository. Everything in `packages/pixelfed` is generated except `lib/pagination.dart`, `lib/json_readers.dart`, `example/`, `pubspec.yaml` and `CHANGELOG.md`.
+Building needs Dart, Java, `git` and `jq`. From the root of this repository:
+
+- `./scripts/build` to generate the API client
+- `./scripts/analyze` to lint the code
+- `./scripts/format` to format the code
+- `dart test packages/pixelfed_openapi packages/pixelfed_generator` to run the tests, after a build
+
+Everything in `packages/pixelfed` is generated except `lib/pagination.dart`, `lib/json_readers.dart`, `example/`, `pubspec.yaml` and `CHANGELOG.md`.
 
 ## Files
 
