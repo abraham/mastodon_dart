@@ -6,7 +6,7 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
     pubName: 'mastodon',
     pubDescription:
         'Mastodon API client generated from the unofficial OpenAPI specification.',
-    pubHomepage: 'https://github.com/abraham/mastodon_dart',
+    pubHomepage: 'https://docs.joinmastodon.org/api/',
     pubVersion: '1.7.0',
     pubAuthor: 'Abraham Williams',
     serializationLibrary: DioSerializationLibrary.jsonSerializable,
