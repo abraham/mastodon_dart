@@ -5,6 +5,8 @@ on:
     tags:
       # Must match the tag patterns on pub.dev: <package>-v{{version}}
       - 'mastodon-v[0-9]+.[0-9]+.[0-9]+*'
+      - 'loops-v[0-9]+.[0-9]+.[0-9]+*'
+      - 'pixelfed-v[0-9]+.[0-9]+.[0-9]+*'
 
 permissions:
   contents: read
