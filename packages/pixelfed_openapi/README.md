@@ -20,3 +20,9 @@ Change the commit in `pixelfed_docs.json` and run the build. It fails, listing e
 - an endpoint is new, removed or has no response type
 - the docs use a key, parameter type or scope the converter does not know
 - an override, schema or parameter name mapping is no longer needed
+
+Stage the result, then commit it with a message that links to the docs changes. The release notes use that message.
+
+```sh
+./scripts/update_message pixelfed | git commit -F -
+```

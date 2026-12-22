@@ -1,0 +1,53 @@
+#!/bin/bash
+# Prints the commit message for a spec update that has been built but not
+# committed. It's a feat, and so leads to a release, only when the client's
+# shipped code changed.
+# Usage: ./scripts/update_message <client>
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/update_message <client>}
+
+docs_sha() {
+  sed -n 's|.*github.com/mastodon/documentation/commit/\([0-9a-f]*\).*|\1|p'
+}
+
+case "$CLIENT" in
+  mastodon)
+    # The spec changes when the docs do, or when mastodon-openapi reads them
+    # differently.
+    NAME="Mastodon API docs"
+    REPO=mastodon/documentation
+    OLD=$(git show HEAD:packages/mastodon/README.md | docs_sha)
+    NEW=$(docs_sha < packages/mastodon/README.md)
+    if [ "$OLD" = "$NEW" ]; then
+      NAME="mastodon-openapi spec"
+      REPO=abraham/mastodon-openapi
+      OLD=$(git show HEAD:mastodon_openapi.json | jq -r .sha)
+      NEW=$(jq -r .sha mastodon_openapi.json)
+    fi
+    ;;
+  pixelfed)
+    NAME="Pixelfed API docs"
+    REPO=pixelfed/api-docs
+    OLD=$(git show HEAD:pixelfed_docs.json | jq -r .sha)
+    NEW=$(jq -r .sha pixelfed_docs.json)
+    ;;
+  *)
+    echo "No spec source to compare for: $CLIENT" >&2
+    exit 1
+    ;;
+esac
+
+if [ -z "$OLD" ] || [ -z "$NEW" ] || [ "$OLD" = "$NEW" ]; then
+  echo "Found no spec update for $CLIENT" >&2
+  exit 1
+fi
+
+TYPE=chore
+if [ -n "$(git status --porcelain -- "packages/$CLIENT/lib")" ]; then
+  TYPE=feat
+fi
+
+echo "$TYPE($CLIENT): update to the $NAME at ${NEW:0:7}"
+echo
+echo "Spec-changes: https://github.com/$REPO/compare/${OLD:0:7}...${NEW:0:7}"

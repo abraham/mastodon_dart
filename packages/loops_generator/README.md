@@ -19,6 +19,9 @@ The snapshot is OpenAPI 3.1.0, Loops API version 1.0.0.12. The build first runs
 rewrites parts of the spec that the generator can't represent or that disagree
 with the server. Add corrections there instead of editing generated code.
 
+After replacing the snapshot, commit it with the rebuilt client as
+`feat(loops): update to Loops API <version>`. The release notes use that message.
+
 The generator version is pinned in
 [openapi_generator_config.json](./openapi_generator_config.json).
 The [templates](./templates) directory overrides the
