@@ -1,0 +1,22 @@
+#!/bin/bash
+# Prints the changelog section for a version.
+# Usage: ./scripts/release_notes <client> <version>
+set -euo pipefail
+
+USAGE="Usage: ./scripts/release_notes <client> <version>"
+CLIENT=${1:?$USAGE}
+VERSION=${2:?$USAGE}
+CHANGELOG="packages/$CLIENT/CHANGELOG.md"
+
+# Command substitution drops trailing blank lines, and sed the leading ones.
+NOTES=$(awk -v version="$VERSION" '
+  /^## / { found = ($2 == version || $2 == "v" version); next }
+  found
+' "$CHANGELOG" | sed '/./,$!d')
+
+if [ -z "$NOTES" ]; then
+  echo "No notes for $VERSION in $CHANGELOG" >&2
+  exit 1
+fi
+
+echo "$NOTES"

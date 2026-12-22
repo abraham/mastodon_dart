@@ -51,4 +51,8 @@ Each client is released on its own.
 1. Update the spec. For Mastodon and Pixelfed, run the [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action and merge the resulting PR. For Loops, replace the [snapshot](./packages/loops_generator/README.md#regenerating-the-client).
 2. Run the [version bump](https://github.com/abraham/fediverse_dart/actions/workflows/release.yml) action for the client.
 3. Edit `packages/<client>/CHANGELOG.md` with the changes in the version bump branch and merge.
-4. Run [create release and tag](https://github.com/abraham/fediverse_dart/releases/new) with a `<client>-v<version>` tag, such as `mastodon-v1.8.0`, to publish to pub.dev.
+4. Push a `<client>-v<version>` tag to publish to pub.dev and create the GitHub release:
+
+   ```sh
+   git tag mastodon-v1.8.0 && git push origin mastodon-v1.8.0
+   ```
