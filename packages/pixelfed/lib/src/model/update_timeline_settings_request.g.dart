@@ -12,7 +12,8 @@ abstract class _$UpdateTimelineSettingsRequestCWProxy {
   UpdateTimelineSettingsRequest photoReblogsOnly(bool? photoReblogsOnly);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdateTimelineSettingsRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateTimelineSettingsRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -41,7 +42,8 @@ class _$UpdateTimelineSettingsRequestCWProxyImpl
       call(photoReblogsOnly: photoReblogsOnly);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UpdateTimelineSettingsRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UpdateTimelineSettingsRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

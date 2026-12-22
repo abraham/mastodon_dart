@@ -10,7 +10,8 @@ abstract class _$DeleteAccountPermanentlyRequestCWProxy {
   DeleteAccountPermanentlyRequest currentPassword(String currentPassword);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeleteAccountPermanentlyRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeleteAccountPermanentlyRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -32,7 +33,8 @@ class _$DeleteAccountPermanentlyRequestCWProxyImpl
       call(currentPassword: currentPassword);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeleteAccountPermanentlyRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeleteAccountPermanentlyRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

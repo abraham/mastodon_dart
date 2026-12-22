@@ -16,7 +16,8 @@ abstract class _$V1InstanceConfigurationCWProxy {
   V1InstanceConfiguration polls(InstanceConfigurationPolls? polls);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `V1InstanceConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `V1InstanceConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -51,7 +52,8 @@ class _$V1InstanceConfigurationCWProxyImpl
       call(polls: polls);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `V1InstanceConfiguration(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `V1InstanceConfiguration(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

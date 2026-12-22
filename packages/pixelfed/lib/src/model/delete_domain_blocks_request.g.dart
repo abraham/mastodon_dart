@@ -10,7 +10,8 @@ abstract class _$DeleteDomainBlocksRequestCWProxy {
   DeleteDomainBlocksRequest domain(String domain);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeleteDomainBlocksRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeleteDomainBlocksRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -31,7 +32,8 @@ class _$DeleteDomainBlocksRequestCWProxyImpl
   DeleteDomainBlocksRequest domain(String domain) => call(domain: domain);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DeleteDomainBlocksRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DeleteDomainBlocksRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

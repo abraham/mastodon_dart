@@ -34,7 +34,8 @@ abstract class _$DirectConversationCWProxy {
   DirectConversation updatedAt(DateTime? updatedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectConversation(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectConversation(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -111,7 +112,8 @@ class _$DirectConversationCWProxyImpl implements _$DirectConversationCWProxy {
       call(updatedAt: updatedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectConversation(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectConversation(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

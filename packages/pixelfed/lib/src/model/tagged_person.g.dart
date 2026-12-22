@@ -14,7 +14,8 @@ abstract class _$TaggedPersonCWProxy {
   TaggedPerson avatar(Uri? avatar);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TaggedPerson(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TaggedPerson(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,7 +41,8 @@ class _$TaggedPersonCWProxyImpl implements _$TaggedPersonCWProxy {
   TaggedPerson avatar(Uri? avatar) => call(avatar: avatar);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `TaggedPerson(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `TaggedPerson(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

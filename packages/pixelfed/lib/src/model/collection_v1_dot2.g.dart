@@ -44,7 +44,8 @@ abstract class _$CollectionV1Dot2CWProxy {
   CollectionV1Dot2 updatedAt(DateTime? updatedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CollectionV1Dot2(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CollectionV1Dot2(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -140,7 +141,8 @@ class _$CollectionV1Dot2CWProxyImpl implements _$CollectionV1Dot2CWProxy {
   CollectionV1Dot2 updatedAt(DateTime? updatedAt) => call(updatedAt: updatedAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CollectionV1Dot2(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CollectionV1Dot2(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

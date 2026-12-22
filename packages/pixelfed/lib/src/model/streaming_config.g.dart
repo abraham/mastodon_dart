@@ -16,7 +16,8 @@ abstract class _$StreamingConfigCWProxy {
   StreamingConfig cluster(String? cluster);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StreamingConfig(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamingConfig(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -50,7 +51,8 @@ class _$StreamingConfigCWProxyImpl implements _$StreamingConfigCWProxy {
   StreamingConfig cluster(String? cluster) => call(cluster: cluster);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StreamingConfig(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamingConfig(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

@@ -16,7 +16,8 @@ abstract class _$TokenCWProxy {
   Token expiresIn(int? expiresIn);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Token(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Token(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -50,7 +51,8 @@ class _$TokenCWProxyImpl implements _$TokenCWProxy {
   Token expiresIn(int? expiresIn) => call(expiresIn: expiresIn);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Token(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Token(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

@@ -12,7 +12,8 @@ abstract class _$StoryCarouselV1CWProxy {
   StoryCarouselV1 nodes(List<StoryCarouselV1Node>? nodes);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryCarouselV1(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryCarouselV1(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -38,7 +39,8 @@ class _$StoryCarouselV1CWProxyImpl implements _$StoryCarouselV1CWProxy {
   StoryCarouselV1 nodes(List<StoryCarouselV1Node>? nodes) => call(nodes: nodes);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryCarouselV1(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryCarouselV1(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

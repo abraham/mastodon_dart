@@ -12,7 +12,8 @@ abstract class _$ConfirmationCWProxy {
   Confirmation msg(String? msg);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Confirmation(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Confirmation(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,7 +36,8 @@ class _$ConfirmationCWProxyImpl implements _$ConfirmationCWProxy {
   Confirmation msg(String? msg) => call(msg: msg);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Confirmation(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Confirmation(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

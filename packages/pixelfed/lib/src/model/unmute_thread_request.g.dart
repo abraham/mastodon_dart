@@ -10,7 +10,8 @@ abstract class _$UnmuteThreadRequestCWProxy {
   UnmuteThreadRequest id(String id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UnmuteThreadRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnmuteThreadRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -30,7 +31,8 @@ class _$UnmuteThreadRequestCWProxyImpl implements _$UnmuteThreadRequestCWProxy {
   UnmuteThreadRequest id(String id) => call(id: id);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UnmuteThreadRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnmuteThreadRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

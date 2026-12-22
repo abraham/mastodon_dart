@@ -26,7 +26,8 @@ abstract class _$PushStateCWProxy {
   PushState notifyComment(bool? notifyComment);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PushState(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PushState(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -84,7 +85,8 @@ class _$PushStateCWProxyImpl implements _$PushStateCWProxy {
       call(notifyComment: notifyComment);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PushState(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PushState(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

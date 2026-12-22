@@ -14,7 +14,8 @@ abstract class _$StoryViewersPageCWProxy {
   StoryViewersPage meta(PageMeta? meta);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryViewersPage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryViewersPage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -44,7 +45,8 @@ class _$StoryViewersPageCWProxyImpl implements _$StoryViewersPageCWProxy {
   StoryViewersPage meta(PageMeta? meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryViewersPage(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryViewersPage(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

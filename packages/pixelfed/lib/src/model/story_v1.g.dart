@@ -22,7 +22,8 @@ abstract class _$StoryV1CWProxy {
   StoryV1 createdAt(DateTime? createdAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryV1(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryV1(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -68,7 +69,8 @@ class _$StoryV1CWProxyImpl implements _$StoryV1CWProxy {
   StoryV1 createdAt(DateTime? createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StoryV1(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StoryV1(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

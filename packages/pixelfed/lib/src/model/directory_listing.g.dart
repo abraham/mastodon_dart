@@ -42,7 +42,8 @@ abstract class _$DirectoryListingCWProxy {
   DirectoryListing stats(DirectoryStats? stats);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectoryListing(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectoryListing(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -136,7 +137,8 @@ class _$DirectoryListingCWProxyImpl implements _$DirectoryListingCWProxy {
   DirectoryListing stats(DirectoryStats? stats) => call(stats: stats);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DirectoryListing(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DirectoryListing(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

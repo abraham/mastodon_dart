@@ -16,7 +16,8 @@ abstract class _$PageLinksCWProxy {
   PageLinks next(Uri? next);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PageLinks(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PageLinks(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -45,7 +46,8 @@ class _$PageLinksCWProxyImpl implements _$PageLinksCWProxy {
   PageLinks next(Uri? next) => call(next: next);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PageLinks(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PageLinks(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
