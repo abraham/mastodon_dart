@@ -1,10 +1,8 @@
 version: 2
 updates:
   - package-ecosystem: "pub"
-    directories:
-      - "/"
-      - "/packages/mastodon"
-      - "/packages/mastodon_generator"
+    # Dependabot only supports pub workspaces from the root.
+    directory: "/"
     schedule:
       interval: "weekly"
   - package-ecosystem: "github-actions"
