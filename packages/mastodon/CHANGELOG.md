@@ -1,5 +1,7 @@
 ## Unreleased
 
+## v1.8.0
+
 **Changes**
 
 - Updated `copy_with_extension` to [v18.0.1](https://pub.dev/packages/copy_with_extension/versions/18.0.1/changelog)
