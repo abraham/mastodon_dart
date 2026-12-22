@@ -1,7 +1,8 @@
 # loops
 
 Dart/Dio client for the Loops API. The client is generated from the checked-in
-OpenAPI snapshot; see the workspace [README](../../README.md) to regenerate it.
+OpenAPI snapshot; see the [generator README](../loops_generator/README.md) to
+regenerate it.
 
 ## Getting started
 
