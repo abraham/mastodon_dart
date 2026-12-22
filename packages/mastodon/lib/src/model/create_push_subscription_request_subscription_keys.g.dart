@@ -12,7 +12,8 @@ abstract class _$CreatePushSubscriptionRequestSubscriptionKeysCWProxy {
   CreatePushSubscriptionRequestSubscriptionKeys auth(String? auth);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreatePushSubscriptionRequestSubscriptionKeys(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreatePushSubscriptionRequestSubscriptionKeys(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -41,7 +42,8 @@ class _$CreatePushSubscriptionRequestSubscriptionKeysCWProxyImpl
       call(auth: auth);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreatePushSubscriptionRequestSubscriptionKeys(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreatePushSubscriptionRequestSubscriptionKeys(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

@@ -28,7 +28,8 @@ abstract class _$V1InstanceConfigurationMediaAttachmentsCWProxy {
   V1InstanceConfigurationMediaAttachments videoSizeLimit(int videoSizeLimit);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `V1InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `V1InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -81,7 +82,8 @@ class _$V1InstanceConfigurationMediaAttachmentsCWProxyImpl
       call(videoSizeLimit: videoSizeLimit);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `V1InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `V1InstanceConfigurationMediaAttachments(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

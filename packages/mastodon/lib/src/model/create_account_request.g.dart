@@ -22,7 +22,8 @@ abstract class _$CreateAccountRequestCWProxy {
   CreateAccountRequest reason(String? reason);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateAccountRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateAccountRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -70,7 +71,8 @@ class _$CreateAccountRequestCWProxyImpl
   CreateAccountRequest reason(String? reason) => call(reason: reason);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateAccountRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateAccountRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

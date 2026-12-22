@@ -15,4 +15,4 @@ dev_dependencies:
   #     url: https://github.com/abraham/openapi-generator-dart.git
   #     path: openapi-generator
   #     ref: 31cb3d8aa68567be55b6efd66dfd354c8f7fe3c6
-  build_runner: ^2.15.1
+  build_runner: ^2.17.2

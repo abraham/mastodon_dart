@@ -30,7 +30,8 @@ abstract class _$OEmbedResponseCWProxy {
   OEmbedResponse height(String? height);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OEmbedResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OEmbedResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -93,7 +94,8 @@ class _$OEmbedResponseCWProxyImpl implements _$OEmbedResponseCWProxy {
   OEmbedResponse height(String? height) => call(height: height);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OEmbedResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OEmbedResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

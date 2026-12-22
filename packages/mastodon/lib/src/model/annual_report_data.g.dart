@@ -28,7 +28,8 @@ abstract class _$AnnualReportDataCWProxy {
   AnnualReportData topHashtags(List<Object>? topHashtags);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AnnualReportData(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AnnualReportData(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -92,7 +93,8 @@ class _$AnnualReportDataCWProxyImpl implements _$AnnualReportDataCWProxy {
       call(topHashtags: topHashtags);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AnnualReportData(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AnnualReportData(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

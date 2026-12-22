@@ -12,7 +12,8 @@ abstract class _$CreateFilterV2RequestKeywordsAttributesInnerCWProxy {
   CreateFilterV2RequestKeywordsAttributesInner wholeWord(bool? wholeWord);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateFilterV2RequestKeywordsAttributesInner(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateFilterV2RequestKeywordsAttributesInner(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -41,7 +42,8 @@ class _$CreateFilterV2RequestKeywordsAttributesInnerCWProxyImpl
       call(wholeWord: wholeWord);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateFilterV2RequestKeywordsAttributesInner(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateFilterV2RequestKeywordsAttributesInner(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
