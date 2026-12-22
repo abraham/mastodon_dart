@@ -1,7 +1,17 @@
 #!/bin/bash
-# Read-only checks against a real server. Optional environment variables:
-# LOOPS_INSTANCE, LOOPS_VIDEO_ID, LOOPS_USERNAME, LOOPS_ACCESS_TOKEN.
+# Read-only checks against a real server.
+# Usage: ./scripts/test_live <client>
+#
+# Optional environment variables for loops: LOOPS_INSTANCE, LOOPS_VIDEO_ID,
+# LOOPS_USERNAME, LOOPS_ACCESS_TOKEN.
 set -euo pipefail
 
-cd "$(dirname "$0")/../packages/loops"
+CLIENT=${1:?Usage: ./scripts/test_live <client>}
+
+if [ ! -f "packages/$CLIENT/test/live_test.dart" ]; then
+  echo "No live tests for: $CLIENT" >&2
+  exit 1
+fi
+
+cd "packages/$CLIENT"
 dart test --run-skipped --tags live test/live_test.dart

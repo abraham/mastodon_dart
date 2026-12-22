@@ -30,11 +30,11 @@ one generator template that rejects untyped responses.
 ./scripts/test loops
 ```
 
-`./scripts/test_live` runs read-only checks against `https://loops.video`. Set
+`./scripts/test_live loops` runs read-only checks against `https://loops.video`. Set
 `LOOPS_INSTANCE` to use another server, and `LOOPS_ACCESS_TOKEN` to include
 authenticated reads.
 
 ## Releasing
 
-Run `./scripts/test_live` with an access token, then follow the
+Run `./scripts/test_live loops` with an access token, then follow the
 [release steps](../../README.md#release) for the workspace.
