@@ -182,6 +182,13 @@ void main() async {
           'fediverse_dart.git\n',
           'fediverse_dart.git\n      path: packages/mastodon\n',
         ),
+        // 1.0.0 is the generator's default. The real version is only in
+        // pubspec.yaml.
+        Replacement(
+          'please include the following in pubspec.yaml\n'
+              '```yaml\ndependencies:\n  mastodon: 1.0.0\n```',
+          'run:\n\n```sh\ndart pub add mastodon dio\n```',
+        ),
         Replacement('## Documentation for API Endpoints', '''## Pagination
 
 Paginated API responses expose links parsed from the HTTP `Link` header:
