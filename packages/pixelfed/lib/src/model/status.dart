@@ -23,6 +23,8 @@ class Status {
   Status({
     required this.id,
 
+    this.v,
+
     this.content,
 
     this.contentText,
@@ -48,12 +50,13 @@ class Status {
     this.reblog,
 
     this.createdAt,
-
-    this.v,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
+
+  @JsonKey(name: r'_v', required: false, includeIfNull: false)
+  final int? v;
 
   @JsonKey(name: r'content', required: false, includeIfNull: false)
   final String? content;
@@ -94,14 +97,12 @@ class Status {
   @JsonKey(name: r'created_at', required: false, includeIfNull: false)
   final DateTime? createdAt;
 
-  @JsonKey(name: r'_v', required: false, includeIfNull: false)
-  final int? v;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is Status &&
           other.id == id &&
+          other.v == v &&
           other.content == content &&
           other.contentText == contentText &&
           other.pfType == pfType &&
@@ -114,12 +115,12 @@ class Status {
           other.mediaAttachments == mediaAttachments &&
           other.account == account &&
           other.reblog == reblog &&
-          other.createdAt == createdAt &&
-          other.v == v;
+          other.createdAt == createdAt;
 
   @override
   int get hashCode =>
       id.hashCode +
+      (v == null ? 0 : v.hashCode) +
       (content == null ? 0 : content.hashCode) +
       (contentText == null ? 0 : contentText.hashCode) +
       (pfType == null ? 0 : pfType.hashCode) +
@@ -132,8 +133,7 @@ class Status {
       (mediaAttachments == null ? 0 : mediaAttachments.hashCode) +
       (account == null ? 0 : account.hashCode) +
       (reblog == null ? 0 : reblog.hashCode) +
-      (createdAt == null ? 0 : createdAt.hashCode) +
-      (v == null ? 0 : v.hashCode);
+      (createdAt == null ? 0 : createdAt.hashCode);
 
   factory Status.fromJson(Map<String, dynamic> json) => _$StatusFromJson(json);
 

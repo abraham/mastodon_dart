@@ -6,10 +6,24 @@ void main() {
   final instance = Pixelfed().getArchiveApi();
 
   group(ArchiveApi, () {
-    // archivePost
+    // Archive a post
     //
     //Future archivePost(String id) async
     test('test archivePost', () async {
+      // TODO
+    });
+
+    // List archived posts
+    //
+    //Future listArchivedPosts({ String cursor }) async
+    test('test listArchivedPosts', () async {
+      // TODO
+    });
+
+    // Unarchive a post
+    //
+    //Future unarchivePost(String id) async
+    test('test unarchivePost', () async {
       // TODO
     });
   });

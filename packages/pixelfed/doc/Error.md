@@ -9,6 +9,7 @@ import 'package:pixelfed/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **error** | **String** |  | [optional] 
+**errorDescription** | **String** |  | [optional] 
 **message** | **String** |  | [optional] 
 **errors** | [**Map&lt;String, List&lt;String&gt;&gt;**](List.md) |  | [optional] 
 

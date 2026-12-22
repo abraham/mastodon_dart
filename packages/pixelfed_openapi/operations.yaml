@@ -1,0 +1,624 @@
+# Every documented operation, keyed by docs file and endpoint id.
+#
+# name: generated method name. Operations that share a method and path with
+#       mastodon-openapi reuse its operationId and tag, so the two Dart
+#       packages line up. Others use the docs id.
+# tag: generated API class (`stories` -> `StoriesApi`).
+# response: type expression for 2xx bodies, or `void` for acknowledgements.
+# since: first Pixelfed version with the endpoint, when newer than 0.15.
+
+account-settings/verify-app:
+  name: getAppVerifyCredentials
+  tag: apps
+account-settings/update-avatar:
+  name: updateAvatar
+  tag: account_settings
+account-settings/delete-avatar:
+  name: deleteAvatar
+  tag: account_settings
+account-settings/get-timeline-settings:
+  name: getTimelineSettings
+  tag: account_settings
+account-settings/update-timeline-settings:
+  name: updateTimelineSettings
+  tag: account_settings
+account-settings/change-password:
+  name: changePassword
+  tag: account_settings
+account-settings/get-two-factor:
+  name: getTwoFactor
+  tag: account_settings
+account-settings/get-login-activity:
+  name: getLoginActivity
+  tag: account_settings
+account-settings/list-emails-from-pixelfed:
+  name: listEmailsFromPixelfed
+  tag: account_settings
+account-settings/list-authorized-apps:
+  name: listAuthorizedApps
+  tag: account_settings
+account-settings/revoke-authorized-app:
+  name: revokeAuthorizedApp
+  tag: account_settings
+account-settings/lookup-username:
+  name: lookupUsername
+  tag: account_settings
+account-settings/get-account-posts:
+  name: getAccountPosts
+  tag: account_settings
+account-settings/get-mutual-accounts:
+  name: getMutualAccounts
+  tag: account_settings
+account-settings/delete-account-permanently:
+  name: deleteAccountPermanently
+  tag: account_settings
+
+accounts/verify-credentials:
+  name: getAccountVerifyCredentials
+  tag: accounts
+accounts/update-credentials:
+  name: patchAccountUpdateCredentials
+  tag: accounts
+  response: Account
+accounts/get-account:
+  name: getAccount
+  tag: accounts
+accounts/lookup-account:
+  name: getAccountLookup
+  tag: accounts
+accounts/search-accounts:
+  name: getAccountSearch
+  tag: accounts
+accounts/get-account-statuses:
+  name: getAccountStatuses
+  tag: accounts
+accounts/get-account-followers:
+  name: getAccountFollowers
+  tag: accounts
+accounts/get-account-following:
+  name: getAccountFollowing
+  tag: accounts
+accounts/get-relationships:
+  name: getAccountRelationships
+  tag: accounts
+  response: Relationship[]
+accounts/follow-account:
+  name: postAccountFollow
+  tag: accounts
+accounts/unfollow-account:
+  name: postAccountUnfollow
+  tag: accounts
+accounts/remove-from-followers:
+  name: postAccountRemoveFromFollowers
+  tag: accounts
+accounts/list-follow-requests:
+  name: getFollowRequests
+  tag: follow_requests
+accounts/authorize-follow-request:
+  name: postFollowRequestAuthorize
+  tag: follow_requests
+accounts/reject-follow-request:
+  name: postFollowRequestReject
+  tag: follow_requests
+accounts/block-account:
+  name: postAccountBlock
+  tag: accounts
+accounts/unblock-account:
+  name: postAccountUnblock
+  tag: accounts
+accounts/mute-account:
+  name: postAccountMute
+  tag: accounts
+accounts/unmute-account:
+  name: postAccountUnmute
+  tag: accounts
+accounts/get-preferences:
+  name: getPreferences
+  tag: preferences
+accounts/list-suggestions:
+  name: getSuggestions
+  tag: suggestions
+accounts/list-endorsements:
+  name: getEndorsements
+  tag: endorsements
+accounts/endorse-account:
+  name: postAccountPin
+  tag: accounts
+accounts/unendorse-account:
+  name: postAccountUnpin
+  tag: accounts
+accounts/list-lists:
+  name: getLists
+  tag: lists
+accounts/get-account-lists:
+  name: getAccountLists
+  tag: accounts
+accounts/get-list-accounts:
+  name: getListAccounts
+  tag: lists
+
+archive/list-archived-posts:
+  name: listArchivedPosts
+  tag: archive
+archive/archive-post:
+  name: archivePost
+  tag: archive
+  response: void
+archive/unarchive-post:
+  name: unarchivePost
+  tag: archive
+
+collections/create-collection:
+  name: createCollection
+  tag: collections
+  since: '0.16'
+collections/list-own-collections-v1-2:
+  name: listOwnCollectionsV1Dot2
+  tag: collections
+  since: '0.16'
+collections/list-collections-v1-2:
+  name: listCollectionsV1Dot2
+  tag: collections
+  since: '0.16'
+collections/get-collection-v1-2:
+  name: getCollectionV1Dot2
+  tag: collections
+  since: '0.16'
+collections/update-collection-v1-2:
+  name: updateCollectionV1Dot2
+  tag: collections
+  since: '0.16'
+collections/delete-collection-v1-2:
+  name: deleteCollectionV1Dot2
+  tag: collections
+  since: '0.16'
+collections/list-collection-items-v1-2:
+  name: listCollectionItemsV1Dot2
+  tag: collections
+  since: '0.16'
+collections/add-collection-items-v1-2:
+  name: addCollectionItemsV1Dot2
+  tag: collections
+  since: '0.16'
+collections/remove-collection-item-v1-2:
+  name: removeCollectionItemV1Dot2
+  tag: collections
+  since: '0.16'
+collections/get-post-collections:
+  name: getPostCollections
+  tag: collections
+  since: '0.16'
+collections/update-post-collections:
+  name: updatePostCollections
+  tag: collections
+  since: '0.16'
+collections/list-collected-by:
+  name: listCollectedBy
+  tag: collections
+  since: '0.16'
+collections/remove-collected-by:
+  name: removeCollectedBy
+  tag: collections
+  since: '0.16'
+collections/remove-all-collected-by:
+  name: removeAllCollectedBy
+  tag: collections
+  since: '0.16'
+collections/get-collection-settings:
+  name: getCollectionSettings
+  tag: collections
+  since: '0.16'
+collections/update-collection-settings:
+  name: updateCollectionSettings
+  tag: collections
+  since: '0.16'
+collections/list-collections:
+  name: listCollections
+  tag: collections
+collections/list-own-collections:
+  name: listOwnCollections
+  tag: collections
+collections/get-collection:
+  name: getCollection
+  tag: collections
+collections/list-collection-items:
+  name: listCollectionItems
+  tag: collections
+collections/update-collection:
+  name: updateCollection
+  tag: collections
+collections/add-collection-item:
+  name: addCollectionItem
+  tag: collections
+collections/remove-collection-item:
+  name: removeCollectionItem
+  tag: collections
+collections/delete-collection:
+  name: deleteCollection
+  tag: collections
+
+compose/get-compose-settings:
+  name: getComposeSettings
+  tag: compose
+compose/search-locations:
+  name: searchLocations
+  tag: compose
+compose/get-place-posts:
+  name: getPlacePosts
+  tag: compose
+
+conversations/list-conversations:
+  name: getConversations
+  tag: conversations
+conversations/mark-conversation-read:
+  name: postConversationRead
+  tag: conversations
+conversations/delete-conversation:
+  name: deleteConversation
+  tag: conversations
+
+direct/get-unread-count:
+  name: getUnreadCount
+  tag: direct
+direct/list-conversations:
+  name: listDirectConversations
+  tag: direct
+direct/start-conversation:
+  name: startConversation
+  tag: direct
+direct/get-conversation:
+  name: getConversation
+  tag: direct
+direct/list-messages:
+  name: listMessages
+  tag: direct
+direct/send-message:
+  name: sendMessage
+  tag: direct
+direct/delete-message:
+  name: deleteMessage
+  tag: direct
+direct/mark-conversation-read:
+  name: markDirectConversationRead
+  tag: direct
+direct/accept-request:
+  name: acceptRequest
+  tag: direct
+direct/mute-conversation:
+  name: muteConversation
+  tag: direct
+direct/unmute-conversation:
+  name: unmuteConversation
+  tag: direct
+direct/hide-conversation:
+  name: hideConversation
+  tag: direct
+direct/unhide-conversation:
+  name: unhideConversation
+  tag: direct
+direct/leave-conversation:
+  name: leaveConversation
+  tag: direct
+direct/list-mutuals:
+  name: listMutuals
+  tag: direct
+direct/lookup-recipient:
+  name: lookupRecipient
+  tag: direct
+direct/get-thread:
+  name: getThread
+  tag: direct
+direct/send-thread-message:
+  name: sendThreadMessage
+  tag: direct
+direct/upload-thread-media:
+  name: uploadThreadMedia
+  tag: direct
+direct/mark-thread-read:
+  name: markThreadRead
+  tag: direct
+direct/delete-thread-message:
+  name: deleteThreadMessage
+  tag: direct
+direct/mute-thread:
+  name: muteThread
+  tag: direct
+direct/unmute-thread:
+  name: unmuteThread
+  tag: direct
+
+discover/get-trending-posts:
+  name: getTrendingPosts
+  tag: discover
+discover/get-trending-hashtags:
+  name: getTrendingHashtags
+  tag: discover
+discover/get-network-trending:
+  name: getNetworkTrending
+  tag: discover
+discover/get-discover-posts:
+  name: getDiscoverPosts
+  tag: discover
+discover/get-popular-accounts:
+  name: getPopularAccounts
+  tag: discover
+discover/get-popular-accounts-v1:
+  name: getPopularAccountsV1
+  tag: discover
+discover/get-landing-directory:
+  name: getLandingDirectory
+  tag: discover
+discover/get-directory-listing:
+  name: getDirectoryListing
+  tag: discover
+
+instance/get-instance-v2:
+  name: getInstanceV2
+  tag: instance
+instance/get-instance-v1:
+  name: getInstance
+  tag: instance
+instance/get-config:
+  name: getConfig
+  tag: instance
+instance/list-peers:
+  name: getInstancePeers
+  tag: instance
+  response: string[]
+instance/list-custom-emojis:
+  name: getCustomEmojis
+  tag: custom_emojis
+instance/list-announcements:
+  name: getAnnouncements
+  tag: announcements
+instance/get-streaming-config:
+  name: getStreamingConfig
+  tag: instance
+instance/get-push-gateway-state:
+  name: getPushGatewayState
+  tag: instance
+instance/health-check:
+  name: healthCheck
+  tag: instance
+
+media/upload-media:
+  name: createMediaV2
+  tag: media
+  response: MediaAttachment
+media/upload-media-v1:
+  name: createMedia
+  tag: media
+media/get-media:
+  name: getMedia
+  tag: media
+media/update-media:
+  name: updateMedia
+  tag: media
+
+notifications/list-notifications:
+  name: getNotifications
+  tag: notifications
+  response: Notification[]
+
+oauth/register-app:
+  name: createApp
+  tag: apps
+oauth/get-token:
+  name: postOauthToken
+  tag: oauth
+
+push/get-push-state:
+  name: getPushState
+  tag: push
+push/compare-push-token:
+  name: comparePushToken
+  tag: push
+push/update-push:
+  name: updatePush
+  tag: push
+push/disable-push:
+  name: disablePush
+  tag: push
+
+registration/verify-email-code:
+  name: verifyEmailCode
+  tag: registration
+registration/complete-app-registration:
+  name: completeAppRegistration
+  tag: registration
+registration/app-registration-preflight:
+  name: appRegistrationPreflight
+  tag: registration
+registration/start-legacy-registration:
+  name: startLegacyRegistration
+  tag: registration
+registration/confirm-legacy-registration:
+  name: confirmLegacyRegistration
+  tag: registration
+registration/check-invite:
+  name: checkInvite
+  tag: registration
+registration/check-invite-username:
+  name: checkInviteUsername
+  tag: registration
+registration/check-invite-email:
+  name: checkInviteEmail
+  tag: registration
+
+safety/list-blocks:
+  name: getBlocks
+  tag: blocks
+safety/list-mutes:
+  name: getMutes
+  tag: mutes
+safety/list-domain-blocks:
+  name: getDomainBlocks
+  tag: domain_blocks
+safety/block-domain:
+  name: createDomainBlock
+  tag: domain_blocks
+safety/unblock-domain:
+  name: deleteDomainBlocks
+  tag: domain_blocks
+safety/list-filters-v1:
+  name: getFilters
+  tag: filters
+safety/list-filters:
+  name: getFiltersV2
+  tag: filters
+safety/get-filter:
+  name: getFilterV2
+  tag: filters
+safety/create-filter:
+  name: createFilterV2
+  tag: filters
+safety/update-filter:
+  name: updateFilterV2
+  tag: filters
+safety/delete-filter:
+  name: deleteFilterV2
+  tag: filters
+safety/report:
+  name: report
+  tag: safety
+
+search/search:
+  name: getSearchV2
+  tag: search
+search/get-trends:
+  name: getTrends
+  tag: search
+search/get-hashtag:
+  name: getTag
+  tag: tags
+search/related-hashtags:
+  name: relatedHashtags
+  tag: search
+search/list-followed-hashtags:
+  name: getFollowedTags
+  tag: followed_tags
+search/follow-hashtag:
+  name: postTagFollow
+  tag: tags
+search/unfollow-hashtag:
+  name: postTagUnfollow
+  tag: tags
+
+statuses/get-status:
+  name: getStatus
+  tag: statuses
+statuses/get-status-context:
+  name: getStatusContext
+  tag: statuses
+statuses/get-status-card:
+  name: getStatusCard
+  tag: statuses
+statuses/get-status-history:
+  name: getStatusHistory
+  tag: statuses
+statuses/create-post:
+  name: createStatus
+  tag: statuses
+  response: Status
+statuses/create-post-with-file:
+  name: createPostWithFile
+  tag: statuses
+statuses/edit-post:
+  name: updateStatus
+  tag: statuses
+statuses/set-interaction-policy:
+  name: updateStatusInteractionPolicy
+  tag: statuses
+statuses/delete-post:
+  name: deleteStatus
+  tag: statuses
+statuses/list-favourites:
+  name: getFavourites
+  tag: favourites
+statuses/list-favourited-by:
+  name: getStatusFavouritedBy
+  tag: statuses
+statuses/like-post:
+  name: postStatusFavourite
+  tag: statuses
+statuses/unlike-post:
+  name: postStatusUnfavourite
+  tag: statuses
+statuses/list-reblogged-by:
+  name: getStatusRebloggedBy
+  tag: statuses
+statuses/share-post:
+  name: postStatusReblog
+  tag: statuses
+statuses/unshare-post:
+  name: postStatusUnreblog
+  tag: statuses
+statuses/list-bookmarks:
+  name: getBookmarks
+  tag: bookmarks
+statuses/bookmark-post:
+  name: postStatusBookmark
+  tag: statuses
+statuses/unbookmark-post:
+  name: postStatusUnbookmark
+  tag: statuses
+statuses/pin-post:
+  name: postStatusPin
+  tag: statuses
+statuses/unpin-post:
+  name: postStatusUnpin
+  tag: statuses
+
+stories/get-carousel:
+  name: getCarousel
+  tag: stories
+stories/get-carousel-v1:
+  name: getCarouselV1
+  tag: stories
+stories/publish-story:
+  name: publishStory
+  tag: stories
+  response: Story
+stories/autocomplete-mentions:
+  name: autocompleteMentions
+  tag: stories
+stories/upload-story:
+  name: uploadStory
+  tag: stories
+stories/publish-story-v1:
+  name: publishStoryV1
+  tag: stories
+stories/mark-story-seen:
+  name: markStorySeen
+  tag: stories
+  response: void
+stories/list-story-viewers:
+  name: listStoryViewers
+  tag: stories
+stories/reply-to-story:
+  name: replyToStory
+  tag: stories
+stories/delete-story:
+  name: deleteStory
+  tag: stories
+
+timelines/home-timeline:
+  name: getTimelineHome
+  tag: timelines
+  response: Status[]
+timelines/home-timeline-v1-1:
+  name: getTimelineHomeV1Dot1
+  tag: timelines
+timelines/public-timeline:
+  name: getTimelinePublic
+  tag: timelines
+timelines/hashtag-timeline:
+  name: getTimelineTagByHashtag
+  tag: timelines
+timelines/get-markers:
+  name: getMarkers
+  tag: markers
+timelines/save-markers:
+  name: createMarker
+  tag: markers
+  response: Markers

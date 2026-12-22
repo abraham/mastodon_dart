@@ -1,0 +1,33 @@
+# Closed value lists, for request parameters only. Response fields stay strings
+# so that a value added by a newer server cannot break decoding.
+
+CanCollect: [everyone, followers, nobody]
+CollectionSort: [oldest, recent]
+CollectionVisibility: [public, private, draft]
+ConversationFilter: [primary, requests, hidden]
+ConversationScope: [inbox, sent, requests]
+FilterAction: [warn, hide, blur]
+FilterContext: [home, public, tags]
+GrantType: [authorization_code, refresh_token]
+MarkerTimeline: [home, notifications]
+MessageType: [text, emoji]
+NotificationType:
+  [mention, reblog, favourite, follow, follow_request, poll, status]
+OverlayType: [text, mention, url, hashtag]
+PostMediaType: [photo, video]
+PostVisibility: [public, unlisted, private]
+QuoteApprovalPolicy: [public, followers, nobody]
+ReportObjectType: [post, user, story, direct_message]
+ReportType:
+  - spam
+  - sensitive
+  - abusive
+  - underage
+  - violence
+  - copyright
+  - impersonation
+  - scam
+  - terrorism
+SearchType: [accounts, hashtags, statuses]
+TokenFilter: [active, revoked, all]
+TrendingRange: [daily, monthly, yearly]

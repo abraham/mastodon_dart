@@ -17,10 +17,13 @@ part 'error.g.dart';
 )
 class Error {
   /// Returns a new [Error] instance.
-  Error({this.error, this.message, this.errors});
+  Error({this.error, this.errorDescription, this.message, this.errors});
 
   @JsonKey(name: r'error', required: false, includeIfNull: false)
   final String? error;
+
+  @JsonKey(name: r'error_description', required: false, includeIfNull: false)
+  final String? errorDescription;
 
   @JsonKey(name: r'message', required: false, includeIfNull: false)
   final String? message;
@@ -33,12 +36,14 @@ class Error {
       identical(this, other) ||
       other is Error &&
           other.error == error &&
+          other.errorDescription == errorDescription &&
           other.message == message &&
           other.errors == errors;
 
   @override
   int get hashCode =>
       (error == null ? 0 : error.hashCode) +
+      (errorDescription == null ? 0 : errorDescription.hashCode) +
       (message == null ? 0 : message.hashCode) +
       (errors == null ? 0 : errors.hashCode);
 

@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // int v
+    test('to test the property `v`', () async {
+      // TODO
+    });
+
     // String content
     test('to test the property `content`', () async {
       // TODO
@@ -74,11 +79,6 @@ void main() {
 
     // DateTime createdAt
     test('to test the property `createdAt`', () async {
-      // TODO
-    });
-
-    // int v
-    test('to test the property `v`', () async {
       // TODO
     });
   });

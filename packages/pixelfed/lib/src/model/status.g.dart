@@ -9,6 +9,8 @@ part of 'status.dart';
 abstract class _$StatusCWProxy {
   Status id(String id);
 
+  Status v(int? v);
+
   Status content(String? content);
 
   Status contentText(String? contentText);
@@ -35,8 +37,6 @@ abstract class _$StatusCWProxy {
 
   Status createdAt(DateTime? createdAt);
 
-  Status v(int? v);
-
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Status(...).copyWith.fieldName(value)`.
   ///
@@ -46,6 +46,7 @@ abstract class _$StatusCWProxy {
   /// ```
   Status call({
     String id,
+    int? v,
     String? content,
     String? contentText,
     String? pfType,
@@ -59,7 +60,6 @@ abstract class _$StatusCWProxy {
     Account? account,
     Status? reblog,
     DateTime? createdAt,
-    int? v,
   });
 }
 
@@ -72,6 +72,9 @@ class _$StatusCWProxyImpl implements _$StatusCWProxy {
 
   @override
   Status id(String id) => call(id: id);
+
+  @override
+  Status v(int? v) => call(v: v);
 
   @override
   Status content(String? content) => call(content: content);
@@ -114,9 +117,6 @@ class _$StatusCWProxyImpl implements _$StatusCWProxy {
   @override
   Status createdAt(DateTime? createdAt) => call(createdAt: createdAt);
 
-  @override
-  Status v(int? v) => call(v: v);
-
   /// Creates a new instance with the provided field values.
   /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Status(...).copyWith.fieldName(value)`.
   ///
@@ -127,6 +127,7 @@ class _$StatusCWProxyImpl implements _$StatusCWProxy {
   @override
   Status call({
     Object? id = const $CopyWithPlaceholder(),
+    Object? v = const $CopyWithPlaceholder(),
     Object? content = const $CopyWithPlaceholder(),
     Object? contentText = const $CopyWithPlaceholder(),
     Object? pfType = const $CopyWithPlaceholder(),
@@ -140,13 +141,16 @@ class _$StatusCWProxyImpl implements _$StatusCWProxy {
     Object? account = const $CopyWithPlaceholder(),
     Object? reblog = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
-    Object? v = const $CopyWithPlaceholder(),
   }) {
     return Status(
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
           : id as String,
+      v: v == const $CopyWithPlaceholder()
+          ? _value.v
+          // ignore: cast_nullable_to_non_nullable
+          : v as int?,
       content: content == const $CopyWithPlaceholder()
           ? _value.content
           // ignore: cast_nullable_to_non_nullable
@@ -199,10 +203,6 @@ class _$StatusCWProxyImpl implements _$StatusCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime?,
-      v: v == const $CopyWithPlaceholder()
-          ? _value.v
-          // ignore: cast_nullable_to_non_nullable
-          : v as int?,
     );
   }
 }
@@ -225,6 +225,7 @@ Status _$StatusFromJson(Map<String, dynamic> json) => $checkedCreate(
     $checkKeys(json, requiredKeys: const ['id']);
     final val = Status(
       id: $checkedConvert('id', (v) => v as String),
+      v: $checkedConvert('_v', (v) => (v as num?)?.toInt()),
       content: $checkedConvert('content', (v) => v as String?),
       contentText: $checkedConvert('content_text', (v) => v as String?),
       pfType: $checkedConvert('pf_type', (v) => v as String?),
@@ -263,23 +264,23 @@ Status _$StatusFromJson(Map<String, dynamic> json) => $checkedCreate(
         'created_at',
         (v) => v == null ? null : DateTime.parse(v as String),
       ),
-      v: $checkedConvert('_v', (v) => (v as num?)?.toInt()),
     );
     return val;
   },
   fieldKeyMap: const {
+    'v': '_v',
     'contentText': 'content_text',
     'pfType': 'pf_type',
     'replyCount': 'reply_count',
     'repliesCount': 'replies_count',
     'mediaAttachments': 'media_attachments',
     'createdAt': 'created_at',
-    'v': '_v',
   },
 );
 
 Map<String, dynamic> _$StatusToJson(Status instance) => <String, dynamic>{
   'id': instance.id,
+  '_v': ?instance.v,
   'content': ?instance.content,
   'content_text': ?instance.contentText,
   'pf_type': ?instance.pfType,
@@ -295,5 +296,4 @@ Map<String, dynamic> _$StatusToJson(Status instance) => <String, dynamic>{
   'account': ?instance.account?.toJson(),
   'reblog': ?instance.reblog?.toJson(),
   'created_at': ?instance.createdAt?.toIso8601String(),
-  '_v': ?instance.v,
 };

@@ -1,0 +1,142 @@
+# Corrections to the Pixelfed docs. Every entry needs a reason, and the build
+# fails when an entry matches nothing or repeats what the docs already say.
+
+drop:
+  registration/legacy-registration-email-redirect:
+    reason: A 302 to an app deep link, opened from an email rather than called.
+
+operations:
+  accounts/update-credentials:
+    method: POST
+    reason: >-
+      The route accepts POST and PATCH, and POST does not depend on the server
+      parsing multipart PATCH bodies.
+
+# Parameters the docs describe only in prose. Written as file/endpoint#name.
+add:
+  - param: oauth/get-token#refresh_token
+    in: body
+    type: string
+    reason: Needed by the refresh_token grant the docs describe.
+
+params:
+  - reason: Only sent with the authorization_code grant.
+    required: false
+    params:
+      - oauth/get-token#code
+      - oauth/get-token#redirect_uri
+
+  - reason: Optional when an existing keyword is given by id.
+    required: false
+    params:
+      - safety/update-filter#keywords_attributes[][keyword]
+
+  - reason: Must be present, and null restores the account default.
+    type: QuoteApprovalPolicy?
+    params:
+      - statuses/set-interaction-policy#quote_approval_policy
+
+  - reason: Documented as a bare array of IDs.
+    type: string[]
+    params:
+      - collections/create-collection#status_ids
+      - collections/add-collection-items-v1-2#status_ids
+      - collections/update-post-collections#add
+      - collections/update-post-collections#remove
+
+  - reason: The object's fields are listed in prose.
+    type: StatusLocation
+    params:
+      - statuses/edit-post#location
+
+  - reason: Most of the overlay's fields are listed in prose.
+    type: StoryOverlay[]
+    params:
+      - stories/publish-story#overlays[]
+
+  # The remaining entries replace a string with the values listed in prose.
+  - reason: Documented values.
+    type: PostVisibility
+    params:
+      - accounts/update-credentials#source[privacy]
+      - statuses/create-post#visibility
+      - statuses/create-post-with-file#visibility
+  - reason: Documented values.
+    type: QuoteApprovalPolicy
+    params:
+      - statuses/create-post#quote_approval_policy
+  - reason: Documented values.
+    type: CollectionVisibility
+    params:
+      - collections/create-collection#visibility
+      - collections/update-collection#visibility
+      - collections/update-collection-v1-2#visibility
+  - reason: Documented values.
+    type: CollectionSort
+    params:
+      - collections/create-collection#sort
+      - collections/update-collection-v1-2#sort
+      - collections/list-collection-items-v1-2#sort
+  - reason: Documented values.
+    type: CanCollect
+    params:
+      - collections/update-collection-settings#can_collect
+  - reason: Documented values.
+    type: TokenFilter
+    params:
+      - account-settings/list-authorized-apps#filter
+  - reason: Documented values.
+    type: PostMediaType
+    params:
+      - accounts/get-account-statuses#media_type
+  - reason: Documented values.
+    type: ConversationScope
+    params:
+      - conversations/list-conversations#scope
+  - reason: Documented values.
+    type: ConversationFilter
+    params:
+      - direct/list-conversations#filter
+  - reason: Documented values.
+    type: MessageType
+    params:
+      - direct/send-message#type
+      - direct/send-thread-message#type
+  - reason: Documented values.
+    type: TrendingRange
+    params:
+      - discover/get-trending-posts#range
+  - reason: Documented values.
+    type: NotificationType[]
+    params:
+      - notifications/list-notifications#types[]
+  - reason: Documented values.
+    type: GrantType
+    params:
+      - oauth/get-token#grant_type
+  - reason: Documented values.
+    type: FilterContext[]
+    params:
+      - safety/create-filter#context[]
+      - safety/update-filter#context[]
+  - reason: Documented values.
+    type: FilterAction
+    params:
+      - safety/create-filter#filter_action
+      - safety/update-filter#filter_action
+  - reason: Documented values.
+    type: ReportObjectType
+    params:
+      - safety/report#object_type
+  - reason: Documented values.
+    type: ReportType
+    params:
+      - safety/report#report_type
+  - reason: Documented values.
+    type: SearchType
+    params:
+      - search/search#type
+  - reason: Documented values.
+    type: MarkerTimeline[]
+    params:
+      - timelines/get-markers#timeline[]

@@ -6,10 +6,31 @@ void main() {
   final instance = Pixelfed().getMediaApi();
 
   group(MediaApi, () {
-    // createMediaV2
+    // Upload media (v1)
     //
-    //Future<MediaAttachment> createMediaV2(MultipartFile file, { String description }) async
+    //Future createMedia(MultipartFile file, { String description, String filterName, String filterClass }) async
+    test('test createMedia', () async {
+      // TODO
+    });
+
+    // Upload media
+    //
+    //Future<MediaAttachment> createMediaV2(MultipartFile file, { String description, String filterName, String filterClass, String replaceId }) async
     test('test createMediaV2', () async {
+      // TODO
+    });
+
+    // Get an upload
+    //
+    //Future getMedia(String id) async
+    test('test getMedia', () async {
+      // TODO
+    });
+
+    // Update alt text
+    //
+    //Future updateMedia(String id, { UpdateMediaRequest updateMediaRequest }) async
+    test('test updateMedia', () async {
       // TODO
     });
   });

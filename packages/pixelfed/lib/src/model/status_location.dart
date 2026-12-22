@@ -17,17 +17,27 @@ part 'status_location.g.dart';
 )
 class StatusLocation {
   /// Returns a new [StatusLocation] instance.
-  StatusLocation({required this.id});
+  StatusLocation({required this.id, required this.country, required this.name});
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final int id;
 
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) || other is StatusLocation && other.id == id;
+  @JsonKey(name: r'country', required: true, includeIfNull: false)
+  final String country;
+
+  @JsonKey(name: r'name', required: true, includeIfNull: false)
+  final String name;
 
   @override
-  int get hashCode => id.hashCode;
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StatusLocation &&
+          other.id == id &&
+          other.country == country &&
+          other.name == name;
+
+  @override
+  int get hashCode => id.hashCode + country.hashCode + name.hashCode;
 
   factory StatusLocation.fromJson(Map<String, dynamic> json) =>
       _$StatusLocationFromJson(json);

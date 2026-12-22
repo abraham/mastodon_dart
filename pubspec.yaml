@@ -3,6 +3,7 @@ publish_to: none
 environment:
   sdk: ^3.9.0
 workspace:
+  - packages/pixelfed_openapi
   - packages/pixelfed_generator
   - packages/pixelfed
 

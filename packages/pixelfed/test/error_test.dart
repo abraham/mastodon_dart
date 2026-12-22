@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // String errorDescription
+    test('to test the property `errorDescription`', () async {
+      // TODO
+    });
+
     // String message
     test('to test the property `message`', () async {
       // TODO

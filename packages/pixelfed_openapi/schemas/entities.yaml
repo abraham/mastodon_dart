@@ -1,0 +1,86 @@
+# Objects returned by the API.
+#
+# Each field is a type expression: string, integer, number, boolean, datetime,
+# uri, any, map<T>, T[] or the name of another schema. Fields may be missing or
+# null unless marked `!`, because servers and endpoints send different subsets.
+#
+# These cover only the operations that have a response in operations.yaml.
+
+Error:
+  error: string
+  error_description: string
+  message: string
+  errors: map<string[]>
+
+Account:
+  id: string!
+  username: string
+  note_text: string
+  website: string
+  header_bg: string
+  local: boolean
+  pronouns: string[]
+  bot: boolean
+  moved: Account
+  created_at: datetime
+  url: uri
+
+MediaAttachment:
+  id: string!
+  type: string
+  url: uri
+  preview_url: uri
+  mime: string
+  meta: MediaMeta
+
+MediaMeta:
+  original: MediaMetaDimensions
+
+MediaMetaDimensions:
+  width: integer
+  height: integer
+  aspect: number
+
+Place:
+  id: integer!
+  slug: string
+  name: string
+  country: string
+
+Status:
+  _v: integer
+  id: string!
+  content: string
+  content_text: string
+  pf_type: string
+  visibility: string
+  reply_count: integer
+  replies_count: integer
+  favourited: boolean
+  place: Place
+  taggedPeople: Account[]
+  media_attachments: MediaAttachment[]
+  account: Account
+  reblog: Status
+  created_at: datetime
+
+Notification:
+  id: string!
+  type: string
+  account: Account
+  status: Status
+
+Relationship:
+  id: string!
+  following: boolean
+
+Marker:
+  last_read_id: string
+  version: integer
+
+Markers:
+  home: Marker
+  notifications: Marker
+
+Story:
+  id: string!

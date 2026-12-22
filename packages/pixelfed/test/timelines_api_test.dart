@@ -6,10 +6,31 @@ void main() {
   final instance = Pixelfed().getTimelinesApi();
 
   group(TimelinesApi, () {
-    // getTimelineHome
+    // Home timeline
     //
-    //Future<List<Status>> getTimelineHome({ bool pixelfedEntity, int limit, String maxId }) async
+    //Future<List<Status>> getTimelineHome({ int limit, String maxId, String minId, bool includeReblogs, bool photosReblogsOnly, bool pixelfedEntity }) async
     test('test getTimelineHome', () async {
+      // TODO
+    });
+
+    // Home timeline (Pixelfed path)
+    //
+    //Future getTimelineHomeV1Dot1({ int limit, String maxId, String minId, bool includeReblogs, bool photosReblogsOnly, bool pixelfedEntity }) async
+    test('test getTimelineHomeV1Dot1', () async {
+      // TODO
+    });
+
+    // Public timeline
+    //
+    //Future getTimelinePublic({ bool local, bool remote, int limit, String maxId, String minId, bool pixelfedEntity }) async
+    test('test getTimelinePublic', () async {
+      // TODO
+    });
+
+    // Hashtag timeline
+    //
+    //Future getTimelineTagByHashtag(String hashtag, { int limit, bool onlyMedia, String cursor, String minId, String maxId, bool pixelfedEntity }) async
+    test('test getTimelineTagByHashtag', () async {
       // TODO
     });
   });

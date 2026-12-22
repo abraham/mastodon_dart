@@ -8,3 +8,4 @@ doc/api/
 pubspec.yaml.bak
 example/pubspec.lock
 *.iml
+packages/pixelfed_openapi/.docs/

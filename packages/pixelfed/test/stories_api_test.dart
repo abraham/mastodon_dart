@@ -6,17 +6,73 @@ void main() {
   final instance = Pixelfed().getStoriesApi();
 
   group(StoriesApi, () {
-    // markStorySeen
+    // Autocomplete mentions
+    //
+    //Future autocompleteMentions(String q) async
+    test('test autocompleteMentions', () async {
+      // TODO
+    });
+
+    // Delete a story
+    //
+    //Future deleteStory(String id) async
+    test('test deleteStory', () async {
+      // TODO
+    });
+
+    // Get the stories carousel
+    //
+    //Future getCarousel() async
+    test('test getCarousel', () async {
+      // TODO
+    });
+
+    // Get the stories carousel (v1.1)
+    //
+    //Future getCarouselV1() async
+    test('test getCarouselV1', () async {
+      // TODO
+    });
+
+    // List story viewers
+    //
+    //Future listStoryViewers(String sid, { String cursor }) async
+    test('test listStoryViewers', () async {
+      // TODO
+    });
+
+    // Mark a story as seen
     //
     //Future markStorySeen(MarkStorySeenRequest markStorySeenRequest) async
     test('test markStorySeen', () async {
       // TODO
     });
 
-    // publishStory
+    // Publish a story
     //
-    //Future<Story> publishStory(MultipartFile image, { int duration, List<StoryOverlay> overlays }) async
+    //Future<Story> publishStory(MultipartFile image, { List<StoryOverlay> overlays }) async
     test('test publishStory', () async {
+      // TODO
+    });
+
+    // Publish a story (v1.1)
+    //
+    //Future publishStoryV1(PublishStoryV1Request publishStoryV1Request) async
+    test('test publishStoryV1', () async {
+      // TODO
+    });
+
+    // Reply to a story
+    //
+    //Future replyToStory(ReplyToStoryRequest replyToStoryRequest) async
+    test('test replyToStory', () async {
+      // TODO
+    });
+
+    // Upload story media (v1.1)
+    //
+    //Future uploadStory(MultipartFile file, { int duration }) async
+    test('test uploadStory', () async {
       // TODO
     });
   });

@@ -10,18 +10,22 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:pixelfed/src/model/notification.dart';
+import 'package:pixelfed/src/model/notification_type.dart';
 
 class NotificationsApi {
   final Dio _dio;
 
   const NotificationsApi(this._dio);
 
-  /// getNotifications
+  /// List notifications
   ///
   ///
   /// Parameters:
-  /// * [types]
   /// * [limit]
+  /// * [maxId]
+  /// * [minId]
+  /// * [sinceId]
+  /// * [types]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -31,9 +35,14 @@ class NotificationsApi {
   ///
   /// Returns a [Future] containing a [Response] with a [List<Notification>] as data
   /// Throws [DioException] if API call or serialization fails
+  ///
+  /// Also see [List notifications Documentation](https://developers.pixelfed.org/api/notifications#list-notifications)
   Future<Response<List<Notification>>> getNotifications({
-    List<String>? types,
     int? limit,
+    String? maxId,
+    String? minId,
+    String? sinceId,
+    List<NotificationType>? types,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -55,8 +64,11 @@ class NotificationsApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (types != null) r'types[]': types,
       if (limit != null) r'limit': limit,
+      if (maxId != null) r'max_id': maxId,
+      if (minId != null) r'min_id': minId,
+      if (sinceId != null) r'since_id': sinceId,
+      if (types != null) r'types[]': types,
     };
 
     final _response = await _dio.request<Object>(

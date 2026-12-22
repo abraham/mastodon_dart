@@ -9,13 +9,13 @@ All URIs are relative to *https://pixelfed.example*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getNotifications**](NotificationsApi.md#getnotifications) | **GET** /api/v1/notifications | getNotifications
+[**getNotifications**](NotificationsApi.md#getnotifications) | **GET** /api/v1/notifications | List notifications
 
 
 # **getNotifications**
-> List<Notification> getNotifications(types, limit)
+> List<Notification> getNotifications(limit, maxId, minId, sinceId, types)
 
-getNotifications
+List notifications
 
 ### Example
 ```dart
@@ -24,11 +24,14 @@ import 'package:pixelfed/api.dart';
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
 final api = Pixelfed().getNotificationsApi();
-final List<String> types = ; // List<String> | 
 final int limit = 56; // int | 
+final String maxId = maxId_example; // String | 
+final String minId = minId_example; // String | 
+final String sinceId = sinceId_example; // String | 
+final List<NotificationType> types = ; // List<NotificationType> | 
 
 try {
-    final response = api.getNotifications(types, limit);
+    final response = api.getNotifications(limit, maxId, minId, sinceId, types);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling NotificationsApi->getNotifications: $e\n');
@@ -39,8 +42,11 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **types** | [**List&lt;String&gt;**](String.md)|  | [optional] 
  **limit** | **int**|  | [optional] 
+ **maxId** | **String**|  | [optional] 
+ **minId** | **String**|  | [optional] 
+ **sinceId** | **String**|  | [optional] 
+ **types** | [**List&lt;NotificationType&gt;**](NotificationType.md)|  | [optional] 
 
 ### Return type
 

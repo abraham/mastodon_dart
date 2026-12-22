@@ -11,5 +11,15 @@ void main() {
     test('to test the property `id`', () async {
       // TODO
     });
+
+    // String country
+    test('to test the property `country`', () async {
+      // TODO
+    });
+
+    // String name
+    test('to test the property `name`', () async {
+      // TODO
+    });
   });
 }

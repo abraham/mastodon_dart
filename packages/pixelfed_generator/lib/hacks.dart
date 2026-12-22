@@ -29,8 +29,14 @@ final hacks = [
   ),
   Hack(
     'Send object arrays in multipart bodies as form fields, not a JSON string',
-    RegExp(r"(r'overlays': )jsonEncode\((\w+)\)"),
+    RegExp(r"(r'\w+': )jsonEncode\((\w+)\)"),
     (m) => '${m[1]}[for (final item in ${m[2]}) item.toJson()]',
+  ),
+  Hack(
+    'Only send resolve when true: search checks that the key is present and '
+        'ignores its value',
+    "if (resolve != null) r'resolve': resolve",
+    (_) => "if (resolve == true) r'resolve': true",
   ),
 ];
 

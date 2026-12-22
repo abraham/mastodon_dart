@@ -54,11 +54,40 @@ void main() {
     final api = client.getTimelinesApi();
 
     await api.getTimelineHome(pixelfedEntity: true, limit: 5);
-    expect(request.uri.query, '_pe=1&limit=5');
+    expect(request.uri.queryParameters, {'_pe': '1', 'limit': '5'});
     expect(request.headers.value('authorization'), 'Bearer token');
 
     await api.getTimelineHome(pixelfedEntity: false);
     expect(request.uri.hasQuery, isFalse);
+  });
+
+  test('sends resolve only when true', () async {
+    final api = client.getSearchApi();
+
+    await api.getSearchV2(q: '@dansup', resolve: true);
+    expect(request.uri.queryParameters, {'q': '@dansup', 'resolve': 'true'});
+
+    await api.getSearchV2(q: '@dansup', resolve: false);
+    expect(request.uri.queryParameters, {'q': '@dansup'});
+  });
+
+  test('sends an explicit null where it has a meaning', () async {
+    await client.getStatusesApi().updateStatusInteractionPolicy(
+      id: '1',
+      updateStatusInteractionPolicyRequest:
+          UpdateStatusInteractionPolicyRequest(quoteApprovalPolicy: null),
+    );
+    expect(jsonDecode(body), {'quote_approval_policy': null});
+  });
+
+  test('sends a JSON body with DELETE', () async {
+    await client.getDomainBlocksApi().deleteDomainBlocks(
+      deleteDomainBlocksRequest: DeleteDomainBlocksRequest(
+        domain: 'spam.example',
+      ),
+    );
+    expect(request.method, 'DELETE');
+    expect(jsonDecode(body), {'domain': 'spam.example'});
   });
 
   test('sends _pe in the query of a POST', () async {
@@ -67,7 +96,7 @@ void main() {
         status: 'Golden hour',
         mediaIds: ['2', '1'],
         visibility: PostVisibility.unlisted,
-        location: StatusLocation(id: 2317),
+        placeId: 2317,
       ),
       pixelfedEntity: true,
     );
@@ -76,24 +105,24 @@ void main() {
       'status': 'Golden hour',
       'media_ids': ['2', '1'],
       'visibility': 'unlisted',
-      'location': {'id': 2317},
+      'place_id': 2317,
     });
   });
 
   test('repeats bracketed keys for array query parameters', () async {
     reply = <Object?>[];
     await client.getNotificationsApi().getNotifications(
-      types: ['mention', 'follow'],
+      types: [NotificationType.mention, NotificationType.followRequest],
     );
     expect(request.uri.queryParametersAll, {
-      'types[]': ['mention', 'follow'],
+      'types[]': ['mention', 'follow_request'],
     });
   });
 
   test('uploads a file with nested form keys', () async {
     await client.getAccountsApi().patchAccountUpdateCredentials(
       avatar: upload(),
-      sourcePrivacy: 'private',
+      sourcePrivacy: PostVisibility.private,
       locked: true,
     );
     expect(request.method, 'POST');
@@ -105,13 +134,15 @@ void main() {
     await client.getStoriesApi().publishStory(
       image: upload(),
       overlays: [
-        StoryOverlay(content: 'Hello', fontFamily: 'serif'),
-        StoryOverlay(content: '#film'),
+        StoryOverlay(type: OverlayType.text, content: 'Hello', x: 0.5),
+        StoryOverlay(type: OverlayType.hashtag, content: '#film'),
       ],
     );
     expect(formFields(), {
+      'overlays[0][type]': 'text',
       'overlays[0][content]': 'Hello',
-      'overlays[0][fontFamily]': 'serif',
+      'overlays[0][x]': '0.5',
+      'overlays[1][type]': 'hashtag',
       'overlays[1][content]': '#film',
     });
   });

@@ -9,14 +9,263 @@ All URIs are relative to *https://pixelfed.example*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**getAccountRelationships**](AccountsApi.md#getaccountrelationships) | **GET** /api/v1/accounts/relationships | getAccountRelationships
-[**patchAccountUpdateCredentials**](AccountsApi.md#patchaccountupdatecredentials) | **POST** /api/v1/accounts/update_credentials | patchAccountUpdateCredentials
+[**getAccount**](AccountsApi.md#getaccount) | **GET** /api/v1/accounts/{id} | Get an account
+[**getAccountFollowers**](AccountsApi.md#getaccountfollowers) | **GET** /api/v1/accounts/{id}/followers | List followers
+[**getAccountFollowing**](AccountsApi.md#getaccountfollowing) | **GET** /api/v1/accounts/{id}/following | List following
+[**getAccountLists**](AccountsApi.md#getaccountlists) | **GET** /api/v1/accounts/{id}/lists | List lists containing an account
+[**getAccountLookup**](AccountsApi.md#getaccountlookup) | **GET** /api/v1/accounts/lookup | Look up an account
+[**getAccountRelationships**](AccountsApi.md#getaccountrelationships) | **GET** /api/v1/accounts/relationships | Check relationships
+[**getAccountSearch**](AccountsApi.md#getaccountsearch) | **GET** /api/v1/accounts/search | Search accounts
+[**getAccountStatuses**](AccountsApi.md#getaccountstatuses) | **GET** /api/v1/accounts/{id}/statuses | List an account&#39;s posts
+[**getAccountVerifyCredentials**](AccountsApi.md#getaccountverifycredentials) | **GET** /api/v1/accounts/verify_credentials | Verify credentials
+[**patchAccountUpdateCredentials**](AccountsApi.md#patchaccountupdatecredentials) | **POST** /api/v1/accounts/update_credentials | Update profile
+[**postAccountBlock**](AccountsApi.md#postaccountblock) | **POST** /api/v1/accounts/{id}/block | Block an account
+[**postAccountFollow**](AccountsApi.md#postaccountfollow) | **POST** /api/v1/accounts/{id}/follow | Follow an account
+[**postAccountMute**](AccountsApi.md#postaccountmute) | **POST** /api/v1/accounts/{id}/mute | Mute an account
+[**postAccountPin**](AccountsApi.md#postaccountpin) | **POST** /api/v1/accounts/{id}/pin | Feature an account
+[**postAccountRemoveFromFollowers**](AccountsApi.md#postaccountremovefromfollowers) | **POST** /api/v1/accounts/{id}/remove_from_followers | Remove a follower
+[**postAccountUnblock**](AccountsApi.md#postaccountunblock) | **POST** /api/v1/accounts/{id}/unblock | Unblock an account
+[**postAccountUnfollow**](AccountsApi.md#postaccountunfollow) | **POST** /api/v1/accounts/{id}/unfollow | Unfollow an account
+[**postAccountUnmute**](AccountsApi.md#postaccountunmute) | **POST** /api/v1/accounts/{id}/unmute | Unmute an account
+[**postAccountUnpin**](AccountsApi.md#postaccountunpin) | **POST** /api/v1/accounts/{id}/unpin | Unfeature an account
 
+
+# **getAccount**
+> getAccount(id, pixelfedEntity)
+
+Get an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccount(id, pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccount: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountFollowers**
+> getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity)
+
+List followers
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+final int limit = 56; // int | 
+final String maxId = maxId_example; // String | 
+final String minId = minId_example; // String | 
+final int page = 56; // int | 
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountFollowers: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **limit** | **int**|  | [optional] 
+ **maxId** | **String**|  | [optional] 
+ **minId** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountFollowing**
+> getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity)
+
+List following
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+final int limit = 56; // int | 
+final String maxId = maxId_example; // String | 
+final String minId = minId_example; // String | 
+final int page = 56; // int | 
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountFollowing: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **limit** | **int**|  | [optional] 
+ **maxId** | **String**|  | [optional] 
+ **minId** | **String**|  | [optional] 
+ **page** | **int**|  | [optional] 
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountLists**
+> getAccountLists(id)
+
+List lists containing an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.getAccountLists(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountLists: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountLookup**
+> getAccountLookup(acct, pixelfedEntity)
+
+Look up an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+
+final api = Pixelfed().getAccountsApi();
+final String acct = acct_example; // String | 
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccountLookup(acct, pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountLookup: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **acct** | **String**|  | 
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountRelationships**
-> List<Relationship> getAccountRelationships(ids)
+> List<Relationship> getAccountRelationships(ids, pixelfedEntity)
 
-getAccountRelationships
+Check relationships
 
 ### Example
 ```dart
@@ -26,9 +275,10 @@ import 'package:pixelfed/api.dart';
 
 final api = Pixelfed().getAccountsApi();
 final List<String> ids = ; // List<String> | 
+final bool pixelfedEntity = true; // bool | 
 
 try {
-    final response = api.getAccountRelationships(ids);
+    final response = api.getAccountRelationships(ids, pixelfedEntity);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountRelationships: $e\n');
@@ -40,6 +290,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **ids** | [**List&lt;String&gt;**](String.md)|  | 
+ **pixelfedEntity** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -56,10 +307,160 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **patchAccountUpdateCredentials**
-> Account patchAccountUpdateCredentials(pixelfedEntity, displayName, avatar, locked, sourcePrivacy, license)
+# **getAccountSearch**
+> getAccountSearch(q, limit, resolve)
 
-patchAccountUpdateCredentials
+Search accounts
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String q = q_example; // String | 
+final int limit = 56; // int | 
+final bool resolve = true; // bool | 
+
+try {
+    api.getAccountSearch(q, limit, resolve);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountSearch: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String**|  | 
+ **limit** | **int**|  | [optional] 
+ **resolve** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountStatuses**
+> getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity)
+
+List an account's posts
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+final int limit = 56; // int | 
+final String maxId = maxId_example; // String | 
+final String minId = minId_example; // String | 
+final String sinceId = sinceId_example; // String | 
+final bool onlyMedia = true; // bool | 
+final PostMediaType mediaType = ; // PostMediaType | 
+final bool excludeReplies = true; // bool | 
+final bool pinned = true; // bool | 
+final bool onlyReposts = true; // bool | 
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccountStatuses(id, limit, maxId, minId, sinceId, onlyMedia, mediaType, excludeReplies, pinned, onlyReposts, pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountStatuses: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **limit** | **int**|  | [optional] 
+ **maxId** | **String**|  | [optional] 
+ **minId** | **String**|  | [optional] 
+ **sinceId** | **String**|  | [optional] 
+ **onlyMedia** | **bool**|  | [optional] 
+ **mediaType** | [**PostMediaType**](.md)|  | [optional] 
+ **excludeReplies** | **bool**|  | [optional] 
+ **pinned** | **bool**|  | [optional] 
+ **onlyReposts** | **bool**|  | [optional] 
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getAccountVerifyCredentials**
+> getAccountVerifyCredentials(pixelfedEntity)
+
+Verify credentials
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final bool pixelfedEntity = true; // bool | 
+
+try {
+    api.getAccountVerifyCredentials(pixelfedEntity);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->getAccountVerifyCredentials: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pixelfedEntity** | **bool**|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **patchAccountUpdateCredentials**
+> Account patchAccountUpdateCredentials(pixelfedEntity, displayName, note, avatar, locked, website, sourcePrivacy, sourceLanguage, license, syncLicenses, mediaDescriptions, crawlable, isSuggestable, showProfileFollowerCount, showProfileFollowingCount, publicDm, disableEmbeds, showAtom, reduceMotion, highContrastMode, videoAutoplay)
+
+Update profile
 
 ### Example
 ```dart
@@ -70,13 +471,28 @@ import 'package:pixelfed/api.dart';
 final api = Pixelfed().getAccountsApi();
 final bool pixelfedEntity = true; // bool | 
 final String displayName = displayName_example; // String | 
+final String note = note_example; // String | 
 final MultipartFile avatar = BINARY_DATA_HERE; // MultipartFile | 
 final bool locked = true; // bool | 
-final String sourcePrivacy = sourcePrivacy_example; // String | 
+final String website = website_example; // String | 
+final PostVisibility sourcePrivacy = ; // PostVisibility | 
+final String sourceLanguage = sourceLanguage_example; // String | 
 final int license = 56; // int | 
+final bool syncLicenses = true; // bool | 
+final bool mediaDescriptions = true; // bool | 
+final bool crawlable = true; // bool | 
+final bool isSuggestable = true; // bool | 
+final bool showProfileFollowerCount = true; // bool | 
+final bool showProfileFollowingCount = true; // bool | 
+final bool publicDm = true; // bool | 
+final bool disableEmbeds = true; // bool | 
+final bool showAtom = true; // bool | 
+final bool reduceMotion = true; // bool | 
+final bool highContrastMode = true; // bool | 
+final bool videoAutoplay = true; // bool | 
 
 try {
-    final response = api.patchAccountUpdateCredentials(pixelfedEntity, displayName, avatar, locked, sourcePrivacy, license);
+    final response = api.patchAccountUpdateCredentials(pixelfedEntity, displayName, note, avatar, locked, website, sourcePrivacy, sourceLanguage, license, syncLicenses, mediaDescriptions, crawlable, isSuggestable, showProfileFollowerCount, showProfileFollowingCount, publicDm, disableEmbeds, showAtom, reduceMotion, highContrastMode, videoAutoplay);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->patchAccountUpdateCredentials: $e\n');
@@ -89,10 +505,25 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **pixelfedEntity** | **bool**|  | [optional] 
  **displayName** | **String**|  | [optional] 
+ **note** | **String**|  | [optional] 
  **avatar** | **MultipartFile**|  | [optional] 
  **locked** | **bool**|  | [optional] 
- **sourcePrivacy** | **String**|  | [optional] 
+ **website** | **String**|  | [optional] 
+ **sourcePrivacy** | [**PostVisibility**](PostVisibility.md)|  | [optional] 
+ **sourceLanguage** | **String**|  | [optional] 
  **license** | **int**|  | [optional] 
+ **syncLicenses** | **bool**|  | [optional] 
+ **mediaDescriptions** | **bool**|  | [optional] 
+ **crawlable** | **bool**|  | [optional] 
+ **isSuggestable** | **bool**|  | [optional] 
+ **showProfileFollowerCount** | **bool**|  | [optional] 
+ **showProfileFollowingCount** | **bool**|  | [optional] 
+ **publicDm** | **bool**|  | [optional] 
+ **disableEmbeds** | **bool**|  | [optional] 
+ **showAtom** | **bool**|  | [optional] 
+ **reduceMotion** | **bool**|  | [optional] 
+ **highContrastMode** | **bool**|  | [optional] 
+ **videoAutoplay** | **bool**|  | [optional] 
 
 ### Return type
 
@@ -106,6 +537,384 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: multipart/form-data
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountBlock**
+> postAccountBlock(id)
+
+Block an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountBlock(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountBlock: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountFollow**
+> postAccountFollow(id)
+
+Follow an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountFollow(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountFollow: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountMute**
+> postAccountMute(id)
+
+Mute an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountMute(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountMute: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountPin**
+> postAccountPin(id)
+
+Feature an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountPin(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountPin: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountRemoveFromFollowers**
+> postAccountRemoveFromFollowers(id)
+
+Remove a follower
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountRemoveFromFollowers(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountRemoveFromFollowers: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountUnblock**
+> postAccountUnblock(id)
+
+Unblock an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountUnblock(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountUnblock: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountUnfollow**
+> postAccountUnfollow(id)
+
+Unfollow an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountUnfollow(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountUnfollow: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountUnmute**
+> postAccountUnmute(id)
+
+Unmute an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountUnmute(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountUnmute: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **postAccountUnpin**
+> postAccountUnpin(id)
+
+Unfeature an account
+
+### Example
+```dart
+import 'package:pixelfed/api.dart';
+// TODO Configure OAuth2 access token for authorization: OAuth2
+//defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
+
+final api = Pixelfed().getAccountsApi();
+final String id = id_example; // String | 
+
+try {
+    api.postAccountUnpin(id);
+} on DioException catch (e) {
+    print('Exception when calling AccountsApi->postAccountUnpin: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[OAuth2](../README.md#OAuth2)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

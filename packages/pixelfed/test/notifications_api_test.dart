@@ -6,9 +6,9 @@ void main() {
   final instance = Pixelfed().getNotificationsApi();
 
   group(NotificationsApi, () {
-    // getNotifications
+    // List notifications
     //
-    //Future<List<Notification>> getNotifications({ List<String> types, int limit }) async
+    //Future<List<Notification>> getNotifications({ int limit, String maxId, String minId, String sinceId, List<NotificationType> types }) async
     test('test getNotifications', () async {
       // TODO
     });

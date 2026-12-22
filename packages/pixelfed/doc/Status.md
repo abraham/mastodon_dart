@@ -9,6 +9,7 @@ import 'package:pixelfed/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
+**v** | **int** |  | [optional] 
 **content** | **String** |  | [optional] 
 **contentText** | **String** |  | [optional] 
 **pfType** | **String** |  | [optional] 
@@ -22,7 +23,6 @@ Name | Type | Description | Notes
 **account** | [**Account**](Account.md) |  | [optional] 
 **reblog** | [**Status**](Status.md) |  | [optional] 
 **createdAt** | [**DateTime**](DateTime.md) |  | [optional] 
-**v** | **int** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
