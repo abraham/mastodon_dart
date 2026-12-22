@@ -131,8 +131,8 @@ jobs:
         with:
           token: ${{ secrets.PAT }}
           branch: version
-          commit-message: Bump version to ${{ steps.bump.outputs.new_version }}
-          title: Bump version to ${{ steps.bump.outputs.new_version }}
+          commit-message: 'build(mastodon): ${{ steps.bump.outputs.new_version }}'
+          title: 'build(mastodon): ${{ steps.bump.outputs.new_version }}'
           add-paths: .
 
       # - uses: peter-evans/enable-pull-request-automerge@v3
