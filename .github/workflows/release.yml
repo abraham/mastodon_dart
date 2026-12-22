@@ -56,10 +56,8 @@ jobs:
       - name: Bump version
         id: bump
         run: |
-          GENERATOR_FILE="packages/${CLIENT}_generator/lib/${CLIENT}_generator.dart"
-
-          # Extract current version from the generator
-          CURRENT_VERSION=$(grep "pubVersion:" $GENERATOR_FILE | sed "s/.*pubVersion: '\([^']*\)'.*/\1/")
+          PUBSPEC_FILE="packages/${CLIENT}/pubspec.yaml"
+          CURRENT_VERSION=$(sed -n 's/^version: *//p' "$PUBSPEC_FILE")
           echo "Current version: $CURRENT_VERSION"
 
           # Parse version components
@@ -119,12 +117,7 @@ jobs:
 
           echo "New version: $NEW_VERSION"
 
-          # Update the generator's pubVersion
-          sed -i "s/pubVersion: '[^']*'/pubVersion: '${NEW_VERSION}'/" $GENERATOR_FILE
-
-          # Update the client's pubspec.yaml version
-          PUBSPEC_FILE="packages/${CLIENT}/pubspec.yaml"
-          sed -i "s/^version: .*/version: ${NEW_VERSION}/" $PUBSPEC_FILE
+          sed -i "s/^version: .*/version: ${NEW_VERSION}/" "$PUBSPEC_FILE"
 
           # Set outputs
           echo "old_version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
@@ -135,8 +128,8 @@ jobs:
           CHANGELOG_FILE="packages/${CLIENT}/CHANGELOG.md"
           NEW_VERSION="${{ steps.bump.outputs.new_version }}"
 
-          # Replace "## Unreleased" with "## v{NEW_VERSION}" and add new Unreleased section
-          sed -i "s/## Unreleased/## Unreleased\n\n## v${NEW_VERSION}/" "$CHANGELOG_FILE"
+          { printf '## v%s\n\n' "$NEW_VERSION"; cat "$CHANGELOG_FILE"; } > "$RUNNER_TEMP/changelog.md"
+          mv "$RUNNER_TEMP/changelog.md" "$CHANGELOG_FILE"
 
       - name: Build
         run: ./scripts/build "$CLIENT"
