@@ -1,8 +1,8 @@
 name: pixelfed
 version: 0.1.0
 description: Pixelfed API client generated from an unofficial OpenAPI specification.
-homepage: https://github.com/abraham/pixelfed_dart
-repository: https://github.com/abraham/pixelfed_dart
+repository: https://github.com/abraham/fediverse_dart/tree/main/packages/pixelfed
+documentation: https://developers.pixelfed.org/api
 topics:
  - pixelfed
  - social

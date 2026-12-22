@@ -5,7 +5,7 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
     pubName: 'pixelfed',
     pubDescription:
         'Pixelfed API client generated from an unofficial OpenAPI specification.',
-    pubHomepage: 'https://github.com/abraham/pixelfed_dart',
+    pubHomepage: 'https://developers.pixelfed.org/api',
     pubVersion: '0.1.0',
     pubAuthor: 'Abraham Williams',
     serializationLibrary: DioSerializationLibrary.jsonSerializable,
