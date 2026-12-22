@@ -1,0 +1,36 @@
+name: Tag
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    if: >-
+      github.event.pull_request.merged &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release-')
+    runs-on: ubuntu-latest
+    steps:
+      # The PAT is needed for the tag to start the publish workflow.
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.PAT }}
+      - env:
+          BRANCH: ${{ github.head_ref }}
+          HEAD_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          client=${BRANCH#release-}
+          if [ ! -d "packages/${client}_generator" ]; then
+            echo "$BRANCH isn't a release branch"
+            exit 0
+          fi
+
+          tag=$(./scripts/tag_release "$client" "$HEAD_COMMIT")
+          git push origin "refs/tags/$tag"

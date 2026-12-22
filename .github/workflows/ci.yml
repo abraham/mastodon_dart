@@ -60,6 +60,7 @@ jobs:
           node-version-file: package.json
       - run: npm ci
       - run: ./scripts/lint_commits "origin/$GITHUB_BASE_REF"
+      - run: ./scripts/check_releasable "origin/$GITHUB_BASE_REF"
 
   ci-required:
     if: ${{ !cancelled() }}

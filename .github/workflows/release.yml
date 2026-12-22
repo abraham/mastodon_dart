@@ -1,4 +1,4 @@
-name: Version Bump
+name: Release
 
 on:
   workflow_dispatch:
@@ -8,151 +8,100 @@ on:
         required: true
         type: choice
         options:
+          - all
           - mastodon
           - loops
           - pixelfed
-      version_type:
-        description: 'Version segment to increment'
+      bump:
+        description: 'Version change. auto works it out from the commits.'
         required: true
         type: choice
-        default: minor
         options:
-          - major
-          - minor
+          - auto
           - patch
-          - beta
-          - alpha
-          - dev
+          - minor
+          - major
 
 permissions:
   contents: read
 
-env:
-  # Keep in sync across the workflows.
-  DART_SDK_VERSION: 3.14.5
-
 jobs:
-  bump-version:
+  clients:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
+    outputs:
+      clients: ${{ steps.clients.outputs.clients }}
     env:
       CLIENT: ${{ inputs.client }}
-
+      BUMP: ${{ inputs.bump }}
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 0
-
-      - name: Set up Dart
-        uses: dart-lang/setup-dart@v1.9.0
-        with:
-          sdk: ${{ env.DART_SDK_VERSION }}
-
-      - run: dart pub get
-
-      - name: Bump version
-        id: bump
+          persist-credentials: false
+      - id: clients
         run: |
-          PUBSPEC_FILE="packages/${CLIENT}/pubspec.yaml"
-          CURRENT_VERSION=$(sed -n 's/^version: *//p' "$PUBSPEC_FILE")
-          echo "Current version: $CURRENT_VERSION"
-
-          # Parse version components
-          if [[ $CURRENT_VERSION =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(-([a-z]+)\.([0-9]+))?$ ]]; then
-            MAJOR="${BASH_REMATCH[1]}"
-            MINOR="${BASH_REMATCH[2]}"
-            PATCH="${BASH_REMATCH[3]}"
-            PRERELEASE="${BASH_REMATCH[5]}"
-            PRERELEASE_NUM="${BASH_REMATCH[6]}"
+          if [ "$CLIENT" != all ]; then
+            clients=$CLIENT
+          elif [ "$BUMP" = auto ]; then
+            clients=$(./scripts/clients)
           else
-            echo "Error: Could not parse version"
+            echo "::error::Pick one client to use a $BUMP bump"
             exit 1
           fi
+          echo "clients=$(jq -Rnc '[inputs]' <<< "$clients")" >> "$GITHUB_OUTPUT"
 
-          # Increment based on input
-          case "${{ inputs.version_type }}" in
-            major)
-              MAJOR=$((MAJOR + 1))
-              MINOR=0
-              PATCH=0
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
-              ;;
-            minor)
-              MINOR=$((MINOR + 1))
-              PATCH=0
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
-              ;;
-            patch)
-              PATCH=$((PATCH + 1))
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
-              ;;
-            beta)
-              if [[ "$PRERELEASE" == "beta" ]]; then
-                PRERELEASE_NUM=$((PRERELEASE_NUM + 1))
-              else
-                PRERELEASE_NUM=1
-              fi
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}-beta.${PRERELEASE_NUM}"
-              ;;
-            alpha)
-              if [[ "$PRERELEASE" == "alpha" ]]; then
-                PRERELEASE_NUM=$((PRERELEASE_NUM + 1))
-              else
-                PRERELEASE_NUM=1
-              fi
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}-alpha.${PRERELEASE_NUM}"
-              ;;
-            dev)
-              if [[ "$PRERELEASE" == "dev" ]]; then
-                PRERELEASE_NUM=$((PRERELEASE_NUM + 1))
-              else
-                PRERELEASE_NUM=1
-              fi
-              NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}-dev.${PRERELEASE_NUM}"
-              ;;
-          esac
+  prepare:
+    needs: clients
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        client: ${{ fromJSON(needs.clients.outputs.clients) }}
+    env:
+      CLIENT: ${{ matrix.client }}
+      BUMP: ${{ inputs.bump }}
+      REQUESTED: ${{ inputs.client }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: package.json
+      - run: npm ci
 
-          echo "New version: $NEW_VERSION"
-
-          sed -i "s/^version: .*/version: ${NEW_VERSION}/" "$PUBSPEC_FILE"
-
-          # Set outputs
-          echo "old_version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
-          echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
-
-      - name: Update CHANGELOG
+      - name: Set the version and write the release notes
+        id: prepare
         run: |
-          CHANGELOG_FILE="packages/${CLIENT}/CHANGELOG.md"
-          NEW_VERSION="${{ steps.bump.outputs.new_version }}"
+          code=0
+          ./scripts/prepare_release "$CLIENT" "$BUMP" || code=$?
+          if [ "$code" -eq 3 ] && [ "$REQUESTED" = all ]; then
+            echo "::notice::Nothing to release for $CLIENT"
+            exit 0
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
 
-          { printf '## v%s\n\n' "$NEW_VERSION"; cat "$CHANGELOG_FILE"; } > "$RUNNER_TEMP/changelog.md"
-          mv "$RUNNER_TEMP/changelog.md" "$CHANGELOG_FILE"
+          version=$(sed -n 's/^version: *//p' "packages/$CLIENT/pubspec.yaml")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "Merging this publishes \`$CLIENT\` $version to pub.dev and creates its GitHub release. Close it to cancel."
+            echo
+            echo "> [!IMPORTANT]"
+            echo "> Use a **merge commit**. The release isn't published after a squash or rebase."
+            echo
+            echo "## Release notes"
+            echo
+            ./scripts/release_notes "$CLIENT" "$version"
+          } > "$RUNNER_TEMP/body.md"
 
-      - name: Build
-        run: ./scripts/build "$CLIENT"
-
+      # The PAT is needed for CI to run on the pull request.
       - uses: peter-evans/create-pull-request@v8.1.4
-        id: pull
+        if: steps.prepare.outputs.version != ''
         with:
           token: ${{ secrets.PAT }}
-          branch: version-${{ inputs.client }}
-          commit-message: 'build(${{ inputs.client }}): ${{ steps.bump.outputs.new_version }}'
-          title: 'build(${{ inputs.client }}): ${{ steps.bump.outputs.new_version }}'
-          add-paths: .
-
-      # - uses: peter-evans/enable-pull-request-automerge@v3
-      #   with:
-      #     token: ${{ secrets.GITHUB_TOKEN }}
-      #     pull-request-number: ${{ steps.pull.outputs.pull-request-number }}
-
-      - name: Create summary
-        run: |
-          echo "## Version Bump Complete 🎉" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "- **Client:** $CLIENT" >> $GITHUB_STEP_SUMMARY
-          echo "- **Previous version:** ${{ steps.bump.outputs.old_version }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **New version:** ${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
-          echo "- **Type:** ${{ inputs.version_type }}" >> $GITHUB_STEP_SUMMARY
+          branch: release-${{ matrix.client }}
+          commit-message: 'build(${{ matrix.client }}): ${{ steps.prepare.outputs.version }}'
+          title: 'build(${{ matrix.client }}): ${{ steps.prepare.outputs.version }}'
+          body-path: ${{ runner.temp }}/body.md
+          add-paths: packages/${{ matrix.client }}

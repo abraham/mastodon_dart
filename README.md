@@ -40,6 +40,10 @@ fix(loops,pixelfed): correct list types
 ci(root): update the publish workflow
 ```
 
+Releases are based on these messages. Use `feat` or `fix` for anything users of a package should know about, and mark breaking changes with `!` or a `BREAKING CHANGE:` footer. Commit rebuilt code together with the change that caused it.
+
+CI checks that a change to a client's `lib` folder has a commit that would release it. If users won't notice the change, add a `No-release: <reason>` footer to the commit instead.
+
 The scope is optional. Use a package name, or `root` for changes that don't belong to a package. Separate several scopes with commas.
 
 `./scripts/check` includes this check. To run it alone, run `npm ci` once, then `./scripts/lint_commits`.
@@ -48,11 +52,10 @@ The scope is optional. Use a package name, or `root` for changes that don't belo
 
 Each client is released on its own.
 
-1. Update the spec. For Mastodon and Pixelfed, run the [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action and merge the resulting PR. For Loops, replace the [snapshot](./packages/loops_generator/README.md#regenerating-the-client).
-2. Run the [version bump](https://github.com/abraham/fediverse_dart/actions/workflows/release.yml) action for the client.
-3. Edit `packages/<client>/CHANGELOG.md` with the changes in the version bump branch and merge.
-4. Push a `<client>-v<version>` tag to publish to pub.dev and create the GitHub release:
+1. Run the [release](https://github.com/abraham/fediverse_dart/actions/workflows/release.yml) action and pick a client, or `all` for every client with something to release.
+2. Review the pull request it opens for each client.
+3. Merge it with a merge commit. That publishes the package to pub.dev and creates the GitHub release.
 
-   ```sh
-   git tag mastodon-v1.8.0 && git push origin mastodon-v1.8.0
-   ```
+The version and release notes come from the commits since the client's last release. Pick a `bump` to choose the version change yourself, for example when a spec update breaks the API. `./scripts/prepare_release <client>` makes the same changes locally, as a preview.
+
+To release a new version of an API, update its spec first. For Mastodon and Pixelfed, run the [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action and merge the resulting PR. For Loops, replace the [snapshot](./packages/loops_generator/README.md#regenerating-the-client).
