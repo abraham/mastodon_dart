@@ -6,7 +6,8 @@ Use [openapi_generator](https://pub.dev/packages/openapi_generator) to generate 
 
 From the root of this repository
 
-- `./scripts/build` to generate the API client
+- `./scripts/build mastodon` to generate the API client
+- `./scripts/test mastodon` to run the tests, after a build
 - `./scripts/analyze` to lint the code
 - `./scripts/format` to format the code
 

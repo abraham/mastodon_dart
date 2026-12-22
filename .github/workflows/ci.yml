@@ -1,28 +1,43 @@
-name: Main
+name: CI
 on:
   pull_request:
 
 permissions:
   contents: read
 
+env:
+  # Keep in sync across the workflows.
+  DART_SDK_VERSION: 3.14.5
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [mastodon]
+    env:
+      CLIENT: ${{ matrix.client }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - uses: dart-lang/setup-dart@v1.9.0
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
 
       - run: dart pub get
-      - run: ./scripts/build
-      - run: git checkout packages/mastodon_generator/lib/mastodon_generator.dart # avoid diff due to generated timestamp
-      - run: |
+      - run: ./scripts/build "$CLIENT"
+      - name: Check that the generated code is up to date
+        run: |
           if [ -n "$(git status --porcelain)" ]; then
-            echo "Git changes detected after build"
             git status
+            git --no-pager diff
             exit 1
           fi
+      - run: ./scripts/test "$CLIENT"
+      - run: dart pub publish --dry-run
+        working-directory: packages/${{ matrix.client }}
 
   lint:
     runs-on: ubuntu-latest
@@ -36,7 +51,10 @@ jobs:
       - run: gh actions-lock --verify
 
       - uses: dart-lang/setup-dart@v1.9.0
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
       - run: dart pub get
+      - run: dart format --output=none --set-exit-if-changed .
       - run: ./scripts/analyze
 
   commits:
@@ -52,7 +70,7 @@ jobs:
       - run: npm ci
       - run: ./scripts/lint_commits "origin/$GITHUB_BASE_REF"
 
-  main-required:
+  ci-required:
     if: ${{ !cancelled() }}
     needs: [build, lint, commits]
     runs-on: ubuntu-latest

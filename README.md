@@ -28,6 +28,6 @@ To check your branch locally, run `npm ci` once, then `./scripts/lint_commits`.
 ## Release
 
 1. Run the [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action and merge the resulting PR.
-2. Run the [version bump](https://github.com/abraham/fediverse_dart/actions/workflows/release.yml) action.
+2. Run the [version bump](https://github.com/abraham/fediverse_dart/actions/workflows/release.yml) action for the client.
 3. Edit the `packages/mastodon/CHANGELOG.md` file with the changes in the version bump branch and merge.
 4. Run [create release and tag](https://github.com/abraham/fediverse_dart/releases/new) with a `mastodon-v<version>` tag, such as `mastodon-v1.8.0`, to publish to pub.dev.

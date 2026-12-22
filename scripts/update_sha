@@ -1,18 +1,34 @@
 #!/bin/bash
-set -e
+# Usage: ./scripts/update_sha <client>
+set -euo pipefail
 
-CURRENT_SHA=$(jq -r '.sha' mastodon_openapi.json)
+CLIENT=${1:?Usage: ./scripts/update_sha <client>}
+
+case "$CLIENT" in
+  mastodon)
+    REPO=abraham/mastodon-openapi
+    FILE=mastodon_openapi.json
+    ;;
+  *)
+    echo "Unknown client: $CLIENT" >&2
+    exit 1
+    ;;
+esac
+
+OUTPUT=${GITHUB_OUTPUT:-/dev/null}
+
+CURRENT_SHA=$(jq -r '.sha' "$FILE")
 echo "Current SHA: $CURRENT_SHA"
 
-LATEST_SHA=$(gh api repos/abraham/mastodon-openapi/commits/main --jq '.sha')
+LATEST_SHA=$(gh api "repos/$REPO/commits/main" --jq '.sha')
 echo "Latest SHA: $LATEST_SHA"
 
 if [ "$CURRENT_SHA" = "$LATEST_SHA" ]; then
   echo "SHA is up to date, no update needed"
-  echo "sha_changed=false" >> $GITHUB_OUTPUT
+  echo "sha_changed=false" >> "$OUTPUT"
 else
-  echo "SHA has changed, updating mastodon_openapi.json"
-  jq --arg sha "$LATEST_SHA" '.sha = $sha' mastodon_openapi.json > mastodon_openapi.json.tmp
-  mv mastodon_openapi.json.tmp mastodon_openapi.json
-  echo "sha_changed=true" >> $GITHUB_OUTPUT
+  echo "SHA has changed, updating $FILE"
+  jq --arg sha "$LATEST_SHA" '.sha = $sha' "$FILE" > "$FILE.tmp"
+  mv "$FILE.tmp" "$FILE"
+  echo "sha_changed=true" >> "$OUTPUT"
 fi
