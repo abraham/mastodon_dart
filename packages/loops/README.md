@@ -59,7 +59,7 @@ Every operation in the spec is generated, but the published spec is incomplete:
 - Authenticated reads, uploads, and other writes are only tested with fixtures.
 
 If a response fails to decode, please
-[open an issue](https://github.com/abraham/loops_dart/issues).
+[open an issue](https://github.com/abraham/fediverse_dart/issues).
 
 ## OAuth authorization code flow
 
