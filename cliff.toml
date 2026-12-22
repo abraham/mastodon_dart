@@ -1,0 +1,35 @@
+# Release notes and versions for scripts/prepare_release.
+# https://git-cliff.org/docs/configuration
+
+[changelog]
+trim = true
+body = """
+## v{{ version | split(pat="-v") | slice(start=1) | join(sep="-v") }}
+
+{% for group, commits in commits | group_by(attribute="group") %}\
+**{{ group | striptags }}**
+
+{% for commit in commits %}\
+- {{ commit.message | upper_first }}\
+{% if commit.breaking and commit.breaking_description != commit.message %}: {{ commit.breaking_description }}{% endif %}
+{% endfor %}
+{% endfor %}\
+"""
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+# Without this, a breaking change of a skipped type is left out.
+protect_breaking_commits = true
+# The numbers set the order of the groups.
+commit_parsers = [
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Breaking changes" },
+  { message = "^feat", group = "<!-- 1 -->Features" },
+  { message = "^fix", group = "<!-- 2 -->Fixes" },
+  { message = ".*", skip = true },
+]
+
+[bump]
+# Before 1.0, features are patches and breaking changes are minor versions.
+features_always_bump_minor = false
+breaking_always_bump_major = false

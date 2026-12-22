@@ -1,0 +1,26 @@
+#!/bin/bash
+# Creates the tag for a merged release pull request and prints its name.
+# Usage: ./scripts/tag_release <client> <commit>
+# <commit> is the last commit of the pull request.
+set -euo pipefail
+
+USAGE="Usage: ./scripts/tag_release <client> <commit>"
+CLIENT=${1:?$USAGE}
+HEAD_COMMIT=${2:?$USAGE}
+PUBSPEC="packages/$CLIENT/pubspec.yaml"
+
+if ! git merge-base --is-ancestor "$HEAD_COMMIT" HEAD; then
+  echo "The release pull request was squashed or rebased, so its commit isn't on this branch." >&2
+  echo "To publish it, tag the commit that changed $PUBSPEC as $CLIENT-v<version> and push the tag." >&2
+  exit 1
+fi
+
+# Tag the release commit itself. Later commits, such as merges from main, can
+# bring in changes that the release notes don't mention.
+RELEASE_COMMIT=$(git log -1 --first-parent --no-merges --format=%H \
+  "$HEAD_COMMIT" -- "$PUBSPEC" "packages/$CLIENT/CHANGELOG.md")
+VERSION=$(git show "$RELEASE_COMMIT:$PUBSPEC" | sed -n 's/^version: *//p')
+TAG="$CLIENT-v$VERSION"
+
+git tag "$TAG" "$RELEASE_COMMIT"
+echo "$TAG"

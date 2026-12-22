@@ -1,0 +1,31 @@
+#!/bin/bash
+# Checks that changes to a client's shipped code will be released. A branch
+# that changes packages/<client>/lib needs a feat, fix or breaking commit that
+# touches the client, or a commit with a "No-release: <reason>" footer.
+# Usage: ./scripts/check_releasable [base], where base defaults to origin/main.
+set -euo pipefail
+
+BASE=$(git merge-base "${1:-origin/main}" HEAD)
+FAILED=
+
+for client in $(./scripts/clients); do
+  if git diff --quiet "$BASE" HEAD -- "packages/$client/lib"; then
+    continue
+  fi
+
+  RELEASABLE=$(RUST_LOG=error npx --no-install git-cliff --config cliff.toml \
+    --include-path "packages/$client/**" --context "$BASE..HEAD" |
+    jq '[.[].commits[]] | length')
+  SKIPPED=$(git log --format=%B "$BASE..HEAD" -- "packages/$client" |
+    grep -iE '^No-release: *[^ ]' || true)
+
+  if [ "$RELEASABLE" -eq 0 ] && [ -z "$SKIPPED" ]; then
+    echo "packages/$client/lib changed, but no commit would release it." >&2
+    FAILED=1
+  fi
+done
+
+if [ -n "$FAILED" ]; then
+  echo "Use feat or fix for the commit that changes the client, or add a \"No-release: <reason>\" footer if users won't notice." >&2
+  exit 1
+fi

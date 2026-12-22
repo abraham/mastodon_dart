@@ -1,0 +1,62 @@
+#!/bin/bash
+# Sets a client's next version and adds its release notes to the changelog,
+# based on the commits since its last release. Run npm ci first.
+# Usage: ./scripts/prepare_release <client> [auto|patch|minor|major]
+# Exits with 3 when there is nothing to release.
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/prepare_release <client> [auto|patch|minor|major]}
+BUMP=${2:-auto}
+PUBSPEC="packages/$CLIENT/pubspec.yaml"
+CHANGELOG="packages/$CLIENT/CHANGELOG.md"
+
+if [ ! -d "packages/${CLIENT}_generator" ]; then
+  echo "Unknown client: $CLIENT" >&2
+  exit 1
+fi
+
+case "$BUMP" in
+  auto) BUMP_ARGS=(--bump) ;;
+  patch | minor | major) BUMP_ARGS=(--bump "$BUMP") ;;
+  *)
+    echo "Unknown bump: $BUMP" >&2
+    exit 1
+    ;;
+esac
+
+LAST_TAG=$(git -c versionsort.suffix=- for-each-ref --count=1 --merged=HEAD \
+  --sort=-version:refname --format='%(refname:short)' "refs/tags/$CLIENT-v*")
+if [ -z "$LAST_TAG" ]; then
+  echo "$CLIENT has no release tag to count commits from" >&2
+  exit 1
+fi
+
+CURRENT=$(sed -n 's/^version: *//p' "$PUBSPEC")
+if [ "$LAST_TAG" != "$CLIENT-v$CURRENT" ]; then
+  echo "$PUBSPEC is at $CURRENT, but the last tag is $LAST_TAG. Was the last release tagged?" >&2
+  exit 1
+fi
+
+# The range is explicit because git-cliff miscounts when the last tag is on a
+# commit that didn't change the client.
+cliff() {
+  RUST_LOG=error npx --no-install git-cliff --config cliff.toml \
+    --include-path "packages/$CLIENT/**" --tag-pattern "^$CLIENT-v" \
+    "$@" "$LAST_TAG..HEAD"
+}
+
+if [ "$(cliff --context | jq '[.[].commits[]] | length')" -eq 0 ]; then
+  echo "Nothing to release for $CLIENT since $LAST_TAG" >&2
+  exit 3
+fi
+
+NEXT_TAG=$(cliff "${BUMP_ARGS[@]}" --bumped-version)
+NEXT=${NEXT_TAG#"$CLIENT-v"}
+NOTES=$(cliff --tag "$NEXT_TAG")
+
+{ echo "$NOTES"; echo; cat "$CHANGELOG"; } > "$CHANGELOG.tmp"
+mv "$CHANGELOG.tmp" "$CHANGELOG"
+sed "s/^version: .*/version: $NEXT/" "$PUBSPEC" > "$PUBSPEC.tmp"
+mv "$PUBSPEC.tmp" "$PUBSPEC"
+
+echo "$CLIENT $CURRENT -> $NEXT"

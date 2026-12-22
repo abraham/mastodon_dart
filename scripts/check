@@ -13,10 +13,11 @@ fi
 dart format --output=none --set-exit-if-changed .
 ./scripts/analyze
 
-if [ ! -x node_modules/.bin/commitlint ]; then
+if [ ! -x node_modules/.bin/commitlint ] || [ ! -x node_modules/.bin/git-cliff ]; then
   npm ci
 fi
 ./scripts/lint_commits
+./scripts/check_releasable
 
 for client in ${1:-$(./scripts/clients)}; do
   ./scripts/check_client "$client"
