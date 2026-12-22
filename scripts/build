@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+
+cd packages/loops_generator
+dart run build_runner clean
+dart run build_runner build
+cd ../..
+cd packages/loops
+dart run build_runner build
+dart fix --apply --code=unused_import
+cd ../..
+dart format .

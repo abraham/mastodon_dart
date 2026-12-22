@@ -1,0 +1,45 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:json_annotation/json_annotation.dart';
+import 'package:equatable/src/equatable_utils.dart';
+
+part 'starter_kit_get_kit_pending_changes200_response.g.dart';
+
+@JsonSerializable(
+  checked: true,
+  createToJson: true,
+  disallowUnrecognizedKeys: false,
+  explicitToJson: true,
+)
+class StarterKitGetKitPendingChanges200Response {
+  /// Returns a new [StarterKitGetKitPendingChanges200Response] instance.
+  StarterKitGetKitPendingChanges200Response({required this.data});
+
+  @JsonKey(name: r'data', required: true, includeIfNull: false)
+  final Object data;
+
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is StarterKitGetKitPendingChanges200Response &&
+            runtimeType == other.runtimeType &&
+            equals([data], [other.data]);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode ^ mapPropsToHashCode([data]);
+
+  factory StarterKitGetKitPendingChanges200Response.fromJson(
+    Map<String, dynamic> json,
+  ) => _$StarterKitGetKitPendingChanges200ResponseFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$StarterKitGetKitPendingChanges200ResponseToJson(this);
+
+  @override
+  String toString() {
+    return toJson().toString();
+  }
+}
