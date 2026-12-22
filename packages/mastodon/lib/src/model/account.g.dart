@@ -80,7 +80,8 @@ abstract class _$AccountCWProxy {
   Account url(Uri? url);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Account(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Account(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -251,7 +252,8 @@ class _$AccountCWProxyImpl implements _$AccountCWProxy {
   Account url(Uri? url) => call(url: url);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Account(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Account(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

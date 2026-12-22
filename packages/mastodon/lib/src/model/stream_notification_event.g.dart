@@ -12,7 +12,8 @@ abstract class _$StreamNotificationEventCWProxy {
   StreamNotificationEvent event(StreamNotificationEventEventEnum event);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StreamNotificationEvent(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamNotificationEvent(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -40,7 +41,8 @@ class _$StreamNotificationEventCWProxyImpl
       call(event: event);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `StreamNotificationEvent(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `StreamNotificationEvent(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

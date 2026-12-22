@@ -82,7 +82,8 @@ abstract class _$MutedAccountCWProxy {
   MutedAccount url(Uri? url);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MutedAccount(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MutedAccount(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -263,7 +264,8 @@ class _$MutedAccountCWProxyImpl implements _$MutedAccountCWProxy {
   MutedAccount url(Uri? url) => call(url: url);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `MutedAccount(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `MutedAccount(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

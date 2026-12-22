@@ -46,7 +46,8 @@ abstract class _$AdminAccountCWProxy {
   AdminAccount ip(String? ip);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AdminAccount(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAccount(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -143,7 +144,8 @@ class _$AdminAccountCWProxyImpl implements _$AdminAccountCWProxy {
   AdminAccount ip(String? ip) => call(ip: ip);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `AdminAccount(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `AdminAccount(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

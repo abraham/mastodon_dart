@@ -22,7 +22,8 @@ abstract class _$CreateReportRequestCWProxy {
   CreateReportRequest statusIds(List<String>? statusIds);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateReportRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateReportRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -71,7 +72,8 @@ class _$CreateReportRequestCWProxyImpl implements _$CreateReportRequestCWProxy {
       call(statusIds: statusIds);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CreateReportRequest(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CreateReportRequest(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

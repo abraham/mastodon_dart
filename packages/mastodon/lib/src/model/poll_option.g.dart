@@ -12,7 +12,8 @@ abstract class _$PollOptionCWProxy {
   PollOption votesCount(int? votesCount);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PollOption(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PollOption(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -35,7 +36,8 @@ class _$PollOptionCWProxyImpl implements _$PollOptionCWProxy {
   PollOption votesCount(int? votesCount) => call(votesCount: votesCount);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PollOption(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PollOption(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

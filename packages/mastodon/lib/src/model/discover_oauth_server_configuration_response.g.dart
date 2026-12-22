@@ -60,7 +60,8 @@ abstract class _$DiscoverOauthServerConfigurationResponseCWProxy {
   );
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DiscoverOauthServerConfigurationResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DiscoverOauthServerConfigurationResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -163,7 +164,8 @@ class _$DiscoverOauthServerConfigurationResponseCWProxyImpl
   ) => call(userinfoEndpoint: userinfoEndpoint);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `DiscoverOauthServerConfigurationResponse(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `DiscoverOauthServerConfigurationResponse(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

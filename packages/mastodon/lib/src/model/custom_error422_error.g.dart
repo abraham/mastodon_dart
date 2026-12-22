@@ -12,7 +12,8 @@ abstract class _$CustomError422ErrorCWProxy {
   CustomError422Error error(String error);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CustomError422Error(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomError422Error(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,7 +37,8 @@ class _$CustomError422ErrorCWProxyImpl implements _$CustomError422ErrorCWProxy {
   CustomError422Error error(String error) => call(error: error);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `CustomError422Error(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `CustomError422Error(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

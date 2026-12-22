@@ -12,7 +12,8 @@ abstract class _$ContextCWProxy {
   Context descendants(List<Status> descendants);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Context(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Context(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -36,7 +37,8 @@ class _$ContextCWProxyImpl implements _$ContextCWProxy {
       call(descendants: descendants);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `Context(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `Context(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart

@@ -28,7 +28,8 @@ abstract class _$PollStatusCWProxy {
   PollStatus status(String? status);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PollStatus(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PollStatus(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -90,7 +91,8 @@ class _$PollStatusCWProxyImpl implements _$PollStatusCWProxy {
   PollStatus status(String? status) => call(status: status);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `PollStatus(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `PollStatus(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
