@@ -1,0 +1,10 @@
+name: pixelfed_workspace
+publish_to: none
+environment:
+  sdk: ^3.9.0
+workspace:
+  - packages/pixelfed_generator
+  - packages/pixelfed
+
+dev_dependencies:
+  lints: ^6.0.0

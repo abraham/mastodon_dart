@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e
+
+cd packages/pixelfed_generator
+
+dart run build_runner clean
+dart run build_runner build
+
+cd ../..
+
+dart format .
+
+dart packages/pixelfed_generator/lib/hacks.dart
+
+cd packages/pixelfed
+
+dart run build_runner build
+
+dart fix --apply --code=unused_import
+
+cd ../..
+
+dart format .

@@ -1,0 +1,12 @@
+{
+  "gitUserId": "abraham",
+  "gitRepoId": "pixelfed_dart",
+  "parameterNameMappings": {
+    "_pe": "pixelfedEntity",
+    "types[]": "types",
+    "id[]": "ids",
+    "timeline[]": "timelines",
+    "source[privacy]": "sourcePrivacy",
+    "source[language]": "sourceLanguage"
+  }
+}

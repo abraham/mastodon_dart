@@ -1,0 +1,195 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:pixelfed/pixelfed.dart';
+import 'package:test/test.dart';
+
+/// Sends requests to a local server so assertions cover the bytes on the wire.
+void main() {
+  late HttpServer server;
+  late Pixelfed client;
+  late HttpRequest request;
+  late String body;
+  late Object? reply;
+
+  setUp(() async {
+    reply = <String, Object?>{'id': '1'};
+    server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((incoming) async {
+      request = incoming;
+      body = await utf8.decodeStream(incoming);
+      incoming.response
+        ..headers.contentType = ContentType.json
+        ..write(jsonEncode(reply));
+      await incoming.response.close();
+    });
+    client = Pixelfed(basePathOverride: 'http://127.0.0.1:${server.port}')
+      ..setOAuthToken('OAuth2', 'token');
+  });
+
+  tearDown(() => server.close(force: true));
+
+  MultipartFile upload() =>
+      MultipartFile.fromString('bytes', filename: 'pier.jpg');
+
+  Map<String, String> formFields() => {
+    for (final match in RegExp(
+      r'name="([^"]+)"\r\n\r\n(.*?)\r\n--',
+      dotAll: true,
+    ).allMatches(body))
+      match[1]!: match[2]!,
+  };
+
+  test('asks for JSON, including with a custom Dio', () async {
+    reply = <Object?>[];
+    final dio = Dio(BaseOptions(baseUrl: client.dio.options.baseUrl));
+    await Pixelfed(dio: dio).getInstanceApi().getInstancePeers();
+    expect(request.headers.value('accept'), 'application/json');
+    expect(request.headers.value('authorization'), isNull);
+  });
+
+  test('sends _pe only when true', () async {
+    reply = <Object?>[];
+    final api = client.getTimelinesApi();
+
+    await api.getTimelineHome(pixelfedEntity: true, limit: 5);
+    expect(request.uri.query, '_pe=1&limit=5');
+    expect(request.headers.value('authorization'), 'Bearer token');
+
+    await api.getTimelineHome(pixelfedEntity: false);
+    expect(request.uri.hasQuery, isFalse);
+  });
+
+  test('sends _pe in the query of a POST', () async {
+    await client.getStatusesApi().createStatus(
+      createStatusRequest: CreateStatusRequest(
+        status: 'Golden hour',
+        mediaIds: ['2', '1'],
+        visibility: PostVisibility.unlisted,
+        location: StatusLocation(id: 2317),
+      ),
+      pixelfedEntity: true,
+    );
+    expect(request.uri.query, '_pe=1');
+    expect(jsonDecode(body), {
+      'status': 'Golden hour',
+      'media_ids': ['2', '1'],
+      'visibility': 'unlisted',
+      'location': {'id': 2317},
+    });
+  });
+
+  test('repeats bracketed keys for array query parameters', () async {
+    reply = <Object?>[];
+    await client.getNotificationsApi().getNotifications(
+      types: ['mention', 'follow'],
+    );
+    expect(request.uri.queryParametersAll, {
+      'types[]': ['mention', 'follow'],
+    });
+  });
+
+  test('uploads a file with nested form keys', () async {
+    await client.getAccountsApi().patchAccountUpdateCredentials(
+      avatar: upload(),
+      sourcePrivacy: 'private',
+      locked: true,
+    );
+    expect(request.method, 'POST');
+    expect(body, contains('name="avatar"; filename="pier.jpg"'));
+    expect(formFields(), {'source[privacy]': 'private', 'locked': 'true'});
+  });
+
+  test('uploads a file with an array of objects', () async {
+    await client.getStoriesApi().publishStory(
+      image: upload(),
+      overlays: [
+        StoryOverlay(content: 'Hello', fontFamily: 'serif'),
+        StoryOverlay(content: '#film'),
+      ],
+    );
+    expect(formFields(), {
+      'overlays[0][content]': 'Hello',
+      'overlays[0][fontFamily]': 'serif',
+      'overlays[1][content]': '#film',
+    });
+  });
+
+  test('nests JSON bodies', () async {
+    reply = {
+      'home': {'last_read_id': '9', 'version': 1},
+    };
+    final response = await client.getMarkersApi().createMarker(
+      createMarkerRequest: CreateMarkerRequest(
+        home: CreateMarkerRequestHome(lastReadId: '9'),
+      ),
+    );
+    expect(jsonDecode(body), {
+      'home': {'last_read_id': '9'},
+    });
+    expect(response.data!.home!.lastReadId, '9');
+    expect(response.data!.notifications, isNull);
+  });
+
+  test('accepts acknowledgements of any shape', () async {
+    for (final value in <Object?>[
+      [200],
+      200,
+      <Object?>[],
+      {'code': 200},
+    ]) {
+      reply = value;
+      final response = await client.getArchiveApi().archivePost(id: '1');
+      expect(response.statusCode, 200);
+    }
+  });
+
+  group('Status', () {
+    test('decodes the Mastodon shape', () {
+      final status = Status.fromJson({
+        'id': '1',
+        'content': 'Pier',
+        'replies_count': 3,
+        'reblog': null,
+        'account': {'id': '2', 'bot': false},
+        'media_attachments': [
+          {
+            'id': '3',
+            'url': null,
+            'meta': {
+              'original': {'width': 4, 'height': 3, 'aspect': 1.33},
+            },
+          },
+        ],
+      });
+      expect(status.repliesCount, 3);
+      expect(status.replyCount, isNull);
+      expect(status.account!.bot, isFalse);
+      expect(status.mediaAttachments!.single.url, isNull);
+      expect(status.mediaAttachments!.single.meta!.original!.width, 4);
+    });
+
+    test('decodes the Pixelfed shape', () {
+      final status = Status.fromJson({
+        '_v': 1,
+        'id': '1',
+        'content_text': 'Pier',
+        'pf_type': 'story:reaction',
+        'reply_count': 3,
+        'place': {'id': 2317, 'slug': 'tallinn'},
+        'taggedPeople': <Object?>[],
+        'account': {'id': '2', 'note_text': null, 'pronouns': <Object?>[]},
+        'unknown_future_field': true,
+      });
+      expect(status.pfType, 'story:reaction');
+      expect(status.replyCount, 3);
+      expect(status.place!.id, 2317);
+      expect(status.account!.noteText, isNull);
+    });
+
+    test('decodes with only an id', () {
+      expect(Status.fromJson({'id': '1'}).account, isNull);
+    });
+  });
+}
