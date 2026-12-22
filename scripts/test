@@ -1,0 +1,13 @@
+#!/bin/bash
+# Tests a client and its supporting packages. Run ./scripts/build first.
+# Usage: ./scripts/test <client>
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/test <client>}
+
+for package in "packages/${CLIENT}" "packages/${CLIENT}"_*; do
+  if [ -d "$package/test" ]; then
+    echo "Testing $package"
+    (cd "$package" && dart test)
+  fi
+done

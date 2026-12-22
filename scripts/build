@@ -1,12 +1,23 @@
 #!/bin/bash
-set -e
+# Usage: ./scripts/build <client>
+set -euo pipefail
 
-SHA=$(jq -r '.sha' mastodon_openapi.json)
-curl --silent --show-error --location \
-  "https://github.com/abraham/mastodon-openapi/raw/${SHA}/dist/schema.json" \
-  --output packages/mastodon_generator/mastodon_openapi.json
+CLIENT=${1:?Usage: ./scripts/build <client>}
 
-cd packages/mastodon_generator
+case "$CLIENT" in
+  mastodon)
+    SHA=$(jq -r '.sha' mastodon_openapi.json)
+    curl --silent --show-error --location \
+      "https://github.com/abraham/mastodon-openapi/raw/${SHA}/dist/schema.json" \
+      --output packages/mastodon_generator/mastodon_openapi.json
+    ;;
+  *)
+    echo "Unknown client: $CLIENT" >&2
+    exit 1
+    ;;
+esac
+
+cd "packages/${CLIENT}_generator"
 
 dart run build_runner clean
 dart run build_runner build
@@ -15,9 +26,9 @@ cd ../..
 
 dart format .
 
-dart packages/mastodon_generator/lib/hacks.dart
+dart "packages/${CLIENT}_generator/lib/hacks.dart"
 
-cd packages/mastodon
+cd "packages/${CLIENT}"
 
 dart run build_runner build
 

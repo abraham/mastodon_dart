@@ -7,12 +7,22 @@ on:
 permissions:
   contents: read
 
+env:
+  # Keep in sync across the workflows.
+  DART_SDK_VERSION: 3.14.5
+
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
       contents: write
       pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        client: [mastodon]
+    env:
+      CLIENT: ${{ matrix.client }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -22,10 +32,12 @@ jobs:
         id: check_sha
         env:
           GH_TOKEN: ${{ github.token }}
-        run: ./scripts/update_sha
+        run: ./scripts/update_sha "$CLIENT"
 
       - uses: dart-lang/setup-dart@v1.9.0
         if: steps.check_sha.outputs.sha_changed == 'true'
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
 
       - name: Install dependencies
         if: steps.check_sha.outputs.sha_changed == 'true'
@@ -33,7 +45,7 @@ jobs:
 
       - name: Run build script
         if: steps.check_sha.outputs.sha_changed == 'true'
-        run: ./scripts/build
+        run: ./scripts/build "$CLIENT"
 
       - name: Commit changes
         id: commit
@@ -41,13 +53,13 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git checkout -b update-$(date +%Y%m%d-%H%M%S)
+          git checkout -b "update-$CLIENT-$(date +%Y%m%d-%H%M%S)"
           git add -A
           if git diff --staged --quiet; then
             echo "No changes to commit"
             echo "has_changes=false" >> $GITHUB_OUTPUT
           else
-            git commit -m "feat(mastodon): update generated code"
+            git commit -m "feat($CLIENT): update generated code"
             echo "has_changes=true" >> $GITHUB_OUTPUT
           fi
 
@@ -61,7 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh pr create \
-            --title "feat(mastodon): update generated code" \
+            --title "feat($CLIENT): update generated code" \
             --body "Automated update of generated code" \
             --base main \
             --reviewer abraham

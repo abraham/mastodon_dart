@@ -3,6 +3,12 @@ name: Version Bump
 on:
   workflow_dispatch:
     inputs:
+      client:
+        description: 'Client to release'
+        required: true
+        type: choice
+        options:
+          - mastodon
       version_type:
         description: 'Version segment to increment'
         required: true
@@ -19,11 +25,17 @@ on:
 permissions:
   contents: read
 
+env:
+  # Keep in sync across the workflows.
+  DART_SDK_VERSION: 3.14.5
+
 jobs:
   bump-version:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      CLIENT: ${{ inputs.client }}
 
     steps:
       - name: Checkout code
@@ -34,16 +46,16 @@ jobs:
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1.9.0
         with:
-          sdk: stable
+          sdk: ${{ env.DART_SDK_VERSION }}
 
       - run: dart pub get
 
       - name: Bump version
         id: bump
         run: |
-          GENERATOR_FILE="packages/mastodon_generator/lib/mastodon_generator.dart"
+          GENERATOR_FILE="packages/${CLIENT}_generator/lib/${CLIENT}_generator.dart"
 
-          # Extract current version from mastodon_generator.dart
+          # Extract current version from the generator
           CURRENT_VERSION=$(grep "pubVersion:" $GENERATOR_FILE | sed "s/.*pubVersion: '\([^']*\)'.*/\1/")
           echo "Current version: $CURRENT_VERSION"
 
@@ -104,11 +116,11 @@ jobs:
 
           echo "New version: $NEW_VERSION"
 
-          # Update mastodon_generator.dart pubVersion
+          # Update the generator's pubVersion
           sed -i "s/pubVersion: '[^']*'/pubVersion: '${NEW_VERSION}'/" $GENERATOR_FILE
 
-          # Update mastodon/pubspec.yaml version
-          PUBSPEC_FILE="packages/mastodon/pubspec.yaml"
+          # Update the client's pubspec.yaml version
+          PUBSPEC_FILE="packages/${CLIENT}/pubspec.yaml"
           sed -i "s/^version: .*/version: ${NEW_VERSION}/" $PUBSPEC_FILE
 
           # Set outputs
@@ -117,22 +129,22 @@ jobs:
 
       - name: Update CHANGELOG
         run: |
-          CHANGELOG_FILE="packages/mastodon/CHANGELOG.md"
+          CHANGELOG_FILE="packages/${CLIENT}/CHANGELOG.md"
           NEW_VERSION="${{ steps.bump.outputs.new_version }}"
 
           # Replace "## Unreleased" with "## v{NEW_VERSION}" and add new Unreleased section
           sed -i "s/## Unreleased/## Unreleased\n\n## v${NEW_VERSION}/" "$CHANGELOG_FILE"
 
       - name: Build
-        run: ./scripts/build
+        run: ./scripts/build "$CLIENT"
 
       - uses: peter-evans/create-pull-request@v8.1.4
         id: pull
         with:
           token: ${{ secrets.PAT }}
-          branch: version
-          commit-message: 'build(mastodon): ${{ steps.bump.outputs.new_version }}'
-          title: 'build(mastodon): ${{ steps.bump.outputs.new_version }}'
+          branch: version-${{ inputs.client }}
+          commit-message: 'build(${{ inputs.client }}): ${{ steps.bump.outputs.new_version }}'
+          title: 'build(${{ inputs.client }}): ${{ steps.bump.outputs.new_version }}'
           add-paths: .
 
       # - uses: peter-evans/enable-pull-request-automerge@v3
@@ -144,6 +156,7 @@ jobs:
         run: |
           echo "## Version Bump Complete 🎉" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
+          echo "- **Client:** $CLIENT" >> $GITHUB_STEP_SUMMARY
           echo "- **Previous version:** ${{ steps.bump.outputs.old_version }}" >> $GITHUB_STEP_SUMMARY
           echo "- **New version:** ${{ steps.bump.outputs.new_version }}" >> $GITHUB_STEP_SUMMARY
           echo "- **Type:** ${{ inputs.version_type }}" >> $GITHUB_STEP_SUMMARY
