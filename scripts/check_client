@@ -1,0 +1,27 @@
+#!/bin/bash
+# Builds a client, checks that the build changed nothing, then tests it and
+# does a publish dry run. CI runs this for each client.
+# Usage: ./scripts/check_client <client>
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/check_client <client>}
+
+# Compared before and after the build, so unrelated local files are ignored.
+snapshot() {
+  git status --porcelain
+  git --no-pager diff HEAD
+}
+
+BEFORE=$(snapshot)
+./scripts/build "$CLIENT"
+if [ "$BEFORE" != "$(snapshot)" ]; then
+  git --no-pager diff HEAD
+  git status --short
+  echo "The build changed files. Commit the generated code and try again." >&2
+  exit 1
+fi
+
+./scripts/test "$CLIENT"
+
+cd "packages/$CLIENT"
+dart pub publish --dry-run

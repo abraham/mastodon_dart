@@ -1,0 +1,7 @@
+#!/bin/bash
+# Lists the clients. Each one has a packages/<client>_generator package.
+set -euo pipefail
+
+for generator in packages/*_generator; do
+  basename "$generator" _generator
+done

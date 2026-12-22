@@ -1,8 +1,16 @@
 #!/bin/bash
-# Usage: ./scripts/build <client>
+# Usage: ./scripts/build [client]
+# Builds every client when none is given.
 set -euo pipefail
 
-CLIENT=${1:?Usage: ./scripts/build <client>}
+if [ $# -eq 0 ]; then
+  for client in $(./scripts/clients); do
+    "$0" "$client"
+  done
+  exit
+fi
+
+CLIENT=$1
 
 case "$CLIENT" in
   mastodon)

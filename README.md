@@ -15,10 +15,12 @@ Dart clients for Fediverse APIs, generated from OpenAPI specifications. Each cli
 
 ## Development
 
-Building needs Dart, Java, `git`, `curl` and `jq`. Replace `<client>` with `mastodon`, `loops` or `pixelfed`.
+Building needs Dart, Java, `git`, `curl` and `jq`. Checking also needs Node. `[client]` is `mastodon`, `loops` or `pixelfed`. Leave it out to run the command for all of them.
 
-- `./scripts/build <client>` to generate a client
-- `./scripts/test <client>` to run its tests, after a build
+- `./scripts/check [client]` to run the same checks as CI, after committing your changes
+- `./scripts/build [client]` to generate the code
+- `./scripts/test [client]` to run the tests, after a build
+- `./scripts/test_live loops` to run read-only checks against a real server
 - `./scripts/analyze` to lint the code
 - `./scripts/format` to format the code
 
@@ -40,7 +42,7 @@ ci(root): update the publish workflow
 
 The scope is optional. Use a package name, or `root` for changes that don't belong to a package. Separate several scopes with commas.
 
-To check your branch locally, run `npm ci` once, then `./scripts/lint_commits`.
+`./scripts/check` includes this check. To run it alone, run `npm ci` once, then `./scripts/lint_commits`.
 
 ## Release
 

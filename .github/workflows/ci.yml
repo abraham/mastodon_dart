@@ -28,17 +28,7 @@ jobs:
           sdk: ${{ env.DART_SDK_VERSION }}
 
       - run: dart pub get
-      - run: ./scripts/build "$CLIENT"
-      - name: Check that the generated code is up to date
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            git status
-            git --no-pager diff
-            exit 1
-          fi
-      - run: ./scripts/test "$CLIENT"
-      - run: dart pub publish --dry-run
-        working-directory: packages/${{ matrix.client }}
+      - run: ./scripts/check_client "$CLIENT"
 
   lint:
     runs-on: ubuntu-latest

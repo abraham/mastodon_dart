@@ -1,0 +1,25 @@
+#!/bin/bash
+# Runs the same checks as CI. Commit your changes first.
+# Usage: ./scripts/check [client]
+# Checks every client when none is given.
+set -euo pipefail
+
+if grep -q actions-lock <<< "$(gh extension list 2>/dev/null)"; then
+  gh actions-lock --verify
+else
+  echo "Skipping the workflow lockfile check, which needs the gh-actions-lock extension"
+fi
+
+dart format --output=none --set-exit-if-changed .
+./scripts/analyze
+
+if [ ! -x node_modules/.bin/commitlint ]; then
+  npm ci
+fi
+./scripts/lint_commits
+
+for client in ${1:-$(./scripts/clients)}; do
+  ./scripts/check_client "$client"
+done
+
+echo "All checks passed"
