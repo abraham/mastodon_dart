@@ -1,0 +1,51 @@
+# pixelfed.api.CustomEmojisApi
+
+## Load the API package
+```dart
+import 'package:pixelfed/pixelfed.dart';
+```
+
+All URIs are relative to *https://pixelfed.example*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**getCustomEmojis**](CustomEmojisApi.md#getcustomemojis) | **GET** /api/v1/custom_emojis | List custom emoji
+
+
+# **getCustomEmojis**
+> List<CustomEmoji> getCustomEmojis()
+
+List custom emoji
+
+### Example
+```dart
+import 'package:pixelfed/pixelfed.dart';
+
+final api = Pixelfed().getCustomEmojisApi();
+
+try {
+    final response = api.getCustomEmojis();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling CustomEmojisApi->getCustomEmojis: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**List&lt;CustomEmoji&gt;**](CustomEmoji.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
