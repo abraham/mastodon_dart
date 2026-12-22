@@ -1,0 +1,7 @@
+#!/bin/bash
+# Read-only checks against a real server. Optional environment variables:
+# LOOPS_INSTANCE, LOOPS_VIDEO_ID, LOOPS_USERNAME, LOOPS_ACCESS_TOKEN.
+set -euo pipefail
+
+cd "$(dirname "$0")/../packages/loops"
+dart test --run-skipped --tags live test/live_test.dart

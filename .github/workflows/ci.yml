@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        client: [mastodon]
+        client: [mastodon, loops, pixelfed]
     env:
       CLIENT: ${{ matrix.client }}
     steps:

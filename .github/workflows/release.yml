@@ -9,6 +9,8 @@ on:
         type: choice
         options:
           - mastodon
+          - loops
+          - pixelfed
       version_type:
         description: 'Version segment to increment'
         required: true

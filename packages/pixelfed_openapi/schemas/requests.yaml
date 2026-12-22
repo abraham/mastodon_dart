@@ -1,0 +1,21 @@
+# Objects sent inside request bodies. See entities.yaml for the notation.
+
+StatusLocation:
+  id: integer!
+  country: string!
+  name: string!
+
+StoryOverlay:
+  type: OverlayType!
+  content: string!
+  x: number
+  y: number
+  absoluteX: number
+  absoluteY: number
+  rotation: number
+  scale: number
+  absoluteScale: number
+  fontSize: number
+  color: string
+  backgroundColor: string
+  fontFamily: string

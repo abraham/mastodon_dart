@@ -21,7 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        client: [mastodon]
+        # The Loops spec is a checked-in snapshot, so it's updated by hand.
+        client: [mastodon, pixelfed]
     env:
       CLIENT: ${{ matrix.client }}
     steps:

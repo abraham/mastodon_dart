@@ -11,6 +11,20 @@ case "$CLIENT" in
       "https://github.com/abraham/mastodon-openapi/raw/${SHA}/dist/schema.json" \
       --output packages/mastodon_generator/mastodon_openapi.json
     ;;
+  loops)
+    (cd packages/loops_generator && dart run tool/normalize_spec.dart)
+    ;;
+  pixelfed)
+    SHA=$(jq -r '.sha' pixelfed_docs.json)
+    DOCS=packages/pixelfed_openapi/.docs
+    if [ ! -d "$DOCS/.git" ]; then
+      git clone --quiet https://github.com/pixelfed/api-docs "$DOCS"
+    fi
+    git -C "$DOCS" cat-file -e "$SHA^{commit}" 2>/dev/null || git -C "$DOCS" fetch --quiet origin
+    git -C "$DOCS" checkout --quiet --force "$SHA"
+
+    dart packages/pixelfed_openapi/bin/generate.dart
+    ;;
   *)
     echo "Unknown client: $CLIENT" >&2
     exit 1
@@ -26,7 +40,10 @@ cd ../..
 
 dart format .
 
-dart "packages/${CLIENT}_generator/lib/hacks.dart"
+HACKS="packages/${CLIENT}_generator/lib/hacks.dart"
+if [ -f "$HACKS" ]; then
+  dart "$HACKS"
+fi
 
 cd "packages/${CLIENT}"
 

@@ -1,0 +1,17 @@
+# loops.model.PlaylistsIndex200Response
+
+## Load the model package
+```dart
+import 'package:loops/api.dart';
+```
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**data** | [**List&lt;PlaylistResource&gt;**](PlaylistResource.md) |  | 
+**links** | [**AccountAccountFollowers200ResponseLinks**](AccountAccountFollowers200ResponseLinks.md) |  | 
+**meta** | [**AccountAccountFollowers200ResponseMeta**](AccountAccountFollowers200ResponseMeta.md) |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -1,0 +1,1007 @@
+# Objects returned by the API.
+#
+# Each field is a type expression: string, integer, number, boolean, datetime,
+# uri, any, map<T>, T[] or the name of another schema. Fields may be missing or
+# null unless marked `!`, because servers and endpoints send different subsets.
+# `extends` copies the fields of another object.
+#
+# Account, Status and MediaAttachment cover both the Mastodon shape and the
+# Pixelfed (`_pe`) shape. Only `id` is present in every version of them.
+#
+# Types follow the server source where it differs from the docs samples. Fields
+# the server sends as more than one type are read through a tolerant reader, see
+# `readers` in packages/pixelfed_generator/lib/hacks.dart.
+
+Error:
+  error: string
+  error_description: string
+  message: string
+  errors: map<string[]>
+
+# Result of an action that has nothing else to return.
+Confirmation:
+  code: integer
+  msg: string
+
+# --- Accounts ---
+
+Account:
+  id: string!
+  username: string
+  acct: string
+  display_name: string
+  url: uri
+  avatar: uri
+  avatar_static: uri
+  header: uri
+  header_static: uri
+  header_bg: string
+  note: string
+  note_text: string
+  website: string
+  location: string
+  pronouns: string[]
+  fields: Field[]
+  emojis: CustomEmoji[]
+  locked: boolean
+  bot: boolean
+  discoverable: boolean
+  local: boolean
+  is_admin: boolean
+  has_story: boolean
+  followers_count: integer
+  following_count: integer
+  statuses_count: integer
+  moved: Account
+  created_at: datetime
+  last_fetched_at: datetime
+  last_status_at: datetime
+
+CredentialAccount:
+  extends: Account
+  source: CredentialAccountSource
+  settings: AccountSettings
+  bio: string
+  advanced_atom: boolean
+  disable_embeds: boolean
+  mutual_mention_notifications: boolean
+  hide_collections: boolean
+  hide_like_counts: boolean
+  hide_groups: boolean
+  hide_stories: boolean
+  disable_cw: boolean
+
+CredentialAccountSource:
+  privacy: string
+  sensitive: boolean
+  language: string
+  note: string
+  fields: Field[]
+
+AccountSettings:
+  reduce_motion: boolean
+  high_contrast_mode: boolean
+  video_autoplay: boolean
+  media_descriptions: boolean
+  default_scope: string
+  default_license: integer
+  crawlable: boolean
+  show_profile_follower_count: boolean
+  show_profile_following_count: boolean
+  public_dm: boolean
+  disable_embeds: boolean
+  show_atom: boolean
+  is_suggestable: boolean
+  indexable: boolean
+
+Field:
+  name: string
+  value: string
+  verified_at: datetime
+
+Relationship:
+  id: string!
+  following: boolean
+  followed_by: boolean
+  blocking: boolean
+  muting: boolean
+  muting_notifications: boolean
+  requested: boolean
+  domain_blocking: boolean
+  showing_reblogs: boolean
+  endorsed: boolean
+
+Preferences:
+  posting:default:visibility: string
+  posting:default:sensitive: boolean
+  posting:default:language: string
+  reading:expand:media: string
+  reading:expand:spoilers: boolean
+
+TimelineSettings:
+  reblogs_enabled: boolean
+  photo_reblogs_only: boolean
+
+TwoFactorStatus:
+  active: boolean
+  setup_at: datetime
+
+LoginActivity:
+  id: integer
+  action: string
+  ip: string
+  ip_current: boolean
+  is_mobile: boolean
+  device: string
+  browser: string
+  platform: string
+  created_at: datetime
+
+# created_at is text for display, such as "Oct 9, 2026 at 8:31:02 PM".
+SentEmail:
+  type: string
+  subject: string
+  to_address: string
+  from_address: string
+  created_at: string
+
+# Dates are ISO 8601 when listing with `filter`, and text for display without.
+AuthorizedApp:
+  id: string!
+  current_session: boolean
+  name: string
+  scopes: string[]
+  revoked: boolean
+  status: string
+  created_at: string
+  expires_at: string
+
+# --- Apps and registration ---
+
+Application:
+  name: string
+  website: string
+  vapid_key: string
+
+CredentialApplication:
+  extends: Application
+  id: string!
+  redirect_uri: string
+  client_id: string
+  client_secret: string
+
+Token:
+  access_token: string!
+  token_type: string
+  refresh_token: string
+  expires_in: integer
+
+RegistrationPreflight:
+  open: boolean
+  iara: boolean
+  min_age: integer
+
+VerificationResult:
+  status: string
+
+# Failures are also sent with status 200, with `status` set to `error`.
+RegistrationSession:
+  status: string
+  code: string
+  message: string
+  domain: string
+  token_type: string
+  access_token: string
+  refresh_token: string
+  expires_in: integer
+  scope: string[]
+  client_id: string
+  user: RegistrationUser
+  account: Account
+
+RegistrationUser:
+  pid: string
+  username: string
+
+Invite:
+  message: string
+  max_uses: integer
+  sev: boolean
+
+# --- Statuses ---
+
+Status:
+  _v: integer
+  id: string!
+  shortcode: string
+  uri: uri
+  url: uri
+  in_reply_to_id: string
+  in_reply_to_account_id: string
+  reblog: Status
+  account: Account
+  content: string
+  content_text: string
+  text: string
+  spoiler_text: string
+  sensitive: boolean
+  visibility: string
+  language: string
+  pf_type: string
+  media_attachments: MediaAttachment[]
+  mentions: Account[]
+  tags: Tag[]
+  emojis: CustomEmoji[]
+  poll: Poll
+  card: any
+  application: Application
+  place: Place
+  taggedPeople: TaggedPerson[]
+  liked_by: LikedBy
+  replies_count: integer
+  reply_count: integer
+  reblogs_count: integer
+  favourites_count: integer
+  favourited: boolean
+  reblogged: boolean
+  bookmarked: boolean
+  muted: boolean
+  pinned: boolean
+  local: boolean
+  comments_disabled: boolean
+  quote_approval_policy: string
+  like_id: string
+  liked_at: datetime
+  created_at: datetime
+  edited_at: datetime
+
+StatusEdit:
+  content: string
+  spoiler_text: string
+  sensitive: boolean
+  created_at: datetime
+  account: Account
+  media_attachments: MediaAttachment[]
+  emojis: CustomEmoji[]
+
+Context:
+  ancestors: Status[]
+  descendants: Status[]
+
+TaggedPerson:
+  id: string
+  username: string
+  avatar: uri
+
+LikedBy:
+  id: string
+  username: string
+  url: uri
+  others: boolean
+  total_count: integer
+  total_count_pretty: string
+
+Poll:
+  id: string!
+  expires_at: datetime
+  expired: boolean
+  multiple: boolean
+  votes_count: integer
+  voters_count: integer
+  voted: boolean
+  own_votes: integer[]
+  options: PollOption[]
+  emojis: CustomEmoji[]
+
+PollOption:
+  title: string
+  votes_count: integer
+
+MediaAttachment:
+  id: string!
+  type: string
+  url: uri
+  preview_url: uri
+  remote_url: uri
+  optimized_url: uri
+  text_url: uri
+  hls_manifest: uri
+  description: string
+  blurhash: string
+  mime: string
+  license: License
+  is_nsfw: boolean
+  orientation: string
+  filter_name: string
+  filter_class: string
+  meta: MediaMeta
+
+License:
+  id: integer
+  title: string
+  url: uri
+
+MediaMeta:
+  focus: MediaFocus
+  original: MediaDimensions
+
+MediaFocus:
+  x: number
+  y: number
+
+MediaDimensions:
+  width: integer
+  height: integer
+  size: string
+  aspect: number
+
+CustomEmoji:
+  shortcode: string
+  url: uri
+  static_url: uri
+  visible_in_picker: boolean
+  category: string
+
+Place:
+  id: integer!
+  slug: string
+  name: string
+  country: string
+  url: uri
+  lat: string
+  long: string
+
+PlacePosts:
+  place: Place
+  posts: Status[]
+
+ArchivedPostsPage:
+  data: Status[]
+  links: PageLinks
+  meta: PageMeta
+
+PageLinks:
+  first: uri
+  last: uri
+  prev: uri
+  next: uri
+
+PageMeta:
+  path: uri
+  per_page: integer
+  next_cursor: string
+  prev_cursor: string
+
+ComposeSettings:
+  allowed_media_types: string[]
+  max_caption_length: integer
+  max_file_size: integer
+  max_media_attachments: integer
+  max_altext_length: integer
+  default_scope: string
+  default_license: integer
+  media_descriptions: boolean
+
+# --- Tags, search and discovery ---
+
+Tag:
+  name: string
+  url: uri
+  history: any[]
+  following: boolean
+  count: integer
+
+RelatedTag:
+  name: string
+  related_count: integer
+
+TrendingTag:
+  id: integer
+  total: integer
+  name: string
+  hashtag: string
+  url: uri
+
+Search:
+  accounts: Account[]
+  hashtags: Tag[]
+  statuses: Status[]
+
+DiscoverPosts:
+  posts: Status[]
+
+DirectoryPage:
+  data: DirectoryAccount[]
+  links: PageLinks
+  meta: PageMeta
+
+DirectoryAccount:
+  id: integer
+  name: string
+  username: string
+  url: uri
+  avatar: uri
+  bio: string
+  followers_count: integer
+  following_count: integer
+  statuses_count: integer
+
+DirectoryListing:
+  _domain: string
+  _hash: string
+  _sk: string
+  _ts: any
+  version: string
+  summary: string
+  admin: Account
+  contact_email: string
+  primary_locale: string
+  activitypub_enabled: boolean
+  curated_onboarding: boolean
+  oauth_enabled: boolean
+  open_registration: boolean
+  is_eligible: boolean
+  features_enabled: DirectoryFeatures
+  feature_config: DirectoryFeatureConfig
+  stats: DirectoryStats
+
+DirectoryFeatures:
+  stories: boolean
+
+DirectoryFeatureConfig:
+  media_types: string[]
+  image_quality: integer
+  optimize_image: boolean
+  max_photo_size: integer
+  max_caption_length: integer
+  max_altext_length: integer
+  max_account_size: integer
+  max_album_length: integer
+  enforce_account_limit: boolean
+  account_deletion: boolean
+
+DirectoryStats:
+  user_count: integer
+  post_count: integer
+
+# --- Collections ---
+
+Collection:
+  id: string!
+  pid: string
+  username: string
+  avatar: uri
+  title: string
+  description: string
+  visibility: string
+  thumb: uri
+  url: uri
+  post_count: integer
+  items: Status[]
+  published_at: datetime
+  updated_at: datetime
+
+CollectionV1Dot2:
+  id: string!
+  title: string
+  description: string
+  visibility: string
+  sort: string
+  sensitive: boolean
+  post_count: integer
+  max_posts: integer
+  thumbnail: CollectionThumbnail
+  url: uri
+  is_owner: boolean
+  account: Account
+  contains: boolean
+  removed_by_author: boolean
+  rejected: CollectionRejection[]
+  published_at: datetime
+  created_at: datetime
+  updated_at: datetime
+
+CollectionThumbnail:
+  status_id: string
+  type: string
+  url: uri
+  preview_url: uri
+  blurhash: string
+
+CollectionRejection:
+  status_id: string
+  collection_id: string
+  error: string
+
+CollectionsPage:
+  data: CollectionV1Dot2[]
+  meta: CollectionsPageMeta
+
+CollectionsPageMeta:
+  next_cursor: string
+  prev_cursor: string
+  total: integer
+  status_id: string
+  can_collect: boolean
+  reason: string
+
+CollectionItemsPage:
+  data: CollectionItem[]
+  meta: CollectionItemsPageMeta
+
+CollectionItemsPageMeta:
+  sort: string
+  next_cursor: string
+  prev_cursor: string
+
+CollectionItem:
+  id: string!
+  added_at: datetime
+  status: Status
+
+CollectionItemsAdded:
+  added: string[]
+  existing: string[]
+  rejected: CollectionRejection[]
+  collection: CollectionV1Dot2
+
+CollectionItemRemoved:
+  removed: string
+  collection: CollectionV1Dot2
+
+PostCollectionsUpdated:
+  status_id: string
+  added: string[]
+  removed: string[]
+  rejected: CollectionRejection[]
+  collection_ids: string[]
+
+CollectedByRemoved:
+  status_id: string
+  removed: integer
+
+CollectionSettings:
+  can_collect: string
+  policies: string[]
+
+# --- Direct messages ---
+
+Conversation:
+  id: string!
+  unread: boolean
+  accounts: Account[]
+  last_status: Status
+
+DirectUnreadCount:
+  primary: integer
+  requests: integer
+
+DirectConversationsPage:
+  data: DirectConversation[]
+  meta: DirectConversationsPageMeta
+
+DirectConversationsPageMeta:
+  filter: string
+  next_cursor: string
+  prev_cursor: string
+
+DirectConversation:
+  id: string!
+  type: string
+  name: string
+  participants: Account[]
+  participant_count: integer
+  state: string
+  unread_count: integer
+  muted: boolean
+  hidden: boolean
+  last_read_message_id: string
+  last_message: DirectMessage
+  created_at: datetime
+  updated_at: datetime
+
+DirectConversationState:
+  id: string!
+  state: string
+  unread_count: integer
+  muted: boolean
+  hidden: boolean
+  last_read_message_id: string
+
+DirectMessagesPage:
+  data: DirectMessage[]
+  meta: DirectMessagesPageMeta
+
+DirectMessagesPageMeta:
+  has_more: boolean
+  newest_id: string
+  oldest_id: string
+
+DirectMessage:
+  id: string!
+  conversation_id: string
+  sender_id: string
+  is_author: boolean
+  type: string
+  text: string
+  emojis: CustomEmoji[]
+  media: MediaAttachment[]
+  meta: any
+  sensitive: boolean
+  in_reply_to_id: string
+  edited_at: datetime
+  created_at: datetime
+
+DirectMutualsPage:
+  data: Account[]
+  has_more: boolean
+  next_cursor: integer
+  total_count: integer
+
+DirectRecipient:
+  id: string!
+  name: string
+  local: boolean
+  privacy: boolean
+  avatar: uri
+  account: Account
+
+DirectThread:
+  id: string!
+  name: string
+  username: string
+  avatar: uri
+  url: uri
+  domain: string
+  isLocal: boolean
+  muted: boolean
+  timeAgo: string
+  lastMessage: string
+  messages: DirectThreadMessage[]
+  conversation_id: string
+  created_at: datetime
+  updated_at: datetime
+
+DirectThreadMessage:
+  id: string!
+  reportId: string
+  type: string
+  text: string
+  emojis: CustomEmoji[]
+  media: uri
+  carousel: MediaAttachment[]
+  meta: any
+  isAuthor: boolean
+  hidden: boolean
+  seen: boolean
+  timeAgo: string
+  created_at: datetime
+
+DirectThreadMedia:
+  id: string!
+  reportId: string
+  type: string
+  url: uri
+
+# --- Notifications and push ---
+
+Notification:
+  id: string!
+  type: string
+  created_at: datetime
+  account: Account
+  status: Status
+
+Marker:
+  last_read_id: string
+  version: integer
+  updated_at: datetime
+
+PushState:
+  version: string
+  username: string
+  profile_id: string
+  notify_enabled: boolean
+  has_token: boolean
+  notify_like: boolean
+  notify_follow: boolean
+  notify_mention: boolean
+  notify_comment: boolean
+
+PushTokenComparison:
+  version: string
+  username: string
+  profile_id: string
+  notify_enabled: boolean
+  match: boolean
+  has_existing: boolean
+
+PushGatewayState:
+  active: boolean
+
+# --- Safety ---
+
+Filter:
+  id: string!
+  title: string
+  context: string[]
+  filter_action: string
+  expires_at: datetime
+  keywords: FilterKeyword[]
+  statuses: any[]
+
+FilterKeyword:
+  id: integer
+  keyword: string
+  whole_word: boolean
+
+# --- Stories ---
+
+StoryCarousel:
+  nodes: StoryCarouselNode[]
+
+StoryCarouselNode:
+  id: string!
+  profile_id: string
+  username: string
+  username_acct: string
+  avatar: uri
+  url: uri
+  is_author: boolean
+  hasViewed: boolean
+  stories: Story[]
+
+Story:
+  id: string!
+  type: string
+  url: uri
+  overlays: StoryItemOverlay[]
+  duration: integer
+  viewed: boolean
+  can_reply: boolean
+  view_count: integer
+  created_at: datetime
+
+# Separate from the StoryOverlay sent when publishing, whose type is an enum.
+StoryItemOverlay:
+  type: string
+  content: string
+  color: string
+  fontSize: number
+  x: number
+  y: number
+  absoluteX: number
+  absoluteY: number
+  rotation: number
+  scale: number
+  absoluteScale: number
+
+StoryCarouselV1:
+  self: StoryCarouselV1Node
+  nodes: StoryCarouselV1Node[]
+
+StoryCarouselV1Node:
+  id: string
+  user: StoryCarouselV1User
+  url: uri
+  seen: boolean
+  nodes: StoryV1[]
+
+StoryCarouselV1User:
+  id: string!
+  username: string
+  username_acct: string
+  avatar: uri
+  local: boolean
+  is_author: boolean
+
+StoryV1:
+  id: string!
+  pid: string
+  type: string
+  src: uri
+  duration: integer
+  seen: boolean
+  created_at: datetime
+
+StoryUpload:
+  extends: Confirmation
+  media_id: string
+  media_url: uri
+  media_type: string
+
+StoryViewer:
+  extends: Account
+  viewed_at: datetime
+
+StoryViewersPage:
+  data: StoryViewer[]
+  links: PageLinks
+  meta: PageMeta
+
+# --- Instance ---
+
+Instance:
+  domain: string
+  title: string
+  version: string
+  source_url: uri
+  description: string
+  usage: InstanceUsage
+  thumbnail: InstanceThumbnail
+  languages: string[]
+  configuration: InstanceConfiguration
+  registrations: InstanceRegistrations
+  contact: InstanceContact
+  rules: Rule[]
+
+InstanceUsage:
+  users: InstanceUsageUsers
+
+InstanceUsageUsers:
+  active_month: integer
+
+InstanceThumbnail:
+  url: uri
+  blurhash: string
+  versions: InstanceThumbnailVersions
+
+InstanceThumbnailVersions:
+  "@1x": uri
+  "@2x": uri
+
+InstanceConfiguration:
+  urls: InstanceConfigurationUrls
+  vapid: InstanceConfigurationVapid
+  accounts: InstanceConfigurationAccounts
+  direct_messages: DirectMessageLimits
+  statuses: InstanceConfigurationStatuses
+  media_attachments: InstanceConfigurationMediaAttachments
+  polls: InstanceConfigurationPolls
+  translation: InstanceConfigurationTranslation
+
+InstanceConfigurationUrls:
+  streaming: uri
+  status: uri
+
+InstanceConfigurationVapid:
+  public_key: string
+
+InstanceConfigurationAccounts:
+  max_featured_tags: integer
+
+InstanceConfigurationStatuses:
+  max_characters: integer
+  max_media_attachments: integer
+  characters_reserved_per_url: integer
+
+InstanceConfigurationMediaAttachments:
+  supported_mime_types: string[]
+  image_size_limit: integer
+  image_matrix_limit: integer
+  video_size_limit: integer
+  video_frame_rate_limit: integer
+  video_matrix_limit: integer
+
+InstanceConfigurationPolls:
+  max_options: integer
+  max_characters_per_option: integer
+  min_expiration: integer
+  max_expiration: integer
+
+InstanceConfigurationTranslation:
+  enabled: boolean
+
+InstanceRegistrations:
+  enabled: boolean
+  approval_required: boolean
+  message: string
+  url: uri
+  min_age: integer
+
+InstanceContact:
+  email: string
+  account: Account
+
+Rule:
+  id: string!
+  text: string
+
+V1Instance:
+  uri: string
+  title: string
+  short_description: string
+  description: string
+  email: string
+  version: string
+  urls: V1InstanceUrls
+  stats: V1InstanceStats
+  thumbnail: uri
+  languages: string[]
+  registrations: boolean
+  approval_required: boolean
+  mobile_registration: boolean
+  contact_account: Account
+  rules: Rule[]
+  configuration: V1InstanceConfiguration
+
+V1InstanceUrls:
+  streaming_api: uri
+
+V1InstanceStats:
+  user_count: integer
+  status_count: integer
+  domain_count: integer
+
+V1InstanceConfiguration:
+  statuses: InstanceConfigurationStatuses
+  media_attachments: InstanceConfigurationMediaAttachments
+  polls: InstanceConfigurationPolls
+
+Config:
+  version: string
+  oauth: boolean
+  signup: ConfigSignup
+  features: ConfigFeatures
+  limits: ConfigLimits
+
+ConfigSignup:
+  curated: boolean
+  mobile_registration: boolean
+
+ConfigFeatures:
+  stories: boolean
+  video: boolean
+  timelines: ConfigFeaturesTimelines
+  collections: ConfigFeaturesCollections
+
+ConfigFeaturesTimelines:
+  local: boolean
+  network: boolean
+
+# Sent since 0.16, which added version 1.2 of the collections API.
+ConfigFeaturesCollections:
+  api_version: string
+  add_others_posts: boolean
+
+ConfigLimits:
+  account: ConfigLimitsAccount
+  collections: ConfigLimitsCollections
+  direct_messages: DirectMessageLimits
+  media: ConfigLimitsMedia
+  statuses: ConfigLimitsStatuses
+
+ConfigLimitsAccount:
+  max_avatar_size: integer
+  max_bio_length: integer
+  max_name_length: integer
+  min_password_length: integer
+
+ConfigLimitsCollections:
+  max_collection_length: integer
+  max_collections_per_post: integer
+
+ConfigLimitsMedia:
+  image_size_limit: integer
+  video_size_limit: integer
+  max_album_limit: integer
+  max_alt_text_length: integer
+  supported_mime_types: string[]
+
+ConfigLimitsStatuses:
+  max_characters: integer
+
+DirectMessageLimits:
+  max_characters: integer
+  max_media_attachments: integer
+  group_chats: GroupChatLimits
+
+GroupChatLimits:
+  enabled: boolean
+  max_participants: integer
+
+StreamingConfig:
+  host: string
+  port: string
+  key: string
+  cluster: string

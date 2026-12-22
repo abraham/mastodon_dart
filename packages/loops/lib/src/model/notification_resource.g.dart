@@ -1,0 +1,271 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'notification_resource.dart';
+
+// **************************************************************************
+// CopyWithGenerator
+// **************************************************************************
+
+abstract class _$NotificationResourceCWProxy {
+  NotificationResource id(String id);
+
+  NotificationResource type(String type);
+
+  NotificationResource readAt(DateTime? readAt);
+
+  NotificationResource createdAt(DateTime? createdAt);
+
+  NotificationResource videoPid(Object? videoPid);
+
+  NotificationResource videoId(String? videoId);
+
+  NotificationResource videoThumbnail(Object? videoThumbnail);
+
+  NotificationResource actor(NotificationResourceActor? actor);
+
+  NotificationResource kit(String? kit);
+
+  NotificationResource url(String? url);
+
+  NotificationResource systemType(String? systemType);
+
+  NotificationResource systemMessage(String? systemMessage);
+
+  NotificationResource newMember(String? newMember);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// NotificationResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  NotificationResource call({
+    String id,
+    String type,
+    DateTime? readAt,
+    DateTime? createdAt,
+    Object? videoPid,
+    String? videoId,
+    Object? videoThumbnail,
+    NotificationResourceActor? actor,
+    String? kit,
+    String? url,
+    String? systemType,
+    String? systemMessage,
+    String? newMember,
+  });
+}
+
+/// Callable proxy for `copyWith` functionality.
+/// Use as `instanceOfNotificationResource.copyWith(...)` or call `instanceOfNotificationResource.copyWith.fieldName(value)` for a single field.
+class _$NotificationResourceCWProxyImpl
+    implements _$NotificationResourceCWProxy {
+  const _$NotificationResourceCWProxyImpl(this._value);
+
+  final NotificationResource _value;
+
+  @override
+  NotificationResource id(String id) => call(id: id);
+
+  @override
+  NotificationResource type(String type) => call(type: type);
+
+  @override
+  NotificationResource readAt(DateTime? readAt) => call(readAt: readAt);
+
+  @override
+  NotificationResource createdAt(DateTime? createdAt) =>
+      call(createdAt: createdAt);
+
+  @override
+  NotificationResource videoPid(Object? videoPid) => call(videoPid: videoPid);
+
+  @override
+  NotificationResource videoId(String? videoId) => call(videoId: videoId);
+
+  @override
+  NotificationResource videoThumbnail(Object? videoThumbnail) =>
+      call(videoThumbnail: videoThumbnail);
+
+  @override
+  NotificationResource actor(NotificationResourceActor? actor) =>
+      call(actor: actor);
+
+  @override
+  NotificationResource kit(String? kit) => call(kit: kit);
+
+  @override
+  NotificationResource url(String? url) => call(url: url);
+
+  @override
+  NotificationResource systemType(String? systemType) =>
+      call(systemType: systemType);
+
+  @override
+  NotificationResource systemMessage(String? systemMessage) =>
+      call(systemMessage: systemMessage);
+
+  @override
+  NotificationResource newMember(String? newMember) =>
+      call(newMember: newMember);
+
+  /// Creates a new instance with the provided field values.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `NotificationResource(...).copyWith.fieldName(value)`.
+  ///
+  /// Example:
+  /// ```dart
+  /// NotificationResource(...).copyWith(id: 12, name: "My name")
+  /// ```
+  @override
+  NotificationResource call({
+    Object? id = const $CopyWithPlaceholder(),
+    Object? type = const $CopyWithPlaceholder(),
+    Object? readAt = const $CopyWithPlaceholder(),
+    Object? createdAt = const $CopyWithPlaceholder(),
+    Object? videoPid = const $CopyWithPlaceholder(),
+    Object? videoId = const $CopyWithPlaceholder(),
+    Object? videoThumbnail = const $CopyWithPlaceholder(),
+    Object? actor = const $CopyWithPlaceholder(),
+    Object? kit = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? systemType = const $CopyWithPlaceholder(),
+    Object? systemMessage = const $CopyWithPlaceholder(),
+    Object? newMember = const $CopyWithPlaceholder(),
+  }) {
+    return NotificationResource(
+      id: id == const $CopyWithPlaceholder() || id == null
+          ? _value.id
+          // ignore: cast_nullable_to_non_nullable
+          : id as String,
+      type: type == const $CopyWithPlaceholder() || type == null
+          ? _value.type
+          // ignore: cast_nullable_to_non_nullable
+          : type as String,
+      readAt: readAt == const $CopyWithPlaceholder()
+          ? _value.readAt
+          // ignore: cast_nullable_to_non_nullable
+          : readAt as DateTime?,
+      createdAt: createdAt == const $CopyWithPlaceholder()
+          ? _value.createdAt
+          // ignore: cast_nullable_to_non_nullable
+          : createdAt as DateTime?,
+      videoPid: videoPid == const $CopyWithPlaceholder()
+          ? _value.videoPid
+          // ignore: cast_nullable_to_non_nullable
+          : videoPid as Object?,
+      videoId: videoId == const $CopyWithPlaceholder()
+          ? _value.videoId
+          // ignore: cast_nullable_to_non_nullable
+          : videoId as String?,
+      videoThumbnail: videoThumbnail == const $CopyWithPlaceholder()
+          ? _value.videoThumbnail
+          // ignore: cast_nullable_to_non_nullable
+          : videoThumbnail as Object?,
+      actor: actor == const $CopyWithPlaceholder()
+          ? _value.actor
+          // ignore: cast_nullable_to_non_nullable
+          : actor as NotificationResourceActor?,
+      kit: kit == const $CopyWithPlaceholder()
+          ? _value.kit
+          // ignore: cast_nullable_to_non_nullable
+          : kit as String?,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as String?,
+      systemType: systemType == const $CopyWithPlaceholder()
+          ? _value.systemType
+          // ignore: cast_nullable_to_non_nullable
+          : systemType as String?,
+      systemMessage: systemMessage == const $CopyWithPlaceholder()
+          ? _value.systemMessage
+          // ignore: cast_nullable_to_non_nullable
+          : systemMessage as String?,
+      newMember: newMember == const $CopyWithPlaceholder()
+          ? _value.newMember
+          // ignore: cast_nullable_to_non_nullable
+          : newMember as String?,
+    );
+  }
+}
+
+extension $NotificationResourceCopyWith on NotificationResource {
+  /// Returns a callable class used to build a new instance with modified fields.
+  /// Example: `instanceOfNotificationResource.copyWith(...)` or `instanceOfNotificationResource.copyWith.fieldName(...)`.
+  // ignore: library_private_types_in_public_api
+  _$NotificationResourceCWProxy get copyWith =>
+      _$NotificationResourceCWProxyImpl(this);
+}
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+NotificationResource _$NotificationResourceFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate(
+  'NotificationResource',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      requiredKeys: const ['id', 'type', 'read_at', 'created_at'],
+    );
+    final val = NotificationResource(
+      id: $checkedConvert('id', (v) => v as String),
+      type: $checkedConvert('type', (v) => v as String),
+      readAt: $checkedConvert(
+        'read_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
+      createdAt: $checkedConvert(
+        'created_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
+      videoPid: $checkedConvert('video_pid', (v) => v),
+      videoId: $checkedConvert('video_id', (v) => v as String?),
+      videoThumbnail: $checkedConvert('video_thumbnail', (v) => v),
+      actor: $checkedConvert(
+        'actor',
+        (v) => v == null
+            ? null
+            : NotificationResourceActor.fromJson(v as Map<String, dynamic>),
+      ),
+      kit: $checkedConvert('kit', (v) => v as String?),
+      url: $checkedConvert('url', (v) => v as String?),
+      systemType: $checkedConvert('systemType', (v) => v as String?),
+      systemMessage: $checkedConvert('systemMessage', (v) => v as String?),
+      newMember: $checkedConvert('new_member', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'readAt': 'read_at',
+    'createdAt': 'created_at',
+    'videoPid': 'video_pid',
+    'videoId': 'video_id',
+    'videoThumbnail': 'video_thumbnail',
+    'newMember': 'new_member',
+  },
+);
+
+Map<String, dynamic> _$NotificationResourceToJson(
+  NotificationResource instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'type': instance.type,
+  'read_at': instance.readAt?.toIso8601String(),
+  'created_at': instance.createdAt?.toIso8601String(),
+  'video_pid': ?instance.videoPid,
+  'video_id': ?instance.videoId,
+  'video_thumbnail': ?instance.videoThumbnail,
+  'actor': ?instance.actor?.toJson(),
+  'kit': ?instance.kit,
+  'url': ?instance.url,
+  'systemType': ?instance.systemType,
+  'systemMessage': ?instance.systemMessage,
+  'new_member': ?instance.newMember,
+};
