@@ -13,6 +13,18 @@ Dart clients for Fediverse APIs, generated from OpenAPI specifications. Each cli
 - `mastodon` is well tested in [Meowstodon](https://abraham.social/@meow) but is subject to breaking changes.
 - `loops` and `pixelfed` are new, and their APIs may change.
 
+## Agent skills
+
+Each client has a skill that teaches coding agents how to add it to a project, use it and upgrade it. Install one with the [GitHub CLI](https://cli.github.com/manual/gh_skill_install):
+
+```sh
+gh skill install abraham/fediverse_dart mastodon-dart
+```
+
+The others are `loops-dart` and `pixelfed-dart`. `gh skill update` updates them.
+
+The skills are in [skills](./skills), and their examples are analyzed with the rest of the code. `gh skill install` uses the repository's latest release, so changes reach people with the next client release. To publish them sooner, run `gh skill publish --tag skills-v<version>`.
+
 ## Development
 
 Building needs Dart, Java, `git`, `curl` and `jq`. Checking also needs Node. `[client]` is `mastodon`, `loops` or `pixelfed`. Leave it out to run the command for all of them.
