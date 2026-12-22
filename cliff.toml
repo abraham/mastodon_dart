@@ -11,7 +11,10 @@ body = """
 
 {% for commit in commits %}\
 - {{ commit.message | upper_first }}\
-{% if commit.breaking and commit.breaking_description != commit.message %}: {{ commit.breaking_description }}{% endif %}
+{% if commit.breaking and commit.breaking_description != commit.message %}: {{ commit.breaking_description }}{% endif %}\
+{% for footer in commit.footers | default(value=[]) %}\
+{% if footer.token == "Spec-changes" %} ([changes]({{ footer.value }})){% endif %}\
+{% endfor %}
 {% endfor %}
 {% endfor %}\
 """
