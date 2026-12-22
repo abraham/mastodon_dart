@@ -31,7 +31,7 @@ final int limit = 56; // int |
 try {
     final response = api.feedGetAccountFeedWithCursor(profileId, id, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling FeedApi->feedGetAccountFeedWithCursor: $e\n');
 }
 ```
@@ -73,7 +73,7 @@ final api = Loops().getFeedApi();
 try {
     final response = api.feedGetFollowingFeed();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling FeedApi->feedGetFollowingFeed: $e\n');
 }
 ```
@@ -112,7 +112,7 @@ final int limit = 56; // int |
 try {
     final response = api.feedSelfAccountFeed(sort, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling FeedApi->feedSelfAccountFeed: $e\n');
 }
 ```

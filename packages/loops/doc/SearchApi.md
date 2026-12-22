@@ -30,7 +30,7 @@ final SearchRequest searchRequest = ; // SearchRequest |
 try {
     final response = api.searchGetUsers(searchRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SearchApi->searchGetUsers: $e\n');
 }
 ```
@@ -71,7 +71,7 @@ final SearchRemoteLookupRequest searchRemoteLookupRequest = ; // SearchRemoteLoo
 try {
     final response = api.searchRemoteLookup(searchRemoteLookupRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SearchApi->searchRemoteLookup: $e\n');
 }
 ```
@@ -112,7 +112,7 @@ final String apId = apId_example; // String |
 try {
     final response = api.searchRemoteVideoStatus(apId);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SearchApi->searchRemoteVideoStatus: $e\n');
 }
 ```
@@ -156,7 +156,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.searchSearch(query, type, limit, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SearchApi->searchSearch: $e\n');
 }
 ```

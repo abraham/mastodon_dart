@@ -49,7 +49,7 @@ class FeedApi {
       '{'
       r'profileId'
       '}',
-      profileId.toString(),
+      Uri.encodeComponent(profileId.toString()),
     );
     final _options = Options(
       method: r'GET',

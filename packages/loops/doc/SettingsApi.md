@@ -44,7 +44,7 @@ final SettingsBlockedAccountSearchRequest settingsBlockedAccountSearchRequest = 
 try {
     final response = api.settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsBlockedAccountSearch: $e\n');
 }
 ```
@@ -85,7 +85,7 @@ final String q = q_example; // String |
 try {
     final response = api.settingsBlockedAccounts(q);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsBlockedAccounts: $e\n');
 }
 ```
@@ -125,7 +125,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsCheckBirthdate();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsCheckBirthdate: $e\n');
 }
 ```
@@ -163,7 +163,7 @@ final SettingsConfirmDisableAccountRequest settingsConfirmDisableAccountRequest 
 try {
     final response = api.settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsConfirmDeleteAccount: $e\n');
 }
 ```
@@ -204,7 +204,7 @@ final SettingsConfirmDisableAccountRequest settingsConfirmDisableAccountRequest 
 try {
     final response = api.settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsConfirmDisableAccount: $e\n');
 }
 ```
@@ -245,7 +245,7 @@ final SettingsConfirmTwoFactorRequest settingsConfirmTwoFactorRequest = ; // Set
 try {
     final response = api.settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsConfirmTwoFactor: $e\n');
 }
 ```
@@ -285,7 +285,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsDeleteAvatar();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsDeleteAvatar: $e\n');
 }
 ```
@@ -322,7 +322,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsDisableTwoFactor();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsDisableTwoFactor: $e\n');
 }
 ```
@@ -359,7 +359,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsGetPrivacy();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsGetPrivacy: $e\n');
 }
 ```
@@ -396,7 +396,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsSecurityConfig();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsSecurityConfig: $e\n');
 }
 ```
@@ -434,7 +434,7 @@ final SettingsSetBirthdateRequest settingsSetBirthdateRequest = ; // SettingsSet
 try {
     final response = api.settingsSetBirthdate(settingsSetBirthdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsSetBirthdate: $e\n');
 }
 ```
@@ -474,7 +474,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsSetupTwoFactor();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsSetupTwoFactor: $e\n');
 }
 ```
@@ -512,7 +512,7 @@ final UpdateProfileRequest updateProfileRequest = ; // UpdateProfileRequest |
 try {
     final response = api.settingsStoreBio(updateProfileRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsStoreBio: $e\n');
 }
 ```
@@ -553,7 +553,7 @@ final UpdateProfileRequest updateProfileRequest = ; // UpdateProfileRequest |
 try {
     final response = api.settingsStoreProfileBio(updateProfileRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsStoreProfileBio: $e\n');
 }
 ```
@@ -593,7 +593,7 @@ final api = Loops().getSettingsApi();
 try {
     final response = api.settingsTotalBlockedAccounts();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsTotalBlockedAccounts: $e\n');
 }
 ```
@@ -632,7 +632,7 @@ final String coordinates = coordinates_example; // String |
 try {
     final response = api.settingsUpdateAvatar(avatar, coordinates);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsUpdateAvatar: $e\n');
 }
 ```
@@ -674,7 +674,7 @@ final UpdateAccountPassword updateAccountPassword = ; // UpdateAccountPassword |
 try {
     final response = api.settingsUpdatePassword(updateAccountPassword);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsUpdatePassword: $e\n');
 }
 ```
@@ -715,7 +715,7 @@ final SettingsUpdatePrivacyRequest settingsUpdatePrivacyRequest = ; // SettingsU
 try {
     final response = api.settingsUpdatePrivacy(settingsUpdatePrivacyRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsUpdatePrivacy: $e\n');
 }
 ```

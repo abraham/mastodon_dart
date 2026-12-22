@@ -26,7 +26,7 @@ final api = Loops().getAppApi();
 try {
     final response = api.handleLogout();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AppApi->handleLogout: $e\n');
 }
 ```

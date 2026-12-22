@@ -27,7 +27,7 @@ final StoreReportRequest storeReportRequest = ; // StoreReportRequest |
 try {
     final response = api.reportStore(storeReportRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ReportApi->reportStore: $e\n');
 }
 ```

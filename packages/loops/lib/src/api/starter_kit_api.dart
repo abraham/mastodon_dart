@@ -150,7 +150,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -241,7 +241,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -312,7 +312,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'DELETE',
@@ -388,7 +388,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'DELETE',
@@ -464,7 +464,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'DELETE',
@@ -544,7 +544,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -645,8 +645,8 @@ class StarterKitApi {
 
     final _queryParameters = <String, dynamic>{
       if (limit != null) r'limit': limit,
-      r'sort': sort,
-      r'cursor': cursor,
+      if (sort != null) r'sort': sort,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -718,7 +718,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -808,8 +808,8 @@ class StarterKitApi {
 
     final _queryParameters = <String, dynamic>{
       if (limit != null) r'limit': limit,
-      r'sort': sort,
-      r'cursor': cursor,
+      if (sort != null) r'sort': sort,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -948,7 +948,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1043,7 +1043,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1203,13 +1203,13 @@ class StarterKitApi {
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         )
         .replaceAll(
           '{'
           r'accountId'
           '}',
-          accountId.toString(),
+          Uri.encodeComponent(accountId.toString()),
         );
     final _options = Options(
       method: r'DELETE',
@@ -1285,7 +1285,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1363,7 +1363,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1443,7 +1443,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1603,7 +1603,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1697,7 +1697,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1790,7 +1790,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1881,7 +1881,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',

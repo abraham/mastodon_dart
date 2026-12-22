@@ -28,7 +28,7 @@ final int limit = 56; // int |
 try {
     final response = api.videoBookmarkBookmarks(sort, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoBookmarkApi->videoBookmarkBookmarks: $e\n');
 }
 ```

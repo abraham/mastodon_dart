@@ -56,7 +56,7 @@ class StudioApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'search': search,
+      if (search != null) r'search': search,
       if (limit != null) r'limit': limit,
       if (sortField != null) r'sort_field': sortField,
       if (sortDirection != null) r'sort_direction': sortDirection,
@@ -149,7 +149,7 @@ class StudioApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      r'search': search,
+      if (search != null) r'search': search,
       if (limit != null) r'limit': limit,
       if (sortField != null) r'sort_field': sortField,
       if (sortDirection != null) r'sort_direction': sortDirection,

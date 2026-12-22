@@ -53,7 +53,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -211,13 +211,13 @@ class PlaylistApi {
           '{'
           r'playlist'
           '}',
-          playlist.toString(),
+          Uri.encodeComponent(playlist.toString()),
         )
         .replaceAll(
           '{'
           r'video'
           '}',
-          video.toString(),
+          Uri.encodeComponent(video.toString()),
         );
     final _options = Options(
       method: r'DELETE',
@@ -295,7 +295,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'PUT',
@@ -476,7 +476,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -558,7 +558,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'DELETE',
@@ -691,7 +691,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -857,7 +857,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      playlist.toString(),
+      Uri.encodeComponent(playlist.toString()),
     );
     final _options = Options(
       method: r'PUT',

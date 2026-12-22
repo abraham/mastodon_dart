@@ -30,7 +30,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.forYouFeedIndex(cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ForYouFeedApi->forYouFeedIndex: $e\n');
 }
 ```
@@ -71,7 +71,7 @@ final ForYouFeedRecordFeedbackRequest forYouFeedRecordFeedbackRequest = ; // For
 try {
     final response = api.forYouFeedRecordFeedback(forYouFeedRecordFeedbackRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ForYouFeedApi->forYouFeedRecordFeedback: $e\n');
 }
 ```
@@ -112,7 +112,7 @@ final ForYouFeedRecordImpressionRequest forYouFeedRecordImpressionRequest = ; //
 try {
     final response = api.forYouFeedRecordImpression(forYouFeedRecordImpressionRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ForYouFeedApi->forYouFeedRecordImpression: $e\n');
 }
 ```
@@ -153,7 +153,7 @@ final int videoId = 56; // int |
 try {
     final response = api.forYouFeedRemoveFeedback(videoId);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ForYouFeedApi->forYouFeedRemoveFeedback: $e\n');
 }
 ```

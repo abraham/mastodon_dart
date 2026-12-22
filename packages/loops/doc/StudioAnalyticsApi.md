@@ -32,7 +32,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsComments();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsComments: $e\n');
 }
 ```
@@ -69,7 +69,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsLikes();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsLikes: $e\n');
 }
 ```
@@ -106,7 +106,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsNewFollowers();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsNewFollowers: $e\n');
 }
 ```
@@ -143,7 +143,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsProfileLinks();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsProfileLinks: $e\n');
 }
 ```
@@ -180,7 +180,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsShares();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsShares: $e\n');
 }
 ```
@@ -217,7 +217,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsSummary();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsSummary: $e\n');
 }
 ```
@@ -254,7 +254,7 @@ final api = Loops().getStudioAnalyticsApi();
 try {
     final response = api.studioAnalyticsVideoViews();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioAnalyticsApi->studioAnalyticsVideoViews: $e\n');
 }
 ```

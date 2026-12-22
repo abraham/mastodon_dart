@@ -55,17 +55,17 @@ class KlipyTrending200ResponseItemsInner {
   @JsonKey(name: r'type', required: true, includeIfNull: false)
   final String type;
 
-  @JsonKey(name: r'preview', required: true, includeIfNull: false)
-  final KlipyTrending200ResponseItemsInnerPreview preview;
+  @JsonKey(name: r'preview', required: true, includeIfNull: true)
+  final KlipyTrending200ResponseItemsInnerPreview? preview;
 
-  @JsonKey(name: r'full', required: true, includeIfNull: false)
-  final KlipyTrending200ResponseItemsInnerPreview full;
+  @JsonKey(name: r'full', required: true, includeIfNull: true)
+  final KlipyTrending200ResponseItemsInnerPreview? full;
 
-  @JsonKey(name: r'mp4', required: true, includeIfNull: false)
-  final KlipyTrending200ResponseItemsInnerPreview mp4;
+  @JsonKey(name: r'mp4', required: true, includeIfNull: true)
+  final KlipyTrending200ResponseItemsInnerPreview? mp4;
 
-  @JsonKey(name: r'webm', required: true, includeIfNull: false)
-  final KlipyTrending200ResponseItemsInnerPreview webm;
+  @JsonKey(name: r'webm', required: true, includeIfNull: true)
+  final KlipyTrending200ResponseItemsInnerPreview? webm;
 
   @JsonKey(name: r'blur_preview', required: true, includeIfNull: false)
   final String blurPreview;

@@ -27,7 +27,7 @@ final api = Loops().getUserPreferencesApi();
 try {
     final response = api.userPreferencesShow();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling UserPreferencesApi->userPreferencesShow: $e\n');
 }
 ```
@@ -65,7 +65,7 @@ final UserPreferencesUpdateRequest userPreferencesUpdateRequest = ; // UserPrefe
 try {
     final response = api.userPreferencesUpdate(userPreferencesUpdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling UserPreferencesApi->userPreferencesUpdate: $e\n');
 }
 ```

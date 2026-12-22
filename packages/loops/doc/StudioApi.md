@@ -31,7 +31,7 @@ final String sortDirection = sortDirection_example; // String |
 try {
     final response = api.studioGetAvailableVideosForPlaylists(search, limit, sortField, sortDirection);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioApi->studioGetAvailableVideosForPlaylists: $e\n');
 }
 ```
@@ -80,7 +80,7 @@ final bool onlyEmbeds = true; // bool |
 try {
     final response = api.studioGetPosts(search, limit, sortField, sortDirection, filter, onlyEmbeds);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StudioApi->studioGetPosts: $e\n');
 }
 ```

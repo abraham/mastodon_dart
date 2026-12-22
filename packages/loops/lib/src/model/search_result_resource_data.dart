@@ -5,7 +5,6 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/hashtag_resource.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
-import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 

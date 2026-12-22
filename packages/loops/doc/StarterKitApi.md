@@ -49,7 +49,7 @@ final StarterKitAccountSearchRequest starterKitAccountSearchRequest = ; // Start
 try {
     final response = api.starterKitAccountSearch(starterKitAccountSearchRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitAccountSearch: $e\n');
 }
 ```
@@ -91,7 +91,7 @@ final AccountHideSuggestionRequest accountHideSuggestionRequest = ; // AccountHi
 try {
     final response = api.starterKitAddAccount(id, accountHideSuggestionRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitAddAccount: $e\n');
 }
 ```
@@ -133,7 +133,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitCheckKitMembership(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitCheckKitMembership: $e\n');
 }
 ```
@@ -174,7 +174,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitDeleteHeader(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitDeleteHeader: $e\n');
 }
 ```
@@ -215,7 +215,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitDeleteIcon(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitDeleteIcon: $e\n');
 }
 ```
@@ -256,7 +256,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitDestroy(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitDestroy: $e\n');
 }
 ```
@@ -298,7 +298,7 @@ final StarterKitEditKitAccountSearchRequest starterKitEditKitAccountSearchReques
 try {
     final response = api.starterKitEditKitAccountSearch(id, starterKitEditKitAccountSearchRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitEditKitAccountSearch: $e\n');
 }
 ```
@@ -342,7 +342,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.starterKitGetJoinedKits(limit, sort, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitGetJoinedKits: $e\n');
 }
 ```
@@ -385,7 +385,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitGetKitPendingChanges(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitGetKitPendingChanges: $e\n');
 }
 ```
@@ -428,7 +428,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.starterKitGetMyKits(limit, sort, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitGetMyKits: $e\n');
 }
 ```
@@ -470,7 +470,7 @@ final api = Loops().getStarterKitApi();
 try {
     final response = api.starterKitGetSelfConfig();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitGetSelfConfig: $e\n');
 }
 ```
@@ -509,7 +509,7 @@ final StarterKitHandleKitMembershipRequest starterKitHandleKitMembershipRequest 
 try {
     final response = api.starterKitHandleKitMembership(id, starterKitHandleKitMembershipRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitHandleKitMembership: $e\n');
 }
 ```
@@ -551,7 +551,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitHasUsedKit(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitHasUsedKit: $e\n');
 }
 ```
@@ -592,7 +592,7 @@ final StarterKitHashtagSearchRequest starterKitHashtagSearchRequest = ; // Start
 try {
     final response = api.starterKitHashtagSearch(starterKitHashtagSearchRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitHashtagSearch: $e\n');
 }
 ```
@@ -634,7 +634,7 @@ final String accountId = accountId_example; // String |
 try {
     final response = api.starterKitRemoveAccount(id, accountId);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitRemoveAccount: $e\n');
 }
 ```
@@ -676,7 +676,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitReuse(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitReuse: $e\n');
 }
 ```
@@ -717,7 +717,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitRevokeKitMembership(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitRevokeKitMembership: $e\n');
 }
 ```
@@ -758,7 +758,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitShowKitAccounts(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitShowKitAccounts: $e\n');
 }
 ```
@@ -799,7 +799,7 @@ final StarterKitStoreRequest starterKitStoreRequest = ; // StarterKitStoreReques
 try {
     final response = api.starterKitStore(starterKitStoreRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitStore: $e\n');
 }
 ```
@@ -841,7 +841,7 @@ final StarterKitUpdateRequest starterKitUpdateRequest = ; // StarterKitUpdateReq
 try {
     final response = api.starterKitUpdate(id, starterKitUpdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitUpdate: $e\n');
 }
 ```
@@ -884,7 +884,7 @@ final MultipartFile header = BINARY_DATA_HERE; // MultipartFile |
 try {
     final response = api.starterKitUploadHeader(id, header);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitUploadHeader: $e\n');
 }
 ```
@@ -927,7 +927,7 @@ final MultipartFile icon = BINARY_DATA_HERE; // MultipartFile |
 try {
     final response = api.starterKitUploadIcon(id, icon);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitUploadIcon: $e\n');
 }
 ```
@@ -969,7 +969,7 @@ final String id = id_example; // String |
 try {
     final response = api.starterKitUse(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitUse: $e\n');
 }
 ```

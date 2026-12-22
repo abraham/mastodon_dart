@@ -299,7 +299,7 @@ class ForYouFeedApi {
       '{'
       r'videoId'
       '}',
-      videoId.toString(),
+      Uri.encodeComponent(videoId.toString()),
     );
     final _options = Options(
       method: r'DELETE',

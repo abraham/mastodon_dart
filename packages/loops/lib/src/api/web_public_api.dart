@@ -57,7 +57,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -134,7 +134,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -210,7 +210,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -351,7 +351,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -430,7 +430,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -515,7 +515,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -595,7 +595,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -678,13 +678,13 @@ class WebPublicApi {
           '{'
           r'videoId'
           '}',
-          videoId.toString(),
+          Uri.encodeComponent(videoId.toString()),
         )
         .replaceAll(
           '{'
           r'commentId'
           '}',
-          commentId.toString(),
+          Uri.encodeComponent(commentId.toString()),
         );
     final _options = Options(
       method: r'GET',
@@ -835,8 +835,8 @@ class WebPublicApi {
 
     final _queryParameters = <String, dynamic>{
       r'tag': tag,
-      r'sort': sort,
-      r'cursor': cursor,
+      if (sort != null) r'sort': sort,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -1041,7 +1041,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1124,13 +1124,13 @@ class WebPublicApi {
           '{'
           r'videoId'
           '}',
-          videoId.toString(),
+          Uri.encodeComponent(videoId.toString()),
         )
         .replaceAll(
           '{'
           r'replyId'
           '}',
-          replyId.toString(),
+          Uri.encodeComponent(replyId.toString()),
         );
     final _options = Options(
       method: r'GET',
@@ -1542,8 +1542,8 @@ class WebPublicApi {
     final _queryParameters = <String, dynamic>{
       if (sort != null) r'sort': sort,
       if (limit != null) r'limit': limit,
-      r'tag': tag,
-      r'q': q,
+      if (tag != null) r'tag': tag,
+      if (q != null) r'q': q,
       if (cursor != null) r'cursor': cursor,
     };
 
@@ -1687,7 +1687,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1833,7 +1833,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1904,7 +1904,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',

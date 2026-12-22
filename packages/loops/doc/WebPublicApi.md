@@ -52,7 +52,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicAccountFollowers(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAccountFollowers: $e\n');
 }
 ```
@@ -93,7 +93,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicAccountFollowing(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAccountFollowing: $e\n');
 }
 ```
@@ -134,7 +134,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicAccountPlaylists(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAccountPlaylists: $e\n');
 }
 ```
@@ -174,7 +174,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicAppConfiguration();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAppConfiguration: $e\n');
 }
 ```
@@ -212,7 +212,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicComments(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicComments: $e\n');
 }
 ```
@@ -254,7 +254,7 @@ final int cr = 56; // int |
 try {
     final response = api.webPublicCommentsThread(id, cr);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicCommentsThread: $e\n');
 }
 ```
@@ -297,7 +297,7 @@ final String sort = sort_example; // String |
 try {
     final response = api.webPublicGetAccountFeed(id, sort);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetAccountFeed: $e\n');
 }
 ```
@@ -339,7 +339,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicGetAccountInfoByUsername(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetAccountInfoByUsername: $e\n');
 }
 ```
@@ -381,7 +381,7 @@ final String commentId = commentId_example; // String |
 try {
     final response = api.webPublicGetCommentById(videoId, commentId);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetCommentById: $e\n');
 }
 ```
@@ -422,7 +422,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetContactInfo();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetContactInfo: $e\n');
 }
 ```
@@ -462,7 +462,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.webPublicGetKitsByHashtag(tag, sort, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetKitsByHashtag: $e\n');
 }
 ```
@@ -504,7 +504,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetLanguagesList();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetLanguagesList: $e\n');
 }
 ```
@@ -542,7 +542,7 @@ final String slug = slug_example; // String |
 try {
     final response = api.webPublicGetPageContent(slug);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetPageContent: $e\n');
 }
 ```
@@ -583,7 +583,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicGetPublicSystemNotification(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetPublicSystemNotification: $e\n');
 }
 ```
@@ -625,7 +625,7 @@ final String replyId = replyId_example; // String |
 try {
     final response = api.webPublicGetReplyById(videoId, replyId);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetReplyById: $e\n');
 }
 ```
@@ -666,7 +666,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitLatestKits();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitLatestKits: $e\n');
 }
 ```
@@ -703,7 +703,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitPopularHashtags();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitPopularHashtags: $e\n');
 }
 ```
@@ -740,7 +740,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitPopularKits();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitPopularKits: $e\n');
 }
 ```
@@ -777,7 +777,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitStats();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitStats: $e\n');
 }
 ```
@@ -814,7 +814,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitTopCreators();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitTopCreators: $e\n');
 }
 ```
@@ -856,7 +856,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.webPublicGetStarterKitsBrowse(sort, limit, tag, q, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitsBrowse: $e\n');
 }
 ```
@@ -900,7 +900,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicGetStarterKitsConfig();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetStarterKitsConfig: $e\n');
 }
 ```
@@ -940,7 +940,7 @@ final int limit = 56; // int |
 try {
     final response = api.webPublicGetVideoTags(id, cursor, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicGetVideoTags: $e\n');
 }
 ```
@@ -982,7 +982,7 @@ final api = Loops().getWebPublicApi();
 try {
     final response = api.webPublicReportTypes();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicReportTypes: $e\n');
 }
 ```
@@ -1020,7 +1020,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicShowStarterKit(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicShowStarterKit: $e\n');
 }
 ```
@@ -1061,7 +1061,7 @@ final String id = id_example; // String |
 try {
     final response = api.webPublicShowVideo(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicShowVideo: $e\n');
 }
 ```

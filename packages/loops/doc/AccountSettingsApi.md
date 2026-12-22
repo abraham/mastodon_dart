@@ -27,7 +27,7 @@ final api = Loops().getAccountSettingsApi();
 try {
     final response = api.accountSettingsGetSharingSettings();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->accountSettingsGetSharingSettings: $e\n');
 }
 ```
@@ -65,7 +65,7 @@ final AccountSettingsUpdateSharingSettingsRequest accountSettingsUpdateSharingSe
 try {
     final response = api.accountSettingsUpdateSharingSettings(accountSettingsUpdateSharingSettingsRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountSettingsApi->accountSettingsUpdateSharingSettings: $e\n');
 }
 ```

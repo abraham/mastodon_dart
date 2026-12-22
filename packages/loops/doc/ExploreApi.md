@@ -30,7 +30,7 @@ final int limit = 56; // int |
 try {
     final response = api.exploreGetTagFeed(id, cursor, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ExploreApi->exploreGetTagFeed: $e\n');
 }
 ```
@@ -72,7 +72,7 @@ final api = Loops().getExploreApi();
 try {
     final response = api.exploreGetTrendingTags();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling ExploreApi->exploreGetTrendingTags: $e\n');
 }
 ```

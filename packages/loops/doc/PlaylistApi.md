@@ -38,7 +38,7 @@ final PlaylistAddVideoRequest playlistAddVideoRequest = ; // PlaylistAddVideoReq
 try {
     final response = api.playlistAddVideo(playlist, playlistAddVideoRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistAddVideo: $e\n');
 }
 ```
@@ -79,7 +79,7 @@ final api = Loops().getPlaylistApi();
 try {
     final response = api.playlistGetLimits();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistGetLimits: $e\n');
 }
 ```
@@ -118,7 +118,7 @@ final int video = 56; // int | The video ID
 try {
     final response = api.playlistRemoveVideo(playlist, video);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistRemoveVideo: $e\n');
 }
 ```
@@ -161,7 +161,7 @@ final PlaylistReorderRequest playlistReorderRequest = ; // PlaylistReorderReques
 try {
     final response = api.playlistReorder(playlist, playlistReorderRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistReorder: $e\n');
 }
 ```
@@ -203,7 +203,7 @@ final PlaylistReorderPlaylistOrderRequest playlistReorderPlaylistOrderRequest = 
 try {
     final response = api.playlistReorderPlaylistOrder(playlistReorderPlaylistOrderRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistReorderPlaylistOrder: $e\n');
 }
 ```
@@ -245,7 +245,7 @@ final int limit = 56; // int |
 try {
     final response = api.playlistVideos(playlist, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistVideos: $e\n');
 }
 ```
@@ -286,7 +286,7 @@ final int playlist = 56; // int | The playlist ID
 
 try {
     api.playlistsDestroy(playlist);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsDestroy: $e\n');
 }
 ```
@@ -330,7 +330,7 @@ final String limit = limit_example; // String |
 try {
     final response = api.playlistsIndex(search, sortField, sortDirection, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsIndex: $e\n');
 }
 ```
@@ -374,7 +374,7 @@ final int playlist = 56; // int | The playlist ID
 try {
     final response = api.playlistsShow(playlist);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsShow: $e\n');
 }
 ```
@@ -415,7 +415,7 @@ final CreatePlaylistRequest createPlaylistRequest = ; // CreatePlaylistRequest |
 try {
     final response = api.playlistsStore(createPlaylistRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsStore: $e\n');
 }
 ```
@@ -457,7 +457,7 @@ final PlaylistsUpdateRequest playlistsUpdateRequest = ; // PlaylistsUpdateReques
 try {
     final response = api.playlistsUpdate(playlist, playlistsUpdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsUpdate: $e\n');
 }
 ```

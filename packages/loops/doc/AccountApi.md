@@ -58,7 +58,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountAccountBlock(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountBlock: $e\n');
 }
 ```
@@ -101,7 +101,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.accountAccountFollowers(id, search, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountFollowers: $e\n');
 }
 ```
@@ -146,7 +146,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.accountAccountFollowing(id, search, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountFollowing: $e\n');
 }
 ```
@@ -191,7 +191,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.accountAccountFriends(id, search, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountFriends: $e\n');
 }
 ```
@@ -234,7 +234,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountAccountSuggestedFollows(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountSuggestedFollows: $e\n');
 }
 ```
@@ -275,7 +275,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountAccountUnblock(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountUnblock: $e\n');
 }
 ```
@@ -317,7 +317,7 @@ final int limit = 56; // int |
 try {
     final response = api.accountAccountVideoLikes(cursor, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountAccountVideoLikes: $e\n');
 }
 ```
@@ -358,7 +358,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountDisablePushNotifications();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountDisablePushNotifications: $e\n');
 }
 ```
@@ -396,7 +396,7 @@ final AccountEnablePushNotificationsRequest accountEnablePushNotificationsReques
 try {
     final response = api.accountEnablePushNotifications(accountEnablePushNotificationsRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountEnablePushNotifications: $e\n');
 }
 ```
@@ -437,7 +437,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountFollow(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountFollow: $e\n');
 }
 ```
@@ -478,7 +478,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountGetAccountInfo(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetAccountInfo: $e\n');
 }
 ```
@@ -518,7 +518,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountGetContentSettings();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetContentSettings: $e\n');
 }
 ```
@@ -555,7 +555,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountGetProfileLinks();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetProfileLinks: $e\n');
 }
 ```
@@ -592,7 +592,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountGetPushNotificationStatus();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetPushNotificationStatus: $e\n');
 }
 ```
@@ -630,7 +630,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountGetRelationshipState(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetRelationshipState: $e\n');
 }
 ```
@@ -670,7 +670,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountGetStarterKitsStatus();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetStarterKitsStatus: $e\n');
 }
 ```
@@ -708,7 +708,7 @@ final int limit = 56; // int |
 try {
     final response = api.accountGetSuggestedAccounts(limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetSuggestedAccounts: $e\n');
 }
 ```
@@ -749,7 +749,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountGetSystemNotification(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountGetSystemNotification: $e\n');
 }
 ```
@@ -790,7 +790,7 @@ final AccountHideSuggestionRequest accountHideSuggestionRequest = ; // AccountHi
 try {
     final response = api.accountHideSuggestion(accountHideSuggestionRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountHideSuggestion: $e\n');
 }
 ```
@@ -831,7 +831,7 @@ final AccountMarkAllNotificationsAsReadRequest accountMarkAllNotificationsAsRead
 try {
     final response = api.accountMarkAllNotificationsAsRead(accountMarkAllNotificationsAsReadRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountMarkAllNotificationsAsRead: $e\n');
 }
 ```
@@ -872,7 +872,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountMarkNotificationAsRead(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountMarkNotificationAsRead: $e\n');
 }
 ```
@@ -912,7 +912,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountNotificationUnreadCount();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountNotificationUnreadCount: $e\n');
 }
 ```
@@ -950,7 +950,7 @@ final String type = type_example; // String |
 try {
     final response = api.accountNotifications(type);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountNotifications: $e\n');
 }
 ```
@@ -991,7 +991,7 @@ final AccountProfileLinkStoreRequest accountProfileLinkStoreRequest = ; // Accou
 try {
     final response = api.accountProfileLinkStore(accountProfileLinkStoreRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountProfileLinkStore: $e\n');
 }
 ```
@@ -1032,7 +1032,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountRemoveProfileLink(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountRemoveProfileLink: $e\n');
 }
 ```
@@ -1072,7 +1072,7 @@ final api = Loops().getAccountApi();
 try {
     final response = api.accountSelfAccountInfo();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountSelfAccountInfo: $e\n');
 }
 ```
@@ -1110,7 +1110,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountUndoFollowRequest(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUndoFollowRequest: $e\n');
 }
 ```
@@ -1151,7 +1151,7 @@ final String id = id_example; // String |
 try {
     final response = api.accountUnfollow(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUnfollow: $e\n');
 }
 ```
@@ -1192,7 +1192,7 @@ final AccountHideSuggestionRequest accountHideSuggestionRequest = ; // AccountHi
 try {
     final response = api.accountUnhideSuggestion(accountHideSuggestionRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUnhideSuggestion: $e\n');
 }
 ```
@@ -1233,7 +1233,7 @@ final AccountUpdateContentSettingsRequest accountUpdateContentSettingsRequest = 
 try {
     final response = api.accountUpdateContentSettings(accountUpdateContentSettingsRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUpdateContentSettings: $e\n');
 }
 ```
@@ -1274,7 +1274,7 @@ final AccountUpdateEmbedSettingsRequest accountUpdateEmbedSettingsRequest = ; //
 try {
     final response = api.accountUpdateEmbedSettings(accountUpdateEmbedSettingsRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUpdateEmbedSettings: $e\n');
 }
 ```
@@ -1315,7 +1315,7 @@ final AccountUpdateStarterKitsStatusRequest accountUpdateStarterKitsStatusReques
 try {
     final response = api.accountUpdateStarterKitsStatus(accountUpdateStarterKitsStatusRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AccountApi->accountUpdateStarterKitsStatus: $e\n');
 }
 ```

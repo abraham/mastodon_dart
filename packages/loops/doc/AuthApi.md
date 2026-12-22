@@ -28,7 +28,7 @@ final AuthRegisterAppRequest authRegisterAppRequest = ; // AuthRegisterAppReques
 try {
     final response = api.authRegisterApp(authRegisterAppRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AuthApi->authRegisterApp: $e\n');
 }
 ```
@@ -69,7 +69,7 @@ final AuthVerifyTwoFactorRequest authVerifyTwoFactorRequest = ; // AuthVerifyTwo
 try {
     final response = api.authVerifyTwoFactor(authVerifyTwoFactorRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling AuthApi->authVerifyTwoFactor: $e\n');
 }
 ```

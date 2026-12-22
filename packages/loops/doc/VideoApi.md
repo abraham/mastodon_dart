@@ -54,7 +54,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoBookmark(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoBookmark: $e\n');
 }
 ```
@@ -96,7 +96,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoDeleteComment(vid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoDeleteComment: $e\n');
 }
 ```
@@ -140,7 +140,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoDeleteCommentReply(vid, pid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoDeleteCommentReply: $e\n');
 }
 ```
@@ -183,7 +183,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoDestroy(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoDestroy: $e\n');
 }
 ```
@@ -225,7 +225,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoHideComment(vid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoHideComment: $e\n');
 }
 ```
@@ -269,7 +269,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoHideCommentReply(vid, pid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoHideCommentReply: $e\n');
 }
 ```
@@ -312,7 +312,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoLike(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoLike: $e\n');
 }
 ```
@@ -354,7 +354,7 @@ final int limit = 56; // int |
 try {
     final response = api.videoShowAutocompleteAccounts(q, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowAutocompleteAccounts: $e\n');
 }
 ```
@@ -397,7 +397,7 @@ final int limit = 56; // int |
 try {
     final response = api.videoShowAutocompleteTags(q, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowAutocompleteTags: $e\n');
 }
 ```
@@ -441,7 +441,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoShowCommentReplyHistory(vid, cid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentReplyHistory: $e\n');
 }
 ```
@@ -485,7 +485,7 @@ final String cid = cid_example; // String |
 try {
     final response = api.videoShowCommentsHistory(vid, cid);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentsHistory: $e\n');
 }
 ```
@@ -527,7 +527,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoShowHiddenComments(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowHiddenComments: $e\n');
 }
 ```
@@ -568,7 +568,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoShowVideoHistory(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowVideoHistory: $e\n');
 }
 ```
@@ -609,7 +609,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoShowVideoLikes(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowVideoLikes: $e\n');
 }
 ```
@@ -650,7 +650,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoShowVideoShares(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowVideoShares: $e\n');
 }
 ```
@@ -704,7 +704,7 @@ final String lang = lang_example; // String |
 try {
     final response = api.videoStore(video, thumbnail, description, commentState, canDownload, canComment, canDuet, canStitch, canEmbed, isSensitive, altText, containsAi, containsAd, lang);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStore: $e\n');
 }
 ```
@@ -759,7 +759,7 @@ final StoreCommentRequest storeCommentRequest = ; // StoreCommentRequest |
 try {
     final response = api.videoStoreComment(vid, storeCommentRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreComment: $e\n');
 }
 ```
@@ -802,7 +802,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoStoreCommentLike(vid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentLike: $e\n');
 }
 ```
@@ -845,7 +845,7 @@ final StoreCommentMediaRequest storeCommentMediaRequest = ; // StoreCommentMedia
 try {
     final response = api.videoStoreCommentMedia(vid, storeCommentMediaRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentMedia: $e\n');
 }
 ```
@@ -889,7 +889,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoStoreCommentReplyLike(vid, pid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentReplyLike: $e\n');
 }
 ```
@@ -934,7 +934,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoStoreCommentReplyUnlike(vid, pid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentReplyUnlike: $e\n');
 }
 ```
@@ -978,7 +978,7 @@ final StoreCommentReplyUpdateRequest storeCommentReplyUpdateRequest = ; // Store
 try {
     final response = api.videoStoreCommentReplyUpdate(vid, storeCommentReplyUpdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentReplyUpdate: $e\n');
 }
 ```
@@ -1021,7 +1021,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoStoreCommentUnlike(vid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentUnlike: $e\n');
 }
 ```
@@ -1064,7 +1064,7 @@ final StoreCommentUpdateRequest storeCommentUpdateRequest = ; // StoreCommentUpd
 try {
     final response = api.videoStoreCommentUpdate(vid, storeCommentUpdateRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoStoreCommentUpdate: $e\n');
 }
 ```
@@ -1106,7 +1106,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoUnbookmark(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoUnbookmark: $e\n');
 }
 ```
@@ -1148,7 +1148,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoUnhideComment(vid, id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoUnhideComment: $e\n');
 }
 ```
@@ -1190,7 +1190,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoUnlike(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoUnlike: $e\n');
 }
 ```
@@ -1232,7 +1232,7 @@ final UpdateVideoRequest updateVideoRequest = ; // UpdateVideoRequest |
 try {
     final response = api.videoUpdate(id, updateVideoRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoApi->videoUpdate: $e\n');
 }
 ```

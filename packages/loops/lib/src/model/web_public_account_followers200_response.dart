@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 

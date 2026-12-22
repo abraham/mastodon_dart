@@ -30,7 +30,7 @@ final int limit = 56; // int |
 try {
     final response = api.klipySearch(type, page, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling KlipyApi->klipySearch: $e\n');
 }
 ```
@@ -75,7 +75,7 @@ final int limit = 56; // int |
 try {
     final response = api.klipyTrending(type, page, limit);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling KlipyApi->klipyTrending: $e\n');
 }
 ```

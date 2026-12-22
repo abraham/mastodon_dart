@@ -28,7 +28,7 @@ final String id = id_example; // String |
 try {
     final response = api.videoSoundGetSoundDetails(id);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoSoundApi->videoSoundGetSoundDetails: $e\n');
 }
 ```
@@ -71,7 +71,7 @@ final String cursor = cursor_example; // String |
 try {
     final response = api.videoSoundGetSoundFeed(id, key, cursor);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling VideoSoundApi->videoSoundGetSoundFeed: $e\n');
 }
 ```

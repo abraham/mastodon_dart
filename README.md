@@ -24,9 +24,10 @@ The snapshot is OpenAPI 3.1.0, Loops API version 1.0.0.12. The build first runs
 rewrites parts of the spec that the generator can't represent or that disagree
 with the server. Add corrections there instead of editing generated code.
 
-The [templates](./packages/loops_generator/templates) directory overrides two
-generator templates that otherwise drop multipart bodies and reject untyped
-responses.
+The generator version is pinned in
+[openapi_generator_config.json](./packages/loops_generator/openapi_generator_config.json).
+The [templates](./packages/loops_generator/templates) directory overrides the
+one generator template that rejects untyped responses.
 
 ## Testing
 

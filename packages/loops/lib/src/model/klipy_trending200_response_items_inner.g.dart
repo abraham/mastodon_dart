@@ -35,27 +35,35 @@ KlipyTrending200ResponseItemsInner _$KlipyTrending200ResponseItemsInnerFromJson(
     type: $checkedConvert('type', (v) => v as String),
     preview: $checkedConvert(
       'preview',
-      (v) => KlipyTrending200ResponseItemsInnerPreview.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : KlipyTrending200ResponseItemsInnerPreview.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
     full: $checkedConvert(
       'full',
-      (v) => KlipyTrending200ResponseItemsInnerPreview.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : KlipyTrending200ResponseItemsInnerPreview.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
     mp4: $checkedConvert(
       'mp4',
-      (v) => KlipyTrending200ResponseItemsInnerPreview.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : KlipyTrending200ResponseItemsInnerPreview.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
     webm: $checkedConvert(
       'webm',
-      (v) => KlipyTrending200ResponseItemsInnerPreview.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => v == null
+          ? null
+          : KlipyTrending200ResponseItemsInnerPreview.fromJson(
+              v as Map<String, dynamic>,
+            ),
     ),
     blurPreview: $checkedConvert('blur_preview', (v) => v as String),
     width: $checkedConvert('width', (v) => (v as num).toInt()),
@@ -72,10 +80,10 @@ Map<String, dynamic> _$KlipyTrending200ResponseItemsInnerToJson(
   'slug': instance.slug,
   'title': instance.title,
   'type': instance.type,
-  'preview': instance.preview.toJson(),
-  'full': instance.full.toJson(),
-  'mp4': instance.mp4.toJson(),
-  'webm': instance.webm.toJson(),
+  'preview': instance.preview?.toJson(),
+  'full': instance.full?.toJson(),
+  'mp4': instance.mp4?.toJson(),
+  'webm': instance.webm?.toJson(),
   'blur_preview': instance.blurPreview,
   'width': instance.width,
   'height': instance.height,

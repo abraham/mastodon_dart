@@ -48,7 +48,7 @@ class KlipyApi {
       '{'
       r'type'
       '}',
-      type.toString(),
+      Uri.encodeComponent(type.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -135,7 +135,7 @@ class KlipyApi {
       '{'
       r'type'
       '}',
-      type.toString(),
+      Uri.encodeComponent(type.toString()),
     );
     final _options = Options(
       method: r'GET',

@@ -30,7 +30,7 @@ final api = Loops().getEmailChangeApi();
 try {
     final response = api.emailChangeCancelEmailChange();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling EmailChangeApi->emailChangeCancelEmailChange: $e\n');
 }
 ```
@@ -68,7 +68,7 @@ final ChangeEmailRequest changeEmailRequest = ; // ChangeEmailRequest |
 try {
     final response = api.emailChangeChangeEmail(changeEmailRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling EmailChangeApi->emailChangeChangeEmail: $e\n');
 }
 ```
@@ -108,7 +108,7 @@ final api = Loops().getEmailChangeApi();
 try {
     final response = api.emailChangeGetEmailSettings();
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling EmailChangeApi->emailChangeGetEmailSettings: $e\n');
 }
 ```
@@ -146,7 +146,7 @@ final EmailChangeResendEmailChangeRequest emailChangeResendEmailChangeRequest = 
 try {
     final response = api.emailChangeResendEmailChange(emailChangeResendEmailChangeRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling EmailChangeApi->emailChangeResendEmailChange: $e\n');
 }
 ```
@@ -187,7 +187,7 @@ final EmailChangeVerifyEmailChangeRequest emailChangeVerifyEmailChangeRequest = 
 try {
     final response = api.emailChangeVerifyEmailChange(emailChangeVerifyEmailChangeRequest);
     print(response);
-} catch on DioException (e) {
+} on DioException catch (e) {
     print('Exception when calling EmailChangeApi->emailChangeVerifyEmailChange: $e\n');
 }
 ```

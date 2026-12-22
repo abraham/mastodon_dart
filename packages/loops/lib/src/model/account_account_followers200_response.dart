@@ -5,7 +5,6 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/account_account_followers200_response_meta.dart';
 import 'package:loops/src/model/account_account_followers200_response_links.dart';
-import 'dart:core';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:equatable/src/equatable_utils.dart';
 

@@ -65,7 +65,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -146,13 +146,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -238,19 +238,19 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'pid'
           '}',
-          pid.toString(),
+          Uri.encodeComponent(pid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -330,7 +330,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -414,13 +414,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -506,19 +506,19 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'pid'
           '}',
-          pid.toString(),
+          Uri.encodeComponent(pid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -598,7 +598,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -845,19 +845,19 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'cid'
           '}',
-          cid.toString(),
+          Uri.encodeComponent(cid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'GET',
@@ -941,13 +941,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'cid'
           '}',
-          cid.toString(),
+          Uri.encodeComponent(cid.toString()),
         );
     final _options = Options(
       method: r'GET',
@@ -1023,7 +1023,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1099,7 +1099,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1175,7 +1175,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1251,7 +1251,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'GET',
@@ -1460,7 +1460,7 @@ class VideoApi {
       '{'
       r'vid'
       '}',
-      vid.toString(),
+      Uri.encodeComponent(vid.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1554,13 +1554,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -1638,7 +1638,7 @@ class VideoApi {
       '{'
       r'vid'
       '}',
-      vid.toString(),
+      Uri.encodeComponent(vid.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -1735,19 +1735,19 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'pid'
           '}',
-          pid.toString(),
+          Uri.encodeComponent(pid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -1829,19 +1829,19 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'pid'
           '}',
-          pid.toString(),
+          Uri.encodeComponent(pid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -1924,7 +1924,7 @@ class VideoApi {
       '{'
       r'vid'
       '}',
-      vid.toString(),
+      Uri.encodeComponent(vid.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -2022,13 +2022,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -2106,7 +2106,7 @@ class VideoApi {
       '{'
       r'vid'
       '}',
-      vid.toString(),
+      Uri.encodeComponent(vid.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -2197,7 +2197,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -2277,13 +2277,13 @@ class VideoApi {
           '{'
           r'vid'
           '}',
-          vid.toString(),
+          Uri.encodeComponent(vid.toString()),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          id.toString(),
+          Uri.encodeComponent(id.toString()),
         );
     final _options = Options(
       method: r'POST',
@@ -2359,7 +2359,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
@@ -2438,7 +2438,7 @@ class VideoApi {
       '{'
       r'id'
       '}',
-      id.toString(),
+      Uri.encodeComponent(id.toString()),
     );
     final _options = Options(
       method: r'POST',
