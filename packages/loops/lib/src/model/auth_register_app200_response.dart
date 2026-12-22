@@ -17,44 +17,50 @@ part 'auth_register_app200_response.g.dart';
 class AuthRegisterApp200Response {
   /// Returns a new [AuthRegisterApp200Response] instance.
   AuthRegisterApp200Response({
-    required this.clientId,
+    required this.id,
 
-    required this.clientName,
+    required this.name,
+
+    required this.redirectUri,
+
+    required this.clientId,
 
     required this.clientSecret,
 
-    required this.redirectUris,
-
-    required this.vapidKey,
+    this.website,
   });
+
+  @JsonKey(name: r'id', required: true, includeIfNull: false)
+  final String id;
+
+  @JsonKey(name: r'name', required: true, includeIfNull: false)
+  final String name;
+
+  @JsonKey(name: r'redirect_uri', required: true, includeIfNull: false)
+  final String redirectUri;
 
   @JsonKey(name: r'client_id', required: true, includeIfNull: false)
   final String clientId;
 
-  @JsonKey(name: r'client_name', required: true, includeIfNull: false)
-  final String clientName;
-
   @JsonKey(name: r'client_secret', required: true, includeIfNull: true)
   final String? clientSecret;
 
-  @JsonKey(name: r'redirect_uris', required: true, includeIfNull: false)
-  final String redirectUris;
-
-  @JsonKey(name: r'vapid_key', required: true, includeIfNull: false)
-  final Object vapidKey;
+  @JsonKey(name: r'website', required: false, includeIfNull: false)
+  final String? website;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is AuthRegisterApp200Response &&
             runtimeType == other.runtimeType &&
             equals(
-              [clientId, clientName, clientSecret, redirectUris, vapidKey],
+              [id, name, redirectUri, clientId, clientSecret, website],
               [
+                other.id,
+                other.name,
+                other.redirectUri,
                 other.clientId,
-                other.clientName,
                 other.clientSecret,
-                other.redirectUris,
-                other.vapidKey,
+                other.website,
               ],
             );
   }
@@ -63,11 +69,12 @@ class AuthRegisterApp200Response {
   int get hashCode =>
       runtimeType.hashCode ^
       mapPropsToHashCode([
+        id,
+        name,
+        redirectUri,
         clientId,
-        clientName,
         clientSecret,
-        redirectUris,
-        vapidKey,
+        website,
       ]);
 
   factory AuthRegisterApp200Response.fromJson(Map<String, dynamic> json) =>

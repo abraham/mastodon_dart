@@ -31,3 +31,49 @@ print(feed.data?.data);
 
 The following feed requires an access token; the public video endpoint does
 not. OAuth authorization and token storage are left to the calling application.
+
+## OAuth authorization code flow
+
+```dart
+import 'package:loops/loops_auth.dart';
+import 'package:loops/loops_instance.dart';
+
+final oauth = LoopsOAuthClient(Uri.parse('https://loops.video'));
+final app = await oauth.registerApplication(
+  clientName: 'My Loops client',
+  redirectUri: Uri.parse('myapp://oauth/callback'),
+  scopes: ['read', 'follow'],
+);
+
+final request = OAuthAuthorizationRequest.create(
+  instanceOrigin: oauth.instanceOrigin,
+  clientId: app.clientId,
+  redirectUri: app.redirectUri,
+  scopes: ['read', 'follow'],
+);
+// Open request.authorizationUri in a browser and receive the redirect.
+final callbackUri = Uri.parse('myapp://oauth/callback').replace(
+  queryParameters: {
+    'code': 'AUTHORIZATION_CODE',
+    'state': request.state,
+  },
+);
+final code = request.authorizationCodeFromCallback(callbackUri);
+final token = await oauth.exchangeAuthorizationCode(
+  clientId: app.clientId,
+  redirectUri: app.redirectUri,
+  scopes: ['read', 'follow'],
+  code: code,
+  codeVerifier: request.codeVerifier,
+);
+final loops = loopsForInstance(
+  oauth.instanceOrigin,
+  accessToken: token.accessToken,
+);
+```
+
+The authorization request uses `state` and S256 PKCE by default. Keep the
+returned state and verifier with the pending login, validate the callback with
+`authorizationCodeFromCallback`, and store tokens using the host application's
+secure storage. A confidential client may pass its `clientSecret` to the token
+exchange; do not ship that secret in a native or browser application.

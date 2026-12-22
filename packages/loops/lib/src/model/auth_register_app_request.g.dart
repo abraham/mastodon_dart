@@ -15,10 +15,9 @@ AuthRegisterAppRequest _$AuthRegisterAppRequestFromJson(
     $checkKeys(json, requiredKeys: const ['client_name', 'redirect_uris']);
     final val = AuthRegisterAppRequest(
       clientName: $checkedConvert('client_name', (v) => v as String),
-      redirectUris: $checkedConvert(
-        'redirect_uris',
-        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
-      ),
+      redirectUris: $checkedConvert('redirect_uris', (v) => v as String),
+      scopes: $checkedConvert('scopes', (v) => v as String? ?? 'read'),
+      website: $checkedConvert('website', (v) => v as String?),
     );
     return val;
   },
@@ -33,4 +32,6 @@ Map<String, dynamic> _$AuthRegisterAppRequestToJson(
 ) => <String, dynamic>{
   'client_name': instance.clientName,
   'redirect_uris': instance.redirectUris,
+  'scopes': ?instance.scopes,
+  'website': ?instance.website,
 };

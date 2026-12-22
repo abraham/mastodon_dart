@@ -2938,11 +2938,15 @@
                     "type": "string"
                   },
                   "redirect_uris": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "minItems": 1
+                    "type": "string"
+                  },
+                  "scopes": {
+                    "type": "string",
+                    "default": "read"
+                  },
+                  "website": {
+                    "type": "string",
+                    "format": "uri"
                   }
                 },
                 "required": [
@@ -2961,10 +2965,23 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "client_id": {
+                    "id": {
                       "type": "string"
                     },
-                    "client_name": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "website": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uri"
+                    },
+                    "redirect_uri": {
+                      "type": "string"
+                    },
+                    "client_id": {
                       "type": "string"
                     },
                     "client_secret": {
@@ -2972,20 +2989,14 @@
                         "string",
                         "null"
                       ]
-                    },
-                    "redirect_uris": {
-                      "type": "string"
-                    },
-                    "vapid_key": {
-                      "type": "null"
                     }
                   },
                   "required": [
+                    "id",
+                    "name",
+                    "redirect_uri",
                     "client_id",
-                    "client_name",
-                    "client_secret",
-                    "redirect_uris",
-                    "vapid_key"
+                    "client_secret"
                   ]
                 }
               }

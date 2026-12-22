@@ -6,6 +6,26 @@ import 'package:loops/src/api.dart';
 /// The API is served under `/api`. If [dio] is supplied, its base URL is
 /// updated to the selected instance's API URL.
 Loops loopsForInstance(Uri instanceOrigin, {Dio? dio, String? accessToken}) {
+  final origin = normalizeLoopsInstanceOrigin(instanceOrigin);
+  if (accessToken != null &&
+      (accessToken.trim().isEmpty || RegExp(r'\s').hasMatch(accessToken))) {
+    throw ArgumentError.value(
+      accessToken,
+      'accessToken',
+      'Must be non-empty and contain no whitespace',
+    );
+  }
+
+  final clientDio = dio ?? Dio();
+  clientDio.options.baseUrl = origin.replace(path: '/api').toString();
+  if (accessToken != null) {
+    clientDio.options.headers['Authorization'] = 'Bearer $accessToken';
+  }
+  return Loops(dio: clientDio);
+}
+
+/// Validates and canonicalizes an HTTP(S) Loops instance origin.
+Uri normalizeLoopsInstanceOrigin(Uri instanceOrigin) {
   if (!instanceOrigin.isAbsolute ||
       !instanceOrigin.hasAuthority ||
       instanceOrigin.host.isEmpty ||
@@ -20,14 +40,5 @@ Loops loopsForInstance(Uri instanceOrigin, {Dio? dio, String? accessToken}) {
       'Expected an HTTP(S) origin',
     );
   }
-  if (accessToken != null && accessToken.isEmpty) {
-    throw ArgumentError.value(accessToken, 'accessToken', 'Must not be empty');
-  }
-
-  final clientDio = dio ?? Dio();
-  clientDio.options.baseUrl = instanceOrigin.replace(path: '/api').toString();
-  if (accessToken != null) {
-    clientDio.options.headers['Authorization'] = 'Bearer $accessToken';
-  }
-  return Loops(dio: clientDio);
+  return instanceOrigin.replace(path: '', query: null, fragment: null);
 }

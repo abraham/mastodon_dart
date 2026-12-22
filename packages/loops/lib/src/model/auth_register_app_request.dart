@@ -20,27 +20,48 @@ class AuthRegisterAppRequest {
     required this.clientName,
 
     required this.redirectUris,
+
+    this.scopes = 'read',
+
+    this.website,
   });
 
   @JsonKey(name: r'client_name', required: true, includeIfNull: false)
   final String clientName;
 
   @JsonKey(name: r'redirect_uris', required: true, includeIfNull: false)
-  final List<String> redirectUris;
+  final String redirectUris;
+
+  @JsonKey(
+    defaultValue: 'read',
+    name: r'scopes',
+    required: false,
+    includeIfNull: false,
+  )
+  final String? scopes;
+
+  @JsonKey(name: r'website', required: false, includeIfNull: false)
+  final String? website;
 
   bool operator ==(Object other) {
     return identical(this, other) ||
         other is AuthRegisterAppRequest &&
             runtimeType == other.runtimeType &&
             equals(
-              [clientName, redirectUris],
-              [other.clientName, other.redirectUris],
+              [clientName, redirectUris, scopes, website],
+              [
+                other.clientName,
+                other.redirectUris,
+                other.scopes,
+                other.website,
+              ],
             );
   }
 
   @override
   int get hashCode =>
-      runtimeType.hashCode ^ mapPropsToHashCode([clientName, redirectUris]);
+      runtimeType.hashCode ^
+      mapPropsToHashCode([clientName, redirectUris, scopes, website]);
 
   factory AuthRegisterAppRequest.fromJson(Map<String, dynamic> json) =>
       _$AuthRegisterAppRequestFromJson(json);
