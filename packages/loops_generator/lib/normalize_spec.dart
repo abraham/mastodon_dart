@@ -1,0 +1,268 @@
+/// Rewrites the parts of the published Loops spec that the Dart generator
+/// cannot represent, or that disagree with what a Loops server returns.
+///
+/// The rules are idempotent, so they can run against an already normalized
+/// snapshot on every build.
+Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
+  final schemas = _map(_map(spec['components'])['schemas']);
+  final requestSchemas = _requestSchemaNames(spec, schemas);
+
+  for (final name in schemas.keys.toList()) {
+    if (!requestSchemas.contains(name)) {
+      schemas[name] = _normalizeResponse(schemas[name]);
+    }
+  }
+  for (final path in _map(spec['paths']).values) {
+    for (final operation in _map(path).values.whereType<Map>()) {
+      if (operation['responses'] case final Map responses) {
+        final normalized = _map(_normalizeResponse(responses));
+        operation['responses'] = normalized;
+        _untypeUninferredBody(_map(normalized['200']));
+      }
+    }
+  }
+
+  // The server validates this as an image file; the spec says it is a string.
+  final upload = schemas['StoreVideoRequest'];
+  if (upload is Map) {
+    _map(upload['properties'])['thumbnail'] = <String, dynamic>{
+      'type': 'string',
+      'format': 'binary',
+      'contentMediaType': 'application/octet-stream',
+    };
+  }
+  return spec;
+}
+
+/// Drops the body type of a [response] whose shape the spec could not infer.
+///
+/// These are published as a string or an array of anything, but the server
+/// usually sends an object.
+void _untypeUninferredBody(Map<String, dynamic> response) {
+  final body = _map(_map(response['content'])['application/json']);
+  final schema = _map(body['schema']);
+  final items = schema['items'];
+  if (schema['type'] == 'string' || (items is Map && items.isEmpty)) {
+    body['schema'] = <String, dynamic>{};
+  }
+}
+
+/// Properties the server omits although the spec requires them.
+const _optionalProperties = {'has_hidden_comments'};
+
+/// Types for properties the spec only knows as `null`, or mistypes as strings.
+const _nullPropertyTypes = {
+  'has_liked': 'boolean',
+  'is_blocking': 'boolean',
+  'first': 'string',
+  'last': 'string',
+  'prev': 'string',
+  'next': 'string',
+  'next_cursor': 'string',
+  'prev_cursor': 'string',
+  'p_id': 'string',
+  'remote_url': 'string',
+  'url': 'string',
+};
+const _stringPropertyCorrections = {
+  'hashtags': 'any',
+  'stats': 'any',
+  'is_owner': 'boolean',
+  'can_embed': 'boolean',
+  'likes': 'integer',
+};
+
+dynamic _normalizeResponse(dynamic node) {
+  if (node is List) return node.map(_normalizeResponse).toList();
+  if (node is! Map) return node;
+
+  final result = <String, dynamic>{
+    for (final MapEntry(:key, :value) in node.entries)
+      key as String: key == 'properties' && value is Map
+          ? <String, dynamic>{
+              for (final property in value.entries)
+                property.key as String: _normalizeProperty(
+                  property.key as String,
+                  _normalizeResponse(property.value),
+                ),
+            }
+          : _normalizeResponse(value),
+  };
+
+  if (result['type'] is String || result['type'] is List) {
+    // A closed set of values makes the whole response undecodable as soon as
+    // the server sends anything else.
+    result
+      ..remove('const')
+      ..remove('enum');
+  }
+  if (result.remove('prefixItems') case final List items) {
+    // One-element tuples. An item the spec could not infer is typed as string.
+    final item = items.first as Map<String, dynamic>;
+    result
+      ..remove('minItems')
+      ..remove('maxItems')
+      ..remove('additionalItems')
+      ..['items'] = item['type'] == 'string' ? <String, dynamic>{} : item;
+  }
+  if (result['additionalProperties'] case final Map values
+      when values.isEmpty) {
+    // The generator maps `null` to `Object?`, so entries may be null.
+    result['additionalProperties'] = <String, dynamic>{'type': 'null'};
+  }
+  if (result['maxItems'] == 0) {
+    // An empty array literal in the server source, not a real item type.
+    result['items'] = <String, dynamic>{};
+  }
+  if (result['required'] case final List required) {
+    result['required'] = [
+      for (final name in required)
+        if (!_optionalProperties.contains(name)) name,
+    ];
+  }
+  if (result['anyOf'] case final List variants) {
+    final merged = _merge(variants.cast<Map<String, dynamic>>());
+    if (merged != null) {
+      return <String, dynamic>{...result..remove('anyOf'), ...merged};
+    }
+  }
+  return result;
+}
+
+dynamic _normalizeProperty(String name, dynamic schema) {
+  if (schema is! Map) return schema;
+  if (schema['type'] == 'null') {
+    final type = _nullPropertyTypes[name];
+    return type == null
+        ? <String, dynamic>{}
+        : <String, dynamic>{
+            'type': [type, 'null'],
+          };
+  }
+  final correction = _stringPropertyCorrections[name];
+  if (correction != null && _types(_map(schema)).contains('string')) {
+    if (correction == 'any') return <String, dynamic>{};
+    return <String, dynamic>{...schema, 'type': correction};
+  }
+  return schema;
+}
+
+/// Combines union [variants] into one schema that accepts each of them.
+///
+/// The generator keeps only the last variant of a union, which drops fields
+/// and picks up the types of placeholder variants. Returns null if the
+/// variants have no common representation.
+Map<String, dynamic>? _merge(List<Map<String, dynamic>> variants) {
+  final flat = [
+    for (final variant in variants)
+      if (variant['anyOf'] case final List nested)
+        ...nested.cast<Map<String, dynamic>>()
+      else
+        variant,
+  ];
+  if (flat.isEmpty) return {};
+  final nullable = flat.any((v) => _types(v).contains('null'));
+  var candidates = flat.where((v) => v['type'] != 'null').toList();
+  if (candidates.isEmpty) return {'type': 'null'};
+
+  // PHP returns `[]` or `false` where an object is missing.
+  final objects = candidates.where(_isObject).toList();
+  if (objects.isNotEmpty) {
+    candidates = objects;
+  } else {
+    final filled = candidates.where((v) => v['maxItems'] != 0).toList();
+    if (filled.isNotEmpty) candidates = filled;
+    final known = candidates.where((v) => v.isNotEmpty).toList();
+    if (known.isEmpty) return {};
+    candidates = known;
+  }
+
+  final Map<String, dynamic> merged;
+  final refs = candidates.map((v) => v[r'$ref']).toSet();
+  if (refs.length == 1 && refs.single != null) {
+    merged = {...candidates.first};
+    return nullable
+        ? {
+            'anyOf': [
+              merged,
+              <String, dynamic>{'type': 'null'},
+            ],
+          }
+        : merged;
+  } else if (refs.any((ref) => ref != null)) {
+    return null;
+  } else if (candidates.every(_isObject)) {
+    merged = _mergeObjects(candidates);
+  } else {
+    final types = candidates.expand(_types).toSet()..remove('null');
+    if (types.length != 1) return {};
+    merged = {...candidates.first, 'type': types.single};
+    if (types.single == 'array') {
+      merged['items'] =
+          _merge([
+            for (final v in candidates)
+              if (v['items'] case final Map<String, dynamic> items) items,
+          ]) ??
+          <String, dynamic>{};
+    }
+  }
+  if (nullable) merged['type'] = [merged['type'], 'null'];
+  return merged;
+}
+
+Map<String, dynamic> _mergeObjects(List<Map<String, dynamic>> objects) {
+  if (objects.length == 1) return {...objects.single, 'type': 'object'};
+
+  final properties = <String, List<Map<String, dynamic>>>{};
+  for (final object in objects) {
+    for (final MapEntry(:key, :value) in _map(object['properties']).entries) {
+      properties.putIfAbsent(key, () => []).add(_map(value));
+    }
+  }
+  final required = objects
+      .map((o) => {...?(o['required'] as List?)?.cast<String>()})
+      .reduce((a, b) => a.intersection(b));
+  return {
+    'type': 'object',
+    'properties': {
+      for (final MapEntry(:key, :value) in properties.entries)
+        key: _normalizeProperty(key, _merge(value) ?? <String, dynamic>{}),
+    },
+    if (required.isNotEmpty) 'required': required.toList(),
+  };
+}
+
+bool _isObject(Map<String, dynamic> schema) =>
+    _types(schema).contains('object') || schema.containsKey('properties');
+
+List<String> _types(Map<String, dynamic> schema) => switch (schema['type']) {
+  final String type => [type],
+  final List types => types.cast<String>(),
+  _ => const [],
+};
+
+Set<String> _requestSchemaNames(
+  Map<String, dynamic> spec,
+  Map<String, dynamic> schemas,
+) {
+  final names = <String>{};
+  void visit(dynamic node) {
+    if (node is List) node.forEach(visit);
+    if (node is! Map) return;
+    if (node[r'$ref'] case final String ref) {
+      final name = ref.split('/').last;
+      if (names.add(name)) visit(schemas[name]);
+    }
+    node.values.forEach(visit);
+  }
+
+  for (final path in _map(spec['paths']).values) {
+    for (final operation in _map(path).values.whereType<Map>()) {
+      visit(operation['requestBody']);
+    }
+  }
+  return names;
+}
+
+Map<String, dynamic> _map(dynamic value) =>
+    value == null ? {} : value as Map<String, dynamic>;
