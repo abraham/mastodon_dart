@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -28,7 +28,7 @@ Autocomplete mentions
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -71,7 +71,7 @@ Delete a story
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -114,7 +114,7 @@ Get the stories carousel
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -153,7 +153,7 @@ Get the stories carousel (v1.1)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -192,7 +192,7 @@ List story viewers
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -237,7 +237,7 @@ Mark a story as seen
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -279,7 +279,7 @@ Publish a story
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -324,7 +324,7 @@ Publish a story (v1.1)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -367,7 +367,7 @@ Reply to a story
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -410,7 +410,7 @@ Upload story media (v1.1)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 

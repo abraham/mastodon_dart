@@ -1,20 +1,25 @@
 import 'dart:io';
 
-const _lib = 'packages/pixelfed/lib/src';
+const _package = 'packages/pixelfed';
 
 /// A text replacement applied to generated code.
 ///
 /// Fails when nothing matches, so a hack made obsolete by a generator upgrade
 /// is noticed rather than silently doing nothing.
 class Hack {
-  const Hack(this.description, this.pattern, this.replacement, {this.file});
+  const Hack(
+    this.description,
+    this.pattern,
+    this.replacement, {
+    this.path = 'lib/src/api',
+  });
 
   final String description;
   final Pattern pattern;
   final String Function(Match match) replacement;
 
-  /// The file to change, or every API file when null.
-  final String? file;
+  /// The file to change, or a directory to change every file in.
+  final String path;
 }
 
 /// Model fields that Pixelfed sends as more than one type, with the function
@@ -104,41 +109,64 @@ final hacks = [
         "if (targetType.startsWith('List<')) {\n"
         'value = readItems(value); // ignore: parameter_assignments\n'
         '}',
-    file: 'deserialize.dart',
+    path: 'lib/src/deserialize.dart',
   ),
   Hack(
     'Import readItems',
     RegExp(r'^import '),
     (m) => '$_readersImport\n${m[0]}',
-    file: 'deserialize.dart',
+    path: 'lib/src/deserialize.dart',
+  ),
+  Hack(
+    'Export pagination helpers',
+    "export 'package:pixelfed/src/auth/oauth.dart';",
+    (m) => "${m[0]}\nexport 'package:pixelfed/pagination.dart';",
+    path: 'lib/pixelfed.dart',
+  ),
+  Hack(
+    'Replace the README introduction, keeping the generated API reference',
+    RegExp(r'^.*(?=## Documentation for API Endpoints)', dotAll: true),
+    (_) => File(
+      'packages/pixelfed_generator/readme_introduction.md',
+    ).readAsStringSync(),
+    path: 'README.md',
+  ),
+  Hack(
+    'Remove the empty README author section',
+    RegExp(r'\s*## Author\s*$'),
+    (_) => '\n',
+    path: 'README.md',
+  ),
+  Hack(
+    'Correct the import in the reference docs',
+    'package:pixelfed/api.dart',
+    (_) => 'package:pixelfed/pixelfed.dart',
+    path: 'doc',
   ),
   for (final MapEntry(key: model, value: fields) in readers.entries) ...[
     Hack(
       'Import readers in $model',
       _annotationImport,
       (m) => '${m[0]}\n$_readersImport',
-      file: 'model/$model.dart',
+      path: 'lib/src/model/$model.dart',
     ),
     for (final MapEntry(key: field, value: reader) in fields.entries)
       Hack(
         'Read $model.$field with $reader',
         "name: r'$field',",
         (m) => '${m[0]} readValue: $reader,',
-        file: 'model/$model.dart',
+        path: 'lib/src/model/$model.dart',
       ),
   ],
 ];
 
 void main() {
-  final apiFiles = Directory('$_lib/api')
-      .listSync()
-      .whereType<File>()
-      .where((file) => file.path.endsWith('.dart'))
-      .toList();
-
   for (final hack in hacks) {
     var count = 0;
-    final files = hack.file == null ? apiFiles : [File('$_lib/${hack.file}')];
+    final path = '$_package/${hack.path}';
+    final files = FileSystemEntity.isDirectorySync(path)
+        ? Directory(path).listSync().whereType<File>()
+        : [File(path)];
     for (final file in files) {
       final content = file.readAsStringSync();
       final matches = hack.pattern.allMatches(content).length;

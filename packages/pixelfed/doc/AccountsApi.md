@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -37,7 +37,7 @@ Get an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -76,13 +76,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountFollowers**
-> List<Account> getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity)
+> List<Account> getAccountFollowers(id, limit, maxId, minId, page, cursor, pixelfedEntity)
 
 List followers
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -92,10 +92,11 @@ final int limit = 56; // int |
 final String maxId = maxId_example; // String | 
 final String minId = minId_example; // String | 
 final int page = 56; // int | 
+final String cursor = cursor_example; // String | 
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    final response = api.getAccountFollowers(id, limit, maxId, minId, page, pixelfedEntity);
+    final response = api.getAccountFollowers(id, limit, maxId, minId, page, cursor, pixelfedEntity);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountFollowers: $e\n');
@@ -111,6 +112,7 @@ Name | Type | Description  | Notes
  **maxId** | **String**|  | [optional] 
  **minId** | **String**|  | [optional] 
  **page** | **int**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
  **pixelfedEntity** | **bool**|  | [optional] 
 
 ### Return type
@@ -129,13 +131,13 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountFollowing**
-> List<Account> getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity)
+> List<Account> getAccountFollowing(id, limit, maxId, minId, page, cursor, pixelfedEntity)
 
 List following
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -145,10 +147,11 @@ final int limit = 56; // int |
 final String maxId = maxId_example; // String | 
 final String minId = minId_example; // String | 
 final int page = 56; // int | 
+final String cursor = cursor_example; // String | 
 final bool pixelfedEntity = true; // bool | 
 
 try {
-    final response = api.getAccountFollowing(id, limit, maxId, minId, page, pixelfedEntity);
+    final response = api.getAccountFollowing(id, limit, maxId, minId, page, cursor, pixelfedEntity);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountsApi->getAccountFollowing: $e\n');
@@ -164,6 +167,7 @@ Name | Type | Description  | Notes
  **maxId** | **String**|  | [optional] 
  **minId** | **String**|  | [optional] 
  **page** | **int**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
  **pixelfedEntity** | **bool**|  | [optional] 
 
 ### Return type
@@ -188,7 +192,7 @@ List lists containing an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -230,7 +234,7 @@ Look up an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getAccountsApi();
 final String acct = acct_example; // String | 
@@ -273,7 +277,7 @@ Check relationships
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -318,7 +322,7 @@ Search accounts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -365,7 +369,7 @@ List an account's posts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -428,7 +432,7 @@ Verify credentials
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -471,7 +475,7 @@ Update profile
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -554,7 +558,7 @@ Block an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -597,7 +601,7 @@ Follow an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -640,7 +644,7 @@ Mute an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -683,7 +687,7 @@ Feature an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -725,7 +729,7 @@ Remove a follower
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -768,7 +772,7 @@ Unblock an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -811,7 +815,7 @@ Unfollow an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -854,7 +858,7 @@ Unmute an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -897,7 +901,7 @@ Unfeature an account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 

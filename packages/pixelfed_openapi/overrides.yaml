@@ -23,6 +23,14 @@ add:
     in: body
     type: string
     reason: Needed by the refresh_token grant the docs describe.
+  - param: accounts/get-account-followers#cursor
+    in: query
+    type: string
+    reason: The only way past the first page, used by the Link header.
+  - param: accounts/get-account-following#cursor
+    in: query
+    type: string
+    reason: The only way past the first page, used by the Link header.
 
 params:
   - reason: Only sent with the authorization_code grant.

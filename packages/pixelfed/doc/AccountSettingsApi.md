@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -32,7 +32,7 @@ Change password
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -75,7 +75,7 @@ Delete account permanently
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -117,7 +117,7 @@ Remove avatar
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -156,7 +156,7 @@ Get recent posts by account
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -201,7 +201,7 @@ Get login activity
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -240,7 +240,7 @@ Get mutual accounts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -283,7 +283,7 @@ Get timeline settings
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -322,7 +322,7 @@ Get two-factor status
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -361,7 +361,7 @@ List authorized apps
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -408,7 +408,7 @@ List security emails
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -447,7 +447,7 @@ Look up an account by username
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -490,7 +490,7 @@ Revoke an app
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -533,7 +533,7 @@ Update avatar
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -576,7 +576,7 @@ Update timeline settings
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 

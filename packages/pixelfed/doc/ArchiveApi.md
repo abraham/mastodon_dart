@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -21,7 +21,7 @@ Archive a post
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -63,7 +63,7 @@ List archived posts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -106,7 +106,7 @@ Unarchive a post
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 

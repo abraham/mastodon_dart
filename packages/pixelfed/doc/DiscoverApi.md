@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -26,7 +26,7 @@ Get the server directory listing
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getDiscoverApi();
 final String sk = sk_example; // String | 
@@ -67,7 +67,7 @@ Get suggested posts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -110,7 +110,7 @@ Get the profile directory
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getDiscoverApi();
 final String cursor = cursor_example; // String | 
@@ -151,7 +151,7 @@ Get network trending posts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -190,7 +190,7 @@ Get popular accounts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -235,7 +235,7 @@ Get popular accounts (v1.1)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -274,7 +274,7 @@ Get trending hashtags
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 
@@ -313,7 +313,7 @@ Get trending posts
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 

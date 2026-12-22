@@ -15,14 +15,14 @@ void main() {
 
     // List followers
     //
-    //Future<List<Account>> getAccountFollowers(String id, { int limit, String maxId, String minId, int page, bool pixelfedEntity }) async
+    //Future<List<Account>> getAccountFollowers(String id, { int limit, String maxId, String minId, int page, String cursor, bool pixelfedEntity }) async
     test('test getAccountFollowers', () async {
       // TODO
     });
 
     // List following
     //
-    //Future<List<Account>> getAccountFollowing(String id, { int limit, String maxId, String minId, int page, bool pixelfedEntity }) async
+    //Future<List<Account>> getAccountFollowing(String id, { int limit, String maxId, String minId, int page, String cursor, bool pixelfedEntity }) async
     test('test getAccountFollowing', () async {
       // TODO
     });

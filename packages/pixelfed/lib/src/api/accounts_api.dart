@@ -118,6 +118,7 @@ class AccountsApi {
   /// * [maxId]
   /// * [minId]
   /// * [page]
+  /// * [cursor]
   /// * [pixelfedEntity]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -136,6 +137,7 @@ class AccountsApi {
     String? maxId,
     String? minId,
     int? page,
+    String? cursor,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -167,6 +169,7 @@ class AccountsApi {
       if (maxId != null) r'max_id': maxId,
       if (minId != null) r'min_id': minId,
       if (page != null) r'page': page,
+      if (cursor != null) r'cursor': cursor,
       if (pixelfedEntity == true) r'_pe': 1,
     };
 
@@ -221,6 +224,7 @@ class AccountsApi {
   /// * [maxId]
   /// * [minId]
   /// * [page]
+  /// * [cursor]
   /// * [pixelfedEntity]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -239,6 +243,7 @@ class AccountsApi {
     String? maxId,
     String? minId,
     int? page,
+    String? cursor,
     bool? pixelfedEntity,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -270,6 +275,7 @@ class AccountsApi {
       if (maxId != null) r'max_id': maxId,
       if (minId != null) r'min_id': minId,
       if (page != null) r'page': page,
+      if (cursor != null) r'cursor': cursor,
       if (pixelfedEntity == true) r'_pe': 1,
     };
 

@@ -7,6 +7,7 @@ export 'package:pixelfed/src/auth/api_key_auth.dart';
 export 'package:pixelfed/src/auth/basic_auth.dart';
 export 'package:pixelfed/src/auth/bearer_auth.dart';
 export 'package:pixelfed/src/auth/oauth.dart';
+export 'package:pixelfed/pagination.dart';
 
 export 'package:pixelfed/src/api/account_settings_api.dart';
 export 'package:pixelfed/src/api/accounts_api.dart';

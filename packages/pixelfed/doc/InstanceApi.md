@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -25,7 +25,7 @@ Get Pixelfed config
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -62,7 +62,7 @@ Get instance (v1)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -99,7 +99,7 @@ List known peers
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -136,7 +136,7 @@ Get instance (v2)
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -173,7 +173,7 @@ Get push gateway state
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -210,7 +210,7 @@ Get streaming config
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 
@@ -247,7 +247,7 @@ Health check
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getInstanceApi();
 

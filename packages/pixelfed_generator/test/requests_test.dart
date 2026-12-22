@@ -61,6 +61,21 @@ void main() {
     expect(request.uri.hasQuery, isFalse);
   });
 
+  test('encodes path parameters as single segments', () async {
+    reply = <Object?>[];
+    await client.getTimelinesApi().getTimelineTagByHashtag(
+      hashtag: 'hello /?#%é',
+    );
+    expect(request.uri.pathSegments.last, 'hello /?#%é');
+    expect(request.uri.hasQuery, isFalse);
+  });
+
+  test('pages through followers by cursor', () async {
+    reply = <Object?>[];
+    await client.getAccountsApi().getAccountFollowers(id: '2', cursor: 'abc');
+    expect(request.uri.queryParameters, {'cursor': 'abc'});
+  });
+
   test('sends resolve only when true', () async {
     final api = client.getSearchApi();
 

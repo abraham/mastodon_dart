@@ -2,7 +2,7 @@
 
 ## Load the model package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 ## Properties

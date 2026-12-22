@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 ```
 
 All URIs are relative to *https://pixelfed.example*
@@ -26,7 +26,7 @@ Check legacy app sign up
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 
@@ -63,7 +63,7 @@ Check an invite
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final CheckInviteRequest checkInviteRequest = ; // CheckInviteRequest | 
@@ -104,7 +104,7 @@ Check an email for an invite
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final CheckInviteEmailRequest checkInviteEmailRequest = ; // CheckInviteEmailRequest | 
@@ -144,7 +144,7 @@ Check a username for an invite
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final CheckInviteUsernameRequest checkInviteUsernameRequest = ; // CheckInviteUsernameRequest | 
@@ -184,7 +184,7 @@ Complete in-app sign up
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final CompleteAppRegistrationRequest completeAppRegistrationRequest = ; // CompleteAppRegistrationRequest | 
@@ -225,7 +225,7 @@ Confirm legacy sign up
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final ConfirmLegacyRegistrationRequest confirmLegacyRegistrationRequest = ; // ConfirmLegacyRegistrationRequest | 
@@ -266,7 +266,7 @@ Start legacy sign up
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final StartLegacyRegistrationRequest startLegacyRegistrationRequest = ; // StartLegacyRegistrationRequest | 
@@ -306,7 +306,7 @@ Check an email code
 
 ### Example
 ```dart
-import 'package:pixelfed/api.dart';
+import 'package:pixelfed/pixelfed.dart';
 
 final api = Pixelfed().getRegistrationApi();
 final VerifyEmailCodeRequest verifyEmailCodeRequest = ; // VerifyEmailCodeRequest | 
