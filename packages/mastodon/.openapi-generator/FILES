@@ -1,7 +1,6 @@
 .gitignore
 README.md
 analysis_options.yaml
-build.yaml
 doc/Account.md
 doc/AccountRole.md
 doc/AccountState.md
