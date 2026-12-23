@@ -9,29 +9,28 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_mark_all_notifications_as_read.dart';
-import 'package:loops/src/model/settings_blocked_account_search.dart';
+import 'package:loops/src/model/comment_list.dart';
+import 'package:loops/src/model/comment_reply_list.dart';
+import 'package:loops/src/model/comment_reply_resource.dart';
+import 'package:loops/src/model/comment_resource.dart';
+import 'package:loops/src/model/comment_result.dart';
+import 'package:loops/src/model/profile_list.dart';
 import 'package:loops/src/model/show_video_history.dart';
 import 'package:loops/src/model/show_video_likes.dart';
 import 'package:loops/src/model/show_video_shares.dart';
+import 'package:loops/src/model/status_result.dart';
 import 'package:loops/src/model/store_comment_media_request.dart';
 import 'package:loops/src/model/store_comment_reply_update_request.dart';
 import 'package:loops/src/model/store_comment_request.dart';
 import 'package:loops/src/model/store_comment_update_request.dart';
 import 'package:loops/src/model/update_video_request.dart';
-import 'package:loops/src/model/video_like.dart';
 import 'package:loops/src/model/video_resource.dart';
 import 'package:loops/src/model/video_show_autocomplete_tags.dart';
 import 'package:loops/src/model/video_show_comment_reply_history.dart';
 import 'package:loops/src/model/video_show_comments_history.dart';
 import 'package:loops/src/model/video_store_comment.dart';
-import 'package:loops/src/model/video_store_comment_like.dart';
-import 'package:loops/src/model/video_store_comment_reply_like.dart';
 import 'package:loops/src/model/video_store_comment_reply_unlike.dart';
-import 'package:loops/src/model/video_store_comment_reply_update.dart';
 import 'package:loops/src/model/video_store_comment_unlike.dart';
-import 'package:loops/src/model/video_store_comment_update.dart';
-import 'package:loops/src/model/video_unhide_comment.dart';
 
 class VideoApi {
   final Dio _dio;
@@ -281,9 +280,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoLike] as data
+  /// Returns a [Future] containing a [Response] with a [VideoResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoLike>> videoBookmark({
+  Future<Response<VideoResource>> videoBookmark({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -313,15 +312,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoLike? _responseData;
+    VideoResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoLike, VideoLike>(
+          : deserialize<VideoResource, VideoResource>(
               rawData,
-              'VideoLike',
+              'VideoResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -334,7 +333,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoLike>(
+    return Response<VideoResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -359,9 +358,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoDeleteComment({
+  Future<Response<StatusResult>> videoDeleteComment({
     required String vid,
     required String id,
     CancelToken? cancelToken,
@@ -399,16 +398,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -419,7 +419,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -445,9 +445,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoDeleteCommentReply({
+  Future<Response<StatusResult>> videoDeleteCommentReply({
     required String vid,
     required String pid,
     required String id,
@@ -492,16 +492,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -512,7 +513,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -536,9 +537,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoDestroy({
+  Future<Response<StatusResult>> videoDestroy({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -568,16 +569,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -588,7 +590,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -613,9 +615,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoHideComment({
+  Future<Response<StatusResult>> videoHideComment({
     required String vid,
     required String id,
     CancelToken? cancelToken,
@@ -653,16 +655,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -673,7 +676,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -699,9 +702,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoHideCommentReply({
+  Future<Response<StatusResult>> videoHideCommentReply({
     required String vid,
     required String pid,
     required String id,
@@ -746,16 +749,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -766,7 +770,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -790,9 +794,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoLike] as data
+  /// Returns a [Future] containing a [Response] with a [VideoResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoLike>> videoLike({
+  Future<Response<VideoResource>> videoLike({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -822,15 +826,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoLike? _responseData;
+    VideoResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoLike, VideoLike>(
+          : deserialize<VideoResource, VideoResource>(
               rawData,
-              'VideoLike',
+              'VideoResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -843,7 +847,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoLike>(
+    return Response<VideoResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -868,9 +872,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SettingsBlockedAccountSearch] as data
+  /// Returns a [Future] containing a [Response] with a [ProfileList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SettingsBlockedAccountSearch>> videoShowAutocompleteAccounts({
+  Future<Response<ProfileList>> videoShowAutocompleteAccounts({
     required String q,
     int? limit,
     CancelToken? cancelToken,
@@ -902,16 +906,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SettingsBlockedAccountSearch? _responseData;
+    ProfileList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SettingsBlockedAccountSearch,
-              SettingsBlockedAccountSearch
-            >(rawData, 'SettingsBlockedAccountSearch', growable: true);
+          : deserialize<ProfileList, ProfileList>(
+              rawData,
+              'ProfileList',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -922,7 +927,7 @@ class VideoApi {
       );
     }
 
-    return Response<SettingsBlockedAccountSearch>(
+    return Response<ProfileList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1205,9 +1210,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentUpdate] as data
+  /// Returns a [Future] containing a [Response] with a [CommentList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentUpdate>> videoShowHiddenComments({
+  Future<Response<CommentList>> videoShowHiddenComments({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1237,15 +1242,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentUpdate? _responseData;
+    CommentList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoStoreCommentUpdate, VideoStoreCommentUpdate>(
+          : deserialize<CommentList, CommentList>(
               rawData,
-              'VideoStoreCommentUpdate',
+              'CommentList',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1258,7 +1263,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentUpdate>(
+    return Response<CommentList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1295,9 +1300,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> videoStore({
+  Future<Response<StatusResult>> videoStore({
     required MultipartFile video,
     MultipartFile? thumbnail,
     String? description,
@@ -1365,16 +1370,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1385,7 +1391,7 @@ class VideoApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1504,9 +1510,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentLike] as data
+  /// Returns a [Future] containing a [Response] with a [CommentResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentLike>> videoStoreCommentLike({
+  Future<Response<CommentResource>> videoStoreCommentLike({
     required String vid,
     required String id,
     CancelToken? cancelToken,
@@ -1544,15 +1550,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentLike? _responseData;
+    CommentResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoStoreCommentLike, VideoStoreCommentLike>(
+          : deserialize<CommentResource, CommentResource>(
               rawData,
-              'VideoStoreCommentLike',
+              'CommentResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1565,7 +1571,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentLike>(
+    return Response<CommentResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1590,9 +1596,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentUpdate] as data
+  /// Returns a [Future] containing a [Response] with a [CommentList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentUpdate>> videoStoreCommentMedia({
+  Future<Response<CommentList>> videoStoreCommentMedia({
     required String vid,
     required StoreCommentMediaRequest storeCommentMediaRequest,
     CancelToken? cancelToken,
@@ -1638,15 +1644,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentUpdate? _responseData;
+    CommentList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoStoreCommentUpdate, VideoStoreCommentUpdate>(
+          : deserialize<CommentList, CommentList>(
               rawData,
-              'VideoStoreCommentUpdate',
+              'CommentList',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1659,7 +1665,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentUpdate>(
+    return Response<CommentList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1685,9 +1691,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentReplyLike] as data
+  /// Returns a [Future] containing a [Response] with a [CommentReplyResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentReplyLike>> videoStoreCommentReplyLike({
+  Future<Response<CommentReplyResource>> videoStoreCommentReplyLike({
     required String vid,
     required String pid,
     required String id,
@@ -1732,15 +1738,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentReplyLike? _responseData;
+    CommentReplyResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoStoreCommentReplyLike, VideoStoreCommentReplyLike>(
+          : deserialize<CommentReplyResource, CommentReplyResource>(
               rawData,
-              'VideoStoreCommentReplyLike',
+              'CommentReplyResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1753,7 +1759,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentReplyLike>(
+    return Response<CommentReplyResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1871,9 +1877,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentReplyUpdate] as data
+  /// Returns a [Future] containing a [Response] with a [CommentReplyList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentReplyUpdate>> videoStoreCommentReplyUpdate({
+  Future<Response<CommentReplyList>> videoStoreCommentReplyUpdate({
     required String vid,
     required StoreCommentReplyUpdateRequest storeCommentReplyUpdateRequest,
     CancelToken? cancelToken,
@@ -1919,16 +1925,17 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentReplyUpdate? _responseData;
+    CommentReplyList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              VideoStoreCommentReplyUpdate,
-              VideoStoreCommentReplyUpdate
-            >(rawData, 'VideoStoreCommentReplyUpdate', growable: true);
+          : deserialize<CommentReplyList, CommentReplyList>(
+              rawData,
+              'CommentReplyList',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1939,7 +1946,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentReplyUpdate>(
+    return Response<CommentReplyList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2050,9 +2057,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentUpdate] as data
+  /// Returns a [Future] containing a [Response] with a [CommentList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentUpdate>> videoStoreCommentUpdate({
+  Future<Response<CommentList>> videoStoreCommentUpdate({
     required String vid,
     required StoreCommentUpdateRequest storeCommentUpdateRequest,
     CancelToken? cancelToken,
@@ -2098,15 +2105,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentUpdate? _responseData;
+    CommentList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoStoreCommentUpdate, VideoStoreCommentUpdate>(
+          : deserialize<CommentList, CommentList>(
               rawData,
-              'VideoStoreCommentUpdate',
+              'CommentList',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2119,7 +2126,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoStoreCommentUpdate>(
+    return Response<CommentList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2143,9 +2150,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoLike] as data
+  /// Returns a [Future] containing a [Response] with a [VideoResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoLike>> videoUnbookmark({
+  Future<Response<VideoResource>> videoUnbookmark({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -2175,15 +2182,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoLike? _responseData;
+    VideoResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoLike, VideoLike>(
+          : deserialize<VideoResource, VideoResource>(
               rawData,
-              'VideoLike',
+              'VideoResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2196,7 +2203,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoLike>(
+    return Response<VideoResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2221,9 +2228,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoUnhideComment] as data
+  /// Returns a [Future] containing a [Response] with a [CommentResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoUnhideComment>> videoUnhideComment({
+  Future<Response<CommentResult>> videoUnhideComment({
     required String vid,
     required String id,
     CancelToken? cancelToken,
@@ -2261,15 +2268,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoUnhideComment? _responseData;
+    CommentResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoUnhideComment, VideoUnhideComment>(
+          : deserialize<CommentResult, CommentResult>(
               rawData,
-              'VideoUnhideComment',
+              'CommentResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2282,7 +2289,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoUnhideComment>(
+    return Response<CommentResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2306,9 +2313,9 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoLike] as data
+  /// Returns a [Future] containing a [Response] with a [VideoResource] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoLike>> videoUnlike({
+  Future<Response<VideoResource>> videoUnlike({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -2338,15 +2345,15 @@ class VideoApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoLike? _responseData;
+    VideoResource? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<VideoLike, VideoLike>(
+          : deserialize<VideoResource, VideoResource>(
               rawData,
-              'VideoLike',
+              'VideoResource',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2359,7 +2366,7 @@ class VideoApi {
       );
     }
 
-    return Response<VideoLike>(
+    return Response<VideoResource>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -9,9 +9,9 @@ part of 'search_get_users.dart';
 abstract class _$SearchGetUsersCWProxy {
   SearchGetUsers data(List<ProfileResource> data);
 
-  SearchGetUsers links(SearchResultResourceLinks? links);
+  SearchGetUsers links(PageLinks? links);
 
-  SearchGetUsers meta(AccountFollowersMeta? meta);
+  SearchGetUsers meta(PageMeta? meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,8 +23,8 @@ abstract class _$SearchGetUsersCWProxy {
   /// ```
   SearchGetUsers call({
     List<ProfileResource> data,
-    SearchResultResourceLinks? links,
-    AccountFollowersMeta? meta,
+    PageLinks? links,
+    PageMeta? meta,
   });
 }
 
@@ -39,10 +39,10 @@ class _$SearchGetUsersCWProxyImpl implements _$SearchGetUsersCWProxy {
   SearchGetUsers data(List<ProfileResource> data) => call(data: data);
 
   @override
-  SearchGetUsers links(SearchResultResourceLinks? links) => call(links: links);
+  SearchGetUsers links(PageLinks? links) => call(links: links);
 
   @override
-  SearchGetUsers meta(AccountFollowersMeta? meta) => call(meta: meta);
+  SearchGetUsers meta(PageMeta? meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -66,11 +66,11 @@ class _$SearchGetUsersCWProxyImpl implements _$SearchGetUsersCWProxy {
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks?,
+          : links as PageLinks?,
       meta: meta == const $CopyWithPlaceholder()
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountFollowersMeta?,
+          : meta as PageMeta?,
     );
   }
 }
@@ -98,15 +98,13 @@ SearchGetUsers _$SearchGetUsersFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => v == null
-              ? null
-              : SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => v == null
-              ? null
-              : AccountFollowersMeta.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageMeta.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;

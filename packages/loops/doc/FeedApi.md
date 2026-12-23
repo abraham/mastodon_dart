@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getAccountFeedWithCursor**
-> GetAccountFeedWithCursor getAccountFeedWithCursor(profileId, id, limit)
+> VideoPage getAccountFeedWithCursor(profileId, id, limit)
 
 
 
@@ -46,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 
@@ -60,7 +60,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFollowingFeed**
-> GetAccountFeedWithCursor getFollowingFeed()
+> VideoPage getFollowingFeed()
 
 
 
@@ -83,7 +83,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 
@@ -97,7 +97,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **selfAccountFeed**
-> SelfAccountFeed selfAccountFeed(sort, limit)
+> VideoList selfAccountFeed(sort, limit)
 
 
 
@@ -126,7 +126,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SelfAccountFeed**](SelfAccountFeed.md)
+[**VideoList**](VideoList.md)
 
 ### Authorization
 

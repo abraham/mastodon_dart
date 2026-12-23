@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/search_result_resource_data.dart';
-import 'package:loops/src/model/search_result_resource_meta.dart';
-import 'package:loops/src/model/search_result_resource_links.dart';
+import 'package:loops/src/model/page_links.dart';
+import 'package:loops/src/model/page_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -32,10 +32,10 @@ class SearchResultResource {
   final SearchResultResourceData data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final SearchResultResourceLinks links;
+  final PageLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final SearchResultResourceMeta meta;
+  final PageMeta meta;
 
   @override
   bool operator ==(Object other) =>

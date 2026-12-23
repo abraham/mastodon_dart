@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **createdAt** | **String** |  | 
 **updatedAt** | **String** |  | 
 **isOwner** | **bool** |  | 
-**creator** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
+**creator** | [**AccountSummary**](AccountSummary.md) |  | 
 **uses** | **int** |  | 
 **totalAccounts** | **int** |  | 
 **approvedAccounts** | **int** |  | 

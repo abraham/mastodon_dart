@@ -9,9 +9,9 @@ part of 'get_sound_feed.dart';
 abstract class _$GetSoundFeedCWProxy {
   GetSoundFeed data(List<Map<String, Object?>> data);
 
-  GetSoundFeed links(SearchResultResourceLinks links);
+  GetSoundFeed links(PageLinks links);
 
-  GetSoundFeed meta(SearchResultResourceMeta meta);
+  GetSoundFeed meta(PageMeta meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,8 +23,8 @@ abstract class _$GetSoundFeedCWProxy {
   /// ```
   GetSoundFeed call({
     List<Map<String, Object?>> data,
-    SearchResultResourceLinks links,
-    SearchResultResourceMeta meta,
+    PageLinks links,
+    PageMeta meta,
   });
 }
 
@@ -39,10 +39,10 @@ class _$GetSoundFeedCWProxyImpl implements _$GetSoundFeedCWProxy {
   GetSoundFeed data(List<Map<String, Object?>> data) => call(data: data);
 
   @override
-  GetSoundFeed links(SearchResultResourceLinks links) => call(links: links);
+  GetSoundFeed links(PageLinks links) => call(links: links);
 
   @override
-  GetSoundFeed meta(SearchResultResourceMeta meta) => call(meta: meta);
+  GetSoundFeed meta(PageMeta meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -66,11 +66,11 @@ class _$GetSoundFeedCWProxyImpl implements _$GetSoundFeedCWProxy {
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks,
+          : links as PageLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as SearchResultResourceMeta,
+          : meta as PageMeta,
     );
   }
 }
@@ -98,11 +98,11 @@ GetSoundFeed _$GetSoundFeedFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) => PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => SearchResultResourceMeta.fromJson(v as Map<String, dynamic>),
+          (v) => PageMeta.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;

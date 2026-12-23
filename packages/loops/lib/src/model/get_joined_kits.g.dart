@@ -9,9 +9,9 @@ part of 'get_joined_kits.dart';
 abstract class _$GetJoinedKitsCWProxy {
   GetJoinedKits data(List<StarterKitResource> data);
 
-  GetJoinedKits links(SearchResultResourceLinks links);
+  GetJoinedKits links(PageLinks links);
 
-  GetJoinedKits meta(AccountFollowersMeta meta);
+  GetJoinedKits meta(PageMeta meta);
 
   GetJoinedKits stats(Object? stats);
 
@@ -25,8 +25,8 @@ abstract class _$GetJoinedKitsCWProxy {
   /// ```
   GetJoinedKits call({
     List<StarterKitResource> data,
-    SearchResultResourceLinks links,
-    AccountFollowersMeta meta,
+    PageLinks links,
+    PageMeta meta,
     Object? stats,
   });
 }
@@ -42,10 +42,10 @@ class _$GetJoinedKitsCWProxyImpl implements _$GetJoinedKitsCWProxy {
   GetJoinedKits data(List<StarterKitResource> data) => call(data: data);
 
   @override
-  GetJoinedKits links(SearchResultResourceLinks links) => call(links: links);
+  GetJoinedKits links(PageLinks links) => call(links: links);
 
   @override
-  GetJoinedKits meta(AccountFollowersMeta meta) => call(meta: meta);
+  GetJoinedKits meta(PageMeta meta) => call(meta: meta);
 
   @override
   GetJoinedKits stats(Object? stats) => call(stats: stats);
@@ -73,11 +73,11 @@ class _$GetJoinedKitsCWProxyImpl implements _$GetJoinedKitsCWProxy {
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks,
+          : links as PageLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountFollowersMeta,
+          : meta as PageMeta,
       stats: stats == const $CopyWithPlaceholder()
           ? _value.stats
           // ignore: cast_nullable_to_non_nullable
@@ -111,11 +111,11 @@ GetJoinedKits _$GetJoinedKitsFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) => PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => AccountFollowersMeta.fromJson(v as Map<String, dynamic>),
+          (v) => PageMeta.fromJson(v as Map<String, dynamic>),
         ),
         stats: $checkedConvert('stats', (v) => v),
       );

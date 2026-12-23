@@ -9,9 +9,9 @@ part of 'explore_get_tag_feed.dart';
 abstract class _$ExploreGetTagFeedCWProxy {
   ExploreGetTagFeed data(List<Map<String, Object?>> data);
 
-  ExploreGetTagFeed links(SearchResultResourceLinks? links);
+  ExploreGetTagFeed links(PageLinks? links);
 
-  ExploreGetTagFeed meta(SearchResultResourceMeta? meta);
+  ExploreGetTagFeed meta(PageMeta? meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,8 +23,8 @@ abstract class _$ExploreGetTagFeedCWProxy {
   /// ```
   ExploreGetTagFeed call({
     List<Map<String, Object?>> data,
-    SearchResultResourceLinks? links,
-    SearchResultResourceMeta? meta,
+    PageLinks? links,
+    PageMeta? meta,
   });
 }
 
@@ -39,11 +39,10 @@ class _$ExploreGetTagFeedCWProxyImpl implements _$ExploreGetTagFeedCWProxy {
   ExploreGetTagFeed data(List<Map<String, Object?>> data) => call(data: data);
 
   @override
-  ExploreGetTagFeed links(SearchResultResourceLinks? links) =>
-      call(links: links);
+  ExploreGetTagFeed links(PageLinks? links) => call(links: links);
 
   @override
-  ExploreGetTagFeed meta(SearchResultResourceMeta? meta) => call(meta: meta);
+  ExploreGetTagFeed meta(PageMeta? meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -67,11 +66,11 @@ class _$ExploreGetTagFeedCWProxyImpl implements _$ExploreGetTagFeedCWProxy {
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks?,
+          : links as PageLinks?,
       meta: meta == const $CopyWithPlaceholder()
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as SearchResultResourceMeta?,
+          : meta as PageMeta?,
     );
   }
 }
@@ -100,15 +99,13 @@ ExploreGetTagFeed _$ExploreGetTagFeedFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => v == null
-              ? null
-              : SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => v == null
-              ? null
-              : SearchResultResourceMeta.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageMeta.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;

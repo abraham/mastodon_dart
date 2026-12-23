@@ -11,9 +11,9 @@ abstract class _$SearchRemoteLookupCWProxy {
 
   SearchRemoteLookup type(String? type);
 
-  SearchRemoteLookup links(SearchResultResourceLinks? links);
+  SearchRemoteLookup links(PageLinks? links);
 
-  SearchRemoteLookup meta(SearchResultResourceMeta? meta);
+  SearchRemoteLookup meta(PageMeta? meta);
 
   SearchRemoteLookup error(String? error);
 
@@ -28,8 +28,8 @@ abstract class _$SearchRemoteLookupCWProxy {
   SearchRemoteLookup call({
     SearchRemoteLookupData data,
     String? type,
-    SearchResultResourceLinks? links,
-    SearchResultResourceMeta? meta,
+    PageLinks? links,
+    PageMeta? meta,
     String? error,
   });
 }
@@ -48,11 +48,10 @@ class _$SearchRemoteLookupCWProxyImpl implements _$SearchRemoteLookupCWProxy {
   SearchRemoteLookup type(String? type) => call(type: type);
 
   @override
-  SearchRemoteLookup links(SearchResultResourceLinks? links) =>
-      call(links: links);
+  SearchRemoteLookup links(PageLinks? links) => call(links: links);
 
   @override
-  SearchRemoteLookup meta(SearchResultResourceMeta? meta) => call(meta: meta);
+  SearchRemoteLookup meta(PageMeta? meta) => call(meta: meta);
 
   @override
   SearchRemoteLookup error(String? error) => call(error: error);
@@ -85,11 +84,11 @@ class _$SearchRemoteLookupCWProxyImpl implements _$SearchRemoteLookupCWProxy {
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks?,
+          : links as PageLinks?,
       meta: meta == const $CopyWithPlaceholder()
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as SearchResultResourceMeta?,
+          : meta as PageMeta?,
       error: error == const $CopyWithPlaceholder()
           ? _value.error
           // ignore: cast_nullable_to_non_nullable
@@ -121,15 +120,13 @@ SearchRemoteLookup _$SearchRemoteLookupFromJson(Map<String, dynamic> json) =>
         type: $checkedConvert('type', (v) => v as String?),
         links: $checkedConvert(
           'links',
-          (v) => v == null
-              ? null
-              : SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => v == null
-              ? null
-              : SearchResultResourceMeta.fromJson(v as Map<String, dynamic>),
+          (v) =>
+              v == null ? null : PageMeta.fromJson(v as Map<String, dynamic>),
         ),
         error: $checkedConvert('error', (v) => v as String?),
       );

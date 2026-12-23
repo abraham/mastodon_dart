@@ -4,9 +4,9 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/video_resource_permissions.dart';
-import 'package:loops/src/model/blocked_account_resource_account.dart';
 import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/video_resource_media.dart';
+import 'package:loops/src/model/account_summary.dart';
 import 'package:loops/src/model/video_resource_audio.dart';
 import 'package:loops/src/model/video_resource_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
@@ -77,7 +77,7 @@ class VideoResource {
   final String id;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final BlockedAccountResourceAccount account;
+  final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;

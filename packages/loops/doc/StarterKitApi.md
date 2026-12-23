@@ -76,7 +76,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editKitAccountSearch**
-> StarterKitAccountSearch editKitAccountSearch(id, editKitAccountSearchRequest)
+> StarterKitAccountList editKitAccountSearch(id, editKitAccountSearchRequest)
 
 
 
@@ -105,7 +105,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitAccountSearch**](StarterKitAccountSearch.md)
+[**StarterKitAccountList**](StarterKitAccountList.md)
 
 ### Authorization
 
@@ -250,7 +250,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **handleKitMembership**
-> AccountMarkAllNotificationsAsRead handleKitMembership(id, handleKitMembershipRequest)
+> StatusResult handleKitMembership(id, handleKitMembershipRequest)
 
 
 
@@ -279,7 +279,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -334,7 +334,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **revokeKitMembership**
-> AccountMarkAllNotificationsAsRead revokeKitMembership(id)
+> StatusResult revokeKitMembership(id)
 
 
 
@@ -361,7 +361,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -416,7 +416,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitAccountSearch**
-> StarterKitAccountSearch starterKitAccountSearch(starterKitAccountSearchRequest)
+> StarterKitAccountList starterKitAccountSearch(starterKitAccountSearchRequest)
 
 
 
@@ -443,7 +443,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitAccountSearch**](StarterKitAccountSearch.md)
+[**StarterKitAccountList**](StarterKitAccountList.md)
 
 ### Authorization
 
@@ -500,7 +500,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitDeleteHeader**
-> StarterKitDeleteIcon starterKitDeleteHeader(id)
+> OkResult starterKitDeleteHeader(id)
 
 
 
@@ -527,7 +527,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitDeleteIcon**](StarterKitDeleteIcon.md)
+[**OkResult**](OkResult.md)
 
 ### Authorization
 
@@ -541,7 +541,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitDeleteIcon**
-> StarterKitDeleteIcon starterKitDeleteIcon(id)
+> OkResult starterKitDeleteIcon(id)
 
 
 
@@ -568,7 +568,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitDeleteIcon**](StarterKitDeleteIcon.md)
+[**OkResult**](OkResult.md)
 
 ### Authorization
 
@@ -582,7 +582,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitDestroy**
-> AccountHideSuggestion starterKitDestroy(id)
+> MessageResult starterKitDestroy(id)
 
 Remove the specified starter kit
 
@@ -609,7 +609,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion**](AccountHideSuggestion.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -701,7 +701,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitRemoveAccount**
-> AccountHideSuggestion starterKitRemoveAccount(id, accountId)
+> MessageResult starterKitRemoveAccount(id, accountId)
 
 Remove an account from a starter kit
 
@@ -730,7 +730,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion**](AccountHideSuggestion.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -744,7 +744,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitReuse**
-> StarterKitUse starterKitReuse(id)
+> StarterKitUseResult starterKitReuse(id)
 
 
 
@@ -771,7 +771,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitUse**](StarterKitUse.md)
+[**StarterKitUseResult**](StarterKitUseResult.md)
 
 ### Authorization
 
@@ -785,7 +785,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitStore**
-> StarterKitStore starterKitStore(starterKitStoreRequest)
+> StarterKitResult starterKitStore(starterKitStoreRequest)
 
 Store a newly created starter kit
 
@@ -812,7 +812,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitStore**](StarterKitStore.md)
+[**StarterKitResult**](StarterKitResult.md)
 
 ### Authorization
 
@@ -826,7 +826,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitUpdate**
-> StarterKitStore starterKitUpdate(id, starterKitUpdateRequest)
+> StarterKitResult starterKitUpdate(id, starterKitUpdateRequest)
 
 Update the specified starter kit
 
@@ -855,7 +855,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitStore**](StarterKitStore.md)
+[**StarterKitResult**](StarterKitResult.md)
 
 ### Authorization
 
@@ -955,7 +955,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitUse**
-> StarterKitUse starterKitUse(id)
+> StarterKitUseResult starterKitUse(id)
 
 Use/apply a starter kit (follow all accounts)
 
@@ -982,7 +982,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StarterKitUse**](StarterKitUse.md)
+[**StarterKitUseResult**](StarterKitUseResult.md)
 
 ### Authorization
 

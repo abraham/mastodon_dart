@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/klipy_trending_items_inner.dart';
+import 'package:loops/src/model/klipy_item.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -31,7 +31,7 @@ class KlipyTrending {
   });
 
   @JsonKey(name: r'items', required: true, includeIfNull: false)
-  final List<KlipyTrendingItemsInner> items;
+  final List<KlipyItem> items;
 
   @JsonKey(name: r'page', required: true, includeIfNull: false)
   final int page;

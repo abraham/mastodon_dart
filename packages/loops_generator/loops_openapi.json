@@ -82,7 +82,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -126,7 +126,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -152,7 +152,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SelfAccountInfo"
+                  "$ref": "#/components/schemas/AccountInfo"
                 }
               }
             }
@@ -188,7 +188,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SelfAccountInfo"
+                  "$ref": "#/components/schemas/AccountInfo"
                 }
               }
             }
@@ -258,7 +258,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountBlock"
+                  "$ref": "#/components/schemas/AccountBlockResult"
                 }
               }
             }
@@ -297,7 +297,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountBlock"
+                  "$ref": "#/components/schemas/AccountBlockResult"
                 }
               }
             }
@@ -421,7 +421,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountFollowing"
+                  "$ref": "#/components/schemas/FollowingPage"
                 }
               }
             }
@@ -486,7 +486,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountFollowing"
+                  "$ref": "#/components/schemas/FollowingPage"
                 }
               }
             }
@@ -711,7 +711,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountGetSystemNotification"
+                  "$ref": "#/components/schemas/TextResult"
                 }
               }
             }
@@ -828,7 +828,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -1090,7 +1090,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -1116,7 +1116,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -1328,7 +1328,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -1476,7 +1476,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -1505,7 +1505,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -1601,7 +1601,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -1727,7 +1727,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SelfAccountFeed"
+                  "$ref": "#/components/schemas/VideoList"
                 }
               }
             }
@@ -1784,7 +1784,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetAccountFeedWithCursor"
+                  "$ref": "#/components/schemas/VideoPage"
                 }
               }
             }
@@ -1813,7 +1813,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetAccountFeedWithCursor"
+                  "$ref": "#/components/schemas/VideoPage"
                 }
               }
             }
@@ -1903,7 +1903,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ForYouFeedRecordImpression"
+                  "$ref": "#/components/schemas/SuccessResult"
                 }
               }
             }
@@ -1963,7 +1963,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ForYouFeedRecordImpression"
+                  "$ref": "#/components/schemas/SuccessResult"
                 }
               }
             }
@@ -2005,7 +2005,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ForYouFeedRecordImpression"
+                  "$ref": "#/components/schemas/SuccessResult"
                 }
               }
             }
@@ -2189,7 +2189,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -2251,7 +2251,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsIndex"
+                  "$ref": "#/components/schemas/PlaylistPage"
                 }
               }
             }
@@ -2282,7 +2282,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsStore"
+                  "$ref": "#/components/schemas/PlaylistResult"
                 }
               }
             }
@@ -2322,7 +2322,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsStore"
+                  "$ref": "#/components/schemas/PlaylistResult"
                 }
               }
             }
@@ -2391,7 +2391,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsStore"
+                  "$ref": "#/components/schemas/PlaylistResult"
                 }
               }
             }
@@ -2474,7 +2474,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistVideos"
+                  "$ref": "#/components/schemas/PlaylistVideoPage"
                 }
               }
             }
@@ -2540,7 +2540,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -2592,7 +2592,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -2654,7 +2654,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -2696,7 +2696,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3025,7 +3025,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3215,7 +3215,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3244,7 +3244,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3312,7 +3312,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3421,7 +3421,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SettingsBlockedAccountSearch"
+                  "$ref": "#/components/schemas/ProfileList"
                 }
               }
             }
@@ -3468,7 +3468,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3512,7 +3512,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -3557,7 +3557,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitAccountSearch"
+                  "$ref": "#/components/schemas/StarterKitAccountList"
                 }
               }
             }
@@ -3657,7 +3657,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitAccountSearch"
+                  "$ref": "#/components/schemas/StarterKitAccountList"
                 }
               }
             }
@@ -3738,7 +3738,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitStore"
+                  "$ref": "#/components/schemas/StarterKitResult"
                 }
               }
             }
@@ -3902,7 +3902,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitUse"
+                  "$ref": "#/components/schemas/StarterKitUseResult"
                 }
               }
             }
@@ -3941,7 +3941,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitUse"
+                  "$ref": "#/components/schemas/StarterKitUseResult"
                 }
               }
             }
@@ -4054,7 +4054,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -4141,7 +4141,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -4180,7 +4180,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -4261,7 +4261,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitStore"
+                  "$ref": "#/components/schemas/StarterKitResult"
                 }
               }
             }
@@ -4299,7 +4299,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountHideSuggestion"
+                  "$ref": "#/components/schemas/MessageResult"
                 }
               }
             }
@@ -4531,7 +4531,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitDeleteIcon"
+                  "$ref": "#/components/schemas/OkResult"
                 }
               }
             }
@@ -4619,7 +4619,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitDeleteIcon"
+                  "$ref": "#/components/schemas/OkResult"
                 }
               }
             }
@@ -4803,7 +4803,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
+                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
                 }
               }
             }
@@ -4829,7 +4829,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
+                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
                 }
               }
             }
@@ -4855,7 +4855,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
+                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
                 }
               }
             }
@@ -4881,7 +4881,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
+                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
                 }
               }
             }
@@ -4907,7 +4907,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
+                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
                 }
               }
             }
@@ -4933,7 +4933,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountGetSystemNotification"
+                  "$ref": "#/components/schemas/TextResult"
                 }
               }
             }
@@ -5082,7 +5082,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5132,7 +5132,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentLike"
+                  "$ref": "#/components/schemas/CommentResource"
                 }
               }
             }
@@ -5184,7 +5184,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentReplyLike"
+                  "$ref": "#/components/schemas/CommentReplyResource"
                 }
               }
             }
@@ -5324,7 +5324,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5376,7 +5376,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5417,7 +5417,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5469,7 +5469,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5513,7 +5513,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoUnhideComment"
+                  "$ref": "#/components/schemas/CommentResult"
                 }
               }
             }
@@ -5649,7 +5649,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentReplyUpdate"
+                  "$ref": "#/components/schemas/CommentReplyList"
                 }
               }
             }
@@ -5701,7 +5701,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentUpdate"
+                  "$ref": "#/components/schemas/CommentList"
                 }
               }
             }
@@ -5805,7 +5805,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentUpdate"
+                  "$ref": "#/components/schemas/CommentList"
                 }
               }
             }
@@ -5847,7 +5847,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentUpdate"
+                  "$ref": "#/components/schemas/CommentList"
                 }
               }
             }
@@ -5933,7 +5933,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountMarkAllNotificationsAsRead"
+                  "$ref": "#/components/schemas/StatusResult"
                 }
               }
             }
@@ -5973,7 +5973,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoLike"
+                  "$ref": "#/components/schemas/VideoResource"
                 }
               }
             }
@@ -6010,7 +6010,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoLike"
+                  "$ref": "#/components/schemas/VideoResource"
                 }
               }
             }
@@ -6046,7 +6046,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoLike"
+                  "$ref": "#/components/schemas/VideoResource"
                 }
               }
             }
@@ -6079,7 +6079,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoLike"
+                  "$ref": "#/components/schemas/VideoResource"
                 }
               }
             }
@@ -6273,7 +6273,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SettingsBlockedAccountSearch"
+                  "$ref": "#/components/schemas/ProfileList"
                 }
               }
             }
@@ -6325,7 +6325,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/GetAccountFeedWithCursor"
+                  "$ref": "#/components/schemas/VideoPage"
                 }
               }
             }
@@ -6361,7 +6361,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistVideos"
+                  "$ref": "#/components/schemas/PlaylistVideoPage"
                 }
               }
             }
@@ -6394,7 +6394,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsStore"
+                  "$ref": "#/components/schemas/PlaylistResult"
                 }
               }
             }
@@ -6712,7 +6712,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlaylistsIndex"
+                  "$ref": "#/components/schemas/PlaylistPage"
                 }
               }
             }
@@ -6742,7 +6742,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountGetSystemNotification"
+                  "$ref": "#/components/schemas/TextResult"
                 }
               }
             }
@@ -7051,7 +7051,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SelfAccountFeed"
+                  "$ref": "#/components/schemas/VideoList"
                 }
               }
             }
@@ -7192,7 +7192,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoStoreCommentReplyUpdate"
+                  "$ref": "#/components/schemas/CommentReplyList"
                 }
               }
             }
@@ -7239,7 +7239,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/VideoUnhideComment"
+                  "$ref": "#/components/schemas/CommentResult"
                 }
               }
             }
@@ -7372,27 +7372,7 @@
         "type": "object",
         "properties": {
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "blocked_at": {
             "type": [
@@ -7506,27 +7486,7 @@
             ]
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -7625,27 +7585,7 @@
             "type": "string"
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -8084,27 +8024,7 @@
             "format": "date-time"
           },
           "profile": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           }
         },
         "required": [
@@ -8267,68 +8187,10 @@
             ]
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string"
-              },
-              "per_page": {
-                "type": "integer"
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -8397,27 +8259,7 @@
             "type": "boolean"
           },
           "creator": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "uses": {
             "type": "integer"
@@ -8909,27 +8751,7 @@
             "type": "string"
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -9292,27 +9114,7 @@
             "type": "string"
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -9527,7 +9329,231 @@
         ],
         "title": "VideoResource"
       },
-      "AccountHideSuggestion": {
+      "AccountSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "username",
+          "avatar"
+        ]
+      },
+      "PageLinks": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prev": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "first",
+          "last",
+          "prev",
+          "next"
+        ]
+      },
+      "PageMeta": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Base path for paginator generated URLs."
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "Number of items shown per page.",
+            "minimum": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The \"cursor\" that points to the next set of items."
+          },
+          "prev_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The \"cursor\" that points to the previous set of items."
+          }
+        },
+        "required": [
+          "path",
+          "per_page",
+          "next_cursor",
+          "prev_cursor"
+        ]
+      },
+      "StatusError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "KlipyMedia": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "url",
+          "width",
+          "height",
+          "size"
+        ]
+      },
+      "KlipyItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "preview": {
+            "$ref": "#/components/schemas/KlipyMedia"
+          },
+          "full": {
+            "$ref": "#/components/schemas/KlipyMedia"
+          },
+          "mp4": {
+            "$ref": "#/components/schemas/KlipyMedia"
+          },
+          "webm": {
+            "$ref": "#/components/schemas/KlipyMedia"
+          },
+          "blur_preview": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "is_ad": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "type",
+          "preview",
+          "full",
+          "mp4",
+          "webm",
+          "blur_preview",
+          "width",
+          "height",
+          "is_ad"
+        ]
+      },
+      "StudioAnalyticsPoint": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "additionalProperties": {
+          "type": "integer"
+        }
+      },
+      "StatusResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {},
+            "minItems": 0,
+            "maxItems": 0,
+            "additionalItems": false
+          },
+          "error": {
+            "$ref": "#/components/schemas/StatusError"
+          }
+        },
+        "required": [
+          "data",
+          "error"
+        ]
+      },
+      "MessageResult": {
         "type": "object",
         "properties": {
           "message": {
@@ -9538,7 +9564,123 @@
           "message"
         ]
       },
-      "SelfAccountInfo": {
+      "SuccessResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "success"
+        ]
+      },
+      "OkResult": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "TextResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AccountBlockResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "is_owner": {
+            "type": "boolean"
+          },
+          "local": {
+            "type": "boolean"
+          },
+          "bio": {
+            "type": "string"
+          },
+          "post_count": {
+            "type": "integer"
+          },
+          "follower_count": {
+            "type": "integer"
+          },
+          "following_count": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          },
+          "remote_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_blocking": {
+            "type": "boolean"
+          },
+          "manually_approves_followers": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "array",
+            "items": {}
+          },
+          "has_playlists": {
+            "type": "boolean"
+          },
+          "is_admin": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "avatar",
+          "username",
+          "is_owner",
+          "local",
+          "bio",
+          "post_count",
+          "follower_count",
+          "following_count",
+          "url",
+          "remote_url",
+          "is_blocking",
+          "manually_approves_followers",
+          "links",
+          "has_playlists",
+          "is_admin",
+          "created_at"
+        ]
+      },
+      "AccountInfo": {
         "type": "object",
         "properties": {
           "data": {
@@ -9636,87 +9778,240 @@
           "data"
         ]
       },
-      "AccountBlock": {
+      "CommentResult": {
         "type": "object",
         "properties": {
-          "id": {
+          "data": {
+            "$ref": "#/components/schemas/CommentResource"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "PlaylistResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PlaylistResource"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "StarterKitResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/StarterKitResource"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "StarterKitUseResult": {
+        "type": "object",
+        "properties": {
+          "message": {
             "type": "string"
           },
-          "name": {
-            "type": "string"
-          },
-          "avatar": {
-            "type": "string"
-          },
-          "username": {
-            "type": "string"
-          },
-          "is_owner": {
-            "type": "boolean"
-          },
-          "local": {
-            "type": "boolean"
-          },
-          "bio": {
-            "type": "string"
-          },
-          "post_count": {
+          "followed_count": {
             "type": "integer"
           },
-          "follower_count": {
+          "already_following_count": {
             "type": "integer"
           },
-          "following_count": {
-            "type": "integer"
-          },
-          "url": {
-            "type": "string"
-          },
-          "remote_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "is_blocking": {
-            "type": "boolean"
-          },
-          "manually_approves_followers": {
-            "type": "boolean"
-          },
-          "links": {
-            "type": "array",
-            "items": {}
-          },
-          "has_playlists": {
-            "type": "boolean"
-          },
-          "is_admin": {
-            "type": "boolean"
-          },
-          "created_at": {
+          "total_accounts": {
             "type": "string"
           }
         },
         "required": [
-          "id",
-          "name",
-          "avatar",
-          "username",
-          "is_owner",
-          "local",
-          "bio",
-          "post_count",
-          "follower_count",
-          "following_count",
-          "url",
-          "remote_url",
-          "is_blocking",
-          "manually_approves_followers",
+          "message",
+          "followed_count",
+          "already_following_count",
+          "total_accounts"
+        ]
+      },
+      "CommentReplyList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentReplyResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "CommentList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ProfileList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "StarterKitAccountList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StarterKitAccountSearchResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "VideoList": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "StudioAnalyticsSeries": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudioAnalyticsPoint"
+            }
+          },
+          "total": {
+            "type": "string"
+          },
+          "range": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "range"
+        ]
+      },
+      "FollowingPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FollowingResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
           "links",
-          "has_playlists",
-          "is_admin",
-          "created_at"
+          "meta"
+        ]
+      },
+      "PlaylistPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaylistResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
+      "PlaylistVideoPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaylistVideoResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
+      "VideoPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VideoResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
         ]
       },
       "AccountFollowers": {
@@ -9729,164 +10024,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
-          }
-        },
-        "required": [
-          "data",
-          "links",
-          "meta"
-        ]
-      },
-      "AccountFollowing": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FollowingResource"
-            }
-          },
-          "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
-          },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -9919,85 +10060,16 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string"
-              },
-              "per_page": {
-                "type": "integer"
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
           "data",
           "links",
           "meta"
-        ]
-      },
-      "AccountGetSystemNotification": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "data"
         ]
       },
       "AccountNotifications": {
@@ -10043,37 +10115,6 @@
         },
         "required": [
           "data"
-        ]
-      },
-      "AccountMarkAllNotificationsAsRead": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {},
-            "minItems": 0,
-            "maxItems": 0,
-            "additionalItems": false
-          },
-          "error": {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "code",
-              "message"
-            ]
-          }
-        },
-        "required": [
-          "data",
-          "error"
         ]
       },
       "AccountMarkNotificationAsRead": {
@@ -10154,174 +10195,14 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string"
-              },
-              "per_page": {
-                "type": "integer"
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
           "data"
-        ]
-      },
-      "SelfAccountFeed": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/VideoResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "GetAccountFeedWithCursor": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/VideoResource"
-            }
-          },
-          "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
-          },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
-          }
-        },
-        "required": [
-          "data",
-          "links",
-          "meta"
         ]
       },
       "ForYouFeedIndex": {
@@ -10334,45 +10215,16 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
             "type": "object",
             "properties": {
               "path": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "per_page": {
                 "type": [
@@ -10411,168 +10263,13 @@
           "meta"
         ]
       },
-      "ForYouFeedRecordImpression": {
-        "type": "object",
-        "properties": {
-          "success": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "success"
-        ]
-      },
       "KlipyTrending": {
         "type": "object",
         "properties": {
           "items": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "slug": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "string"
-                },
-                "type": {
-                  "type": "string"
-                },
-                "preview": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "full": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "mp4": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "webm": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "blur_preview": {
-                  "type": "string"
-                },
-                "width": {
-                  "type": "integer"
-                },
-                "height": {
-                  "type": "integer"
-                },
-                "is_ad": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "id",
-                "slug",
-                "title",
-                "type",
-                "preview",
-                "full",
-                "mp4",
-                "webm",
-                "blur_preview",
-                "width",
-                "height",
-                "is_ad"
-              ]
+              "$ref": "#/components/schemas/KlipyItem"
             }
           },
           "page": {
@@ -10605,151 +10302,7 @@
           "items": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "slug": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "string"
-                },
-                "type": {
-                  "type": "string"
-                },
-                "preview": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "full": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "mp4": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "webm": {
-                  "type": [
-                    "object",
-                    "null"
-                  ],
-                  "properties": {
-                    "url": {
-                      "type": "string"
-                    },
-                    "width": {
-                      "type": "integer"
-                    },
-                    "height": {
-                      "type": "integer"
-                    },
-                    "size": {
-                      "type": "integer"
-                    }
-                  },
-                  "required": [
-                    "url",
-                    "width",
-                    "height",
-                    "size"
-                  ]
-                },
-                "blur_preview": {
-                  "type": "string"
-                },
-                "width": {
-                  "type": "integer"
-                },
-                "height": {
-                  "type": "integer"
-                },
-                "is_ad": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "id",
-                "slug",
-                "title",
-                "type",
-                "preview",
-                "full",
-                "mp4",
-                "webm",
-                "blur_preview",
-                "width",
-                "height",
-                "is_ad"
-              ]
+              "$ref": "#/components/schemas/KlipyItem"
             }
           },
           "page": {
@@ -10773,193 +10326,6 @@
           "page",
           "per_page",
           "has_next"
-        ]
-      },
-      "PlaylistsIndex": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlaylistResource"
-            }
-          },
-          "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
-          },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
-          }
-        },
-        "required": [
-          "data",
-          "links",
-          "meta"
-        ]
-      },
-      "PlaylistsStore": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/PlaylistResource"
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "PlaylistVideos": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PlaylistVideoResource"
-            }
-          },
-          "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
-          },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
-          }
-        },
-        "required": [
-          "data",
-          "links",
-          "meta"
         ]
       },
       "SearchRemoteLookup": {
@@ -11029,68 +10395,10 @@
             "type": "string"
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string"
-              },
-              "per_page": {
-                "type": "integer"
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           },
           "error": {
             "type": "string"
@@ -11110,76 +10418,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -11214,34 +10456,6 @@
           "data"
         ]
       },
-      "SettingsBlockedAccountSearch": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ProfileResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "StarterKitAccountSearch": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StarterKitAccountSearchResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
       "StarterKitHashtagSearch": {
         "type": "object",
         "properties": {
@@ -11252,93 +10466,16 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
           "data",
           "links",
           "meta"
-        ]
-      },
-      "StarterKitStore": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/StarterKitResource"
-          }
-        },
-        "required": [
-          "data"
         ]
       },
       "GetMyKits": {
@@ -11367,76 +10504,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           },
           "stats": {}
         },
@@ -11445,29 +10516,6 @@
           "links",
           "meta",
           "stats"
-        ]
-      },
-      "StarterKitUse": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "followed_count": {
-            "type": "integer"
-          },
-          "already_following_count": {
-            "type": "integer"
-          },
-          "total_accounts": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "message",
-          "followed_count",
-          "already_following_count",
-          "total_accounts"
         ]
       },
       "GetKitPendingChanges": {
@@ -11592,17 +10640,6 @@
           "icon_url"
         ]
       },
-      "StarterKitDeleteIcon": {
-        "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "ok"
-        ]
-      },
       "StarterKitUploadHeader": {
         "type": "object",
         "properties": {
@@ -11654,292 +10691,6 @@
           "data"
         ]
       },
-      "StudioAnalyticsVideoViews": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "date": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "date"
-              ],
-              "additionalProperties": {
-                "type": "integer"
-              }
-            }
-          },
-          "total": {
-            "type": "string"
-          },
-          "range": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "data",
-          "total",
-          "range"
-        ]
-      },
-      "VideoStoreCommentLike": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "v_id": {
-            "type": "string"
-          },
-          "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
-          },
-          "caption": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "replies": {
-            "type": "integer"
-          },
-          "children": {
-            "type": "array",
-            "items": {},
-            "minItems": 0,
-            "maxItems": 0,
-            "additionalItems": false
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "mentions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Mention"
-            }
-          },
-          "likes": {
-            "type": "integer"
-          },
-          "shares": {
-            "type": "integer"
-          },
-          "liked": {
-            "type": "boolean"
-          },
-          "url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "media_count": {
-            "type": "integer"
-          },
-          "media": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MediaAttachmentResource"
-            }
-          },
-          "remote_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "tombstone": {
-            "type": "boolean"
-          },
-          "is_edited": {
-            "type": "boolean"
-          },
-          "is_hidden": {
-            "type": "boolean"
-          },
-          "is_owner": {
-            "type": "boolean"
-          },
-          "created_at": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "v_id",
-          "account",
-          "caption",
-          "replies",
-          "children",
-          "tags",
-          "mentions",
-          "likes",
-          "shares",
-          "liked",
-          "url",
-          "media_count",
-          "media",
-          "remote_url",
-          "tombstone",
-          "is_edited",
-          "is_hidden",
-          "is_owner",
-          "created_at"
-        ]
-      },
-      "VideoStoreCommentReplyLike": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "v_id": {
-            "type": "string"
-          },
-          "p_id": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
-          },
-          "caption": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "likes": {
-            "type": "integer"
-          },
-          "shares": {
-            "type": "integer"
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "mentions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Mention"
-            }
-          },
-          "liked": {
-            "type": "boolean"
-          },
-          "url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "media_count": {
-            "type": "integer"
-          },
-          "media": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/MediaAttachmentResource"
-            }
-          },
-          "remote_url": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "tombstone": {
-            "type": "boolean"
-          },
-          "is_edited": {
-            "type": "boolean"
-          },
-          "is_hidden": {
-            "type": "boolean"
-          },
-          "is_owner": {
-            "type": "boolean"
-          },
-          "created_at": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "v_id",
-          "p_id",
-          "account",
-          "caption",
-          "likes",
-          "shares",
-          "tags",
-          "mentions",
-          "liked",
-          "url",
-          "media_count",
-          "media",
-          "remote_url",
-          "tombstone",
-          "is_edited",
-          "is_hidden",
-          "is_owner",
-          "created_at"
-        ]
-      },
       "VideoStoreCommentReplyUnlike": {
         "type": "object",
         "properties": {
@@ -11956,27 +10707,7 @@
             ]
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -12049,19 +10780,7 @@
             "additionalItems": false
           },
           "error": {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "code",
-              "message"
-            ]
+            "$ref": "#/components/schemas/StatusError"
           }
         }
       },
@@ -12075,27 +10794,7 @@
             "type": "string"
           },
           "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
+            "$ref": "#/components/schemas/AccountSummary"
           },
           "caption": {
             "type": [
@@ -12178,32 +10877,9 @@
             "additionalItems": false
           },
           "error": {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "code",
-              "message"
-            ]
+            "$ref": "#/components/schemas/StatusError"
           }
         }
-      },
-      "VideoUnhideComment": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "$ref": "#/components/schemas/CommentResource"
-          }
-        },
-        "required": [
-          "data"
-        ]
       },
       "VideoShowCommentsHistory": {
         "type": "object",
@@ -12233,34 +10909,6 @@
           "data"
         ]
       },
-      "VideoStoreCommentReplyUpdate": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CommentReplyResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
-      "VideoStoreCommentUpdate": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CommentResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
       "VideoStoreComment": {
         "type": "object",
         "properties": {
@@ -12271,247 +10919,6 @@
         },
         "required": [
           "data"
-        ]
-      },
-      "VideoLike": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "account": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "string"
-              },
-              "name": {
-                "type": "string"
-              },
-              "username": {
-                "type": "string"
-              },
-              "avatar": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "name",
-              "username",
-              "avatar"
-            ]
-          },
-          "caption": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "url": {
-            "type": "string"
-          },
-          "shortcode": {
-            "type": "string"
-          },
-          "is_owner": {
-            "type": "boolean"
-          },
-          "is_sensitive": {
-            "type": "boolean"
-          },
-          "is_local": {
-            "type": "boolean"
-          },
-          "media": {
-            "type": "object",
-            "properties": {
-              "thumbnail": {},
-              "src_url": {},
-              "hls_url": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "alt_text": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "duration": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "width": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              },
-              "height": {
-                "type": [
-                  "integer",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "thumbnail",
-              "src_url",
-              "hls_url",
-              "alt_text",
-              "duration",
-              "width",
-              "height"
-            ]
-          },
-          "pinned": {
-            "type": "boolean"
-          },
-          "likes": {
-            "type": "integer"
-          },
-          "shares": {
-            "type": "integer"
-          },
-          "comments": {
-            "type": "integer"
-          },
-          "bookmarks": {
-            "type": "integer"
-          },
-          "has_liked": {
-            "type": "boolean"
-          },
-          "has_bookmarked": {
-            "type": "boolean"
-          },
-          "is_edited": {
-            "type": "boolean"
-          },
-          "lang": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "tags": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "mentions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Mention"
-            }
-          },
-          "permissions": {
-            "type": "object",
-            "properties": {
-              "can_comment": {
-                "type": "boolean"
-              },
-              "can_download": {
-                "type": "boolean"
-              },
-              "can_duet": {
-                "type": "boolean"
-              },
-              "can_stitch": {
-                "type": "boolean"
-              },
-              "can_embed": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "can_comment",
-              "can_download",
-              "can_duet",
-              "can_stitch",
-              "can_embed"
-            ]
-          },
-          "audio": {
-            "type": "object",
-            "properties": {
-              "has_audio": {
-                "type": "boolean"
-              },
-              "id": {
-                "type": "string"
-              },
-              "count": {
-                "type": "integer"
-              },
-              "key": {
-                "type": "string"
-              },
-              "sound_id": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "has_audio",
-              "id",
-              "count",
-              "key",
-              "sound_id"
-            ]
-          },
-          "meta": {
-            "type": "object",
-            "properties": {
-              "contains_ai": {
-                "type": "boolean"
-              },
-              "contains_ad": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "contains_ai",
-              "contains_ad"
-            ]
-          },
-          "created_at": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "account",
-          "caption",
-          "url",
-          "shortcode",
-          "is_owner",
-          "is_sensitive",
-          "is_local",
-          "media",
-          "pinned",
-          "likes",
-          "shares",
-          "comments",
-          "bookmarks",
-          "has_liked",
-          "has_bookmarked",
-          "is_edited",
-          "lang",
-          "tags",
-          "mentions",
-          "permissions",
-          "audio",
-          "meta",
-          "created_at"
         ]
       },
       "ShowVideoHistory": {
@@ -12580,68 +10987,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": "string"
-              },
-              "per_page": {
-                "type": "integer"
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -12794,76 +11143,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -12882,76 +11165,10 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
-            "type": "object",
-            "properties": {
-              "path": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "Base path for paginator generated URLs."
-              },
-              "per_page": {
-                "type": "integer",
-                "description": "Number of items shown per page.",
-                "minimum": 0
-              },
-              "next_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the next set of items."
-              },
-              "prev_cursor": {
-                "type": [
-                  "string",
-                  "null"
-                ],
-                "description": "The \"cursor\" that points to the previous set of items."
-              }
-            },
-            "required": [
-              "path",
-              "per_page",
-              "next_cursor",
-              "prev_cursor"
-            ]
+            "$ref": "#/components/schemas/PageMeta"
           },
           "hashtags": {},
           "stats": {}
@@ -12972,45 +11189,16 @@
             }
           },
           "links": {
-            "type": "object",
-            "properties": {
-              "first": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "last": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "prev": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              },
-              "next": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "first",
-              "last",
-              "prev",
-              "next"
-            ]
+            "$ref": "#/components/schemas/PageLinks"
           },
           "meta": {
             "type": "object",
             "properties": {
               "path": {
-                "type": "string"
+                "type": [
+                  "string",
+                  "null"
+                ]
               },
               "per_page": {
                 "type": "integer"

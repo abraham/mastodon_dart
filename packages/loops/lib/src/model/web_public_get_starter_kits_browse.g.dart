@@ -9,9 +9,9 @@ part of 'web_public_get_starter_kits_browse.dart';
 abstract class _$WebPublicGetStarterKitsBrowseCWProxy {
   WebPublicGetStarterKitsBrowse data(List<StarterKitResource> data);
 
-  WebPublicGetStarterKitsBrowse links(SearchResultResourceLinks links);
+  WebPublicGetStarterKitsBrowse links(PageLinks links);
 
-  WebPublicGetStarterKitsBrowse meta(AccountFollowersMeta meta);
+  WebPublicGetStarterKitsBrowse meta(PageMeta meta);
 
   WebPublicGetStarterKitsBrowse hashtags(Object? hashtags);
 
@@ -27,8 +27,8 @@ abstract class _$WebPublicGetStarterKitsBrowseCWProxy {
   /// ```
   WebPublicGetStarterKitsBrowse call({
     List<StarterKitResource> data,
-    SearchResultResourceLinks links,
-    AccountFollowersMeta meta,
+    PageLinks links,
+    PageMeta meta,
     Object? hashtags,
     Object? stats,
   });
@@ -47,12 +47,10 @@ class _$WebPublicGetStarterKitsBrowseCWProxyImpl
       call(data: data);
 
   @override
-  WebPublicGetStarterKitsBrowse links(SearchResultResourceLinks links) =>
-      call(links: links);
+  WebPublicGetStarterKitsBrowse links(PageLinks links) => call(links: links);
 
   @override
-  WebPublicGetStarterKitsBrowse meta(AccountFollowersMeta meta) =>
-      call(meta: meta);
+  WebPublicGetStarterKitsBrowse meta(PageMeta meta) => call(meta: meta);
 
   @override
   WebPublicGetStarterKitsBrowse hashtags(Object? hashtags) =>
@@ -85,11 +83,11 @@ class _$WebPublicGetStarterKitsBrowseCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks,
+          : links as PageLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountFollowersMeta,
+          : meta as PageMeta,
       hashtags: hashtags == const $CopyWithPlaceholder()
           ? _value.hashtags
           // ignore: cast_nullable_to_non_nullable
@@ -128,11 +126,11 @@ WebPublicGetStarterKitsBrowse _$WebPublicGetStarterKitsBrowseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+      (v) => PageLinks.fromJson(v as Map<String, dynamic>),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountFollowersMeta.fromJson(v as Map<String, dynamic>),
+      (v) => PageMeta.fromJson(v as Map<String, dynamic>),
     ),
     hashtags: $checkedConvert('hashtags', (v) => v),
     stats: $checkedConvert('stats', (v) => v),

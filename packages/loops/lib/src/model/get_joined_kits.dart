@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/starter_kit_resource.dart';
-import 'package:loops/src/model/account_followers_meta.dart';
-import 'package:loops/src/model/search_result_resource_links.dart';
+import 'package:loops/src/model/page_links.dart';
+import 'package:loops/src/model/page_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -34,10 +34,10 @@ class GetJoinedKits {
   final List<StarterKitResource> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final SearchResultResourceLinks links;
+  final PageLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final AccountFollowersMeta meta;
+  final PageMeta meta;
 
   @JsonKey(name: r'stats', required: true, includeIfNull: true)
   final Object? stats;

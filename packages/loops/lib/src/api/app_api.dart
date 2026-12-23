@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_hide_suggestion.dart';
+import 'package:loops/src/model/message_result.dart';
 
 class AppApi {
   final Dio _dio;
@@ -27,9 +27,9 @@ class AppApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> handleLogout({
+  Future<Response<MessageResult>> handleLogout({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -53,15 +53,15 @@ class AppApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -74,7 +74,7 @@ class AppApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

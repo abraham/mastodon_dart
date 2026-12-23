@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/playlist_videos.dart';
-import 'package:loops/src/model/playlists_store.dart';
+import 'package:loops/src/model/playlist_result.dart';
+import 'package:loops/src/model/playlist_video_page.dart';
 
 class VideoPlaylistApi {
   final Dio _dio;
@@ -29,9 +29,9 @@ class VideoPlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsStore] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsStore>> videoPlaylistShow({
+  Future<Response<PlaylistResult>> videoPlaylistShow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -61,15 +61,15 @@ class VideoPlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsStore? _responseData;
+    PlaylistResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsStore, PlaylistsStore>(
+          : deserialize<PlaylistResult, PlaylistResult>(
               rawData,
-              'PlaylistsStore',
+              'PlaylistResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -82,7 +82,7 @@ class VideoPlaylistApi {
       );
     }
 
-    return Response<PlaylistsStore>(
+    return Response<PlaylistResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -106,9 +106,9 @@ class VideoPlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistVideos] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistVideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistVideos>> videos({
+  Future<Response<PlaylistVideoPage>> videos({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -138,15 +138,15 @@ class VideoPlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistVideos? _responseData;
+    PlaylistVideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistVideos, PlaylistVideos>(
+          : deserialize<PlaylistVideoPage, PlaylistVideoPage>(
               rawData,
-              'PlaylistVideos',
+              'PlaylistVideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -159,7 +159,7 @@ class VideoPlaylistApi {
       );
     }
 
-    return Response<PlaylistVideos>(
+    return Response<PlaylistVideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

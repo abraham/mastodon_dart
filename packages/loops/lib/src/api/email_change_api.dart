@@ -9,10 +9,10 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_hide_suggestion.dart';
-import 'package:loops/src/model/account_mark_all_notifications_as_read.dart';
 import 'package:loops/src/model/change_email_request.dart';
+import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/resend_email_change_request.dart';
+import 'package:loops/src/model/status_result.dart';
 import 'package:loops/src/model/verify_email_change_request.dart';
 
 class EmailChangeApi {
@@ -31,9 +31,9 @@ class EmailChangeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> cancelEmailChange({
+  Future<Response<MessageResult>> cancelEmailChange({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -57,15 +57,15 @@ class EmailChangeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -78,7 +78,7 @@ class EmailChangeApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -102,9 +102,9 @@ class EmailChangeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> changeEmail({
+  Future<Response<StatusResult>> changeEmail({
     required ChangeEmailRequest changeEmailRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -144,16 +144,17 @@ class EmailChangeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -164,7 +165,7 @@ class EmailChangeApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -252,9 +253,9 @@ class EmailChangeApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> resendEmailChange({
+  Future<Response<MessageResult>> resendEmailChange({
     required ResendEmailChangeRequest resendEmailChangeRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -294,15 +295,15 @@ class EmailChangeApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -315,7 +316,7 @@ class EmailChangeApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

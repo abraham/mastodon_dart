@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **bookmarks**
-> GetAccountFeedWithCursor bookmarks(sort, limit)
+> VideoPage bookmarks(sort, limit)
 
 
 
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 

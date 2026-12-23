@@ -80,7 +80,7 @@ class WebPublicGetVideoTagsMeta {
 
   @override
   int get hashCode =>
-      path.hashCode +
+      (path == null ? 0 : path.hashCode) +
       perPage.hashCode +
       (nextCursor == null ? 0 : nextCursor.hashCode) +
       (prevCursor == null ? 0 : prevCursor.hashCode) +

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **vId** | **String** |  | 
 **pId** | **String** |  | 
-**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
+**account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
 **likes** | **int** |  | 
 **shares** | **int** |  | 

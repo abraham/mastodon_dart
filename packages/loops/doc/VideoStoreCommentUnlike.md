@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | [optional] 
 **vId** | **String** |  | [optional] 
-**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | [optional] 
+**account** | [**AccountSummary**](AccountSummary.md) |  | [optional] 
 **caption** | **String** |  | [optional] 
 **replies** | **int** |  | [optional] 
 **children** | **List&lt;Object&gt;** |  | [optional] 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **isOwner** | **bool** |  | [optional] 
 **createdAt** | **String** |  | [optional] 
 **data** | **List&lt;Object&gt;** |  | [optional] 
-**error** | [**AccountMarkAllNotificationsAsReadError**](AccountMarkAllNotificationsAsReadError.md) |  | [optional] 
+**error** | [**StatusError**](StatusError.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

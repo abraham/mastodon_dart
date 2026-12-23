@@ -9,13 +9,13 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_hide_suggestion.dart';
 import 'package:loops/src/model/create_playlist_request.dart';
+import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/playlist_add_video_request.dart';
+import 'package:loops/src/model/playlist_page.dart';
 import 'package:loops/src/model/playlist_reorder_request.dart';
-import 'package:loops/src/model/playlist_videos.dart';
-import 'package:loops/src/model/playlists_index.dart';
-import 'package:loops/src/model/playlists_store.dart';
+import 'package:loops/src/model/playlist_result.dart';
+import 'package:loops/src/model/playlist_video_page.dart';
 import 'package:loops/src/model/playlists_update_request.dart';
 import 'package:loops/src/model/reorder_playlist_order_request.dart';
 
@@ -37,9 +37,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> playlistAddVideo({
+  Future<Response<MessageResult>> playlistAddVideo({
     required int playlist,
     required PlaylistAddVideoRequest playlistAddVideoRequest,
     CancelToken? cancelToken,
@@ -85,15 +85,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -106,7 +106,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -195,9 +195,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> playlistRemoveVideo({
+  Future<Response<MessageResult>> playlistRemoveVideo({
     required int playlist,
     required int video,
     CancelToken? cancelToken,
@@ -235,15 +235,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -256,7 +256,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -281,9 +281,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> playlistReorder({
+  Future<Response<MessageResult>> playlistReorder({
     required int playlist,
     required PlaylistReorderRequest playlistReorderRequest,
     CancelToken? cancelToken,
@@ -329,15 +329,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -350,7 +350,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -375,9 +375,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistVideos] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistVideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistVideos>> playlistVideos({
+  Future<Response<PlaylistVideoPage>> playlistVideos({
     required int playlist,
     int? limit,
     CancelToken? cancelToken,
@@ -413,15 +413,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistVideos? _responseData;
+    PlaylistVideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistVideos, PlaylistVideos>(
+          : deserialize<PlaylistVideoPage, PlaylistVideoPage>(
               rawData,
-              'PlaylistVideos',
+              'PlaylistVideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -434,7 +434,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistVideos>(
+    return Response<PlaylistVideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -508,9 +508,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsIndex] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsIndex>> playlistsIndex({
+  Future<Response<PlaylistPage>> playlistsIndex({
     String? search,
     String? sortField = 'order_column',
     String? sortDirection = 'asc',
@@ -546,15 +546,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsIndex? _responseData;
+    PlaylistPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsIndex, PlaylistsIndex>(
+          : deserialize<PlaylistPage, PlaylistPage>(
               rawData,
-              'PlaylistsIndex',
+              'PlaylistPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -567,7 +567,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistsIndex>(
+    return Response<PlaylistPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -591,9 +591,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsStore] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsStore>> playlistsShow({
+  Future<Response<PlaylistResult>> playlistsShow({
     required int playlist,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -623,15 +623,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsStore? _responseData;
+    PlaylistResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsStore, PlaylistsStore>(
+          : deserialize<PlaylistResult, PlaylistResult>(
               rawData,
-              'PlaylistsStore',
+              'PlaylistResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -644,7 +644,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistsStore>(
+    return Response<PlaylistResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -668,9 +668,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsStore] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsStore>> playlistsStore({
+  Future<Response<PlaylistResult>> playlistsStore({
     required CreatePlaylistRequest createPlaylistRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -710,15 +710,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsStore? _responseData;
+    PlaylistResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsStore, PlaylistsStore>(
+          : deserialize<PlaylistResult, PlaylistResult>(
               rawData,
-              'PlaylistsStore',
+              'PlaylistResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -731,7 +731,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistsStore>(
+    return Response<PlaylistResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -756,9 +756,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsStore] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsStore>> playlistsUpdate({
+  Future<Response<PlaylistResult>> playlistsUpdate({
     required int playlist,
     PlaylistsUpdateRequest? playlistsUpdateRequest,
     CancelToken? cancelToken,
@@ -804,15 +804,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsStore? _responseData;
+    PlaylistResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsStore, PlaylistsStore>(
+          : deserialize<PlaylistResult, PlaylistResult>(
               rawData,
-              'PlaylistsStore',
+              'PlaylistResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -825,7 +825,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<PlaylistsStore>(
+    return Response<PlaylistResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -849,9 +849,9 @@ class PlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> reorderPlaylistOrder({
+  Future<Response<MessageResult>> reorderPlaylistOrder({
     required ReorderPlaylistOrderRequest reorderPlaylistOrderRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -891,15 +891,15 @@ class PlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -912,7 +912,7 @@ class PlaylistApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/for_you_feed_index_meta.dart';
-import 'package:loops/src/model/search_result_resource_links.dart';
+import 'package:loops/src/model/page_links.dart';
 import 'package:loops/src/model/video_resource.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -32,7 +32,7 @@ class ForYouFeedIndex {
   final List<VideoResource> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final SearchResultResourceLinks links;
+  final PageLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
   final ForYouFeedIndexMeta meta;

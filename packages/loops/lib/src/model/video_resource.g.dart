@@ -9,7 +9,7 @@ part of 'video_resource.dart';
 abstract class _$VideoResourceCWProxy {
   VideoResource id(String id);
 
-  VideoResource account(BlockedAccountResourceAccount account);
+  VideoResource account(AccountSummary account);
 
   VideoResource caption(String? caption);
 
@@ -65,7 +65,7 @@ abstract class _$VideoResourceCWProxy {
   /// ```
   VideoResource call({
     String id,
-    BlockedAccountResourceAccount account,
+    AccountSummary account,
     String? caption,
     String url,
     String shortcode,
@@ -102,8 +102,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource id(String id) => call(id: id);
 
   @override
-  VideoResource account(BlockedAccountResourceAccount account) =>
-      call(account: account);
+  VideoResource account(AccountSummary account) => call(account: account);
 
   @override
   VideoResource caption(String? caption) => call(caption: caption);
@@ -216,7 +215,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as BlockedAccountResourceAccount,
+          : account as AccountSummary,
       caption: caption == const $CopyWithPlaceholder()
           ? _value.caption
           // ignore: cast_nullable_to_non_nullable
@@ -361,9 +360,7 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           id: $checkedConvert('id', (v) => v as String),
           account: $checkedConvert(
             'account',
-            (v) => BlockedAccountResourceAccount.fromJson(
-              v as Map<String, dynamic>,
-            ),
+            (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
           ),
           caption: $checkedConvert('caption', (v) => v as String?),
           url: $checkedConvert('url', (v) => v as String),

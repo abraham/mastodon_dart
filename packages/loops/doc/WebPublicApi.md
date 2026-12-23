@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 
 # **getPublicSystemNotification**
-> AccountGetSystemNotification getPublicSystemNotification(id)
+> TextResult getPublicSystemNotification(id)
 
 
 
@@ -65,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountGetSystemNotification**](AccountGetSystemNotification.md)
+[**TextResult**](TextResult.md)
 
 ### Authorization
 
@@ -161,7 +161,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountPlaylists**
-> PlaylistsIndex webPublicAccountPlaylists(id)
+> PlaylistPage webPublicAccountPlaylists(id)
 
 
 
@@ -188,7 +188,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsIndex**](PlaylistsIndex.md)
+[**PlaylistPage**](PlaylistPage.md)
 
 ### Authorization
 
@@ -280,7 +280,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicCommentsThread**
-> VideoStoreCommentReplyUpdate webPublicCommentsThread(id, cr)
+> CommentReplyList webPublicCommentsThread(id, cr)
 
 Get video comment replies
 
@@ -309,7 +309,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUpdate**](VideoStoreCommentReplyUpdate.md)
+[**CommentReplyList**](CommentReplyList.md)
 
 ### Authorization
 
@@ -323,7 +323,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountFeed**
-> SelfAccountFeed webPublicGetAccountFeed(id, sort)
+> VideoList webPublicGetAccountFeed(id, sort)
 
 
 
@@ -352,7 +352,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SelfAccountFeed**](SelfAccountFeed.md)
+[**VideoList**](VideoList.md)
 
 ### Authorization
 
@@ -407,7 +407,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetCommentById**
-> VideoUnhideComment webPublicGetCommentById(videoId, commentId)
+> CommentResult webPublicGetCommentById(videoId, commentId)
 
 
 
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnhideComment**](VideoUnhideComment.md)
+[**CommentResult**](CommentResult.md)
 
 ### Authorization
 

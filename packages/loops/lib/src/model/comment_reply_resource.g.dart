@@ -13,7 +13,7 @@ abstract class _$CommentReplyResourceCWProxy {
 
   CommentReplyResource pId(String? pId);
 
-  CommentReplyResource account(BlockedAccountResourceAccount account);
+  CommentReplyResource account(AccountSummary account);
 
   CommentReplyResource caption(String? caption);
 
@@ -57,7 +57,7 @@ abstract class _$CommentReplyResourceCWProxy {
     String id,
     String vId,
     String? pId,
-    BlockedAccountResourceAccount account,
+    AccountSummary account,
     String? caption,
     int likes,
     int shares,
@@ -94,7 +94,7 @@ class _$CommentReplyResourceCWProxyImpl
   CommentReplyResource pId(String? pId) => call(pId: pId);
 
   @override
-  CommentReplyResource account(BlockedAccountResourceAccount account) =>
+  CommentReplyResource account(AccountSummary account) =>
       call(account: account);
 
   @override
@@ -193,7 +193,7 @@ class _$CommentReplyResourceCWProxyImpl
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as BlockedAccountResourceAccount,
+          : account as AccountSummary,
       caption: caption == const $CopyWithPlaceholder()
           ? _value.caption
           // ignore: cast_nullable_to_non_nullable
@@ -307,8 +307,7 @@ CommentReplyResource _$CommentReplyResourceFromJson(
       pId: $checkedConvert('p_id', (v) => v as String?),
       account: $checkedConvert(
         'account',
-        (v) =>
-            BlockedAccountResourceAccount.fromJson(v as Map<String, dynamic>),
+        (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
       likes: $checkedConvert('likes', (v) => (v as num).toInt()),

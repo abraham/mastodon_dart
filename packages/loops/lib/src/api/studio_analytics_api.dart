@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_get_system_notification.dart';
-import 'package:loops/src/model/studio_analytics_video_views.dart';
+import 'package:loops/src/model/studio_analytics_series.dart';
+import 'package:loops/src/model/text_result.dart';
 
 class StudioAnalyticsApi {
   final Dio _dio;
@@ -28,9 +28,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsVideoViews] as data
+  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsSeries] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioAnalyticsVideoViews>> studioAnalyticsComments({
+  Future<Response<StudioAnalyticsSeries>> studioAnalyticsComments({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -54,15 +54,15 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioAnalyticsVideoViews? _responseData;
+    StudioAnalyticsSeries? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioAnalyticsVideoViews, StudioAnalyticsVideoViews>(
+          : deserialize<StudioAnalyticsSeries, StudioAnalyticsSeries>(
               rawData,
-              'StudioAnalyticsVideoViews',
+              'StudioAnalyticsSeries',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -75,7 +75,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<StudioAnalyticsVideoViews>(
+    return Response<StudioAnalyticsSeries>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -98,9 +98,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsVideoViews] as data
+  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsSeries] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioAnalyticsVideoViews>> studioAnalyticsLikes({
+  Future<Response<StudioAnalyticsSeries>> studioAnalyticsLikes({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -124,15 +124,15 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioAnalyticsVideoViews? _responseData;
+    StudioAnalyticsSeries? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioAnalyticsVideoViews, StudioAnalyticsVideoViews>(
+          : deserialize<StudioAnalyticsSeries, StudioAnalyticsSeries>(
               rawData,
-              'StudioAnalyticsVideoViews',
+              'StudioAnalyticsSeries',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -145,7 +145,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<StudioAnalyticsVideoViews>(
+    return Response<StudioAnalyticsSeries>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -168,9 +168,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsVideoViews] as data
+  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsSeries] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioAnalyticsVideoViews>> studioAnalyticsNewFollowers({
+  Future<Response<StudioAnalyticsSeries>> studioAnalyticsNewFollowers({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -194,15 +194,15 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioAnalyticsVideoViews? _responseData;
+    StudioAnalyticsSeries? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioAnalyticsVideoViews, StudioAnalyticsVideoViews>(
+          : deserialize<StudioAnalyticsSeries, StudioAnalyticsSeries>(
               rawData,
-              'StudioAnalyticsVideoViews',
+              'StudioAnalyticsSeries',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -215,7 +215,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<StudioAnalyticsVideoViews>(
+    return Response<StudioAnalyticsSeries>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -238,9 +238,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification] as data
+  /// Returns a [Future] containing a [Response] with a [TextResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountGetSystemNotification>> studioAnalyticsProfileLinks({
+  Future<Response<TextResult>> studioAnalyticsProfileLinks({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -264,16 +264,17 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountGetSystemNotification? _responseData;
+    TextResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountGetSystemNotification,
-              AccountGetSystemNotification
-            >(rawData, 'AccountGetSystemNotification', growable: true);
+          : deserialize<TextResult, TextResult>(
+              rawData,
+              'TextResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -284,7 +285,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<AccountGetSystemNotification>(
+    return Response<TextResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -307,9 +308,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsVideoViews] as data
+  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsSeries] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioAnalyticsVideoViews>> studioAnalyticsShares({
+  Future<Response<StudioAnalyticsSeries>> studioAnalyticsShares({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -333,15 +334,15 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioAnalyticsVideoViews? _responseData;
+    StudioAnalyticsSeries? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioAnalyticsVideoViews, StudioAnalyticsVideoViews>(
+          : deserialize<StudioAnalyticsSeries, StudioAnalyticsSeries>(
               rawData,
-              'StudioAnalyticsVideoViews',
+              'StudioAnalyticsSeries',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -354,7 +355,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<StudioAnalyticsVideoViews>(
+    return Response<StudioAnalyticsSeries>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -441,9 +442,9 @@ class StudioAnalyticsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsVideoViews] as data
+  /// Returns a [Future] containing a [Response] with a [StudioAnalyticsSeries] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioAnalyticsVideoViews>> studioAnalyticsVideoViews({
+  Future<Response<StudioAnalyticsSeries>> studioAnalyticsVideoViews({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -467,15 +468,15 @@ class StudioAnalyticsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioAnalyticsVideoViews? _responseData;
+    StudioAnalyticsSeries? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioAnalyticsVideoViews, StudioAnalyticsVideoViews>(
+          : deserialize<StudioAnalyticsSeries, StudioAnalyticsSeries>(
               rawData,
-              'StudioAnalyticsVideoViews',
+              'StudioAnalyticsSeries',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -488,7 +489,7 @@ class StudioAnalyticsApi {
       );
     }
 
-    return Response<StudioAnalyticsVideoViews>(
+    return Response<StudioAnalyticsSeries>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

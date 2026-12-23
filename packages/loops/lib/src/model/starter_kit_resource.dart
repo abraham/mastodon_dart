@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/blocked_account_resource_account.dart';
+import 'package:loops/src/model/account_summary.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -101,7 +101,7 @@ class StarterKitResource {
   final bool isOwner;
 
   @JsonKey(name: r'creator', required: true, includeIfNull: false)
-  final BlockedAccountResourceAccount creator;
+  final AccountSummary creator;
 
   @JsonKey(name: r'uses', required: true, includeIfNull: false)
   final int uses;

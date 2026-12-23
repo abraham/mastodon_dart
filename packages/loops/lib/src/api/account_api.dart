@@ -9,14 +9,11 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_block.dart';
+import 'package:loops/src/model/account_block_result.dart';
 import 'package:loops/src/model/account_enable_push_notifications_request.dart';
 import 'package:loops/src/model/account_followers.dart';
-import 'package:loops/src/model/account_following.dart';
-import 'package:loops/src/model/account_get_system_notification.dart';
-import 'package:loops/src/model/account_hide_suggestion.dart';
 import 'package:loops/src/model/account_hide_suggestion_request.dart';
-import 'package:loops/src/model/account_mark_all_notifications_as_read.dart';
+import 'package:loops/src/model/account_info.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read_request.dart';
 import 'package:loops/src/model/account_mark_notification_as_read.dart';
 import 'package:loops/src/model/account_notifications.dart';
@@ -26,7 +23,10 @@ import 'package:loops/src/model/account_update_content_settings_request.dart';
 import 'package:loops/src/model/account_update_embed_settings_request.dart';
 import 'package:loops/src/model/account_update_starter_kits_status_request.dart';
 import 'package:loops/src/model/account_video_likes.dart';
-import 'package:loops/src/model/self_account_info.dart';
+import 'package:loops/src/model/following_page.dart';
+import 'package:loops/src/model/message_result.dart';
+import 'package:loops/src/model/status_result.dart';
+import 'package:loops/src/model/text_result.dart';
 
 class AccountApi {
   final Dio _dio;
@@ -45,9 +45,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountBlock] as data
+  /// Returns a [Future] containing a [Response] with a [AccountBlockResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountBlock>> accountBlock({
+  Future<Response<AccountBlockResult>> accountBlock({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -77,15 +77,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountBlock? _responseData;
+    AccountBlockResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountBlock, AccountBlock>(
+          : deserialize<AccountBlockResult, AccountBlockResult>(
               rawData,
-              'AccountBlock',
+              'AccountBlockResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -98,7 +98,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountBlock>(
+    return Response<AccountBlockResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -121,10 +121,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>>
-  accountDisablePushNotifications({
+  Future<Response<StatusResult>> accountDisablePushNotifications({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -148,16 +147,17 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -168,7 +168,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -192,10 +192,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>>
-  accountEnablePushNotifications({
+  Future<Response<StatusResult>> accountEnablePushNotifications({
     required AccountEnablePushNotificationsRequest
     accountEnablePushNotificationsRequest,
     CancelToken? cancelToken,
@@ -236,16 +235,17 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -256,7 +256,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -440,9 +440,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountFollowing] as data
+  /// Returns a [Future] containing a [Response] with a [FollowingPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountFollowing>> accountFollowing({
+  Future<Response<FollowingPage>> accountFollowing({
     required String id,
     String? search,
     String? cursor,
@@ -480,15 +480,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountFollowing? _responseData;
+    FollowingPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountFollowing, AccountFollowing>(
+          : deserialize<FollowingPage, FollowingPage>(
               rawData,
-              'AccountFollowing',
+              'FollowingPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -501,7 +501,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountFollowing>(
+    return Response<FollowingPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -527,9 +527,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountFollowing] as data
+  /// Returns a [Future] containing a [Response] with a [FollowingPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountFollowing>> accountFriends({
+  Future<Response<FollowingPage>> accountFriends({
     required String id,
     String? search,
     String? cursor,
@@ -567,15 +567,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountFollowing? _responseData;
+    FollowingPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountFollowing, AccountFollowing>(
+          : deserialize<FollowingPage, FollowingPage>(
               rawData,
-              'AccountFollowing',
+              'FollowingPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -588,7 +588,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountFollowing>(
+    return Response<FollowingPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -939,9 +939,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification] as data
+  /// Returns a [Future] containing a [Response] with a [TextResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountGetSystemNotification>> accountGetSystemNotification({
+  Future<Response<TextResult>> accountGetSystemNotification({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -971,16 +971,17 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountGetSystemNotification? _responseData;
+    TextResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountGetSystemNotification,
-              AccountGetSystemNotification
-            >(rawData, 'AccountGetSystemNotification', growable: true);
+          : deserialize<TextResult, TextResult>(
+              rawData,
+              'TextResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -991,7 +992,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountGetSystemNotification>(
+    return Response<TextResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1015,9 +1016,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> accountHideSuggestion({
+  Future<Response<MessageResult>> accountHideSuggestion({
     required AccountHideSuggestionRequest accountHideSuggestionRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1057,15 +1058,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1078,7 +1079,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1102,10 +1103,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>>
-  accountMarkAllNotificationsAsRead({
+  Future<Response<StatusResult>> accountMarkAllNotificationsAsRead({
     AccountMarkAllNotificationsAsReadRequest?
     accountMarkAllNotificationsAsReadRequest,
     CancelToken? cancelToken,
@@ -1146,16 +1146,17 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1166,7 +1167,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1635,9 +1636,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountBlock] as data
+  /// Returns a [Future] containing a [Response] with a [AccountBlockResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountBlock>> accountUnblock({
+  Future<Response<AccountBlockResult>> accountUnblock({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1667,15 +1668,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountBlock? _responseData;
+    AccountBlockResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountBlock, AccountBlock>(
+          : deserialize<AccountBlockResult, AccountBlockResult>(
               rawData,
-              'AccountBlock',
+              'AccountBlockResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1688,7 +1689,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountBlock>(
+    return Response<AccountBlockResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1854,9 +1855,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
+  /// Returns a [Future] containing a [Response] with a [MessageResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion>> accountUnhideSuggestion({
+  Future<Response<MessageResult>> accountUnhideSuggestion({
     required AccountHideSuggestionRequest accountHideSuggestionRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1896,15 +1897,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion? _responseData;
+    MessageResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+          : deserialize<MessageResult, MessageResult>(
               rawData,
-              'AccountHideSuggestion',
+              'MessageResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1917,7 +1918,7 @@ class AccountApi {
       );
     }
 
-    return Response<AccountHideSuggestion>(
+    return Response<MessageResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2267,9 +2268,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SelfAccountInfo] as data
+  /// Returns a [Future] containing a [Response] with a [AccountInfo] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SelfAccountInfo>> getAccountInfo({
+  Future<Response<AccountInfo>> getAccountInfo({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -2299,15 +2300,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SelfAccountInfo? _responseData;
+    AccountInfo? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SelfAccountInfo, SelfAccountInfo>(
+          : deserialize<AccountInfo, AccountInfo>(
               rawData,
-              'SelfAccountInfo',
+              'AccountInfo',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2320,7 +2321,7 @@ class AccountApi {
       );
     }
 
-    return Response<SelfAccountInfo>(
+    return Response<AccountInfo>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2414,9 +2415,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SelfAccountInfo] as data
+  /// Returns a [Future] containing a [Response] with a [AccountInfo] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SelfAccountInfo>> selfAccountInfo({
+  Future<Response<AccountInfo>> selfAccountInfo({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -2440,15 +2441,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SelfAccountInfo? _responseData;
+    AccountInfo? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SelfAccountInfo, SelfAccountInfo>(
+          : deserialize<AccountInfo, AccountInfo>(
               rawData,
-              'SelfAccountInfo',
+              'AccountInfo',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -2461,7 +2462,7 @@ class AccountApi {
       );
     }
 
-    return Response<SelfAccountInfo>(
+    return Response<AccountInfo>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

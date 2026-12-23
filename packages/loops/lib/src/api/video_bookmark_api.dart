@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/get_account_feed_with_cursor.dart';
+import 'package:loops/src/model/video_page.dart';
 
 class VideoBookmarkApi {
   final Dio _dio;
@@ -29,9 +29,9 @@ class VideoBookmarkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<GetAccountFeedWithCursor>> bookmarks({
+  Future<Response<VideoPage>> bookmarks({
     String? sort,
     int? limit,
     CancelToken? cancelToken,
@@ -63,15 +63,15 @@ class VideoBookmarkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    GetAccountFeedWithCursor? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GetAccountFeedWithCursor, GetAccountFeedWithCursor>(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'GetAccountFeedWithCursor',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -84,7 +84,7 @@ class VideoBookmarkApi {
       );
     }
 
-    return Response<GetAccountFeedWithCursor>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

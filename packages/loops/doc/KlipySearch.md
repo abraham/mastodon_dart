@@ -8,7 +8,7 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | [**List&lt;KlipyTrendingItemsInner&gt;**](KlipyTrendingItemsInner.md) |  | 
+**items** | [**List&lt;KlipyItem&gt;**](KlipyItem.md) |  | 
 **page** | **int** |  | 
 **perPage** | **int** |  | 
 **hasNext** | **bool** |  | 

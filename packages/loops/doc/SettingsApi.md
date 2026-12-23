@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 
 # **settingsBlockedAccountSearch**
-> SettingsBlockedAccountSearch settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
+> ProfileList settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
 
 
 
@@ -57,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccountSearch**](SettingsBlockedAccountSearch.md)
+[**ProfileList**](ProfileList.md)
 
 ### Authorization
 
@@ -149,7 +149,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDeleteAccount**
-> AccountMarkAllNotificationsAsRead settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
+> StatusResult settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -176,7 +176,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -190,7 +190,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDisableAccount**
-> AccountMarkAllNotificationsAsRead settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
+> StatusResult settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -217,7 +217,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -231,7 +231,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmTwoFactor**
-> AccountMarkAllNotificationsAsRead settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
+> StatusResult settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
 
 
 
@@ -258,7 +258,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -309,7 +309,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsDisableTwoFactor**
-> AccountMarkAllNotificationsAsRead settingsDisableTwoFactor()
+> StatusResult settingsDisableTwoFactor()
 
 
 
@@ -332,7 +332,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -420,7 +420,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsSetBirthdate**
-> AccountMarkAllNotificationsAsRead settingsSetBirthdate(settingsSetBirthdateRequest)
+> StatusResult settingsSetBirthdate(settingsSetBirthdateRequest)
 
 
 
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -660,7 +660,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdatePassword**
-> AccountMarkAllNotificationsAsRead settingsUpdatePassword(updateAccountPassword)
+> StatusResult settingsUpdatePassword(updateAccountPassword)
 
 
 
@@ -687,7 +687,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 

@@ -25,7 +25,7 @@ abstract class _$PlaylistResourceCWProxy {
 
   PlaylistResource updatedAt(DateTime? updatedAt);
 
-  PlaylistResource profile(BlockedAccountResourceAccount profile);
+  PlaylistResource profile(AccountSummary profile);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -45,7 +45,7 @@ abstract class _$PlaylistResourceCWProxy {
     int videosCount,
     DateTime? createdAt,
     DateTime? updatedAt,
-    BlockedAccountResourceAccount profile,
+    AccountSummary profile,
   });
 }
 
@@ -88,8 +88,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
   PlaylistResource updatedAt(DateTime? updatedAt) => call(updatedAt: updatedAt);
 
   @override
-  PlaylistResource profile(BlockedAccountResourceAccount profile) =>
-      call(profile: profile);
+  PlaylistResource profile(AccountSummary profile) => call(profile: profile);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -154,7 +153,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
       profile: profile == const $CopyWithPlaceholder() || profile == null
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
-          : profile as BlockedAccountResourceAccount,
+          : profile as AccountSummary,
     );
   }
 }
@@ -170,59 +169,60 @@ extension $PlaylistResourceCopyWith on PlaylistResource {
 // JsonSerializableGenerator
 // **************************************************************************
 
-PlaylistResource _$PlaylistResourceFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate(
-  'PlaylistResource',
-  json,
-  ($checkedConvert) {
-    $checkKeys(
+PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      'PlaylistResource',
       json,
-      requiredKeys: const [
-        'id',
-        'profile_id',
-        'name',
-        'description',
-        'visibility',
-        'cover_image',
-        'videos_count',
-        'created_at',
-        'updated_at',
-        'profile',
-      ],
+      ($checkedConvert) {
+        $checkKeys(
+          json,
+          requiredKeys: const [
+            'id',
+            'profile_id',
+            'name',
+            'description',
+            'visibility',
+            'cover_image',
+            'videos_count',
+            'created_at',
+            'updated_at',
+            'profile',
+          ],
+        );
+        final val = PlaylistResource(
+          id: $checkedConvert('id', (v) => v as String),
+          profileId: $checkedConvert('profile_id', (v) => (v as num).toInt()),
+          name: $checkedConvert('name', (v) => v as String),
+          description: $checkedConvert('description', (v) => v as String?),
+          visibility: $checkedConvert('visibility', (v) => v as String),
+          coverImage: $checkedConvert('cover_image', (v) => v as String?),
+          videosCount: $checkedConvert(
+            'videos_count',
+            (v) => (v as num).toInt(),
+          ),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
+          updatedAt: $checkedConvert(
+            'updated_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
+          profile: $checkedConvert(
+            'profile',
+            (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'profileId': 'profile_id',
+        'coverImage': 'cover_image',
+        'videosCount': 'videos_count',
+        'createdAt': 'created_at',
+        'updatedAt': 'updated_at',
+      },
     );
-    final val = PlaylistResource(
-      id: $checkedConvert('id', (v) => v as String),
-      profileId: $checkedConvert('profile_id', (v) => (v as num).toInt()),
-      name: $checkedConvert('name', (v) => v as String),
-      description: $checkedConvert('description', (v) => v as String?),
-      visibility: $checkedConvert('visibility', (v) => v as String),
-      coverImage: $checkedConvert('cover_image', (v) => v as String?),
-      videosCount: $checkedConvert('videos_count', (v) => (v as num).toInt()),
-      createdAt: $checkedConvert(
-        'created_at',
-        (v) => v == null ? null : DateTime.parse(v as String),
-      ),
-      updatedAt: $checkedConvert(
-        'updated_at',
-        (v) => v == null ? null : DateTime.parse(v as String),
-      ),
-      profile: $checkedConvert(
-        'profile',
-        (v) =>
-            BlockedAccountResourceAccount.fromJson(v as Map<String, dynamic>),
-      ),
-    );
-    return val;
-  },
-  fieldKeyMap: const {
-    'profileId': 'profile_id',
-    'coverImage': 'cover_image',
-    'videosCount': 'videos_count',
-    'createdAt': 'created_at',
-    'updatedAt': 'updated_at',
-  },
-);
 
 Map<String, dynamic> _$PlaylistResourceToJson(PlaylistResource instance) =>
     <String, dynamic>{

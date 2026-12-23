@@ -18,6 +18,8 @@ The snapshot is OpenAPI 3.1.0, Loops API version 1.0.0.12. The build first runs
 [normalize_spec.dart](./lib/normalize_spec.dart), which
 rewrites parts of the spec that the generator can't represent or that disagree
 with the server. Add corrections there instead of editing generated code.
+It also names the classes. One that a single method returns is named after the
+method. When several methods return the same data, the build asks for a name for it.
 Fixes that the spec can't express are in [hacks.dart](./lib/hacks.dart), which
 patches the generated code.
 

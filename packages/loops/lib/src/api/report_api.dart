@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_mark_all_notifications_as_read.dart';
+import 'package:loops/src/model/status_result.dart';
 import 'package:loops/src/model/store_report_request.dart';
 
 class ReportApi {
@@ -29,9 +29,9 @@ class ReportApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead>> reportStore({
+  Future<Response<StatusResult>> reportStore({
     required StoreReportRequest storeReportRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -71,16 +71,17 @@ class ReportApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead,
-              AccountMarkAllNotificationsAsRead
-            >(rawData, 'AccountMarkAllNotificationsAsRead', growable: true);
+          : deserialize<StatusResult, StatusResult>(
+              rawData,
+              'StatusResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -91,7 +92,7 @@ class ReportApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

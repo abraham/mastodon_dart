@@ -7,7 +7,7 @@ part of 'klipy_trending.dart';
 // **************************************************************************
 
 abstract class _$KlipyTrendingCWProxy {
-  KlipyTrending items(List<KlipyTrendingItemsInner> items);
+  KlipyTrending items(List<KlipyItem> items);
 
   KlipyTrending page(int page);
 
@@ -26,7 +26,7 @@ abstract class _$KlipyTrendingCWProxy {
   /// KlipyTrending(...).copyWith(id: 12, name: "My name")
   /// ```
   KlipyTrending call({
-    List<KlipyTrendingItemsInner> items,
+    List<KlipyItem> items,
     int page,
     int perPage,
     bool hasNext,
@@ -42,8 +42,7 @@ class _$KlipyTrendingCWProxyImpl implements _$KlipyTrendingCWProxy {
   final KlipyTrending _value;
 
   @override
-  KlipyTrending items(List<KlipyTrendingItemsInner> items) =>
-      call(items: items);
+  KlipyTrending items(List<KlipyItem> items) => call(items: items);
 
   @override
   KlipyTrending page(int page) => call(page: page);
@@ -77,7 +76,7 @@ class _$KlipyTrendingCWProxyImpl implements _$KlipyTrendingCWProxy {
       items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
-          : items as List<KlipyTrendingItemsInner>,
+          : items as List<KlipyItem>,
       page: page == const $CopyWithPlaceholder() || page == null
           ? _value.page
           // ignore: cast_nullable_to_non_nullable
@@ -119,10 +118,7 @@ KlipyTrending _$KlipyTrendingFromJson(Map<String, dynamic> json) =>
         items: $checkedConvert(
           'items',
           (v) => (v as List<dynamic>)
-              .map(
-                (e) =>
-                    KlipyTrendingItemsInner.fromJson(e as Map<String, dynamic>),
-              )
+              .map((e) => KlipyItem.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
         page: $checkedConvert('page', (v) => (v as num).toInt()),

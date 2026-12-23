@@ -9,7 +9,7 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
-**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
+**account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
 **url** | **String** |  | 
 **shortcode** | **String** |  | 

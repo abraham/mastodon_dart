@@ -9,9 +9,9 @@ part of 'search_result_resource.dart';
 abstract class _$SearchResultResourceCWProxy {
   SearchResultResource data(SearchResultResourceData data);
 
-  SearchResultResource links(SearchResultResourceLinks links);
+  SearchResultResource links(PageLinks links);
 
-  SearchResultResource meta(SearchResultResourceMeta meta);
+  SearchResultResource meta(PageMeta meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,8 +23,8 @@ abstract class _$SearchResultResourceCWProxy {
   /// ```
   SearchResultResource call({
     SearchResultResourceData data,
-    SearchResultResourceLinks links,
-    SearchResultResourceMeta meta,
+    PageLinks links,
+    PageMeta meta,
   });
 }
 
@@ -40,11 +40,10 @@ class _$SearchResultResourceCWProxyImpl
   SearchResultResource data(SearchResultResourceData data) => call(data: data);
 
   @override
-  SearchResultResource links(SearchResultResourceLinks links) =>
-      call(links: links);
+  SearchResultResource links(PageLinks links) => call(links: links);
 
   @override
-  SearchResultResource meta(SearchResultResourceMeta meta) => call(meta: meta);
+  SearchResultResource meta(PageMeta meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -68,11 +67,11 @@ class _$SearchResultResourceCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks,
+          : links as PageLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as SearchResultResourceMeta,
+          : meta as PageMeta,
     );
   }
 }
@@ -100,11 +99,11 @@ SearchResultResource _$SearchResultResourceFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+      (v) => PageLinks.fromJson(v as Map<String, dynamic>),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => SearchResultResourceMeta.fromJson(v as Map<String, dynamic>),
+      (v) => PageMeta.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

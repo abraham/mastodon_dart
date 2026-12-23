@@ -7,7 +7,7 @@ part of 'for_you_feed_index_meta.dart';
 // **************************************************************************
 
 abstract class _$ForYouFeedIndexMetaCWProxy {
-  ForYouFeedIndexMeta path(String path);
+  ForYouFeedIndexMeta path(String? path);
 
   ForYouFeedIndexMeta perPage(Object? perPage);
 
@@ -26,7 +26,7 @@ abstract class _$ForYouFeedIndexMetaCWProxy {
   /// ForYouFeedIndexMeta(...).copyWith(id: 12, name: "My name")
   /// ```
   ForYouFeedIndexMeta call({
-    String path,
+    String? path,
     Object? perPage,
     String? nextCursor,
     String? prevCursor,
@@ -42,7 +42,7 @@ class _$ForYouFeedIndexMetaCWProxyImpl implements _$ForYouFeedIndexMetaCWProxy {
   final ForYouFeedIndexMeta _value;
 
   @override
-  ForYouFeedIndexMeta path(String path) => call(path: path);
+  ForYouFeedIndexMeta path(String? path) => call(path: path);
 
   @override
   ForYouFeedIndexMeta perPage(Object? perPage) => call(perPage: perPage);
@@ -75,10 +75,10 @@ class _$ForYouFeedIndexMetaCWProxyImpl implements _$ForYouFeedIndexMetaCWProxy {
     Object? hasMore = const $CopyWithPlaceholder(),
   }) {
     return ForYouFeedIndexMeta(
-      path: path == const $CopyWithPlaceholder() || path == null
+      path: path == const $CopyWithPlaceholder()
           ? _value.path
           // ignore: cast_nullable_to_non_nullable
-          : path as String,
+          : path as String?,
       perPage: perPage == const $CopyWithPlaceholder()
           ? _value.perPage
           // ignore: cast_nullable_to_non_nullable
@@ -127,7 +127,7 @@ ForYouFeedIndexMeta _$ForYouFeedIndexMetaFromJson(Map<String, dynamic> json) =>
           ],
         );
         final val = ForYouFeedIndexMeta(
-          path: $checkedConvert('path', (v) => v as String),
+          path: $checkedConvert('path', (v) => v as String?),
           perPage: $checkedConvert('per_page', (v) => v),
           nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
           prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),

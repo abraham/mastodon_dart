@@ -136,57 +136,91 @@ void main() {
     );
   });
 
-  test('names returned objects after their method', () {
-    Map<String, dynamic> operation(String id, Map<String, dynamic> body) => {
-      'get': {
-        'operationId': id,
-        'responses': {
-          '200': {
-            'content': {
-              'application/json': {'schema': body},
-            },
-          },
-          '403': {
-            'description': 'Forbidden',
-            'content': {
-              'application/json': {
-                'schema': _object({
-                  'error': {'type': 'string'},
-                }),
-              },
-            },
-          },
-        },
-      },
-    };
+  group('returned objects', () {
     final page = _object({
       'data': {'type': 'integer'},
     });
     final other = _object({
       'id': {'type': 'integer'},
     });
-    final spec = normalizeSpec({
-      'paths': <String, dynamic>{
-        '/v1/a': operation('account.accountFollowers', page),
-        '/v1/b': operation('video.like', other),
-        '/v1/c': operation('feed.getFollowingFeed', page),
-      },
-      'components': <String, dynamic>{'schemas': <String, dynamic>{}},
+
+    test('are named after their method', () {
+      final spec = _operations({'video.showHistory': page});
+
+      expect(_schemas(spec), {'VideoShowHistory': page});
+      expect(_responseSchema(spec, '/v1/0'), {
+        r'$ref': '#/components/schemas/VideoShowHistory',
+      });
     });
 
-    expect((spec['components'] as Map)['schemas'], {
-      'AccountFollowers': page,
-      'VideoLike': other,
+    test('use their own name when several methods return them', () {
+      final spec = _operations({
+        'account.accountFollowers': other,
+        'feed.getFollowingFeed': page,
+        'video.latest': page,
+      });
+
+      expect(_schemas(spec), {'VideoPage': page, 'AccountFollowers': other});
+      expect(_responseSchema(spec, '/v1/2'), _responseSchema(spec, '/v1/1'));
     });
-    expect(_responseSchema(spec, '/v1/a'), {
-      r'$ref': '#/components/schemas/AccountFollowers',
+
+    test('need a name when several methods return them', () {
+      expect(
+        () => _operations({'video.first': page, 'video.second': page}),
+        throwsStateError,
+      );
     });
-    // The same object keeps the first name.
-    expect(_responseSchema(spec, '/v1/c'), _responseSchema(spec, '/v1/a'));
-    final responses =
-        (((spec['paths'] as Map)['/v1/a'] as Map)['get'] as Map)['responses']
-            as Map;
-    expect(responses['403'], {'description': 'Forbidden'});
+
+    test('use a schema that has the same fields', () {
+      final spec = _operations(
+        {'video.like': page, 'video.unlike': page},
+        {
+          'VideoResource': {
+            ...page,
+            'title': 'VideoResource',
+            'properties': {
+              'data': {'type': 'integer', 'description': 'Documented'},
+            },
+          },
+        },
+      );
+
+      expect(_schemas(spec).keys, ['VideoResource']);
+    });
+
+    test('share the parts they have in common', () {
+      Map<String, dynamic> withLinks(Map<String, dynamic> data) =>
+          _object({'data': data, 'links': other});
+      final spec = _operations(
+        {
+          'video.latest': withLinks({'type': 'string'}),
+        },
+        {
+          'SearchResultResource': withLinks({'type': 'integer'}),
+        },
+      );
+
+      const links = {r'$ref': '#/components/schemas/PageLinks'};
+      final schemas = _schemas(spec);
+      expect(schemas['PageLinks'], other);
+      for (final name in ['SearchResultResource', 'VideoLatest']) {
+        expect(((schemas[name] as Map)['properties'] as Map)['links'], links);
+      }
+    });
+  });
+
+  test('drops the bodies of error responses', () {
+    final spec = _spec(_object({}));
+    Map<String, dynamic> responses() =>
+        (((spec['paths'] as Map)['/v1/test'] as Map)['get'] as Map)['responses']
+            as Map<String, dynamic>;
+    responses()['403'] = <String, dynamic>{
+      'description': 'Forbidden',
+      'content': <String, dynamic>{},
+    };
+    normalizeSpec(spec);
+
+    expect(responses()['403'], {'description': 'Forbidden'});
   });
 
   test('the checked-in snapshot is normalized', () {
@@ -212,6 +246,38 @@ List<Object?> _operationIds(List<String> ids) {
       ((path as Map)['get'] as Map)['operationId'],
   ];
 }
+
+/// A normalized spec with an operation for each ID in [responses].
+Map<String, dynamic> _operations(
+  Map<String, Map<String, dynamic>> responses, [
+  Map<String, dynamic> schemas = const {},
+]) => normalizeSpec(
+  jsonDecode(
+        jsonEncode({
+          'paths': {
+            for (final (index, MapEntry(:key, :value))
+                in responses.entries.indexed)
+              '/v1/$index': {
+                'get': {
+                  'operationId': key,
+                  'responses': {
+                    '200': {
+                      'content': {
+                        'application/json': {'schema': value},
+                      },
+                    },
+                  },
+                },
+              },
+          },
+          'components': {'schemas': schemas},
+        }),
+      )
+      as Map<String, dynamic>,
+);
+
+Map<String, dynamic> _schemas(Map<String, dynamic> spec) =>
+    (spec['components'] as Map)['schemas'] as Map<String, dynamic>;
 
 Map<String, dynamic> _normalizeBody(Map<String, dynamic> schema) {
   final spec =

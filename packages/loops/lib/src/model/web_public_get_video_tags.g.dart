@@ -11,7 +11,7 @@ abstract class _$WebPublicGetVideoTagsCWProxy {
 
   WebPublicGetVideoTags meta(WebPublicGetVideoTagsMeta meta);
 
-  WebPublicGetVideoTags links(SearchResultResourceLinks? links);
+  WebPublicGetVideoTags links(PageLinks? links);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -24,7 +24,7 @@ abstract class _$WebPublicGetVideoTagsCWProxy {
   WebPublicGetVideoTags call({
     List<Map<String, Object?>> data,
     WebPublicGetVideoTagsMeta meta,
-    SearchResultResourceLinks? links,
+    PageLinks? links,
   });
 }
 
@@ -45,8 +45,7 @@ class _$WebPublicGetVideoTagsCWProxyImpl
       call(meta: meta);
 
   @override
-  WebPublicGetVideoTags links(SearchResultResourceLinks? links) =>
-      call(links: links);
+  WebPublicGetVideoTags links(PageLinks? links) => call(links: links);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -74,7 +73,7 @@ class _$WebPublicGetVideoTagsCWProxyImpl
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks?,
+          : links as PageLinks?,
     );
   }
 }
@@ -107,9 +106,7 @@ WebPublicGetVideoTags _$WebPublicGetVideoTagsFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => v == null
-          ? null
-          : SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+      (v) => v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

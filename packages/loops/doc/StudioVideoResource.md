@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **permissions** | [**StudioVideoResourcePermissions**](StudioVideoResourcePermissions.md) |  | 
 **audio** | [**StudioVideoResourceAudio**](StudioVideoResourceAudio.md) |  | 
 **id** | **String** |  | 
-**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
+**account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
 **media** | [**StudioVideoResourceMedia**](StudioVideoResourceMedia.md) |  | 
 **status** | **String** |  | 

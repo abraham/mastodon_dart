@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/profile_resource.dart';
-import 'package:loops/src/model/account_followers_meta.dart';
-import 'package:loops/src/model/search_result_resource_links.dart';
+import 'package:loops/src/model/page_links.dart';
+import 'package:loops/src/model/page_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -26,10 +26,10 @@ class SearchGetUsers {
   final List<ProfileResource> data;
 
   @JsonKey(name: r'links', required: false, includeIfNull: false)
-  final SearchResultResourceLinks? links;
+  final PageLinks? links;
 
   @JsonKey(name: r'meta', required: false, includeIfNull: false)
-  final AccountFollowersMeta? meta;
+  final PageMeta? meta;
 
   @override
   bool operator ==(Object other) =>

@@ -9,7 +9,7 @@ part of 'for_you_feed_index.dart';
 abstract class _$ForYouFeedIndexCWProxy {
   ForYouFeedIndex data(List<VideoResource> data);
 
-  ForYouFeedIndex links(SearchResultResourceLinks links);
+  ForYouFeedIndex links(PageLinks links);
 
   ForYouFeedIndex meta(ForYouFeedIndexMeta meta);
 
@@ -23,7 +23,7 @@ abstract class _$ForYouFeedIndexCWProxy {
   /// ```
   ForYouFeedIndex call({
     List<VideoResource> data,
-    SearchResultResourceLinks links,
+    PageLinks links,
     ForYouFeedIndexMeta meta,
   });
 }
@@ -39,7 +39,7 @@ class _$ForYouFeedIndexCWProxyImpl implements _$ForYouFeedIndexCWProxy {
   ForYouFeedIndex data(List<VideoResource> data) => call(data: data);
 
   @override
-  ForYouFeedIndex links(SearchResultResourceLinks links) => call(links: links);
+  ForYouFeedIndex links(PageLinks links) => call(links: links);
 
   @override
   ForYouFeedIndex meta(ForYouFeedIndexMeta meta) => call(meta: meta);
@@ -66,7 +66,7 @@ class _$ForYouFeedIndexCWProxyImpl implements _$ForYouFeedIndexCWProxy {
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as SearchResultResourceLinks,
+          : links as PageLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
@@ -98,7 +98,7 @@ ForYouFeedIndex _$ForYouFeedIndexFromJson(Map<String, dynamic> json) =>
         ),
         links: $checkedConvert(
           'links',
-          (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
+          (v) => PageLinks.fromJson(v as Map<String, dynamic>),
         ),
         meta: $checkedConvert(
           'meta',

@@ -11,7 +11,7 @@ abstract class _$CommentResourceCWProxy {
 
   CommentResource vId(String vId);
 
-  CommentResource account(BlockedAccountResourceAccount account);
+  CommentResource account(AccountSummary account);
 
   CommentResource caption(String? caption);
 
@@ -58,7 +58,7 @@ abstract class _$CommentResourceCWProxy {
   CommentResource call({
     String id,
     String vId,
-    BlockedAccountResourceAccount account,
+    AccountSummary account,
     String? caption,
     int replies,
     List<Object> children,
@@ -93,8 +93,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
   CommentResource vId(String vId) => call(vId: vId);
 
   @override
-  CommentResource account(BlockedAccountResourceAccount account) =>
-      call(account: account);
+  CommentResource account(AccountSummary account) => call(account: account);
 
   @override
   CommentResource caption(String? caption) => call(caption: caption);
@@ -191,7 +190,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as BlockedAccountResourceAccount,
+          : account as AccountSummary,
       caption: caption == const $CopyWithPlaceholder()
           ? _value.caption
           // ignore: cast_nullable_to_non_nullable
@@ -276,94 +275,93 @@ extension $CommentResourceCopyWith on CommentResource {
 // JsonSerializableGenerator
 // **************************************************************************
 
-CommentResource _$CommentResourceFromJson(
-  Map<String, dynamic> json,
-) => $checkedCreate(
-  'CommentResource',
-  json,
-  ($checkedConvert) {
-    $checkKeys(
+CommentResource _$CommentResourceFromJson(Map<String, dynamic> json) =>
+    $checkedCreate(
+      'CommentResource',
       json,
-      requiredKeys: const [
-        'id',
-        'v_id',
-        'account',
-        'caption',
-        'replies',
-        'children',
-        'tags',
-        'mentions',
-        'likes',
-        'shares',
-        'liked',
-        'url',
-        'media_count',
-        'media',
-        'remote_url',
-        'tombstone',
-        'is_edited',
-        'is_hidden',
-        'is_owner',
-        'created_at',
-      ],
+      ($checkedConvert) {
+        $checkKeys(
+          json,
+          requiredKeys: const [
+            'id',
+            'v_id',
+            'account',
+            'caption',
+            'replies',
+            'children',
+            'tags',
+            'mentions',
+            'likes',
+            'shares',
+            'liked',
+            'url',
+            'media_count',
+            'media',
+            'remote_url',
+            'tombstone',
+            'is_edited',
+            'is_hidden',
+            'is_owner',
+            'created_at',
+          ],
+        );
+        final val = CommentResource(
+          id: $checkedConvert('id', (v) => v as String),
+          vId: $checkedConvert('v_id', (v) => v as String),
+          account: $checkedConvert(
+            'account',
+            (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+          ),
+          caption: $checkedConvert('caption', (v) => v as String?),
+          replies: $checkedConvert('replies', (v) => (v as num).toInt()),
+          children: $checkedConvert(
+            'children',
+            (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
+          ),
+          tags: $checkedConvert(
+            'tags',
+            (v) => (v as List<dynamic>).map((e) => e as String).toList(),
+          ),
+          mentions: $checkedConvert(
+            'mentions',
+            (v) => (v as List<dynamic>)
+                .map((e) => Mention.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          ),
+          likes: $checkedConvert('likes', (v) => (v as num).toInt()),
+          shares: $checkedConvert('shares', (v) => (v as num).toInt()),
+          liked: $checkedConvert('liked', (v) => v as bool),
+          url: $checkedConvert('url', (v) => v as String?),
+          mediaCount: $checkedConvert('media_count', (v) => (v as num).toInt()),
+          media: $checkedConvert(
+            'media',
+            (v) => (v as List<dynamic>)
+                .map(
+                  (e) => MediaAttachmentResource.fromJson(
+                    e as Map<String, dynamic>,
+                  ),
+                )
+                .toList(),
+          ),
+          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          tombstone: $checkedConvert('tombstone', (v) => v as bool),
+          isEdited: $checkedConvert('is_edited', (v) => v as bool),
+          isHidden: $checkedConvert('is_hidden', (v) => v as bool),
+          isOwner: $checkedConvert('is_owner', (v) => v as bool),
+          createdAt: $checkedConvert('created_at', (v) => v as String),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'vId': 'v_id',
+        'mediaCount': 'media_count',
+        'remoteUrl': 'remote_url',
+        'isEdited': 'is_edited',
+        'isHidden': 'is_hidden',
+        'isOwner': 'is_owner',
+        'createdAt': 'created_at',
+      },
     );
-    final val = CommentResource(
-      id: $checkedConvert('id', (v) => v as String),
-      vId: $checkedConvert('v_id', (v) => v as String),
-      account: $checkedConvert(
-        'account',
-        (v) =>
-            BlockedAccountResourceAccount.fromJson(v as Map<String, dynamic>),
-      ),
-      caption: $checkedConvert('caption', (v) => v as String?),
-      replies: $checkedConvert('replies', (v) => (v as num).toInt()),
-      children: $checkedConvert(
-        'children',
-        (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
-      ),
-      tags: $checkedConvert(
-        'tags',
-        (v) => (v as List<dynamic>).map((e) => e as String).toList(),
-      ),
-      mentions: $checkedConvert(
-        'mentions',
-        (v) => (v as List<dynamic>)
-            .map((e) => Mention.fromJson(e as Map<String, dynamic>))
-            .toList(),
-      ),
-      likes: $checkedConvert('likes', (v) => (v as num).toInt()),
-      shares: $checkedConvert('shares', (v) => (v as num).toInt()),
-      liked: $checkedConvert('liked', (v) => v as bool),
-      url: $checkedConvert('url', (v) => v as String?),
-      mediaCount: $checkedConvert('media_count', (v) => (v as num).toInt()),
-      media: $checkedConvert(
-        'media',
-        (v) => (v as List<dynamic>)
-            .map(
-              (e) =>
-                  MediaAttachmentResource.fromJson(e as Map<String, dynamic>),
-            )
-            .toList(),
-      ),
-      remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
-      tombstone: $checkedConvert('tombstone', (v) => v as bool),
-      isEdited: $checkedConvert('is_edited', (v) => v as bool),
-      isHidden: $checkedConvert('is_hidden', (v) => v as bool),
-      isOwner: $checkedConvert('is_owner', (v) => v as bool),
-      createdAt: $checkedConvert('created_at', (v) => v as String),
-    );
-    return val;
-  },
-  fieldKeyMap: const {
-    'vId': 'v_id',
-    'mediaCount': 'media_count',
-    'remoteUrl': 'remote_url',
-    'isEdited': 'is_edited',
-    'isHidden': 'is_hidden',
-    'isOwner': 'is_owner',
-    'createdAt': 'created_at',
-  },
-);
 
 Map<String, dynamic> _$CommentResourceToJson(CommentResource instance) =>
     <String, dynamic>{

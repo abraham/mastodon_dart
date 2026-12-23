@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **cancelEmailChange**
-> AccountHideSuggestion cancelEmailChange()
+> MessageResult cancelEmailChange()
 
 
 
@@ -40,7 +40,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountHideSuggestion**](AccountHideSuggestion.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -54,7 +54,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **changeEmail**
-> AccountMarkAllNotificationsAsRead changeEmail(changeEmailRequest)
+> StatusResult changeEmail(changeEmailRequest)
 
 
 
@@ -81,7 +81,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -132,7 +132,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **resendEmailChange**
-> AccountHideSuggestion resendEmailChange(resendEmailChangeRequest)
+> MessageResult resendEmailChange(resendEmailChangeRequest)
 
 
 
@@ -159,7 +159,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion**](AccountHideSuggestion.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 

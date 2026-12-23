@@ -29,8 +29,8 @@ class ForYouFeedIndexMeta {
     required this.hasMore,
   });
 
-  @JsonKey(name: r'path', required: true, includeIfNull: false)
-  final String path;
+  @JsonKey(name: r'path', required: true, includeIfNull: true)
+  final String? path;
 
   @JsonKey(name: r'per_page', required: true, includeIfNull: true)
   final Object? perPage;
@@ -56,7 +56,7 @@ class ForYouFeedIndexMeta {
 
   @override
   int get hashCode =>
-      path.hashCode +
+      (path == null ? 0 : path.hashCode) +
       (perPage == null ? 0 : perPage.hashCode) +
       (nextCursor == null ? 0 : nextCursor.hashCode) +
       (prevCursor == null ? 0 : prevCursor.hashCode) +

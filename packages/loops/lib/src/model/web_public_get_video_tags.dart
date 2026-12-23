@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/web_public_get_video_tags_meta.dart';
-import 'package:loops/src/model/search_result_resource_links.dart';
+import 'package:loops/src/model/page_links.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -28,7 +28,7 @@ class WebPublicGetVideoTags {
   final WebPublicGetVideoTagsMeta meta;
 
   @JsonKey(name: r'links', required: false, includeIfNull: false)
-  final SearchResultResourceLinks? links;
+  final PageLinks? links;
 
   @override
   bool operator ==(Object other) =>

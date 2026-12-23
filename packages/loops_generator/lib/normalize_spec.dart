@@ -82,36 +82,194 @@ void _dropErrorBodies(Map<String, dynamic> spec) {
   }
 }
 
-/// Names the object that each operation returns after its method.
+/// Names for objects that several operations return, by one of the operations.
+const _sharedResponses = {
+  // Replies that only say it worked.
+  'account.markAllNotificationsAsRead': 'StatusResult',
+  'account.hideSuggestion': 'MessageResult',
+  'forYouFeed.recordImpression': 'SuccessResult',
+  'starterKit.deleteIcon': 'OkResult',
+  'account.getSystemNotification': 'TextResult',
+  // One item.
+  'accountBlock': 'AccountBlockResult',
+  'selfAccountInfo': 'AccountInfo',
+  'video.unhideComment': 'CommentResult',
+  'playlists.store': 'PlaylistResult',
+  'starterKit.store': 'StarterKitResult',
+  'starterKit.use': 'StarterKitUseResult',
+  // Every item.
+  'video.storeCommentReplyUpdate': 'CommentReplyList',
+  'video.storeCommentUpdate': 'CommentList',
+  'settings.blockedAccountSearch': 'ProfileList',
+  'starterKit.accountSearch': 'StarterKitAccountList',
+  'selfAccountFeed': 'VideoList',
+  'studioAnalytics.videoViews': 'StudioAnalyticsSeries',
+  // One page of items.
+  'accountFollowing': 'FollowingPage',
+  'playlists.index': 'PlaylistPage',
+  'playlist.videos': 'PlaylistVideoPage',
+  'getFollowingFeed': 'VideoPage',
+};
+
+/// Names for objects that are part of several others, by where one of them is.
+const _sharedParts = {
+  'BlockedAccountResource.account': 'AccountSummary',
+  'SearchResultResource.links': 'PageLinks',
+  'getFollowingFeed.meta': 'PageMeta',
+  'account.markAllNotificationsAsRead.error': 'StatusError',
+  'klipy.trending.items.preview': 'KlipyMedia',
+  'klipy.trending.items': 'KlipyItem',
+  'studioAnalytics.videoViews.data': 'StudioAnalyticsPoint',
+};
+
+/// Moves returned objects to named schemas.
 ///
-/// The generator would add the status to the name, such as
-/// `AccountBlock200Response`. Operations that return the same object share the
-/// name of the first one, as they do in the generator.
+/// The generator would name them after the first operation that returns them,
+/// with the status, such as `AccountBlock200Response`. Objects used in one place
+/// are still named after it. Shared ones need a name in [_sharedResponses].
 void _nameResponses(Map<String, dynamic> spec) {
   final schemas = _map(_map(spec['components'])['schemas']);
-  final names = <String, String>{};
+  final requestSchemas = _requestSchemaNames(spec, schemas);
+  final bodies = <String, Map<String, dynamic>>{};
   for (final path in _map(spec['paths']).values) {
     for (final operation in _map(path).values.whereType<Map>()) {
       final response = _map(_map(operation['responses'])['200']);
       final body = _map(_map(response['content'])['application/json']);
-      final schema = _map(body['schema']);
-      if (!_isObject(schema)) continue;
+      if (operation['operationId'] case final String id
+          when body.containsKey('schema')) {
+        bodies[id] = body;
+      }
+    }
+  }
 
-      final name = names.putIfAbsent(jsonEncode(schema), () {
-        final name = (operation['operationId'] as String)
-            .split('.')
-            .map((part) => part[0].toUpperCase() + part.substring(1))
-            .join();
-        if (schemas.containsKey(name)) {
-          throw StateError('The spec already has a schema named $name');
-        }
-        schemas[name] = schema;
+  for (final MapEntry(key: place, value: name) in _sharedParts.entries) {
+    final part = _find(place, schemas, bodies);
+    if (part == null || !_isObject(part)) continue;
+    final shape = _shape(part);
+    _addSchema(schemas, name, part);
+    for (final MapEntry(:key, :value) in schemas.entries) {
+      if (key != name && !requestSchemas.contains(key)) {
+        schemas[key] = _replace(value, shape, name);
+      }
+    }
+    for (final body in bodies.values) {
+      body['schema'] = _replace(body['schema'], shape, name);
+    }
+  }
+
+  final names = {
+    for (final MapEntry(:key, :value) in schemas.entries)
+      if (!requestSchemas.contains(key)) _shape(value): key,
+  };
+  for (final MapEntry(key: id, value: name) in _sharedResponses.entries) {
+    if (_map(bodies[id]?['schema']) case final schema when _isObject(schema)) {
+      names[_shape(schema)] = name;
+      _addSchema(schemas, name, schema);
+    }
+  }
+  final users = <String, List<String>>{};
+  for (final MapEntry(key: id, value: body) in bodies.entries) {
+    final schema = _map(body['schema']);
+    if (_isObject(schema)) {
+      final name = names.putIfAbsent(_shape(schema), () {
+        final name = _className(id);
+        _addSchema(schemas, name, schema);
         return name;
       });
-      body['schema'] = <String, dynamic>{r'$ref': '#/components/schemas/$name'};
+      body['schema'] = _ref(name);
+    }
+    if (_map(body['schema'])[r'$ref'] case final String ref) {
+      users.putIfAbsent(ref.split('/').last, () => []).add(id);
+    }
+  }
+
+  for (final MapEntry(key: name, value: ids) in users.entries) {
+    if (ids.length > 1 && ids.any((id) => _className(id) == name)) {
+      throw StateError(
+        'Add a name to _sharedResponses for what these return: '
+        '${ids.join(', ')}',
+      );
     }
   }
 }
+
+String _className(String operationId) => operationId
+    .split('.')
+    .map((part) => part[0].toUpperCase() + part.substring(1))
+    .join();
+
+Map<String, dynamic> _ref(String name) => {
+  r'$ref': '#/components/schemas/$name',
+};
+
+void _addSchema(
+  Map<String, dynamic> schemas,
+  String name,
+  Map<String, dynamic> schema,
+) {
+  if (schemas.containsKey(name)) {
+    throw StateError('The spec already has a schema named $name');
+  }
+  schemas[name] = schema;
+}
+
+/// The schema at a [place], which starts with a schema name or operation ID,
+/// followed by properties.
+Map<String, dynamic>? _find(
+  String place,
+  Map<String, dynamic> schemas,
+  Map<String, Map<String, dynamic>> bodies,
+) {
+  for (final MapEntry(:key, :value) in {
+    ...schemas,
+    for (final MapEntry(:key, :value) in bodies.entries) key: value['schema'],
+  }.entries) {
+    if (!place.startsWith('$key.')) continue;
+    var schema = _map(value);
+    for (final property in place.substring(key.length + 1).split('.')) {
+      final properties = _map(
+        schema['properties'] ?? _map(schema['items'])['properties'],
+      );
+      schema = _map(properties[property]);
+    }
+    return schema['items'] is Map ? _map(schema['items']) : schema;
+  }
+  return null;
+}
+
+/// Identifies schemas that give the same class, whatever their documentation.
+String _shape(dynamic schema) => jsonEncode(_withoutDocs(schema));
+
+dynamic _withoutDocs(dynamic schema) => switch (schema) {
+  final Map<String, dynamic> map => {
+    for (final MapEntry(:key, :value) in map.entries)
+      if (!const {'title', 'description', 'minimum'}.contains(key))
+        key: switch (value) {
+          // These keys are field names.
+          final Map<String, dynamic> fields when key == 'properties' =>
+            fields.map((name, field) => MapEntry(name, _withoutDocs(field))),
+          final List<dynamic> names when key == 'required' => [
+            ...names,
+          ]..sort(),
+          _ => _withoutDocs(value),
+        },
+  },
+  final List<dynamic> list => list.map(_withoutDocs).toList(),
+  _ => schema,
+};
+
+/// Replaces objects within [node] that have this [shape] with a reference.
+dynamic _replace(dynamic node, String shape, String name) => switch (node) {
+  final List<dynamic> list => [
+    for (final item in list) _replace(item, shape, name),
+  ],
+  final Map<String, dynamic> map when _shape(map) == shape => _ref(name),
+  final Map<String, dynamic> map => <String, dynamic>{
+    for (final MapEntry(:key, :value) in map.entries)
+      key: _replace(value, shape, name),
+  },
+  _ => node,
+};
 
 /// The words of a camel case [name], in lower case and singular.
 Set<String> _words(String name) => {
@@ -204,6 +362,10 @@ dynamic _normalizeResponse(dynamic node) {
       for (final name in required)
         if (!_optionalProperties.contains(name)) name,
     ];
+  }
+  if (result['properties'] case {'per_page': _, 'path': final Map path}) {
+    // Page details are the same everywhere, but only some allow no path.
+    path['type'] = ['string', 'null'];
   }
   if (result['anyOf'] case final List variants) {
     final merged = _merge(variants.cast<Map<String, dynamic>>());

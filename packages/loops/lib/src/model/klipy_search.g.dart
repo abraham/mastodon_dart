@@ -7,7 +7,7 @@ part of 'klipy_search.dart';
 // **************************************************************************
 
 abstract class _$KlipySearchCWProxy {
-  KlipySearch items(List<KlipyTrendingItemsInner> items);
+  KlipySearch items(List<KlipyItem> items);
 
   KlipySearch page(int page);
 
@@ -26,7 +26,7 @@ abstract class _$KlipySearchCWProxy {
   /// KlipySearch(...).copyWith(id: 12, name: "My name")
   /// ```
   KlipySearch call({
-    List<KlipyTrendingItemsInner> items,
+    List<KlipyItem> items,
     int page,
     int perPage,
     bool hasNext,
@@ -42,7 +42,7 @@ class _$KlipySearchCWProxyImpl implements _$KlipySearchCWProxy {
   final KlipySearch _value;
 
   @override
-  KlipySearch items(List<KlipyTrendingItemsInner> items) => call(items: items);
+  KlipySearch items(List<KlipyItem> items) => call(items: items);
 
   @override
   KlipySearch page(int page) => call(page: page);
@@ -76,7 +76,7 @@ class _$KlipySearchCWProxyImpl implements _$KlipySearchCWProxy {
       items: items == const $CopyWithPlaceholder() || items == null
           ? _value.items
           // ignore: cast_nullable_to_non_nullable
-          : items as List<KlipyTrendingItemsInner>,
+          : items as List<KlipyItem>,
       page: page == const $CopyWithPlaceholder() || page == null
           ? _value.page
           // ignore: cast_nullable_to_non_nullable
@@ -118,10 +118,7 @@ KlipySearch _$KlipySearchFromJson(Map<String, dynamic> json) =>
         items: $checkedConvert(
           'items',
           (v) => (v as List<dynamic>)
-              .map(
-                (e) =>
-                    KlipyTrendingItemsInner.fromJson(e as Map<String, dynamic>),
-              )
+              .map((e) => KlipyItem.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
         page: $checkedConvert('page', (v) => (v as num).toInt()),

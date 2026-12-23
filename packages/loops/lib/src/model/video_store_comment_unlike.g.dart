@@ -11,7 +11,7 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
 
   VideoStoreCommentUnlike vId(String? vId);
 
-  VideoStoreCommentUnlike account(BlockedAccountResourceAccount? account);
+  VideoStoreCommentUnlike account(AccountSummary? account);
 
   VideoStoreCommentUnlike caption(String? caption);
 
@@ -49,7 +49,7 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
 
   VideoStoreCommentUnlike data(List<Object>? data);
 
-  VideoStoreCommentUnlike error(AccountMarkAllNotificationsAsReadError? error);
+  VideoStoreCommentUnlike error(StatusError? error);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -62,7 +62,7 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
   VideoStoreCommentUnlike call({
     String? id,
     String? vId,
-    BlockedAccountResourceAccount? account,
+    AccountSummary? account,
     String? caption,
     int? replies,
     List<Object>? children,
@@ -81,7 +81,7 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
     bool? isOwner,
     String? createdAt,
     List<Object>? data,
-    AccountMarkAllNotificationsAsReadError? error,
+    StatusError? error,
   });
 }
 
@@ -100,7 +100,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
   VideoStoreCommentUnlike vId(String? vId) => call(vId: vId);
 
   @override
-  VideoStoreCommentUnlike account(BlockedAccountResourceAccount? account) =>
+  VideoStoreCommentUnlike account(AccountSummary? account) =>
       call(account: account);
 
   @override
@@ -165,9 +165,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
   VideoStoreCommentUnlike data(List<Object>? data) => call(data: data);
 
   @override
-  VideoStoreCommentUnlike error(
-    AccountMarkAllNotificationsAsReadError? error,
-  ) => call(error: error);
+  VideoStoreCommentUnlike error(StatusError? error) => call(error: error);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -214,7 +212,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       account: account == const $CopyWithPlaceholder()
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as BlockedAccountResourceAccount?,
+          : account as AccountSummary?,
       caption: caption == const $CopyWithPlaceholder()
           ? _value.caption
           // ignore: cast_nullable_to_non_nullable
@@ -290,7 +288,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       error: error == const $CopyWithPlaceholder()
           ? _value.error
           // ignore: cast_nullable_to_non_nullable
-          : error as AccountMarkAllNotificationsAsReadError?,
+          : error as StatusError?,
     );
   }
 }
@@ -320,7 +318,7 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
         'account',
         (v) => v == null
             ? null
-            : BlockedAccountResourceAccount.fromJson(v as Map<String, dynamic>),
+            : AccountSummary.fromJson(v as Map<String, dynamic>),
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
       replies: $checkedConvert('replies', (v) => (v as num?)?.toInt()),
@@ -364,11 +362,8 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
       ),
       error: $checkedConvert(
         'error',
-        (v) => v == null
-            ? null
-            : AccountMarkAllNotificationsAsReadError.fromJson(
-                v as Map<String, dynamic>,
-              ),
+        (v) =>
+            v == null ? null : StatusError.fromJson(v as Map<String, dynamic>),
       ),
     );
     return val;

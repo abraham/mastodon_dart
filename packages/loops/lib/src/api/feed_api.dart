@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/get_account_feed_with_cursor.dart';
-import 'package:loops/src/model/self_account_feed.dart';
+import 'package:loops/src/model/video_list.dart';
+import 'package:loops/src/model/video_page.dart';
 
 class FeedApi {
   final Dio _dio;
@@ -31,9 +31,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<GetAccountFeedWithCursor>> getAccountFeedWithCursor({
+  Future<Response<VideoPage>> getAccountFeedWithCursor({
     required String profileId,
     required int id,
     int? limit,
@@ -71,15 +71,15 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    GetAccountFeedWithCursor? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GetAccountFeedWithCursor, GetAccountFeedWithCursor>(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'GetAccountFeedWithCursor',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -92,7 +92,7 @@ class FeedApi {
       );
     }
 
-    return Response<GetAccountFeedWithCursor>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -115,9 +115,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<GetAccountFeedWithCursor>> getFollowingFeed({
+  Future<Response<VideoPage>> getFollowingFeed({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -141,15 +141,15 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    GetAccountFeedWithCursor? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<GetAccountFeedWithCursor, GetAccountFeedWithCursor>(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'GetAccountFeedWithCursor',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -162,7 +162,7 @@ class FeedApi {
       );
     }
 
-    return Response<GetAccountFeedWithCursor>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -187,9 +187,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SelfAccountFeed] as data
+  /// Returns a [Future] containing a [Response] with a [VideoList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SelfAccountFeed>> selfAccountFeed({
+  Future<Response<VideoList>> selfAccountFeed({
     String? sort,
     int? limit,
     CancelToken? cancelToken,
@@ -221,15 +221,15 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SelfAccountFeed? _responseData;
+    VideoList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SelfAccountFeed, SelfAccountFeed>(
+          : deserialize<VideoList, VideoList>(
               rawData,
-              'SelfAccountFeed',
+              'VideoList',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -242,7 +242,7 @@ class FeedApi {
       );
     }
 
-    return Response<SelfAccountFeed>(
+    return Response<VideoList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

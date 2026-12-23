@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **vId** | **String** |  | 
-**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
+**account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
 **replies** | **int** |  | 
 **children** | **List&lt;Object&gt;** |  | 
