@@ -28,7 +28,7 @@ void main() {
         file.uri.pathSegments.last.replaceFirst('.yml', ''): file
             .readAsStringSync(),
     },
-    sha: readJson('pixelfed_docs.json')['sha']! as String,
+    sha: (readJson('sources.json')['pixelfed']! as Map)['sha']! as String,
     operations: read('$_package/operations.yaml'),
     overrides: read('$_package/overrides.yaml'),
     schemas: [

@@ -1,32 +1,19 @@
 #!/bin/bash
-# Updates the pinned commit of a spec's source, or of the Loops test server.
-# Usage: ./scripts/update_sha <mastodon|pixelfed|loops_server>
+# Updates the commit of a source in sources.json to the latest one.
+# Usage: ./scripts/update_sha <source>, such as pixelfed or loops_server
 set -euo pipefail
 
-SOURCE=${1:?Usage: ./scripts/update_sha <mastodon|pixelfed|loops_server>}
+SOURCE=${1:?Usage: ./scripts/update_sha <source>}
+FILE=sources.json
 
-case "$SOURCE" in
-  mastodon)
-    REPO=abraham/mastodon-openapi
-    FILE=mastodon_openapi.json
-    ;;
-  pixelfed)
-    REPO=pixelfed/api-docs
-    FILE=pixelfed_docs.json
-    ;;
-  loops_server)
-    REPO=joinloops/loops-server
-    FILE=loops_server.json
-    ;;
-  *)
-    echo "Unknown source: $SOURCE" >&2
-    exit 1
-    ;;
-esac
+if ! REPO=$(jq -er --arg source "$SOURCE" '.[$source].repo' "$FILE"); then
+  echo "No source named $SOURCE in $FILE" >&2
+  exit 1
+fi
 
 OUTPUT=${GITHUB_OUTPUT:-/dev/null}
 
-CURRENT_SHA=$(jq -r '.sha' "$FILE")
+CURRENT_SHA=$(jq -r --arg source "$SOURCE" '.[$source].sha' "$FILE")
 echo "Current SHA: $CURRENT_SHA"
 
 LATEST_SHA=$(gh api "repos/$REPO/commits/main" --jq '.sha')
@@ -37,7 +24,7 @@ if [ "$CURRENT_SHA" = "$LATEST_SHA" ]; then
   echo "sha_changed=false" >> "$OUTPUT"
 else
   echo "SHA has changed, updating $FILE"
-  jq --arg sha "$LATEST_SHA" '.sha = $sha' "$FILE" > "$FILE.tmp"
+  jq --arg source "$SOURCE" --arg sha "$LATEST_SHA" '.[$source].sha = $sha' "$FILE" > "$FILE.tmp"
   mv "$FILE.tmp" "$FILE"
   echo "sha_changed=true" >> "$OUTPUT"
 fi

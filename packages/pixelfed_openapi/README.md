@@ -2,7 +2,7 @@
 
 Converts the [Pixelfed API docs](https://github.com/pixelfed/api-docs) into `openapi.json`. Pixelfed does not publish an OpenAPI document, but its docs are written as structured YAML.
 
-`./scripts/build pixelfed` from the root of this repository checks out the docs at the commit in `pixelfed_docs.json`, converts them, and generates the client.
+`./scripts/build pixelfed` from the root of this repository checks out the docs at the commit in `sources.json`, converts them, and generates the client.
 
 ## Files
 
@@ -15,7 +15,7 @@ The docs are AGPL-3.0, so descriptions and samples are not copied into the spec.
 
 ## Updating the docs
 
-Change the commit in `pixelfed_docs.json` and run the build. It fails, listing everything to fix at once, when:
+Change the commit in `sources.json` and run the build. It fails, listing everything to fix at once, when:
 
 - an endpoint is new, removed or has no response type
 - the docs use a key, parameter type or scope the converter does not know
