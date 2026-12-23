@@ -157,6 +157,44 @@ void main() {
     expect(links?.data.single.clicks, 4);
   });
 
+  test('decodes system notifications', () async {
+    final requests = <RequestOptions>[];
+    final client = loopsForInstance(Uri.parse(instanceOrigin));
+    client.dio.httpClientAdapter = _Adapter((options) {
+      requests.add(options);
+      return ResponseBody.fromString(
+        jsonEncode({
+          'data': {
+            'id': 'key-1',
+            'type': 'update',
+            'title': null,
+            'body': 'New features',
+            'link': 'https://example.test/news',
+            'published_at': '2026-12-01T10:00:00+00:00',
+          },
+        }),
+        200,
+        headers: {
+          Headers.contentTypeHeader: ['application/json'],
+        },
+      );
+    });
+
+    final signedIn = await client.getAccountApi().accountGetSystemNotification(
+      id: 'key-1',
+    );
+    expect(signedIn.data?.data.body, 'New features');
+    expect(signedIn.data?.data.publishedAt, DateTime.utc(2026, 12, 1, 10));
+    expect(requests.last.headers['X-LOOPS-APP'], isNull);
+
+    final public = await client.getWebPublicApi().getPublicSystemNotification(
+      id: 'key-1',
+    );
+    expect(public.data, signedIn.data);
+    // The server answers with a 404 without it.
+    expect(requests.last.headers['X-LOOPS-APP'], 'true');
+  });
+
   test('escapes links in query parameters', () async {
     final requests = <RequestOptions>[];
     const link = 'https://remote.example/v/1?a=1&b=2';

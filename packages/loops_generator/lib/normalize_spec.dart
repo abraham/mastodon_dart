@@ -95,10 +95,10 @@ const _sharedResponses = {
   'account.hideSuggestion': 'MessageResult',
   'forYouFeed.recordImpression': 'SuccessResult',
   'starterKit.deleteIcon': 'OkResult',
-  'account.getSystemNotification': 'TextResult',
   // One item.
   'accountBlock': 'AccountBlockResult',
   'selfAccountInfo': 'AccountInfo',
+  'account.getSystemNotification': 'SystemNotificationResult',
   'video.unhideComment': 'CommentResult',
   'playlists.store': 'PlaylistResult',
   'starterKit.store': 'StarterKitResult',
@@ -128,6 +128,7 @@ const _sharedParts = {
   'studioAnalytics.likes.data': 'StudioAnalyticsPoint',
   'studioAnalytics.videoViews.data': 'StudioAnalyticsViewsPoint',
   'studioAnalytics.profileLinks.data': 'ProfileLinkClicks',
+  'account.getSystemNotification.data': 'SystemNotification',
 };
 
 /// Moves returned objects to named schemas.
@@ -293,7 +294,26 @@ final _responseCorrections = {
   'studioAnalytics.profileLinks': _requiredObject({
     'data': _list({'url': 'string', 'clicks': 'integer'}),
   }),
+  'account.getSystemNotification': _systemNotification,
+  'webPublic.getPublicSystemNotification': _systemNotification,
 };
+
+/// The spec has the notification as a string.
+final _systemNotification = _requiredObject({
+  'data': _requiredObject({
+    'id': {'type': 'string'},
+    'type': {'type': 'string'},
+    'title': {
+      'type': ['string', 'null'],
+    },
+    'body': {'type': 'string'},
+    'link': {
+      'type': ['string', 'null'],
+      'format': 'uri',
+    },
+    'published_at': {'type': 'string'},
+  }),
+});
 
 /// A count for each day. The spec has the total as a string, and no counts.
 Map<String, dynamic> _analyticsSeries(String count) => _requiredObject({

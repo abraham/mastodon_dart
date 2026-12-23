@@ -711,7 +711,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TextResult"
+                  "$ref": "#/components/schemas/SystemNotificationResult"
                 }
               }
             }
@@ -6741,7 +6741,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TextResult"
+                  "$ref": "#/components/schemas/SystemNotificationResult"
                 }
               }
             }
@@ -9633,6 +9633,45 @@
           "clicks"
         ]
       },
+      "SystemNotification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "title",
+          "body",
+          "link",
+          "published_at"
+        ]
+      },
       "StatusResult": {
         "type": "object",
         "properties": {
@@ -9683,17 +9722,6 @@
         },
         "required": [
           "ok"
-        ]
-      },
-      "TextResult": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "data"
         ]
       },
       "AccountBlockResult": {
@@ -9879,6 +9907,17 @@
               "created_at",
               "likes_count"
             ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "SystemNotificationResult": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SystemNotification"
           }
         },
         "required": [

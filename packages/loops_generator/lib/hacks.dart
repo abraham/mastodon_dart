@@ -8,6 +8,10 @@ const _headers = 'headers: <String, dynamic>{...?headers}';
 const _jsonHeaders =
     "headers: <String, dynamic>{'Accept': 'application/json', ...?headers}";
 
+/// The server answers this with a 404 unless the request says it's from an app.
+const _appOnlyPath = "final _path = r'/v1/notifications/system/{id}'";
+const _appOnlyFile = '$_apiPath/web_public_api.dart';
+
 /// Patches the generated code. Run from the root of the repository.
 void main() {
   var count = 0;
@@ -24,4 +28,19 @@ void main() {
     exit(1);
   }
   print('Requested JSON in $count operations');
+
+  final file = File(_appOnlyFile);
+  final content = file.readAsStringSync();
+  final path = content.indexOf(_appOnlyPath);
+  if (path == -1) {
+    stderr.writeln('Found no $_appOnlyPath in $_appOnlyFile');
+    exit(1);
+  }
+  file.writeAsStringSync(
+    content.replaceFirst(
+      _jsonHeaders,
+      _jsonHeaders.replaceFirst('...', "'X-LOOPS-APP': 'true', ..."),
+      path,
+    ),
+  );
 }

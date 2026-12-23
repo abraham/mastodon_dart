@@ -140,7 +140,8 @@ doc/StudioVideoResourceAudio.md
 doc/StudioVideoResourceMedia.md
 doc/StudioVideoResourcePermissions.md
 doc/SuccessResult.md
-doc/TextResult.md
+doc/SystemNotification.md
+doc/SystemNotificationResult.md
 doc/UpdateAccountPassword.md
 doc/UpdateProfileRequest.md
 doc/UpdateSharingSettingsRequest.md
@@ -334,7 +335,8 @@ lib/src/model/studio_video_resource_audio.dart
 lib/src/model/studio_video_resource_media.dart
 lib/src/model/studio_video_resource_permissions.dart
 lib/src/model/success_result.dart
-lib/src/model/text_result.dart
+lib/src/model/system_notification.dart
+lib/src/model/system_notification_result.dart
 lib/src/model/update_account_password.dart
 lib/src/model/update_profile_request.dart
 lib/src/model/update_sharing_settings_request.dart

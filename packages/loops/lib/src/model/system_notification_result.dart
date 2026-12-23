@@ -3,10 +3,11 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:loops/src/model/system_notification.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-part 'text_result.g.dart';
+part 'system_notification_result.g.dart';
 
 @CopyWith()
 @JsonSerializable(
@@ -15,24 +16,25 @@ part 'text_result.g.dart';
   disallowUnrecognizedKeys: false,
   explicitToJson: true,
 )
-class TextResult {
-  /// Returns a new [TextResult] instance.
-  TextResult({required this.data});
+class SystemNotificationResult {
+  /// Returns a new [SystemNotificationResult] instance.
+  SystemNotificationResult({required this.data});
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final String data;
+  final SystemNotification data;
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is TextResult && other.data == data;
+      identical(this, other) ||
+      other is SystemNotificationResult && other.data == data;
 
   @override
   int get hashCode => data.hashCode;
 
-  factory TextResult.fromJson(Map<String, dynamic> json) =>
-      _$TextResultFromJson(json);
+  factory SystemNotificationResult.fromJson(Map<String, dynamic> json) =>
+      _$SystemNotificationResultFromJson(json);
 
-  Map<String, dynamic> toJson() => _$TextResultToJson(this);
+  Map<String, dynamic> toJson() => _$SystemNotificationResultToJson(this);
 
   @override
   String toString() {

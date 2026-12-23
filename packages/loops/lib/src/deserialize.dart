@@ -122,7 +122,8 @@ import 'package:loops/src/model/studio_video_resource_audio.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
 import 'package:loops/src/model/success_result.dart';
-import 'package:loops/src/model/text_result.dart';
+import 'package:loops/src/model/system_notification.dart';
+import 'package:loops/src/model/system_notification_result.dart';
 import 'package:loops/src/model/update_account_password.dart';
 import 'package:loops/src/model/update_profile_request.dart';
 import 'package:loops/src/model/update_sharing_settings_request.dart';
@@ -586,8 +587,12 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SuccessResult':
       return SuccessResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'TextResult':
-      return TextResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'SystemNotification':
+      return SystemNotification.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SystemNotificationResult':
+      return SystemNotificationResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'UpdateAccountPassword':
       return UpdateAccountPassword.fromJson(value as Map<String, dynamic>)
           as ReturnType;

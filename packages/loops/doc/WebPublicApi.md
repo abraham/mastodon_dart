@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 
 # **getPublicSystemNotification**
-> TextResult getPublicSystemNotification(id)
+> SystemNotificationResult getPublicSystemNotification(id)
 
 
 
@@ -65,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**TextResult**](TextResult.md)
+[**SystemNotificationResult**](SystemNotificationResult.md)
 
 ### Authorization
 

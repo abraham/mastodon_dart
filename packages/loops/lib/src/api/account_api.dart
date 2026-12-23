@@ -26,7 +26,7 @@ import 'package:loops/src/model/account_video_likes.dart';
 import 'package:loops/src/model/following_page.dart';
 import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/status_result.dart';
-import 'package:loops/src/model/text_result.dart';
+import 'package:loops/src/model/system_notification_result.dart';
 
 class AccountApi {
   final Dio _dio;
@@ -939,9 +939,9 @@ class AccountApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [TextResult] as data
+  /// Returns a [Future] containing a [Response] with a [SystemNotificationResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<TextResult>> accountGetSystemNotification({
+  Future<Response<SystemNotificationResult>> accountGetSystemNotification({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -971,15 +971,15 @@ class AccountApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    TextResult? _responseData;
+    SystemNotificationResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TextResult, TextResult>(
+          : deserialize<SystemNotificationResult, SystemNotificationResult>(
               rawData,
-              'TextResult',
+              'SystemNotificationResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -992,7 +992,7 @@ class AccountApi {
       );
     }
 
-    return Response<TextResult>(
+    return Response<SystemNotificationResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

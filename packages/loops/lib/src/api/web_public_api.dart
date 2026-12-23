@@ -12,7 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:loops/src/model/comment_reply_list.dart';
 import 'package:loops/src/model/comment_result.dart';
 import 'package:loops/src/model/playlist_page.dart';
-import 'package:loops/src/model/text_result.dart';
+import 'package:loops/src/model/system_notification_result.dart';
 import 'package:loops/src/model/video_list.dart';
 import 'package:loops/src/model/web_public_account_followers.dart';
 import 'package:loops/src/model/web_public_account_following.dart';
@@ -41,9 +41,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [TextResult] as data
+  /// Returns a [Future] containing a [Response] with a [SystemNotificationResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<TextResult>> getPublicSystemNotification({
+  Future<Response<SystemNotificationResult>> getPublicSystemNotification({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -60,7 +60,11 @@ class WebPublicApi {
     );
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
+      headers: <String, dynamic>{
+        'Accept': 'application/json',
+        'X-LOOPS-APP': 'true',
+        ...?headers,
+      },
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -73,15 +77,15 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    TextResult? _responseData;
+    SystemNotificationResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<TextResult, TextResult>(
+          : deserialize<SystemNotificationResult, SystemNotificationResult>(
               rawData,
-              'TextResult',
+              'SystemNotificationResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -94,7 +98,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<TextResult>(
+    return Response<SystemNotificationResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
