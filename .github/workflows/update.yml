@@ -49,42 +49,8 @@ jobs:
         if: steps.check_sha.outputs.sha_changed == 'true'
         run: ./scripts/build "$CLIENT"
 
-      - name: Commit changes
-        id: commit
+      - name: Open a pull request
         if: steps.check_sha.outputs.sha_changed == 'true'
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git checkout -b "update-$CLIENT-$(date +%Y%m%d-%H%M%S)"
-          ./scripts/update_message "$CLIENT" > "$RUNNER_TEMP/message"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          else
-            git commit -F "$RUNNER_TEMP/message"
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Push changes
-        if: steps.commit.outputs.has_changes == 'true'
-        run: git push origin HEAD
-
-      - name: Create Pull Request
-        if: steps.commit.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          title=$(head -n 1 "$RUNNER_TEMP/message")
-          if [[ "$title" == feat* ]]; then
-            note="This changes the client's code, so it leads to a new version. If it removes or renames part of the API, pick a larger \`bump\` when you run Release."
-          else
-            note="This doesn't change the client's code, so it doesn't need a release."
-          fi
-          printf '%s\n\n%s\n' "$note" "$(tail -n +3 "$RUNNER_TEMP/message")" > "$RUNNER_TEMP/body.md"
-
-          gh pr create \
-            --title "$title" \
-            --body-file "$RUNNER_TEMP/body.md" \
-            --base main \
-            --reviewer abraham
+        run: ./scripts/ci/open_update_pr "$CLIENT"

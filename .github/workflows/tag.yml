@@ -25,12 +25,4 @@ jobs:
       - env:
           BRANCH: ${{ github.head_ref }}
           HEAD_COMMIT: ${{ github.event.pull_request.head.sha }}
-        run: |
-          client=${BRANCH#release-}
-          if [ ! -d "packages/${client}_generator" ]; then
-            echo "$BRANCH isn't a release branch"
-            exit 0
-          fi
-
-          tag=$(./scripts/tag_release "$client" "$HEAD_COMMIT")
-          git push origin "refs/tags/$tag"
+        run: ./scripts/ci/tag_release "$BRANCH" "$HEAD_COMMIT"

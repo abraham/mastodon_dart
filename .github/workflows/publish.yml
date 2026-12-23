@@ -78,21 +78,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PACKAGE: ${{ needs.resolve.outputs.package }}
           VERSION: ${{ needs.resolve.outputs.version }}
-        run: |
-          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
-            echo "The $GITHUB_REF_NAME release already exists"
-            exit 0
-          fi
-
-          ./scripts/release_notes "$PACKAGE" "$VERSION" > "$RUNNER_TEMP/notes.md"
-
-          options=()
-          if [[ "$VERSION" == *-* ]]; then
-            options+=(--prerelease)
-          fi
-
-          gh release create "$GITHUB_REF_NAME" \
-            --verify-tag \
-            --title "$PACKAGE $VERSION" \
-            --notes-file "$RUNNER_TEMP/notes.md" \
-            "${options[@]}"
+        run: ./scripts/ci/create_github_release "$PACKAGE" "$VERSION"

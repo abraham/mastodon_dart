@@ -1,0 +1,35 @@
+#!/bin/bash
+# Prepares a client's release and writes the pull request for it: the version
+# output, and the description in $RUNNER_TEMP/body.md. When all clients were
+# requested, one with nothing to release is skipped, without a version output.
+# Usage: ./scripts/ci/prepare_release_pr <client> <bump> <requested client|all>
+set -euo pipefail
+
+USAGE="Usage: ./scripts/ci/prepare_release_pr <client> <bump> <requested client|all>"
+CLIENT=${1:?$USAGE}
+BUMP=${2:?$USAGE}
+REQUESTED=${3:?$USAGE}
+
+CODE=0
+./scripts/prepare_release "$CLIENT" "$BUMP" || CODE=$?
+if [ "$CODE" -eq 3 ] && [ "$REQUESTED" = all ]; then
+  echo "::notice::Nothing to release for $CLIENT"
+  exit 0
+elif [ "$CODE" -ne 0 ]; then
+  exit "$CODE"
+fi
+
+VERSION=$(sed -n 's/^version: *//p' "packages/$CLIENT/pubspec.yaml")
+NOTES=$(./scripts/release_notes "$CLIENT" "$VERSION")
+
+cat > "$RUNNER_TEMP/body.md" <<BODY
+Merging this publishes \`$CLIENT\` $VERSION to pub.dev and creates its GitHub release. Close it to cancel.
+
+> [!IMPORTANT]
+> Use a **merge commit**. The release isn't published after a squash or rebase.
+
+## Release notes
+
+$NOTES
+BODY
+echo "version=$VERSION" >> "$GITHUB_OUTPUT"

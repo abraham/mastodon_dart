@@ -39,15 +39,8 @@ jobs:
           persist-credentials: false
       - id: clients
         run: |
-          if [ "$CLIENT" != all ]; then
-            clients=$CLIENT
-          elif [ "$BUMP" = auto ]; then
-            clients=$(./scripts/clients)
-          else
-            echo "::error::Pick one client to use a $BUMP bump"
-            exit 1
-          fi
-          echo "clients=$(jq -Rnc '[inputs]' <<< "$clients")" >> "$GITHUB_OUTPUT"
+          clients=$(./scripts/ci/release_clients "$CLIENT" "$BUMP")
+          echo "clients=$clients" >> "$GITHUB_OUTPUT"
 
   prepare:
     needs: clients
@@ -72,28 +65,7 @@ jobs:
 
       - name: Set the version and write the release notes
         id: prepare
-        run: |
-          code=0
-          ./scripts/prepare_release "$CLIENT" "$BUMP" || code=$?
-          if [ "$code" -eq 3 ] && [ "$REQUESTED" = all ]; then
-            echo "::notice::Nothing to release for $CLIENT"
-            exit 0
-          elif [ "$code" -ne 0 ]; then
-            exit "$code"
-          fi
-
-          version=$(sed -n 's/^version: *//p' "packages/$CLIENT/pubspec.yaml")
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          {
-            echo "Merging this publishes \`$CLIENT\` $version to pub.dev and creates its GitHub release. Close it to cancel."
-            echo
-            echo "> [!IMPORTANT]"
-            echo "> Use a **merge commit**. The release isn't published after a squash or rebase."
-            echo
-            echo "## Release notes"
-            echo
-            ./scripts/release_notes "$CLIENT" "$version"
-          } > "$RUNNER_TEMP/body.md"
+        run: ./scripts/ci/prepare_release_pr "$CLIENT" "$BUMP" "$REQUESTED"
 
       # The PAT is needed for CI to run on the pull request.
       - uses: peter-evans/create-pull-request@v8.1.4
