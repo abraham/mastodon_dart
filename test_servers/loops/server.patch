@@ -1,0 +1,17 @@
+diff --git a/config/filesystems.php b/config/filesystems.php
+--- a/config/filesystems.php
++++ b/config/filesystems.php
+@@ -54,3 +54,4 @@
+         's3' => [
+-            'driver' => 's3',
++            'driver' => 'local',
++            'root' => storage_path('app/public'),
+             'key' => env('AWS_ACCESS_KEY_ID'),
+diff --git a/config/queue.php b/config/queue.php
+--- a/config/queue.php
++++ b/config/queue.php
+@@ -84,3 +84,3 @@
+         'redis-video' => [
+-            'driver' => 'redis',
++            'driver' => 'sync',
+             'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),

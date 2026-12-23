@@ -16,8 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -52,5 +51,29 @@ jobs:
       - name: Open a pull request
         if: steps.check_sha.outputs.sha_changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          # The PAT is needed for CI to run on the pull request.
+          GH_TOKEN: ${{ secrets.PAT }}
         run: ./scripts/ci/open_update_pr "$CLIENT"
+
+  loops_server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          token: ${{ secrets.PAT }}
+
+      - name: Check for new SHA
+        id: check_sha
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/update_sha loops_server
+
+      - name: Open a pull request
+        if: steps.check_sha.outputs.sha_changed == 'true'
+        env:
+          # The PAT is needed for CI to run on the pull request.
+          GH_TOKEN: ${{ secrets.PAT }}
+        run: ./scripts/ci/open_update_pr loops_server

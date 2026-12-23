@@ -1,15 +1,18 @@
 #!/bin/bash
-# Commits a spec update that has been built, and opens a pull request for it.
-# Usage: ./scripts/ci/open_update_pr <client>
+# Commits a spec update that has been built, or an update of the Loops test
+# server, and opens a pull request for it.
+# Usage: ./scripts/ci/open_update_pr <client|loops_server>
 set -euo pipefail
 
-CLIENT=${1:?Usage: ./scripts/ci/open_update_pr <client>}
+CLIENT=${1:?Usage: ./scripts/ci/open_update_pr <client|loops_server>}
 BRANCH="update-$CLIENT-$(date +%Y%m%d-%H%M%S)"
 MESSAGE=$(./scripts/update_message "$CLIENT")
 TITLE=$(head -n 1 <<< "$MESSAGE")
 DETAILS=$(tail -n +3 <<< "$MESSAGE")
 
-if [[ "$TITLE" == feat* ]]; then
+if [ "$CLIENT" = loops_server ]; then
+  NOTE="If the tests against the server fail, its API has probably changed. This doesn't need a release."
+elif [[ "$TITLE" == feat* ]]; then
   NOTE="This changes the client's code, so it leads to a new version. If it removes or renames part of the API, pick a larger \`bump\` when you run Release."
 else
   NOTE="This doesn't change the client's code, so it doesn't need a release."
@@ -26,5 +29,4 @@ gh pr create \
   --title "$TITLE" \
   --body "$NOTE"$'\n\n'"$DETAILS" \
   --base main \
-  --head "$BRANCH" \
-  --reviewer abraham
+  --head "$BRANCH"

@@ -26,3 +26,18 @@ updates:
       commitlint:
         patterns:
           - "@commitlint/*"
+  # The Loops server itself is updated by the update workflow.
+  - package-ecosystem: "docker"
+    directory: "/test_servers/loops"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+  - package-ecosystem: "docker-compose"
+    directory: "/test_servers/loops"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+      include: "scope"

@@ -1,0 +1,25 @@
+#!/bin/bash
+# Builds the image of a client's test server, unless it was already built, and
+# prints its name. The name changes with the server's version and our files.
+# Usage: ./scripts/build_test_server <client>
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/build_test_server <client>}
+SERVER=test_servers/$CLIENT
+NAME=fediverse-dart/$CLIENT-server
+
+SHA=$(jq -r '.sha' "${CLIENT}_server.json")
+TAG=$(cat "${CLIENT}_server.json" "$SERVER/Dockerfile" "$SERVER/server.patch" |
+  git hash-object --stdin | cut -c1-12)
+IMAGE=$NAME:$TAG
+
+if ! docker image inspect "$IMAGE" > /dev/null 2>&1; then
+  docker build --build-arg "SERVER_SHA=$SHA" --tag "$IMAGE" "$SERVER" >&2
+
+  # Each image takes about 2 GB, so only keep the current one.
+  docker image ls --format '{{.Repository}}:{{.Tag}}' "$NAME" |
+    { grep --invert-match --line-regexp "$IMAGE" || true; } |
+    xargs -r docker image rm >&2 || true
+fi
+
+echo "$IMAGE"
