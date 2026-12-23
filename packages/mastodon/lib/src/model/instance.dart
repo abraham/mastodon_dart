@@ -110,7 +110,7 @@ class Instance {
 
   /// The current Wrapstodon ([Annual report](https://docs.joinmastodon.org/methods/annual_reports/) campaign identifier (year), if any.
   @JsonKey(name: r'wrapstodon', required: false, includeIfNull: false)
-  final String? wrapstodon;
+  final int? wrapstodon;
 
   @override
   bool operator ==(Object other) =>
