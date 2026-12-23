@@ -1,0 +1,34 @@
+name: Test server
+on:
+  push:
+    branches: [main]
+    paths:
+      - loops_server.json
+      - test_servers/**
+      - scripts/build_test_server
+      - scripts/ci/publish_test_server
+      - .github/workflows/test_server.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-server
+
+jobs:
+  # CI downloads this image instead of building it for every pull request.
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TEST_SERVER_REGISTRY: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./scripts/ci/publish_test_server loops

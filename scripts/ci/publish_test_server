@@ -1,0 +1,22 @@
+#!/bin/bash
+# Uploads the image of a client's test server, unless it's already there.
+# Usage: ./scripts/ci/publish_test_server <client>
+#
+# Needs TEST_SERVER_REGISTRY, GH_TOKEN, GITHUB_ACTOR and GITHUB_REPOSITORY.
+set -euo pipefail
+
+CLIENT=${1:?Usage: ./scripts/ci/publish_test_server <client>}
+
+docker login "${TEST_SERVER_REGISTRY%%/*}" \
+  --username "$GITHUB_ACTOR" --password-stdin <<< "$GH_TOKEN"
+
+IMAGE=$(./scripts/build_test_server "$CLIENT")
+PUBLISHED=$TEST_SERVER_REGISTRY/$CLIENT-server:${IMAGE##*:}
+
+if docker manifest inspect "$PUBLISHED" > /dev/null 2>&1; then
+  echo "$PUBLISHED is already published"
+  exit
+fi
+
+docker tag "$IMAGE" "$PUBLISHED"
+docker push "$PUBLISHED"

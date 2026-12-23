@@ -16,6 +16,8 @@ workflows:
         - 'peter-evans/create-pull-request@v8.1.4'
     '.github/workflows/tag.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/test_server.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/update.yml':
         - 'actions/checkout@v7.0.1'
         - 'dart-lang/setup-dart@v1.9.0'
