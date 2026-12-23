@@ -9,19 +9,20 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/feed_get_account_feed_with_cursor200_response.dart';
+import 'package:loops/src/model/video_page.dart';
 
 class VideoBookmarkApi {
   final Dio _dio;
 
   const VideoBookmarkApi(this._dio);
 
-  /// videoBookmarkBookmarks
+  /// bookmarks
   ///
   ///
   /// Parameters:
   /// * [sort]
   /// * [limit]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -29,12 +30,12 @@ class VideoBookmarkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  videoBookmarkBookmarks({
+  Future<Response<VideoPage>> bookmarks({
     String? sort,
     int? limit,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -53,6 +54,7 @@ class VideoBookmarkApi {
     final _queryParameters = <String, dynamic>{
       if (sort != null) r'sort': sort,
       if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -64,18 +66,15 @@ class VideoBookmarkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'FeedGetAccountFeedWithCursor200Response',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -88,7 +87,7 @@ class VideoBookmarkApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

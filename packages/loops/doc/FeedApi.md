@@ -9,13 +9,13 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**feedGetAccountFeedWithCursor**](FeedApi.md#feedgetaccountfeedwithcursor) | **GET** /v1/feed/account/{profileId}/cursor | 
-[**feedGetFollowingFeed**](FeedApi.md#feedgetfollowingfeed) | **GET** /v1/feed/following | 
-[**feedSelfAccountFeed**](FeedApi.md#feedselfaccountfeed) | **GET** /v1/feed/account/self | 
+[**getAccountFeedWithCursor**](FeedApi.md#getaccountfeedwithcursor) | **GET** /v1/feed/account/{profileId}/cursor | 
+[**getFollowingFeed**](FeedApi.md#getfollowingfeed) | **GET** /v1/feed/following | 
+[**selfAccountFeed**](FeedApi.md#selfaccountfeed) | **GET** /v1/feed/account/self | 
 
 
-# **feedGetAccountFeedWithCursor**
-> FeedGetAccountFeedWithCursor200Response feedGetAccountFeedWithCursor(profileId, id, limit)
+# **getAccountFeedWithCursor**
+> VideoPage getAccountFeedWithCursor(profileId, id, limit, cursor)
 
 
 
@@ -27,12 +27,13 @@ final api = Loops().getFeedApi();
 final String profileId = profileId_example; // String | 
 final int id = 56; // int | 
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.feedGetAccountFeedWithCursor(profileId, id, limit);
+    final response = api.getAccountFeedWithCursor(profileId, id, limit, cursor);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling FeedApi->feedGetAccountFeedWithCursor: $e\n');
+    print('Exception when calling FeedApi->getAccountFeedWithCursor: $e\n');
 }
 ```
 
@@ -43,10 +44,11 @@ Name | Type | Description  | Notes
  **profileId** | **String**|  | 
  **id** | **int**|  | 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**FeedGetAccountFeedWithCursor200Response**](FeedGetAccountFeedWithCursor200Response.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 
@@ -59,8 +61,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **feedGetFollowingFeed**
-> FeedGetAccountFeedWithCursor200Response feedGetFollowingFeed()
+# **getFollowingFeed**
+> VideoPage getFollowingFeed(cursor)
 
 
 
@@ -69,21 +71,25 @@ No authorization required
 import 'package:loops/api.dart';
 
 final api = Loops().getFeedApi();
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.feedGetFollowingFeed();
+    final response = api.getFollowingFeed(cursor);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling FeedApi->feedGetFollowingFeed: $e\n');
+    print('Exception when calling FeedApi->getFollowingFeed: $e\n');
 }
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**FeedGetAccountFeedWithCursor200Response**](FeedGetAccountFeedWithCursor200Response.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 
@@ -96,8 +102,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **feedSelfAccountFeed**
-> FeedSelfAccountFeed200Response feedSelfAccountFeed(sort, limit)
+# **selfAccountFeed**
+> VideoList selfAccountFeed(sort, limit)
 
 
 
@@ -110,10 +116,10 @@ final String sort = sort_example; // String |
 final int limit = 56; // int | 
 
 try {
-    final response = api.feedSelfAccountFeed(sort, limit);
+    final response = api.selfAccountFeed(sort, limit);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling FeedApi->feedSelfAccountFeed: $e\n');
+    print('Exception when calling FeedApi->selfAccountFeed: $e\n');
 }
 ```
 
@@ -126,7 +132,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**FeedSelfAccountFeed200Response**](FeedSelfAccountFeed200Response.md)
+[**VideoList**](VideoList.md)
 
 ### Authorization
 

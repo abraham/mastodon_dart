@@ -3,14 +3,16 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/video_like200_response_audio.dart';
+import 'package:loops/src/model/video_resource_permissions.dart';
 import 'package:loops/src/model/mention.dart';
-import 'package:loops/src/model/video_like200_response_media.dart';
-import 'package:loops/src/model/video_like200_response_permissions.dart';
-import 'package:loops/src/model/video_like200_response_meta.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:loops/src/model/video_resource_media.dart';
+import 'package:loops/src/model/account_summary.dart';
+import 'package:loops/src/model/video_resource_audio.dart';
+import 'package:loops/src/model/video_resource_meta.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'video_resource.g.dart';
 
@@ -76,14 +78,19 @@ class VideoResource {
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAccount account;
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
+  final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
+  final Uri url;
 
   @JsonKey(name: r'shortcode', required: true, includeIfNull: false)
   final String shortcode;
@@ -98,7 +105,7 @@ class VideoResource {
   final bool isLocal;
 
   @JsonKey(name: r'media', required: true, includeIfNull: false)
-  final VideoLike200ResponseMedia media;
+  final VideoResourceMedia media;
 
   @JsonKey(name: r'pinned', required: true, includeIfNull: false)
   final bool pinned;
@@ -134,16 +141,16 @@ class VideoResource {
   final List<Mention> mentions;
 
   @JsonKey(name: r'permissions', required: true, includeIfNull: false)
-  final VideoLike200ResponsePermissions permissions;
+  final VideoResourcePermissions permissions;
 
   @JsonKey(name: r'audio', required: true, includeIfNull: false)
-  final VideoLike200ResponseAudio audio;
+  final VideoResourceAudio audio;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final VideoLike200ResponseMeta meta;
+  final VideoResourceMeta meta;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @override
   bool operator ==(Object other) =>

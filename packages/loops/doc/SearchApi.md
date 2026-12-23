@@ -9,14 +9,61 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**search**](SearchApi.md#search) | **GET** /v1/search | 
 [**searchGetUsers**](SearchApi.md#searchgetusers) | **POST** /v1/search/users | 
 [**searchRemoteLookup**](SearchApi.md#searchremotelookup) | **POST** /v1/search/remote | 
 [**searchRemoteVideoStatus**](SearchApi.md#searchremotevideostatus) | **GET** /v1/search/remote/status | 
-[**searchSearch**](SearchApi.md#searchsearch) | **GET** /v1/search | 
 
+
+# **search**
+> SearchResultResource search(query, type, limit, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getSearchApi();
+final String query = query_example; // String | 
+final String type = type_example; // String | 
+final int limit = 56; // int | 
+final String cursor = cursor_example; // String | 
+
+try {
+    final response = api.search(query, type, limit, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling SearchApi->search: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **query** | **String**|  | 
+ **type** | **String**|  | [optional] 
+ **limit** | **int**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
+
+### Return type
+
+[**SearchResultResource**](SearchResultResource.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchGetUsers**
-> SearchGetUsers200Response searchGetUsers(searchRequest)
+> SearchGetUsers searchGetUsers(searchRequest, cursor)
 
 
 
@@ -26,9 +73,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getSearchApi();
 final SearchRequest searchRequest = ; // SearchRequest | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.searchGetUsers(searchRequest);
+    final response = api.searchGetUsers(searchRequest, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling SearchApi->searchGetUsers: $e\n');
@@ -40,10 +88,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **searchRequest** | [**SearchRequest**](SearchRequest.md)|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**SearchGetUsers200Response**](SearchGetUsers200Response.md)
+[**SearchGetUsers**](SearchGetUsers.md)
 
 ### Authorization
 
@@ -57,7 +106,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchRemoteLookup**
-> SearchRemoteLookup200Response searchRemoteLookup(searchRemoteLookupRequest)
+> SearchRemoteLookup searchRemoteLookup(searchRemoteLookupRequest)
 
 
 
@@ -84,7 +133,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchRemoteLookup200Response**](SearchRemoteLookup200Response.md)
+[**SearchRemoteLookup**](SearchRemoteLookup.md)
 
 ### Authorization
 
@@ -98,7 +147,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchRemoteVideoStatus**
-> SearchRemoteVideoStatus200Response searchRemoteVideoStatus(apId)
+> SearchRemoteVideoStatus searchRemoteVideoStatus(apId)
 
 
 
@@ -125,54 +174,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchRemoteVideoStatus200Response**](SearchRemoteVideoStatus200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **searchSearch**
-> SearchResultResource searchSearch(query, type, limit, cursor)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getSearchApi();
-final String query = query_example; // String | 
-final String type = type_example; // String | 
-final int limit = 56; // int | 
-final String cursor = cursor_example; // String | 
-
-try {
-    final response = api.searchSearch(query, type, limit, cursor);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling SearchApi->searchSearch: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **query** | **String**|  | 
- **type** | **String**|  | [optional] 
- **limit** | **int**|  | [optional] 
- **cursor** | **String**|  | [optional] 
-
-### Return type
-
-[**SearchResultResource**](SearchResultResource.md)
+[**SearchRemoteVideoStatus**](SearchRemoteVideoStatus.md)
 
 ### Authorization
 

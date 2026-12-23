@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/playlist_videos200_response.dart';
-import 'package:loops/src/model/playlists_store200_response.dart';
+import 'package:loops/src/model/playlist_result.dart';
+import 'package:loops/src/model/playlist_video_page.dart';
 
 class VideoPlaylistApi {
   final Dio _dio;
@@ -29,9 +29,9 @@ class VideoPlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsStore200Response] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsStore200Response>> videoPlaylistShow({
+  Future<Response<PlaylistResult>> videoPlaylistShow({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -61,15 +61,15 @@ class VideoPlaylistApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsStore200Response? _responseData;
+    PlaylistResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsStore200Response, PlaylistsStore200Response>(
+          : deserialize<PlaylistResult, PlaylistResult>(
               rawData,
-              'PlaylistsStore200Response',
+              'PlaylistResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -82,7 +82,7 @@ class VideoPlaylistApi {
       );
     }
 
-    return Response<PlaylistsStore200Response>(
+    return Response<PlaylistResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -94,11 +94,12 @@ class VideoPlaylistApi {
     );
   }
 
-  /// videoPlaylistVideos
+  /// videos
   ///
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -106,10 +107,11 @@ class VideoPlaylistApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistVideos200Response] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistVideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistVideos200Response>> videoPlaylistVideos({
+  Future<Response<PlaylistVideoPage>> videos({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -130,23 +132,28 @@ class VideoPlaylistApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistVideos200Response? _responseData;
+    PlaylistVideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistVideos200Response, PlaylistVideos200Response>(
+          : deserialize<PlaylistVideoPage, PlaylistVideoPage>(
               rawData,
-              'PlaylistVideos200Response',
+              'PlaylistVideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -159,7 +166,7 @@ class VideoPlaylistApi {
       );
     }
 
-    return Response<PlaylistVideos200Response>(
+    return Response<PlaylistVideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

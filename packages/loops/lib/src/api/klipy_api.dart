@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/klipy_search200_response.dart';
-import 'package:loops/src/model/klipy_trending200_response.dart';
+import 'package:loops/src/model/klipy_search.dart';
+import 'package:loops/src/model/klipy_trending.dart';
 
 class KlipyApi {
   final Dio _dio;
@@ -31,9 +31,9 @@ class KlipyApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [KlipySearch200Response] as data
+  /// Returns a [Future] containing a [Response] with a [KlipySearch] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<KlipySearch200Response>> klipySearch({
+  Future<Response<KlipySearch>> klipySearch({
     required String type,
     int? page,
     int? limit,
@@ -71,15 +71,15 @@ class KlipyApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    KlipySearch200Response? _responseData;
+    KlipySearch? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<KlipySearch200Response, KlipySearch200Response>(
+          : deserialize<KlipySearch, KlipySearch>(
               rawData,
-              'KlipySearch200Response',
+              'KlipySearch',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -92,7 +92,7 @@ class KlipyApi {
       );
     }
 
-    return Response<KlipySearch200Response>(
+    return Response<KlipySearch>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -118,9 +118,9 @@ class KlipyApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [KlipyTrending200Response] as data
+  /// Returns a [Future] containing a [Response] with a [KlipyTrending] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<KlipyTrending200Response>> klipyTrending({
+  Future<Response<KlipyTrending>> klipyTrending({
     required String type,
     int? page,
     int? limit,
@@ -158,15 +158,15 @@ class KlipyApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    KlipyTrending200Response? _responseData;
+    KlipyTrending? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<KlipyTrending200Response, KlipyTrending200Response>(
+          : deserialize<KlipyTrending, KlipyTrending>(
               rawData,
-              'KlipyTrending200Response',
+              'KlipyTrending',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -179,7 +179,7 @@ class KlipyApi {
       );
     }
 
-    return Response<KlipyTrending200Response>(
+    return Response<KlipyTrending>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

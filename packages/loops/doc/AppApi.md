@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **handleLogout**
-> AccountHideSuggestion200Response handleLogout()
+> MessageResult handleLogout()
 
 
 
@@ -36,7 +36,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 

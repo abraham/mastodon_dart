@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/explore_get_tag_feed200_response.dart';
+import 'package:loops/src/model/explore_get_tag_feed.dart';
 
 class ExploreApi {
   final Dio _dio;
@@ -30,9 +30,9 @@ class ExploreApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ExploreGetTagFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ExploreGetTagFeed] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ExploreGetTagFeed200Response>> exploreGetTagFeed({
+  Future<Response<ExploreGetTagFeed>> exploreGetTagFeed({
     required String id,
     String? cursor,
     int? limit,
@@ -70,16 +70,17 @@ class ExploreApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ExploreGetTagFeed200Response? _responseData;
+    ExploreGetTagFeed? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              ExploreGetTagFeed200Response,
-              ExploreGetTagFeed200Response
-            >(rawData, 'ExploreGetTagFeed200Response', growable: true);
+          : deserialize<ExploreGetTagFeed, ExploreGetTagFeed>(
+              rawData,
+              'ExploreGetTagFeed',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -90,7 +91,7 @@ class ExploreApi {
       );
     }
 
-    return Response<ExploreGetTagFeed200Response>(
+    return Response<ExploreGetTagFeed>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

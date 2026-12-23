@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -62,7 +63,7 @@ class ProfileResource {
   final String name;
 
   @JsonKey(name: r'avatar', required: true, includeIfNull: false)
-  final String avatar;
+  final Uri avatar;
 
   @JsonKey(name: r'username', required: true, includeIfNull: false)
   final String username;
@@ -86,10 +87,10 @@ class ProfileResource {
   final int followingCount;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
+  final Uri url;
 
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'is_blocking', required: true, includeIfNull: true)
   final bool? isBlocking;
@@ -97,18 +98,18 @@ class ProfileResource {
   @JsonKey(
     name: r'manually_approves_followers',
     required: true,
-    includeIfNull: false,
+    includeIfNull: true,
   )
-  final bool manuallyApprovesFollowers;
+  final bool? manuallyApprovesFollowers;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
   final List<Object> links;
 
-  @JsonKey(name: r'has_playlists', required: true, includeIfNull: false)
-  final bool hasPlaylists;
+  @JsonKey(name: r'has_playlists', required: true, includeIfNull: true)
+  final bool? hasPlaylists;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @JsonKey(name: r'is_admin', required: false, includeIfNull: false)
   final bool? isAdmin;
@@ -151,9 +152,11 @@ class ProfileResource {
       url.hashCode +
       (remoteUrl == null ? 0 : remoteUrl.hashCode) +
       (isBlocking == null ? 0 : isBlocking.hashCode) +
-      manuallyApprovesFollowers.hashCode +
+      (manuallyApprovesFollowers == null
+          ? 0
+          : manuallyApprovesFollowers.hashCode) +
       links.hashCode +
-      hasPlaylists.hashCode +
+      (hasPlaylists == null ? 0 : hasPlaylists.hashCode) +
       createdAt.hashCode +
       isAdmin.hashCode;
 

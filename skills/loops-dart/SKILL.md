@@ -40,13 +40,15 @@ jq -r '.packages[] | select(.name == "loops") | .rootUri' .dart_tool/package_con
 - **It sets no timeouts.** Set `connectTimeout` and `receiveTimeout` on `client.dio.options`.
 - **Use 0.1.1 or later.** In 0.1.0, an expired token doesn't give a 401. The server's HTML login page comes back instead, and fails as an unreadable response.
 - **Some operations have no usable response type.** They return the decoded JSON as an `Object`. Check its shape before reading it.
-- **Some lists return `meta.nextCursor` but have no `cursor` parameter**, including the following feed. The server accepts `cursor` anyway, and the example file shows how to send it. Check the installed version first, since the parameter may have been added.
+- **Page with the cursor.** Pass a page's `meta.nextCursor` as `cursor` to get the next one, until it's null. Classes ending in `List` have no more pages. Versions before 0.2.0 can't page every list.
 - **An unreadable response also throws a `DioException`**, with type `unknown`. If the body doesn't match the model, `response` is set and `error` names the model and field. If it isn't valid JSON, `response` is null and `error` is a `FormatException`. New fields are ignored, but a missing required field fails the whole response. Report it as an [issue](https://github.com/abraham/fediverse_dart/issues) rather than treating it as a network error.
 - **Signed-in requests, uploads and other writes are less tested** than public reads. Try them on a test account before relying on them.
 
 ## Sign-in
 
-Use `LoopsOAuthClient` and `OAuthAuthorizationRequest`, which handle `state` and PKCE. Keep the request until the redirect arrives, and pass the redirect to `authorizationCodeFromCallback`, which checks it. Don't ship a client secret in a mobile, desktop or web app.
+Use `LoopsOAuthClient` and `OAuthAuthorizationRequest`, which handle `state` and PKCE. Keep the request until the redirect arrives, and pass the redirect to `authorizationCodeFromCallback`, which checks it. Register with `registerApplication` the first time a user signs in to a server, and store the result securely: the server refuses the token exchange without its `clientSecret`. Don't ship one secret in the app.
+
+This needs 0.2.0 or later. Earlier versions can't read the server's replies to registration or the token exchange.
 
 ## Upgrade
 

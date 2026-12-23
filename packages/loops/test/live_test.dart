@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:loops/loops.dart';
 import 'package:loops/loops_instance.dart';
 import 'package:test/test.dart';
 
@@ -12,6 +13,7 @@ void main() {
   final env = Platform.environment;
   final instance = Uri.parse(env['LOOPS_INSTANCE'] ?? 'https://loops.video');
   final videoId = env['LOOPS_VIDEO_ID'] ?? '40908285834039296';
+  final replyId = env['LOOPS_REPLY_ID'] ?? '80602983372558336';
   final username = env['LOOPS_USERNAME'] ?? 'dansup';
   final token = env['LOOPS_ACCESS_TOKEN'] ?? '';
 
@@ -32,8 +34,41 @@ void main() {
     });
 
     test('comments', () async {
-      final response = await api.webPublicComments(id: videoId);
-      expect(response.data?.data, isNotEmpty);
+      final first = (await api.webPublicComments(id: videoId)).data!;
+      expect(first.data, isNotEmpty);
+
+      final cursor = first.meta.nextCursor;
+      expect(cursor, isNotNull);
+      final second = await api.webPublicComments(id: videoId, cursor: cursor);
+      expect(second.data!.data, isNotEmpty);
+      expect(
+        second.data!.data.map((comment) => comment.id),
+        isNot(anyElement(isIn(first.data.map((comment) => comment.id)))),
+      );
+    });
+
+    // Accounts vary in what they have set up, and so in what is returned.
+    test('profiles of commenters', () async {
+      final comments = await api.webPublicComments(id: videoId);
+      final usernames = {
+        for (final comment in comments.data!.data)
+          if (!comment.tombstone) comment.account.username,
+      };
+      for (final username in usernames.take(5)) {
+        final profile = await api.webPublicGetAccountInfoByUsername(
+          id: username,
+        );
+        expect(profile.data?.data.username, username);
+      }
+    });
+
+    test('comment reply', () async {
+      final response = await api.webPublicGetReplyById(
+        videoId: videoId,
+        replyId: replyId,
+      );
+      expect(response.data?.data.id, replyId);
+      expect(response.data?.meta.videoId, videoId);
     });
 
     final reads = <String, Future<Object?> Function()>{
@@ -57,7 +92,7 @@ void main() {
   test('an invalid token is rejected with a 401', () async {
     final client = loopsForInstance(instance, accessToken: 'invalid');
     await expectLater(
-      client.getFeedApi().feedGetFollowingFeed(),
+      client.getFeedApi().getFollowingFeed(),
       throwsA(
         isA<DioException>().having(
           (error) => error.response?.statusCode,
@@ -77,15 +112,24 @@ void main() {
     final client = loopsForInstance(instance, accessToken: token);
 
     test('self account', () async {
-      final response = await client.getAccountApi().accountSelfAccountInfo();
+      final response = await client.getAccountApi().selfAccountInfo();
       expect(response.data?.data.id, isNotEmpty);
+
+      final account = await client.getAccountApi().getAccountInfo(
+        id: response.data!.data.id,
+      );
+      expect(account.data?.data.id, response.data!.data.id);
     });
-    test('following feed', () => client.getFeedApi().feedGetFollowingFeed());
+    test('studio posts', () => client.getStudioApi().studioGetPosts());
     test(
-      'bookmarks',
-      () => client.getVideoBookmarkApi().videoBookmarkBookmarks(),
+      'search users',
+      () => client.getSearchApi().searchGetUsers(
+        searchRequest: SearchRequest(q: 'dan'),
+      ),
     );
-    test('search', () => client.getSearchApi().searchSearch(query: 'loops'));
+    test('following feed', () => client.getFeedApi().getFollowingFeed());
+    test('bookmarks', () => client.getVideoBookmarkApi().bookmarks());
+    test('search', () => client.getSearchApi().search(query: 'loops'));
     test('notifications', () => client.getAccountApi().accountNotifications());
   });
 }

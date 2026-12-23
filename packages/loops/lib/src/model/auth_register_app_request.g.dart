@@ -13,7 +13,7 @@ abstract class _$AuthRegisterAppRequestCWProxy {
 
   AuthRegisterAppRequest scopes(String? scopes);
 
-  AuthRegisterAppRequest website(String? website);
+  AuthRegisterAppRequest website(Uri? website);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -27,7 +27,7 @@ abstract class _$AuthRegisterAppRequestCWProxy {
     String clientName,
     String redirectUris,
     String? scopes,
-    String? website,
+    Uri? website,
   });
 }
 
@@ -51,7 +51,7 @@ class _$AuthRegisterAppRequestCWProxyImpl
   AuthRegisterAppRequest scopes(String? scopes) => call(scopes: scopes);
 
   @override
-  AuthRegisterAppRequest website(String? website) => call(website: website);
+  AuthRegisterAppRequest website(Uri? website) => call(website: website);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -86,7 +86,7 @@ class _$AuthRegisterAppRequestCWProxyImpl
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
-          : website as String?,
+          : website as Uri?,
     );
   }
 }
@@ -114,7 +114,10 @@ AuthRegisterAppRequest _$AuthRegisterAppRequestFromJson(
       clientName: $checkedConvert('client_name', (v) => v as String),
       redirectUris: $checkedConvert('redirect_uris', (v) => v as String),
       scopes: $checkedConvert('scopes', (v) => v as String? ?? 'read'),
-      website: $checkedConvert('website', (v) => v as String?),
+      website: $checkedConvert(
+        'website',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
     );
     return val;
   },
@@ -130,5 +133,5 @@ Map<String, dynamic> _$AuthRegisterAppRequestToJson(
   'client_name': instance.clientName,
   'redirect_uris': instance.redirectUris,
   'scopes': ?instance.scopes,
-  'website': ?instance.website,
+  'website': ?instance.website?.toString(),
 };

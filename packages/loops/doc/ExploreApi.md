@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **exploreGetTagFeed**
-> ExploreGetTagFeed200Response exploreGetTagFeed(id, cursor, limit)
+> ExploreGetTagFeed exploreGetTagFeed(id, cursor, limit)
 
 
 
@@ -45,7 +45,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ExploreGetTagFeed200Response**](ExploreGetTagFeed200Response.md)
+[**ExploreGetTagFeed**](ExploreGetTagFeed.md)
 
 ### Authorization
 

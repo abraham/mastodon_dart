@@ -7,6 +7,7 @@ import 'package:loops/src/model/hashtag_resource.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'search_result_resource_data.g.dart';
 
@@ -32,10 +33,20 @@ class SearchResultResourceData {
   @JsonKey(name: r'hashtags', required: true, includeIfNull: false)
   final List<HashtagResource> hashtags;
 
-  @JsonKey(name: r'users', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'users',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> users;
 
-  @JsonKey(name: r'videos', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'videos',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> videos;
 
   @JsonKey(name: r'starter_kits', required: true, includeIfNull: false)

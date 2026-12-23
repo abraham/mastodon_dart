@@ -1,122 +1,113 @@
-import 'package:loops/src/model/account_account_block200_response.dart';
-import 'package:loops/src/model/account_account_block403_response.dart';
-import 'package:loops/src/model/account_account_block422_response.dart';
-import 'package:loops/src/model/account_account_followers200_response.dart';
-import 'package:loops/src/model/account_account_followers200_response_links.dart';
-import 'package:loops/src/model/account_account_followers200_response_meta.dart';
-import 'package:loops/src/model/account_account_following200_response.dart';
-import 'package:loops/src/model/account_account_suggested_follows200_response.dart';
-import 'package:loops/src/model/account_account_unblock403_response.dart';
-import 'package:loops/src/model/account_account_video_likes200_response.dart';
-import 'package:loops/src/model/account_account_video_likes200_response_meta.dart';
+import 'package:loops/src/model/account_block_result.dart';
 import 'package:loops/src/model/account_enable_push_notifications_request.dart';
-import 'package:loops/src/model/account_get_account_info404_response.dart';
-import 'package:loops/src/model/account_get_system_notification200_response.dart';
-import 'package:loops/src/model/account_hide_suggestion200_response.dart';
+import 'package:loops/src/model/account_followers.dart';
 import 'package:loops/src/model/account_hide_suggestion_request.dart';
-import 'package:loops/src/model/account_mark_all_notifications_as_read200_response.dart';
-import 'package:loops/src/model/account_mark_all_notifications_as_read200_response_error.dart';
+import 'package:loops/src/model/account_info.dart';
+import 'package:loops/src/model/account_info_data.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read_request.dart';
-import 'package:loops/src/model/account_mark_notification_as_read200_response.dart';
-import 'package:loops/src/model/account_notifications200_response.dart';
-import 'package:loops/src/model/account_notifications200_response_meta.dart';
-import 'package:loops/src/model/account_notifications200_response_meta_unread_counts.dart';
+import 'package:loops/src/model/account_mark_notification_as_read.dart';
+import 'package:loops/src/model/account_notifications.dart';
+import 'package:loops/src/model/account_notifications_meta.dart';
+import 'package:loops/src/model/account_notifications_meta_unread_counts.dart';
 import 'package:loops/src/model/account_profile_link_store_request.dart';
-import 'package:loops/src/model/account_self_account_info200_response.dart';
-import 'package:loops/src/model/account_self_account_info200_response_data.dart';
-import 'package:loops/src/model/account_self_account_info403_response.dart';
-import 'package:loops/src/model/account_self_account_info403_response_error.dart';
-import 'package:loops/src/model/account_settings_update_sharing_settings_request.dart';
+import 'package:loops/src/model/account_suggested_follows.dart';
+import 'package:loops/src/model/account_summary.dart';
 import 'package:loops/src/model/account_update_content_settings_request.dart';
-import 'package:loops/src/model/account_update_embed_settings403_response.dart';
 import 'package:loops/src/model/account_update_embed_settings_request.dart';
 import 'package:loops/src/model/account_update_starter_kits_status_request.dart';
-import 'package:loops/src/model/auth_register_app200_response.dart';
+import 'package:loops/src/model/account_video_likes.dart';
+import 'package:loops/src/model/auth_register_app.dart';
 import 'package:loops/src/model/auth_register_app_request.dart';
-import 'package:loops/src/model/auth_verify_two_factor200_response.dart';
+import 'package:loops/src/model/auth_verify_two_factor.dart';
 import 'package:loops/src/model/auth_verify_two_factor_request.dart';
 import 'package:loops/src/model/blocked_account_resource.dart';
 import 'package:loops/src/model/change_email_request.dart';
 import 'package:loops/src/model/comment_caption_edit_resource.dart';
+import 'package:loops/src/model/comment_list.dart';
+import 'package:loops/src/model/comment_page.dart';
 import 'package:loops/src/model/comment_reply_caption_edit_resource.dart';
+import 'package:loops/src/model/comment_reply_list.dart';
+import 'package:loops/src/model/comment_reply_page.dart';
 import 'package:loops/src/model/comment_reply_resource.dart';
 import 'package:loops/src/model/comment_resource.dart';
+import 'package:loops/src/model/comment_result.dart';
 import 'package:loops/src/model/create_playlist_request.dart';
-import 'package:loops/src/model/email_change_resend_email_change_request.dart';
-import 'package:loops/src/model/email_change_verify_email_change_request.dart';
-import 'package:loops/src/model/explore_get_tag_feed200_response.dart';
-import 'package:loops/src/model/feed_get_account_feed_with_cursor200_response.dart';
-import 'package:loops/src/model/feed_self_account_feed200_response.dart';
-import 'package:loops/src/model/for_you_feed_index200_response.dart';
-import 'package:loops/src/model/for_you_feed_index200_response_meta.dart';
+import 'package:loops/src/model/edit_kit_account_search_request.dart';
+import 'package:loops/src/model/explore_get_tag_feed.dart';
+import 'package:loops/src/model/following_page.dart';
+import 'package:loops/src/model/for_you_feed_index.dart';
+import 'package:loops/src/model/for_you_feed_index_meta.dart';
 import 'package:loops/src/model/for_you_feed_record_feedback_request.dart';
-import 'package:loops/src/model/for_you_feed_record_impression200_response.dart';
 import 'package:loops/src/model/for_you_feed_record_impression_request.dart';
+import 'package:loops/src/model/get_joined_kits.dart';
+import 'package:loops/src/model/get_kit_pending_changes.dart';
+import 'package:loops/src/model/get_kit_pending_changes_data.dart';
+import 'package:loops/src/model/get_kit_pending_changes_data_changes_value.dart';
+import 'package:loops/src/model/get_my_kits.dart';
+import 'package:loops/src/model/get_sound_feed.dart';
+import 'package:loops/src/model/handle_kit_membership_request.dart';
 import 'package:loops/src/model/hashtag_resource.dart';
-import 'package:loops/src/model/inline_object.dart';
-import 'package:loops/src/model/inline_object1.dart';
-import 'package:loops/src/model/klipy_search200_response.dart';
-import 'package:loops/src/model/klipy_search502_response.dart';
-import 'package:loops/src/model/klipy_trending200_response.dart';
-import 'package:loops/src/model/klipy_trending200_response_items_inner.dart';
-import 'package:loops/src/model/klipy_trending200_response_items_inner_preview.dart';
-import 'package:loops/src/model/klipy_trending400_response.dart';
+import 'package:loops/src/model/klipy_item.dart';
+import 'package:loops/src/model/klipy_media.dart';
+import 'package:loops/src/model/klipy_search.dart';
+import 'package:loops/src/model/klipy_trending.dart';
 import 'package:loops/src/model/media_attachment_resource.dart';
 import 'package:loops/src/model/mention.dart';
+import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/notification_resource.dart';
 import 'package:loops/src/model/notification_resource_actor.dart';
+import 'package:loops/src/model/notification_resource_system_message.dart';
+import 'package:loops/src/model/ok_result.dart';
+import 'package:loops/src/model/page_links.dart';
+import 'package:loops/src/model/page_meta.dart';
 import 'package:loops/src/model/playlist_add_video_request.dart';
-import 'package:loops/src/model/playlist_reorder_playlist_order403_response.dart';
-import 'package:loops/src/model/playlist_reorder_playlist_order_request.dart';
+import 'package:loops/src/model/playlist_page.dart';
 import 'package:loops/src/model/playlist_reorder_request.dart';
 import 'package:loops/src/model/playlist_resource.dart';
-import 'package:loops/src/model/playlist_videos200_response.dart';
-import 'package:loops/src/model/playlists_index200_response.dart';
-import 'package:loops/src/model/playlists_show403_response.dart';
-import 'package:loops/src/model/playlists_store200_response.dart';
+import 'package:loops/src/model/playlist_result.dart';
+import 'package:loops/src/model/playlist_video_page.dart';
 import 'package:loops/src/model/playlists_update_request.dart';
+import 'package:loops/src/model/profile_link_clicks.dart';
+import 'package:loops/src/model/profile_list.dart';
 import 'package:loops/src/model/profile_resource.dart';
-import 'package:loops/src/model/search_get_users200_response.dart';
-import 'package:loops/src/model/search_remote_lookup200_response.dart';
-import 'package:loops/src/model/search_remote_lookup200_response_data.dart';
-import 'package:loops/src/model/search_remote_lookup200_response_data_pending.dart';
-import 'package:loops/src/model/search_remote_lookup403_response.dart';
-import 'package:loops/src/model/search_remote_lookup404_response.dart';
+import 'package:loops/src/model/reorder_playlist_order_request.dart';
+import 'package:loops/src/model/resend_email_change_request.dart';
+import 'package:loops/src/model/search_get_users.dart';
+import 'package:loops/src/model/search_remote_lookup.dart';
+import 'package:loops/src/model/search_remote_lookup_data.dart';
+import 'package:loops/src/model/search_remote_lookup_data_pending.dart';
 import 'package:loops/src/model/search_remote_lookup_request.dart';
-import 'package:loops/src/model/search_remote_video_status200_response.dart';
-import 'package:loops/src/model/search_remote_video_status404_response.dart';
+import 'package:loops/src/model/search_remote_video_status.dart';
 import 'package:loops/src/model/search_request.dart';
 import 'package:loops/src/model/search_result_resource.dart';
 import 'package:loops/src/model/search_result_resource_data.dart';
-import 'package:loops/src/model/settings_blocked_account_search200_response.dart';
 import 'package:loops/src/model/settings_blocked_account_search_request.dart';
-import 'package:loops/src/model/settings_blocked_accounts200_response.dart';
+import 'package:loops/src/model/settings_blocked_accounts.dart';
+import 'package:loops/src/model/settings_confirm_delete_account.dart';
+import 'package:loops/src/model/settings_confirm_delete_account_data.dart';
 import 'package:loops/src/model/settings_confirm_disable_account_request.dart';
 import 'package:loops/src/model/settings_confirm_two_factor_request.dart';
 import 'package:loops/src/model/settings_set_birthdate_request.dart';
 import 'package:loops/src/model/settings_update_privacy_request.dart';
-import 'package:loops/src/model/starter_kit_account_search200_response.dart';
+import 'package:loops/src/model/show_video_history.dart';
+import 'package:loops/src/model/show_video_likes.dart';
+import 'package:loops/src/model/show_video_shares.dart';
+import 'package:loops/src/model/starter_kit_account_page.dart';
 import 'package:loops/src/model/starter_kit_account_search_request.dart';
-import 'package:loops/src/model/starter_kit_add_account200_response.dart';
-import 'package:loops/src/model/starter_kit_add_account200_response_account.dart';
-import 'package:loops/src/model/starter_kit_delete_icon200_response.dart';
-import 'package:loops/src/model/starter_kit_edit_kit_account_search_request.dart';
-import 'package:loops/src/model/starter_kit_get_joined_kits200_response.dart';
-import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response.dart';
-import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response_data.dart';
-import 'package:loops/src/model/starter_kit_get_kit_pending_changes200_response_data_changes_value.dart';
-import 'package:loops/src/model/starter_kit_get_my_kits200_response.dart';
-import 'package:loops/src/model/starter_kit_handle_kit_membership_request.dart';
-import 'package:loops/src/model/starter_kit_hashtag_search200_response.dart';
+import 'package:loops/src/model/starter_kit_add_account.dart';
+import 'package:loops/src/model/starter_kit_add_account_account.dart';
+import 'package:loops/src/model/starter_kit_hashtag_search.dart';
 import 'package:loops/src/model/starter_kit_hashtag_search_request.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
-import 'package:loops/src/model/starter_kit_store200_response.dart';
+import 'package:loops/src/model/starter_kit_result.dart';
 import 'package:loops/src/model/starter_kit_store_request.dart';
+import 'package:loops/src/model/starter_kit_summary.dart';
 import 'package:loops/src/model/starter_kit_update_request.dart';
-import 'package:loops/src/model/starter_kit_upload_header200_response.dart';
-import 'package:loops/src/model/starter_kit_upload_icon200_response.dart';
-import 'package:loops/src/model/starter_kit_use200_response.dart';
-import 'package:loops/src/model/starter_kit_use404_response.dart';
+import 'package:loops/src/model/starter_kit_upload_header.dart';
+import 'package:loops/src/model/starter_kit_upload_icon.dart';
+import 'package:loops/src/model/starter_kit_use_result.dart';
+import 'package:loops/src/model/status_error.dart';
+import 'package:loops/src/model/status_result.dart';
 import 'package:loops/src/model/store_comment_media_request.dart';
 import 'package:loops/src/model/store_comment_media_request_item.dart';
 import 'package:loops/src/model/store_comment_media_request_item_full.dart';
@@ -124,60 +115,55 @@ import 'package:loops/src/model/store_comment_reply_update_request.dart';
 import 'package:loops/src/model/store_comment_request.dart';
 import 'package:loops/src/model/store_comment_update_request.dart';
 import 'package:loops/src/model/store_report_request.dart';
-import 'package:loops/src/model/studio_analytics_video_views200_response.dart';
-import 'package:loops/src/model/studio_analytics_video_views200_response_data_inner.dart';
-import 'package:loops/src/model/studio_get_available_videos_for_playlists200_response.dart';
-import 'package:loops/src/model/studio_get_posts200_response.dart';
-import 'package:loops/src/model/studio_get_posts200_response_meta.dart';
+import 'package:loops/src/model/studio_analytics_point.dart';
+import 'package:loops/src/model/studio_analytics_profile_links.dart';
+import 'package:loops/src/model/studio_analytics_series.dart';
+import 'package:loops/src/model/studio_analytics_video_views.dart';
+import 'package:loops/src/model/studio_analytics_views_point.dart';
+import 'package:loops/src/model/studio_get_available_videos_for_playlists.dart';
+import 'package:loops/src/model/studio_get_posts.dart';
+import 'package:loops/src/model/studio_get_posts_meta.dart';
 import 'package:loops/src/model/studio_video_resource.dart';
 import 'package:loops/src/model/studio_video_resource_audio.dart';
+import 'package:loops/src/model/studio_video_resource_collab.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
+import 'package:loops/src/model/success_result.dart';
+import 'package:loops/src/model/system_notification.dart';
+import 'package:loops/src/model/system_notification_result.dart';
 import 'package:loops/src/model/update_account_password.dart';
 import 'package:loops/src/model/update_profile_request.dart';
+import 'package:loops/src/model/update_sharing_settings_request.dart';
 import 'package:loops/src/model/update_video_request.dart';
-import 'package:loops/src/model/user_preferences_update403_response.dart';
 import 'package:loops/src/model/user_preferences_update_request.dart';
+import 'package:loops/src/model/verify_email_change_request.dart';
 import 'package:loops/src/model/video_caption_edit_resource.dart';
-import 'package:loops/src/model/video_like200_response.dart';
-import 'package:loops/src/model/video_like200_response_audio.dart';
-import 'package:loops/src/model/video_like200_response_media.dart';
-import 'package:loops/src/model/video_like200_response_meta.dart';
-import 'package:loops/src/model/video_like200_response_permissions.dart';
-import 'package:loops/src/model/video_playlist_videos403_response.dart';
+import 'package:loops/src/model/video_list.dart';
+import 'package:loops/src/model/video_page.dart';
 import 'package:loops/src/model/video_resource.dart';
-import 'package:loops/src/model/video_show_autocomplete_tags200_response.dart';
-import 'package:loops/src/model/video_show_comment_reply_history200_response.dart';
-import 'package:loops/src/model/video_show_comments_history200_response.dart';
-import 'package:loops/src/model/video_show_video_history200_response.dart';
-import 'package:loops/src/model/video_show_video_likes200_response.dart';
-import 'package:loops/src/model/video_show_video_shares200_response.dart';
-import 'package:loops/src/model/video_sound_get_sound_feed200_response.dart';
-import 'package:loops/src/model/video_store500_response.dart';
-import 'package:loops/src/model/video_store_comment200_response.dart';
-import 'package:loops/src/model/video_store_comment_like200_response.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
-import 'package:loops/src/model/video_store_comment_reply_like200_response.dart';
-import 'package:loops/src/model/video_store_comment_reply_unlike200_response.dart';
-import 'package:loops/src/model/video_store_comment_reply_update200_response.dart';
-import 'package:loops/src/model/video_store_comment_unlike200_response.dart';
-import 'package:loops/src/model/video_store_comment_update200_response.dart';
-import 'package:loops/src/model/video_unhide_comment200_response.dart';
-import 'package:loops/src/model/web_public_account_followers200_response.dart';
-import 'package:loops/src/model/web_public_account_following200_response.dart';
-import 'package:loops/src/model/web_public_app_configuration403_response.dart';
-import 'package:loops/src/model/web_public_comments200_response.dart';
-import 'package:loops/src/model/web_public_comments200_response_meta.dart';
-import 'package:loops/src/model/web_public_comments400_response.dart';
-import 'package:loops/src/model/web_public_get_account_info_by_username200_response.dart';
-import 'package:loops/src/model/web_public_get_account_info_by_username200_response_data.dart';
-import 'package:loops/src/model/web_public_get_kits_by_hashtag200_response.dart';
-import 'package:loops/src/model/web_public_get_reply_by_id200_response.dart';
-import 'package:loops/src/model/web_public_get_reply_by_id200_response_meta.dart';
-import 'package:loops/src/model/web_public_get_starter_kits_browse200_response.dart';
-import 'package:loops/src/model/web_public_get_video_tags200_response.dart';
-import 'package:loops/src/model/web_public_get_video_tags200_response_meta.dart';
-import 'package:loops/src/model/web_public_show_video200_response.dart';
+import 'package:loops/src/model/video_resource_audio.dart';
+import 'package:loops/src/model/video_resource_media.dart';
+import 'package:loops/src/model/video_resource_meta.dart';
+import 'package:loops/src/model/video_resource_permissions.dart';
+import 'package:loops/src/model/video_show_autocomplete_tags.dart';
+import 'package:loops/src/model/video_show_comment_reply_history.dart';
+import 'package:loops/src/model/video_show_comments_history.dart';
+import 'package:loops/src/model/video_store_comment.dart';
+import 'package:loops/src/model/video_store_comment_reply_unlike.dart';
+import 'package:loops/src/model/video_store_comment_unlike.dart';
+import 'package:loops/src/model/web_public_account_followers.dart';
+import 'package:loops/src/model/web_public_account_following.dart';
+import 'package:loops/src/model/web_public_comments.dart';
+import 'package:loops/src/model/web_public_comments_meta.dart';
+import 'package:loops/src/model/web_public_get_account_info_by_username.dart';
+import 'package:loops/src/model/web_public_get_account_info_by_username_data.dart';
+import 'package:loops/src/model/web_public_get_kits_by_hashtag.dart';
+import 'package:loops/src/model/web_public_get_reply_by_id.dart';
+import 'package:loops/src/model/web_public_get_reply_by_id_meta.dart';
+import 'package:loops/src/model/web_public_get_starter_kits_browse.dart';
+import 'package:loops/src/model/web_public_get_video_tags.dart';
+import 'package:loops/src/model/web_public_get_video_tags_meta.dart';
+import 'package:loops/src/model/web_public_show_video.dart';
 
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
@@ -201,118 +187,45 @@ ReturnType deserialize<ReturnType, BaseType>(
       return (valueString == 'true' || valueString == '1') as ReturnType;
     case 'double':
       return (value is double ? value : double.parse('$value')) as ReturnType;
-    case 'AccountAccountBlock200Response':
-      return AccountAccountBlock200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountBlock403Response':
-      return AccountAccountBlock403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountBlock422Response':
-      return AccountAccountBlock422Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountFollowers200Response':
-      return AccountAccountFollowers200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountFollowers200ResponseLinks':
-      return AccountAccountFollowers200ResponseLinks.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountFollowers200ResponseMeta':
-      return AccountAccountFollowers200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountFollowing200Response':
-      return AccountAccountFollowing200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountSuggestedFollows200Response':
-      return AccountAccountSuggestedFollows200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountUnblock403Response':
-      return AccountAccountUnblock403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountVideoLikes200Response':
-      return AccountAccountVideoLikes200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountAccountVideoLikes200ResponseMeta':
-      return AccountAccountVideoLikes200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountBlockResult':
+      return AccountBlockResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AccountEnablePushNotificationsRequest':
       return AccountEnablePushNotificationsRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AccountGetAccountInfo404Response':
-      return AccountGetAccountInfo404Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountGetSystemNotification200Response':
-      return AccountGetSystemNotification200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountHideSuggestion200Response':
-      return AccountHideSuggestion200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountFollowers':
+      return AccountFollowers.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AccountHideSuggestionRequest':
       return AccountHideSuggestionRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AccountMarkAllNotificationsAsRead200Response':
-      return AccountMarkAllNotificationsAsRead200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountMarkAllNotificationsAsRead200ResponseError':
-      return AccountMarkAllNotificationsAsRead200ResponseError.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountInfo':
+      return AccountInfo.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'AccountInfoData':
+      return AccountInfoData.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AccountMarkAllNotificationsAsReadRequest':
       return AccountMarkAllNotificationsAsReadRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AccountMarkNotificationAsRead200Response':
-      return AccountMarkNotificationAsRead200Response.fromJson(
+    case 'AccountMarkNotificationAsRead':
+      return AccountMarkNotificationAsRead.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AccountNotifications200Response':
-      return AccountNotifications200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountNotifications':
+      return AccountNotifications.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'AccountNotifications200ResponseMeta':
-      return AccountNotifications200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountNotificationsMeta':
+      return AccountNotificationsMeta.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'AccountNotifications200ResponseMetaUnreadCounts':
-      return AccountNotifications200ResponseMetaUnreadCounts.fromJson(
+    case 'AccountNotificationsMetaUnreadCounts':
+      return AccountNotificationsMetaUnreadCounts.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -321,38 +234,14 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AccountSelfAccountInfo200Response':
-      return AccountSelfAccountInfo200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountSuggestedFollows':
+      return AccountSuggestedFollows.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'AccountSelfAccountInfo200ResponseData':
-      return AccountSelfAccountInfo200ResponseData.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountSelfAccountInfo403Response':
-      return AccountSelfAccountInfo403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountSelfAccountInfo403ResponseError':
-      return AccountSelfAccountInfo403ResponseError.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountSettingsUpdateSharingSettingsRequest':
-      return AccountSettingsUpdateSharingSettingsRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AccountSummary':
+      return AccountSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AccountUpdateContentSettingsRequest':
       return AccountUpdateContentSettingsRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'AccountUpdateEmbedSettings403Response':
-      return AccountUpdateEmbedSettings403Response.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -366,16 +255,17 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'AuthRegisterApp200Response':
-      return AuthRegisterApp200Response.fromJson(value as Map<String, dynamic>)
+    case 'AccountVideoLikes':
+      return AccountVideoLikes.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'AuthRegisterApp':
+      return AuthRegisterApp.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AuthRegisterAppRequest':
       return AuthRegisterAppRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'AuthVerifyTwoFactor200Response':
-      return AuthVerifyTwoFactor200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'AuthVerifyTwoFactor':
+      return AuthVerifyTwoFactor.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'AuthVerifyTwoFactorRequest':
       return AuthVerifyTwoFactorRequest.fromJson(value as Map<String, dynamic>)
@@ -389,10 +279,20 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CommentCaptionEditResource':
       return CommentCaptionEditResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CommentList':
+      return CommentList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CommentPage':
+      return CommentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CommentReplyCaptionEditResource':
       return CommentReplyCaptionEditResource.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'CommentReplyList':
+      return CommentReplyList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CommentReplyPage':
+      return CommentReplyPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'CommentReplyResource':
       return CommentReplyResource.fromJson(value as Map<String, dynamic>)
@@ -400,49 +300,29 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'CommentResource':
       return CommentResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'CommentResult':
+      return CommentResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'CreatePlaylistRequest':
       return CreatePlaylistRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'EmailChangeResendEmailChangeRequest':
-      return EmailChangeResendEmailChangeRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'EditKitAccountSearchRequest':
+      return EditKitAccountSearchRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'EmailChangeVerifyEmailChangeRequest':
-      return EmailChangeVerifyEmailChangeRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'ExploreGetTagFeed':
+      return ExploreGetTagFeed.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'ExploreGetTagFeed200Response':
-      return ExploreGetTagFeed200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'FollowingPage':
+      return FollowingPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'FeedGetAccountFeedWithCursor200Response':
-      return FeedGetAccountFeedWithCursor200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'ForYouFeedIndex':
+      return ForYouFeedIndex.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'FeedSelfAccountFeed200Response':
-      return FeedSelfAccountFeed200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'ForYouFeedIndex200Response':
-      return ForYouFeedIndex200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'ForYouFeedIndex200ResponseMeta':
-      return ForYouFeedIndex200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'ForYouFeedIndexMeta':
+      return ForYouFeedIndexMeta.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'ForYouFeedRecordFeedbackRequest':
       return ForYouFeedRecordFeedbackRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'ForYouFeedRecordImpression200Response':
-      return ForYouFeedRecordImpression200Response.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -451,124 +331,117 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'GetJoinedKits':
+      return GetJoinedKits.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GetKitPendingChanges':
+      return GetKitPendingChanges.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GetKitPendingChangesData':
+      return GetKitPendingChangesData.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'GetKitPendingChangesDataChangesValue':
+      return GetKitPendingChangesDataChangesValue.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'GetMyKits':
+      return GetMyKits.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'GetSoundFeed':
+      return GetSoundFeed.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'HandleKitMembershipRequest':
+      return HandleKitMembershipRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'HashtagResource':
       return HashtagResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'InlineObject':
-      return InlineObject.fromJson(value as Map<String, dynamic>) as ReturnType;
-    case 'InlineObject1':
-      return InlineObject1.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'KlipySearch200Response':
-      return KlipySearch200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'KlipySearch502Response':
-      return KlipySearch502Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'KlipyTrending200Response':
-      return KlipyTrending200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'KlipyTrending200ResponseItemsInner':
-      return KlipyTrending200ResponseItemsInner.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'KlipyTrending200ResponseItemsInnerPreview':
-      return KlipyTrending200ResponseItemsInnerPreview.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'KlipyTrending400Response':
-      return KlipyTrending400Response.fromJson(value as Map<String, dynamic>)
+    case 'KlipyItem':
+      return KlipyItem.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'KlipyMedia':
+      return KlipyMedia.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'KlipySearch':
+      return KlipySearch.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'KlipyTrending':
+      return KlipyTrending.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'MediaAttachmentResource':
       return MediaAttachmentResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'Mention':
       return Mention.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'MessageResult':
+      return MessageResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'NotificationResource':
       return NotificationResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'NotificationResourceActor':
       return NotificationResourceActor.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'NotificationResourceSystemMessage':
+      return NotificationResourceSystemMessage.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'OkResult':
+      return OkResult.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PageLinks':
+      return PageLinks.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'PageMeta':
+      return PageMeta.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'PlaylistAddVideoRequest':
       return PlaylistAddVideoRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'PlaylistReorderPlaylistOrder403Response':
-      return PlaylistReorderPlaylistOrder403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'PlaylistReorderPlaylistOrderRequest':
-      return PlaylistReorderPlaylistOrderRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
+    case 'PlaylistPage':
+      return PlaylistPage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'PlaylistReorderRequest':
       return PlaylistReorderRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PlaylistResource':
       return PlaylistResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'PlaylistVideos200Response':
-      return PlaylistVideos200Response.fromJson(value as Map<String, dynamic>)
+    case 'PlaylistResult':
+      return PlaylistResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'PlaylistsIndex200Response':
-      return PlaylistsIndex200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'PlaylistsShow403Response':
-      return PlaylistsShow403Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'PlaylistsStore200Response':
-      return PlaylistsStore200Response.fromJson(value as Map<String, dynamic>)
+    case 'PlaylistVideoPage':
+      return PlaylistVideoPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'PlaylistsUpdateRequest':
       return PlaylistsUpdateRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ProfileLinkClicks':
+      return ProfileLinkClicks.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ProfileList':
+      return ProfileList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ProfileResource':
       return ProfileResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchGetUsers200Response':
-      return SearchGetUsers200Response.fromJson(value as Map<String, dynamic>)
+    case 'ReorderPlaylistOrderRequest':
+      return ReorderPlaylistOrderRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteLookup200Response':
-      return SearchRemoteLookup200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'ResendEmailChangeRequest':
+      return ResendEmailChangeRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteLookup200ResponseData':
-      return SearchRemoteLookup200ResponseData.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'SearchGetUsers':
+      return SearchGetUsers.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteLookup200ResponseDataPending':
-      return SearchRemoteLookup200ResponseDataPending.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'SearchRemoteLookup':
+      return SearchRemoteLookup.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteLookup403Response':
-      return SearchRemoteLookup403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'SearchRemoteLookupData':
+      return SearchRemoteLookupData.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteLookup404Response':
-      return SearchRemoteLookup404Response.fromJson(
+    case 'SearchRemoteLookupDataPending':
+      return SearchRemoteLookupDataPending.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
     case 'SearchRemoteLookupRequest':
       return SearchRemoteLookupRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SearchRemoteVideoStatus200Response':
-      return SearchRemoteVideoStatus200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'SearchRemoteVideoStatus404Response':
-      return SearchRemoteVideoStatus404Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'SearchRemoteVideoStatus':
+      return SearchRemoteVideoStatus.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'SearchRequest':
       return SearchRequest.fromJson(value as Map<String, dynamic>)
@@ -579,18 +452,21 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SearchResultResourceData':
       return SearchResultResourceData.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'SettingsBlockedAccountSearch200Response':
-      return SettingsBlockedAccountSearch200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
     case 'SettingsBlockedAccountSearchRequest':
       return SettingsBlockedAccountSearchRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'SettingsBlockedAccounts200Response':
-      return SettingsBlockedAccounts200Response.fromJson(
+    case 'SettingsBlockedAccounts':
+      return SettingsBlockedAccounts.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SettingsConfirmDeleteAccount':
+      return SettingsConfirmDeleteAccount.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SettingsConfirmDeleteAccountData':
+      return SettingsConfirmDeleteAccountData.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
@@ -612,70 +488,31 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'StarterKitAccountSearch200Response':
-      return StarterKitAccountSearch200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'ShowVideoHistory':
+      return ShowVideoHistory.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ShowVideoLikes':
+      return ShowVideoLikes.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'ShowVideoShares':
+      return ShowVideoShares.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StarterKitAccountPage':
+      return StarterKitAccountPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StarterKitAccountSearchRequest':
       return StarterKitAccountSearchRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'StarterKitAddAccount200Response':
-      return StarterKitAddAccount200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StarterKitAddAccount':
+      return StarterKitAddAccount.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitAddAccount200ResponseAccount':
-      return StarterKitAddAccount200ResponseAccount.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StarterKitAddAccountAccount':
+      return StarterKitAddAccountAccount.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitDeleteIcon200Response':
-      return StarterKitDeleteIcon200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitEditKitAccountSearchRequest':
-      return StarterKitEditKitAccountSearchRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitGetJoinedKits200Response':
-      return StarterKitGetJoinedKits200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitGetKitPendingChanges200Response':
-      return StarterKitGetKitPendingChanges200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitGetKitPendingChanges200ResponseData':
-      return StarterKitGetKitPendingChanges200ResponseData.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitGetKitPendingChanges200ResponseDataChangesValue':
-      return StarterKitGetKitPendingChanges200ResponseDataChangesValue.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitGetMyKits200Response':
-      return StarterKitGetMyKits200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitHandleKitMembershipRequest':
-      return StarterKitHandleKitMembershipRequest.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StarterKitHashtagSearch200Response':
-      return StarterKitHashtagSearch200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StarterKitHashtagSearch':
+      return StarterKitHashtagSearch.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StarterKitHashtagSearchRequest':
       return StarterKitHashtagSearchRequest.fromJson(
@@ -685,31 +522,31 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'StarterKitResource':
       return StarterKitResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitStore200Response':
-      return StarterKitStore200Response.fromJson(value as Map<String, dynamic>)
+    case 'StarterKitResult':
+      return StarterKitResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StarterKitStoreRequest':
       return StarterKitStoreRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'StarterKitSummary':
+      return StarterKitSummary.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'StarterKitUpdateRequest':
       return StarterKitUpdateRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitUploadHeader200Response':
-      return StarterKitUploadHeader200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StarterKitUploadHeader':
+      return StarterKitUploadHeader.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitUploadIcon200Response':
-      return StarterKitUploadIcon200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StarterKitUploadIcon':
+      return StarterKitUploadIcon.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitUse200Response':
-      return StarterKitUse200Response.fromJson(value as Map<String, dynamic>)
+    case 'StarterKitUseResult':
+      return StarterKitUseResult.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitUse404Response':
-      return StarterKitUse404Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
+    case 'StatusError':
+      return StatusError.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'StatusResult':
+      return StatusResult.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'StoreCommentMediaRequest':
       return StoreCommentMediaRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
@@ -737,34 +574,40 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'StoreReportRequest':
       return StoreReportRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StudioAnalyticsVideoViews200Response':
-      return StudioAnalyticsVideoViews200Response.fromJson(
+    case 'StudioAnalyticsPoint':
+      return StudioAnalyticsPoint.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsProfileLinks':
+      return StudioAnalyticsProfileLinks.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsSeries':
+      return StudioAnalyticsSeries.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsVideoViews':
+      return StudioAnalyticsVideoViews.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsViewsPoint':
+      return StudioAnalyticsViewsPoint.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioGetAvailableVideosForPlaylists':
+      return StudioGetAvailableVideosForPlaylists.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'StudioAnalyticsVideoViews200ResponseDataInner':
-      return StudioAnalyticsVideoViews200ResponseDataInner.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StudioGetPosts':
+      return StudioGetPosts.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StudioGetAvailableVideosForPlaylists200Response':
-      return StudioGetAvailableVideosForPlaylists200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'StudioGetPosts200Response':
-      return StudioGetPosts200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'StudioGetPosts200ResponseMeta':
-      return StudioGetPosts200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'StudioGetPostsMeta':
+      return StudioGetPostsMeta.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StudioVideoResource':
       return StudioVideoResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StudioVideoResourceAudio':
       return StudioVideoResourceAudio.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioVideoResourceCollab':
+      return StudioVideoResourceCollab.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StudioVideoResourceMedia':
       return StudioVideoResourceMedia.fromJson(value as Map<String, dynamic>)
@@ -774,210 +617,125 @@ ReturnType deserialize<ReturnType, BaseType>(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'SuccessResult':
+      return SuccessResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SystemNotification':
+      return SystemNotification.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'SystemNotificationResult':
+      return SystemNotificationResult.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'UpdateAccountPassword':
       return UpdateAccountPassword.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'UpdateProfileRequest':
       return UpdateProfileRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'UpdateVideoRequest':
-      return UpdateVideoRequest.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'UserPreferencesUpdate403Response':
-      return UserPreferencesUpdate403Response.fromJson(
+    case 'UpdateSharingSettingsRequest':
+      return UpdateSharingSettingsRequest.fromJson(
             value as Map<String, dynamic>,
           )
+          as ReturnType;
+    case 'UpdateVideoRequest':
+      return UpdateVideoRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'UserPreferencesUpdateRequest':
       return UserPreferencesUpdateRequest.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
+    case 'VerifyEmailChangeRequest':
+      return VerifyEmailChangeRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'VideoCaptionEditResource':
       return VideoCaptionEditResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'VideoLike200Response':
-      return VideoLike200Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'VideoLike200ResponseAudio':
-      return VideoLike200ResponseAudio.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'VideoLike200ResponseMedia':
-      return VideoLike200ResponseMedia.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'VideoLike200ResponseMeta':
-      return VideoLike200ResponseMeta.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'VideoLike200ResponsePermissions':
-      return VideoLike200ResponsePermissions.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoPlaylistVideos403Response':
-      return VideoPlaylistVideos403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
+    case 'VideoList':
+      return VideoList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'VideoPage':
+      return VideoPage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'VideoResource':
       return VideoResource.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'VideoShowAutocompleteTags200Response':
-      return VideoShowAutocompleteTags200Response.fromJson(
+    case 'VideoResourceAudio':
+      return VideoResourceAudio.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoResourceMedia':
+      return VideoResourceMedia.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoResourceMeta':
+      return VideoResourceMeta.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoResourcePermissions':
+      return VideoResourcePermissions.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoShowAutocompleteTags':
+      return VideoShowAutocompleteTags.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoShowCommentReplyHistory':
+      return VideoShowCommentReplyHistory.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'VideoShowCommentReplyHistory200Response':
-      return VideoShowCommentReplyHistory200Response.fromJson(
+    case 'VideoShowCommentsHistory':
+      return VideoShowCommentsHistory.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoStoreComment':
+      return VideoStoreComment.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'VideoStoreCommentReplyUnlike':
+      return VideoStoreCommentReplyUnlike.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'VideoShowCommentsHistory200Response':
-      return VideoShowCommentsHistory200Response.fromJson(
+    case 'VideoStoreCommentUnlike':
+      return VideoStoreCommentUnlike.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicAccountFollowers':
+      return WebPublicAccountFollowers.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicAccountFollowing':
+      return WebPublicAccountFollowing.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicComments':
+      return WebPublicComments.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicCommentsMeta':
+      return WebPublicCommentsMeta.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicGetAccountInfoByUsername':
+      return WebPublicGetAccountInfoByUsername.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'VideoShowVideoHistory200Response':
-      return VideoShowVideoHistory200Response.fromJson(
+    case 'WebPublicGetAccountInfoByUsernameData':
+      return WebPublicGetAccountInfoByUsernameData.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'VideoShowVideoLikes200Response':
-      return VideoShowVideoLikes200Response.fromJson(
+    case 'WebPublicGetKitsByHashtag':
+      return WebPublicGetKitsByHashtag.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicGetReplyById':
+      return WebPublicGetReplyById.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicGetReplyByIdMeta':
+      return WebPublicGetReplyByIdMeta.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'WebPublicGetStarterKitsBrowse':
+      return WebPublicGetStarterKitsBrowse.fromJson(
             value as Map<String, dynamic>,
           )
           as ReturnType;
-    case 'VideoShowVideoShares200Response':
-      return VideoShowVideoShares200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'WebPublicGetVideoTags':
+      return WebPublicGetVideoTags.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'VideoSoundGetSoundFeed200Response':
-      return VideoSoundGetSoundFeed200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'WebPublicGetVideoTagsMeta':
+      return WebPublicGetVideoTagsMeta.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'VideoStore500Response':
-      return VideoStore500Response.fromJson(value as Map<String, dynamic>)
-          as ReturnType;
-    case 'VideoStoreComment200Response':
-      return VideoStoreComment200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentLike200Response':
-      return VideoStoreCommentLike200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentLike200ResponseAccount':
-      return VideoStoreCommentLike200ResponseAccount.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentReplyLike200Response':
-      return VideoStoreCommentReplyLike200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentReplyUnlike200Response':
-      return VideoStoreCommentReplyUnlike200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentReplyUpdate200Response':
-      return VideoStoreCommentReplyUpdate200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentUnlike200Response':
-      return VideoStoreCommentUnlike200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoStoreCommentUpdate200Response':
-      return VideoStoreCommentUpdate200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'VideoUnhideComment200Response':
-      return VideoUnhideComment200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicAccountFollowers200Response':
-      return WebPublicAccountFollowers200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicAccountFollowing200Response':
-      return WebPublicAccountFollowing200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicAppConfiguration403Response':
-      return WebPublicAppConfiguration403Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicComments200Response':
-      return WebPublicComments200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicComments200ResponseMeta':
-      return WebPublicComments200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicComments400Response':
-      return WebPublicComments400Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetAccountInfoByUsername200Response':
-      return WebPublicGetAccountInfoByUsername200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetAccountInfoByUsername200ResponseData':
-      return WebPublicGetAccountInfoByUsername200ResponseData.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetKitsByHashtag200Response':
-      return WebPublicGetKitsByHashtag200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetReplyById200Response':
-      return WebPublicGetReplyById200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetReplyById200ResponseMeta':
-      return WebPublicGetReplyById200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetStarterKitsBrowse200Response':
-      return WebPublicGetStarterKitsBrowse200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetVideoTags200Response':
-      return WebPublicGetVideoTags200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicGetVideoTags200ResponseMeta':
-      return WebPublicGetVideoTags200ResponseMeta.fromJson(
-            value as Map<String, dynamic>,
-          )
-          as ReturnType;
-    case 'WebPublicShowVideo200Response':
-      return WebPublicShowVideo200Response.fromJson(
-            value as Map<String, dynamic>,
-          )
+    case 'WebPublicShowVideo':
+      return WebPublicShowVideo.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     default:
       RegExpMatch? match;

@@ -9,14 +9,14 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/video_sound_get_sound_feed200_response.dart';
+import 'package:loops/src/model/get_sound_feed.dart';
 
 class VideoSoundApi {
   final Dio _dio;
 
   const VideoSoundApi(this._dio);
 
-  /// videoSoundGetSoundDetails
+  /// getSoundDetails
   ///
   ///
   /// Parameters:
@@ -30,7 +30,7 @@ class VideoSoundApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> videoSoundGetSoundDetails({
+  Future<Response<Object>> getSoundDetails({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -87,7 +87,7 @@ class VideoSoundApi {
     );
   }
 
-  /// videoSoundGetSoundFeed
+  /// getSoundFeed
   ///
   ///
   /// Parameters:
@@ -101,9 +101,9 @@ class VideoSoundApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoSoundGetSoundFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [GetSoundFeed] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoSoundGetSoundFeed200Response>> videoSoundGetSoundFeed({
+  Future<Response<GetSoundFeed>> getSoundFeed({
     required String id,
     required String key,
     String? cursor,
@@ -141,16 +141,17 @@ class VideoSoundApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoSoundGetSoundFeed200Response? _responseData;
+    GetSoundFeed? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              VideoSoundGetSoundFeed200Response,
-              VideoSoundGetSoundFeed200Response
-            >(rawData, 'VideoSoundGetSoundFeed200Response', growable: true);
+          : deserialize<GetSoundFeed, GetSoundFeed>(
+              rawData,
+              'GetSoundFeed',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -161,7 +162,7 @@ class VideoSoundApi {
       );
     }
 
-    return Response<VideoSoundGetSoundFeed200Response>(
+    return Response<GetSoundFeed>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

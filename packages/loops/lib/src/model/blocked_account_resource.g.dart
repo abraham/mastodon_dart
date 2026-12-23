@@ -7,9 +7,7 @@ part of 'blocked_account_resource.dart';
 // **************************************************************************
 
 abstract class _$BlockedAccountResourceCWProxy {
-  BlockedAccountResource account(
-    VideoStoreCommentLike200ResponseAccount account,
-  );
+  BlockedAccountResource account(AccountSummary account);
 
   BlockedAccountResource blockedAt(DateTime? blockedAt);
 
@@ -21,10 +19,7 @@ abstract class _$BlockedAccountResourceCWProxy {
   /// ```dart
   /// BlockedAccountResource(...).copyWith(id: 12, name: "My name")
   /// ```
-  BlockedAccountResource call({
-    VideoStoreCommentLike200ResponseAccount account,
-    DateTime? blockedAt,
-  });
+  BlockedAccountResource call({AccountSummary account, DateTime? blockedAt});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -36,9 +31,8 @@ class _$BlockedAccountResourceCWProxyImpl
   final BlockedAccountResource _value;
 
   @override
-  BlockedAccountResource account(
-    VideoStoreCommentLike200ResponseAccount account,
-  ) => call(account: account);
+  BlockedAccountResource account(AccountSummary account) =>
+      call(account: account);
 
   @override
   BlockedAccountResource blockedAt(DateTime? blockedAt) =>
@@ -61,7 +55,7 @@ class _$BlockedAccountResourceCWProxyImpl
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as VideoStoreCommentLike200ResponseAccount,
+          : account as AccountSummary,
       blockedAt: blockedAt == const $CopyWithPlaceholder()
           ? _value.blockedAt
           // ignore: cast_nullable_to_non_nullable
@@ -89,9 +83,8 @@ BlockedAccountResource _$BlockedAccountResourceFromJson(
   final val = BlockedAccountResource(
     account: $checkedConvert(
       'account',
-      (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+      readValue: readAccount,
     ),
     blockedAt: $checkedConvert(
       'blocked_at',

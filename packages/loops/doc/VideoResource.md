@@ -9,14 +9,14 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
+**account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
-**url** | **String** |  | 
+**url** | [**Uri**](Uri.md) |  | 
 **shortcode** | **String** |  | 
 **isOwner** | **bool** |  | 
 **isSensitive** | **bool** |  | 
 **isLocal** | **bool** |  | 
-**media** | [**VideoLike200ResponseMedia**](VideoLike200ResponseMedia.md) |  | 
+**media** | [**VideoResourceMedia**](VideoResourceMedia.md) |  | 
 **pinned** | **bool** |  | 
 **likes** | **int** |  | 
 **shares** | **int** |  | 
@@ -28,10 +28,10 @@ Name | Type | Description | Notes
 **lang** | **String** |  | 
 **tags** | **List&lt;String&gt;** |  | 
 **mentions** | [**List&lt;Mention&gt;**](Mention.md) |  | 
-**permissions** | [**VideoLike200ResponsePermissions**](VideoLike200ResponsePermissions.md) |  | 
-**audio** | [**VideoLike200ResponseAudio**](VideoLike200ResponseAudio.md) |  | 
-**meta** | [**VideoLike200ResponseMeta**](VideoLike200ResponseMeta.md) |  | 
-**createdAt** | **String** |  | 
+**permissions** | [**VideoResourcePermissions**](VideoResourcePermissions.md) |  | 
+**audio** | [**VideoResourceAudio**](VideoResourceAudio.md) |  | 
+**meta** | [**VideoResourceMeta**](VideoResourceMeta.md) |  | 
+**createdAt** | [**DateTime**](DateTime.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

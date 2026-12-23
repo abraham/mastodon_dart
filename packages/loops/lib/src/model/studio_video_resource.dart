@@ -4,11 +4,14 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/studio_video_resource_audio.dart';
+import 'package:loops/src/model/studio_video_resource_collab.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:loops/src/model/account_summary.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'studio_video_resource.g.dart';
 
@@ -22,22 +25,6 @@ part 'studio_video_resource.g.dart';
 class StudioVideoResource {
   /// Returns a new [StudioVideoResource] instance.
   StudioVideoResource({
-    required this.hid,
-
-    required this.url,
-
-    required this.pinned,
-
-    required this.privacy,
-
-    required this.viewsCount,
-
-    required this.hasLiked,
-
-    required this.permissions,
-
-    required this.audio,
-
     required this.id,
 
     required this.account,
@@ -59,37 +46,38 @@ class StudioVideoResource {
     required this.isSensitive,
 
     required this.createdAt,
+
+    this.hid,
+
+    this.url,
+
+    this.pinned,
+
+    this.privacy,
+
+    this.viewsCount,
+
+    this.hasLiked,
+
+    this.permissions,
+
+    this.audio,
+
+    this.scheduledAt,
+
+    this.collab,
   });
-
-  @JsonKey(name: r'hid', required: true, includeIfNull: false)
-  final String hid;
-
-  @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
-
-  @JsonKey(name: r'pinned', required: true, includeIfNull: false)
-  final bool pinned;
-
-  @JsonKey(name: r'privacy', required: true, includeIfNull: false)
-  final String privacy;
-
-  @JsonKey(name: r'views_count', required: true, includeIfNull: false)
-  final int viewsCount;
-
-  @JsonKey(name: r'has_liked', required: true, includeIfNull: true)
-  final bool? hasLiked;
-
-  @JsonKey(name: r'permissions', required: true, includeIfNull: false)
-  final StudioVideoResourcePermissions permissions;
-
-  @JsonKey(name: r'audio', required: true, includeIfNull: false)
-  final StudioVideoResourceAudio audio;
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAccount account;
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
+  final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
@@ -116,20 +104,42 @@ class StudioVideoResource {
   final bool isSensitive;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
+
+  @JsonKey(name: r'hid', required: false, includeIfNull: false)
+  final String? hid;
+
+  @JsonKey(name: r'url', required: false, includeIfNull: false)
+  final Uri? url;
+
+  @JsonKey(name: r'pinned', required: false, includeIfNull: false)
+  final bool? pinned;
+
+  @JsonKey(name: r'privacy', required: false, includeIfNull: false)
+  final String? privacy;
+
+  @JsonKey(name: r'views_count', required: false, includeIfNull: false)
+  final int? viewsCount;
+
+  @JsonKey(name: r'has_liked', required: false, includeIfNull: false)
+  final bool? hasLiked;
+
+  @JsonKey(name: r'permissions', required: false, includeIfNull: false)
+  final StudioVideoResourcePermissions? permissions;
+
+  @JsonKey(name: r'audio', required: false, includeIfNull: false)
+  final StudioVideoResourceAudio? audio;
+
+  @JsonKey(name: r'scheduled_at', required: false, includeIfNull: false)
+  final DateTime? scheduledAt;
+
+  @JsonKey(name: r'collab', required: false, includeIfNull: false)
+  final StudioVideoResourceCollab? collab;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is StudioVideoResource &&
-          other.hid == hid &&
-          other.url == url &&
-          other.pinned == pinned &&
-          other.privacy == privacy &&
-          other.viewsCount == viewsCount &&
-          other.hasLiked == hasLiked &&
-          other.permissions == permissions &&
-          other.audio == audio &&
           other.id == id &&
           other.account == account &&
           other.caption == caption &&
@@ -140,18 +150,20 @@ class StudioVideoResource {
           other.shares == shares &&
           other.comments == comments &&
           other.isSensitive == isSensitive &&
-          other.createdAt == createdAt;
+          other.createdAt == createdAt &&
+          other.hid == hid &&
+          other.url == url &&
+          other.pinned == pinned &&
+          other.privacy == privacy &&
+          other.viewsCount == viewsCount &&
+          other.hasLiked == hasLiked &&
+          other.permissions == permissions &&
+          other.audio == audio &&
+          other.scheduledAt == scheduledAt &&
+          other.collab == collab;
 
   @override
   int get hashCode =>
-      hid.hashCode +
-      url.hashCode +
-      pinned.hashCode +
-      privacy.hashCode +
-      viewsCount.hashCode +
-      (hasLiked == null ? 0 : hasLiked.hashCode) +
-      permissions.hashCode +
-      audio.hashCode +
       id.hashCode +
       account.hashCode +
       (caption == null ? 0 : caption.hashCode) +
@@ -162,7 +174,17 @@ class StudioVideoResource {
       shares.hashCode +
       comments.hashCode +
       isSensitive.hashCode +
-      createdAt.hashCode;
+      createdAt.hashCode +
+      hid.hashCode +
+      url.hashCode +
+      pinned.hashCode +
+      privacy.hashCode +
+      viewsCount.hashCode +
+      (hasLiked == null ? 0 : hasLiked.hashCode) +
+      permissions.hashCode +
+      audio.hashCode +
+      scheduledAt.hashCode +
+      collab.hashCode;
 
   factory StudioVideoResource.fromJson(Map<String, dynamic> json) =>
       _$StudioVideoResourceFromJson(json);

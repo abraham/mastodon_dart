@@ -9,10 +9,10 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/for_you_feed_index200_response.dart';
+import 'package:loops/src/model/for_you_feed_index.dart';
 import 'package:loops/src/model/for_you_feed_record_feedback_request.dart';
-import 'package:loops/src/model/for_you_feed_record_impression200_response.dart';
 import 'package:loops/src/model/for_you_feed_record_impression_request.dart';
+import 'package:loops/src/model/success_result.dart';
 
 class ForYouFeedApi {
   final Dio _dio;
@@ -31,9 +31,9 @@ class ForYouFeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ForYouFeedIndex200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ForYouFeedIndex] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ForYouFeedIndex200Response>> forYouFeedIndex({
+  Future<Response<ForYouFeedIndex>> forYouFeedIndex({
     String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -63,15 +63,15 @@ class ForYouFeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ForYouFeedIndex200Response? _responseData;
+    ForYouFeedIndex? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<ForYouFeedIndex200Response, ForYouFeedIndex200Response>(
+          : deserialize<ForYouFeedIndex, ForYouFeedIndex>(
               rawData,
-              'ForYouFeedIndex200Response',
+              'ForYouFeedIndex',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -84,7 +84,7 @@ class ForYouFeedApi {
       );
     }
 
-    return Response<ForYouFeedIndex200Response>(
+    return Response<ForYouFeedIndex>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -108,10 +108,9 @@ class ForYouFeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ForYouFeedRecordImpression200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SuccessResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ForYouFeedRecordImpression200Response>>
-  forYouFeedRecordFeedback({
+  Future<Response<SuccessResult>> forYouFeedRecordFeedback({
     required ForYouFeedRecordFeedbackRequest forYouFeedRecordFeedbackRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -151,16 +150,17 @@ class ForYouFeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ForYouFeedRecordImpression200Response? _responseData;
+    SuccessResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              ForYouFeedRecordImpression200Response,
-              ForYouFeedRecordImpression200Response
-            >(rawData, 'ForYouFeedRecordImpression200Response', growable: true);
+          : deserialize<SuccessResult, SuccessResult>(
+              rawData,
+              'SuccessResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -171,7 +171,7 @@ class ForYouFeedApi {
       );
     }
 
-    return Response<ForYouFeedRecordImpression200Response>(
+    return Response<SuccessResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -195,10 +195,9 @@ class ForYouFeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ForYouFeedRecordImpression200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SuccessResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ForYouFeedRecordImpression200Response>>
-  forYouFeedRecordImpression({
+  Future<Response<SuccessResult>> forYouFeedRecordImpression({
     required ForYouFeedRecordImpressionRequest
     forYouFeedRecordImpressionRequest,
     CancelToken? cancelToken,
@@ -239,16 +238,17 @@ class ForYouFeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ForYouFeedRecordImpression200Response? _responseData;
+    SuccessResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              ForYouFeedRecordImpression200Response,
-              ForYouFeedRecordImpression200Response
-            >(rawData, 'ForYouFeedRecordImpression200Response', growable: true);
+          : deserialize<SuccessResult, SuccessResult>(
+              rawData,
+              'SuccessResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -259,7 +259,7 @@ class ForYouFeedApi {
       );
     }
 
-    return Response<ForYouFeedRecordImpression200Response>(
+    return Response<SuccessResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -283,10 +283,9 @@ class ForYouFeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [ForYouFeedRecordImpression200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SuccessResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<ForYouFeedRecordImpression200Response>>
-  forYouFeedRemoveFeedback({
+  Future<Response<SuccessResult>> forYouFeedRemoveFeedback({
     required int videoId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -316,16 +315,17 @@ class ForYouFeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    ForYouFeedRecordImpression200Response? _responseData;
+    SuccessResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              ForYouFeedRecordImpression200Response,
-              ForYouFeedRecordImpression200Response
-            >(rawData, 'ForYouFeedRecordImpression200Response', growable: true);
+          : deserialize<SuccessResult, SuccessResult>(
+              rawData,
+              'SuccessResult',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -336,7 +336,7 @@ class ForYouFeedApi {
       );
     }
 
-    return Response<ForYouFeedRecordImpression200Response>(
+    return Response<SuccessResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

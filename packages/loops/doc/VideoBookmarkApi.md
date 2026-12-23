@@ -9,11 +9,11 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**videoBookmarkBookmarks**](VideoBookmarkApi.md#videobookmarkbookmarks) | **GET** /v1/account/favourites | 
+[**bookmarks**](VideoBookmarkApi.md#bookmarks) | **GET** /v1/account/favourites | 
 
 
-# **videoBookmarkBookmarks**
-> FeedGetAccountFeedWithCursor200Response videoBookmarkBookmarks(sort, limit)
+# **bookmarks**
+> VideoPage bookmarks(sort, limit, cursor)
 
 
 
@@ -24,12 +24,13 @@ import 'package:loops/api.dart';
 final api = Loops().getVideoBookmarkApi();
 final String sort = sort_example; // String | 
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoBookmarkBookmarks(sort, limit);
+    final response = api.bookmarks(sort, limit, cursor);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling VideoBookmarkApi->videoBookmarkBookmarks: $e\n');
+    print('Exception when calling VideoBookmarkApi->bookmarks: $e\n');
 }
 ```
 
@@ -39,10 +40,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sort** | **String**|  | [optional] 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**FeedGetAccountFeedWithCursor200Response**](FeedGetAccountFeedWithCursor200Response.md)
+[**VideoPage**](VideoPage.md)
 
 ### Authorization
 

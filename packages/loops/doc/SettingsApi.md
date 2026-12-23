@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 
 # **settingsBlockedAccountSearch**
-> SettingsBlockedAccountSearch200Response settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
+> ProfileList settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
 
 
 
@@ -57,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
+[**ProfileList**](ProfileList.md)
 
 ### Authorization
 
@@ -71,7 +71,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsBlockedAccounts**
-> SettingsBlockedAccounts200Response settingsBlockedAccounts(q)
+> SettingsBlockedAccounts settingsBlockedAccounts(q, cursor)
 
 
 
@@ -81,9 +81,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getSettingsApi();
 final String q = q_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.settingsBlockedAccounts(q);
+    final response = api.settingsBlockedAccounts(q, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsBlockedAccounts: $e\n');
@@ -95,10 +96,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **String**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**SettingsBlockedAccounts200Response**](SettingsBlockedAccounts200Response.md)
+[**SettingsBlockedAccounts**](SettingsBlockedAccounts.md)
 
 ### Authorization
 
@@ -149,7 +151,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDeleteAccount**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
+> SettingsConfirmDeleteAccount settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -176,7 +178,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**SettingsConfirmDeleteAccount**](SettingsConfirmDeleteAccount.md)
 
 ### Authorization
 
@@ -190,7 +192,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDisableAccount**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
+> StatusResult settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -217,7 +219,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -231,7 +233,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmTwoFactor**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
+> StatusResult settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
 
 
 
@@ -258,7 +260,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -309,7 +311,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsDisableTwoFactor**
-> AccountMarkAllNotificationsAsRead200Response settingsDisableTwoFactor()
+> StatusResult settingsDisableTwoFactor()
 
 
 
@@ -332,7 +334,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -420,7 +422,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsSetBirthdate**
-> AccountMarkAllNotificationsAsRead200Response settingsSetBirthdate(settingsSetBirthdateRequest)
+> StatusResult settingsSetBirthdate(settingsSetBirthdateRequest)
 
 
 
@@ -447,7 +449,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -660,7 +662,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdatePassword**
-> AccountMarkAllNotificationsAsRead200Response settingsUpdatePassword(updateAccountPassword)
+> StatusResult settingsUpdatePassword(updateAccountPassword)
 
 
 
@@ -687,7 +689,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 

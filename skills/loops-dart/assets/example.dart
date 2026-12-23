@@ -12,19 +12,6 @@ Loops createClient(Uri server, {String? accessToken}) {
   client.dio.options
     ..connectTimeout = const Duration(seconds: 5)
     ..receiveTimeout = const Duration(seconds: 30);
-  // Some operations return a cursor but have no parameter for it. This sends
-  // whatever a call passes as extra: {'query': {...}}.
-  client.dio.interceptors.add(
-    InterceptorsWrapper(
-      onRequest: (options, handler) {
-        final query = options.extra['query'];
-        if (query is Map<String, dynamic>) {
-          options.queryParameters.addAll(query);
-        }
-        handler.next(options);
-      },
-    ),
-  );
   return client;
 }
 
@@ -33,42 +20,38 @@ Future<({List<VideoResource> videos, String? nextCursor})> followingFeed(
   Loops client, {
   String? cursor,
 }) async {
-  final response = await client.getFeedApi().feedGetFollowingFeed(
-    extra: {
-      'query': {'cursor': ?cursor},
-    },
-  );
+  final response = await client.getFeedApi().getFollowingFeed(cursor: cursor);
   final page = response.data!;
   return (videos: page.data, nextCursor: page.meta.nextCursor);
 }
 
-/// Starts signing in. Open `authorizationUri` in a browser, and keep the
-/// request until the redirect comes back.
+/// Starts signing in with an [app] from `oauth.registerApplication`. Open
+/// `authorizationUri` in a browser, and keep the request until the redirect
+/// comes back.
 OAuthAuthorizationRequest startSignIn(
-  LoopsOAuthClient oauth, {
-  required String clientId,
-  required Uri redirectUri,
-}) {
+  LoopsOAuthClient oauth,
+  OAuthApplication app,
+) {
   return OAuthAuthorizationRequest.create(
     instanceOrigin: oauth.instanceOrigin,
-    clientId: clientId,
-    redirectUri: redirectUri,
-    scopes: ['read'],
+    clientId: app.clientId,
+    redirectUri: app.redirectUri,
+    scopes: ['user:read', 'video:read'],
   );
 }
 
 /// Finishes signing in with the redirect that the browser opened.
 Future<String> finishSignIn(
   LoopsOAuthClient oauth,
+  OAuthApplication app,
   OAuthAuthorizationRequest request,
-  Uri callback, {
-  required String clientId,
-  required Uri redirectUri,
-}) async {
+  Uri callback,
+) async {
   final token = await oauth.exchangeAuthorizationCode(
-    clientId: clientId,
-    redirectUri: redirectUri,
-    scopes: ['read'],
+    clientId: app.clientId,
+    clientSecret: app.clientSecret,
+    redirectUri: app.redirectUri,
+    scopes: ['user:read', 'video:read'],
     // Throws if the state doesn't match the request.
     code: request.authorizationCodeFromCallback(callback),
     codeVerifier: request.codeVerifier,

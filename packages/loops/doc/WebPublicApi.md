@@ -9,6 +9,7 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**getPublicSystemNotification**](WebPublicApi.md#getpublicsystemnotification) | **GET** /v1/notifications/system/{id} | 
 [**webPublicAccountFollowers**](WebPublicApi.md#webpublicaccountfollowers) | **GET** /v1/web/account/followers/{id} | 
 [**webPublicAccountFollowing**](WebPublicApi.md#webpublicaccountfollowing) | **GET** /v1/web/account/following/{id} | 
 [**webPublicAccountPlaylists**](WebPublicApi.md#webpublicaccountplaylists) | **GET** /v1/account/playlists/{id} | 
@@ -22,7 +23,6 @@ Method | HTTP request | Description
 [**webPublicGetKitsByHashtag**](WebPublicApi.md#webpublicgetkitsbyhashtag) | **GET** /v1/starter-kits/hashtag/kits | 
 [**webPublicGetLanguagesList**](WebPublicApi.md#webpublicgetlanguageslist) | **GET** /v1/i18n/list | 
 [**webPublicGetPageContent**](WebPublicApi.md#webpublicgetpagecontent) | **GET** /v1/page/content | 
-[**webPublicGetPublicSystemNotification**](WebPublicApi.md#webpublicgetpublicsystemnotification) | **GET** /v1/notifications/system/{id} | 
 [**webPublicGetReplyById**](WebPublicApi.md#webpublicgetreplybyid) | **GET** /v1/video/comments/{videoId}/reply/{replyId} | 
 [**webPublicGetStarterKitLatestKits**](WebPublicApi.md#webpublicgetstarterkitlatestkits) | **GET** /v1/starter-kits/latest | 
 [**webPublicGetStarterKitPopularHashtags**](WebPublicApi.md#webpublicgetstarterkitpopularhashtags) | **GET** /v1/starter-kits/hashtag/popular | 
@@ -37,8 +37,49 @@ Method | HTTP request | Description
 [**webPublicShowVideo**](WebPublicApi.md#webpublicshowvideo) | **GET** /v1/video/{id} | 
 
 
+# **getPublicSystemNotification**
+> SystemNotificationResult getPublicSystemNotification(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getWebPublicApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.getPublicSystemNotification(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WebPublicApi->getPublicSystemNotification: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**SystemNotificationResult**](SystemNotificationResult.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **webPublicAccountFollowers**
-> WebPublicAccountFollowers200Response webPublicAccountFollowers(id)
+> WebPublicAccountFollowers webPublicAccountFollowers(id)
 
 
 
@@ -65,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicAccountFollowers200Response**](WebPublicAccountFollowers200Response.md)
+[**WebPublicAccountFollowers**](WebPublicAccountFollowers.md)
 
 ### Authorization
 
@@ -79,7 +120,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountFollowing**
-> WebPublicAccountFollowing200Response webPublicAccountFollowing(id)
+> WebPublicAccountFollowing webPublicAccountFollowing(id)
 
 
 
@@ -106,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicAccountFollowing200Response**](WebPublicAccountFollowing200Response.md)
+[**WebPublicAccountFollowing**](WebPublicAccountFollowing.md)
 
 ### Authorization
 
@@ -120,7 +161,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountPlaylists**
-> PlaylistsIndex200Response webPublicAccountPlaylists(id)
+> PlaylistPage webPublicAccountPlaylists(id, cursor)
 
 
 
@@ -130,9 +171,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicAccountPlaylists(id);
+    final response = api.webPublicAccountPlaylists(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAccountPlaylists: $e\n');
@@ -144,10 +186,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**PlaylistsIndex200Response**](PlaylistsIndex200Response.md)
+[**PlaylistPage**](PlaylistPage.md)
 
 ### Authorization
 
@@ -198,7 +241,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicComments**
-> WebPublicComments200Response webPublicComments(id)
+> WebPublicComments webPublicComments(id, cursor)
 
 Get video comments
 
@@ -208,9 +251,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicComments(id);
+    final response = api.webPublicComments(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicComments: $e\n');
@@ -222,10 +266,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**WebPublicComments200Response**](WebPublicComments200Response.md)
+[**WebPublicComments**](WebPublicComments.md)
 
 ### Authorization
 
@@ -239,7 +284,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicCommentsThread**
-> VideoStoreCommentReplyUpdate200Response webPublicCommentsThread(id, cr)
+> CommentReplyPage webPublicCommentsThread(id, cr, cursor)
 
 Get video comment replies
 
@@ -250,9 +295,10 @@ import 'package:loops/api.dart';
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
 final int cr = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicCommentsThread(id, cr);
+    final response = api.webPublicCommentsThread(id, cr, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicCommentsThread: $e\n');
@@ -265,10 +311,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **cr** | **int**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**VideoStoreCommentReplyUpdate200Response**](VideoStoreCommentReplyUpdate200Response.md)
+[**CommentReplyPage**](CommentReplyPage.md)
 
 ### Authorization
 
@@ -282,7 +329,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountFeed**
-> FeedSelfAccountFeed200Response webPublicGetAccountFeed(id, sort)
+> VideoList webPublicGetAccountFeed(id, sort)
 
 
 
@@ -311,7 +358,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**FeedSelfAccountFeed200Response**](FeedSelfAccountFeed200Response.md)
+[**VideoList**](VideoList.md)
 
 ### Authorization
 
@@ -325,7 +372,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountInfoByUsername**
-> WebPublicGetAccountInfoByUsername200Response webPublicGetAccountInfoByUsername(id)
+> WebPublicGetAccountInfoByUsername webPublicGetAccountInfoByUsername(id)
 
 
 
@@ -352,7 +399,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetAccountInfoByUsername200Response**](WebPublicGetAccountInfoByUsername200Response.md)
+[**WebPublicGetAccountInfoByUsername**](WebPublicGetAccountInfoByUsername.md)
 
 ### Authorization
 
@@ -366,7 +413,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetCommentById**
-> VideoUnhideComment200Response webPublicGetCommentById(videoId, commentId)
+> CommentResult webPublicGetCommentById(videoId, commentId)
 
 
 
@@ -395,7 +442,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnhideComment200Response**](VideoUnhideComment200Response.md)
+[**CommentResult**](CommentResult.md)
 
 ### Authorization
 
@@ -446,7 +493,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetKitsByHashtag**
-> WebPublicGetKitsByHashtag200Response webPublicGetKitsByHashtag(tag, sort, cursor)
+> WebPublicGetKitsByHashtag webPublicGetKitsByHashtag(tag, sort, cursor)
 
 
 
@@ -477,7 +524,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetKitsByHashtag200Response**](WebPublicGetKitsByHashtag200Response.md)
+[**WebPublicGetKitsByHashtag**](WebPublicGetKitsByHashtag.md)
 
 ### Authorization
 
@@ -568,49 +615,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **webPublicGetPublicSystemNotification**
-> AccountGetSystemNotification200Response webPublicGetPublicSystemNotification(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getWebPublicApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.webPublicGetPublicSystemNotification(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling WebPublicApi->webPublicGetPublicSystemNotification: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **webPublicGetReplyById**
-> WebPublicGetReplyById200Response webPublicGetReplyById(videoId, replyId)
+> WebPublicGetReplyById webPublicGetReplyById(videoId, replyId)
 
 
 
@@ -639,7 +645,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetReplyById200Response**](WebPublicGetReplyById200Response.md)
+[**WebPublicGetReplyById**](WebPublicGetReplyById.md)
 
 ### Authorization
 
@@ -838,7 +844,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitsBrowse**
-> WebPublicGetStarterKitsBrowse200Response webPublicGetStarterKitsBrowse(sort, limit, tag, q, cursor)
+> WebPublicGetStarterKitsBrowse webPublicGetStarterKitsBrowse(sort, limit, tag, q, cursor)
 
 
 
@@ -873,7 +879,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetStarterKitsBrowse200Response**](WebPublicGetStarterKitsBrowse200Response.md)
+[**WebPublicGetStarterKitsBrowse**](WebPublicGetStarterKitsBrowse.md)
 
 ### Authorization
 
@@ -924,7 +930,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetVideoTags**
-> WebPublicGetVideoTags200Response webPublicGetVideoTags(id, cursor, limit)
+> WebPublicGetVideoTags webPublicGetVideoTags(id, cursor, limit)
 
 
 
@@ -955,7 +961,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetVideoTags200Response**](WebPublicGetVideoTags200Response.md)
+[**WebPublicGetVideoTags**](WebPublicGetVideoTags.md)
 
 ### Authorization
 
@@ -1047,7 +1053,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicShowVideo**
-> WebPublicShowVideo200Response webPublicShowVideo(id)
+> WebPublicShowVideo webPublicShowVideo(id)
 
 
 
@@ -1074,7 +1080,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicShowVideo200Response**](WebPublicShowVideo200Response.md)
+[**WebPublicShowVideo**](WebPublicShowVideo.md)
 
 ### Authorization
 

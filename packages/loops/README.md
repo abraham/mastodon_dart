@@ -26,12 +26,26 @@ final loops = loopsForInstance(
   Uri.parse('https://loops.video'),
   accessToken: accessToken,
 );
-final feed = await loops.getFeedApi().feedGetFollowingFeed();
+final feed = await loops.getFeedApi().getFollowingFeed();
 print(feed.data?.data);
 ```
 
 The following feed requires an access token; the public video endpoint does
 not. OAuth authorization and token storage are left to the calling application.
+
+## Paging
+
+Lists come in pages. Pass a page's `meta.nextCursor` as the `cursor` for the next
+one. It's null on the last page.
+
+```dart
+String? cursor;
+do {
+  final page = (await loops.getFeedApi().getFollowingFeed(cursor: cursor)).data!;
+  page.data.forEach(print);
+  cursor = page.meta.nextCursor;
+} while (cursor != null);
+```
 
 ## Uploads
 
@@ -71,14 +85,14 @@ final oauth = LoopsOAuthClient(Uri.parse('https://loops.video'));
 final app = await oauth.registerApplication(
   clientName: 'My Loops client',
   redirectUri: Uri.parse('myapp://oauth/callback'),
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
 );
 
 final request = OAuthAuthorizationRequest.create(
   instanceOrigin: oauth.instanceOrigin,
   clientId: app.clientId,
   redirectUri: app.redirectUri,
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
 );
 // Open request.authorizationUri in a browser and receive the redirect.
 final callbackUri = Uri.parse('myapp://oauth/callback').replace(
@@ -90,8 +104,9 @@ final callbackUri = Uri.parse('myapp://oauth/callback').replace(
 final code = request.authorizationCodeFromCallback(callbackUri);
 final token = await oauth.exchangeAuthorizationCode(
   clientId: app.clientId,
+  clientSecret: app.clientSecret,
   redirectUri: app.redirectUri,
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
   code: code,
   codeVerifier: request.codeVerifier,
 );
@@ -101,8 +116,13 @@ final loops = loopsForInstance(
 );
 ```
 
+The scopes are `user:read`, `user:write`, `video:create` and `video:read`. The
+server refuses to authorize any other.
+
 The authorization request uses `state` and S256 PKCE by default. Keep the
 returned state and verifier with the pending login, validate the callback with
 `authorizationCodeFromCallback`, and store tokens using the host application's
-secure storage. A confidential client may pass its `clientSecret` to the token
-exchange; do not ship that secret in a native or browser application.
+secure storage. The server gives every registered application a secret and
+refuses the token exchange without it. Register when a user first signs in to a
+server, and store the result with their tokens, instead of shipping one secret
+in a native or browser application.

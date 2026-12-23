@@ -9,14 +9,15 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_mark_all_notifications_as_read200_response.dart';
-import 'package:loops/src/model/settings_blocked_account_search200_response.dart';
+import 'package:loops/src/model/profile_list.dart';
 import 'package:loops/src/model/settings_blocked_account_search_request.dart';
-import 'package:loops/src/model/settings_blocked_accounts200_response.dart';
+import 'package:loops/src/model/settings_blocked_accounts.dart';
+import 'package:loops/src/model/settings_confirm_delete_account.dart';
 import 'package:loops/src/model/settings_confirm_disable_account_request.dart';
 import 'package:loops/src/model/settings_confirm_two_factor_request.dart';
 import 'package:loops/src/model/settings_set_birthdate_request.dart';
 import 'package:loops/src/model/settings_update_privacy_request.dart';
+import 'package:loops/src/model/status_result.dart';
 import 'package:loops/src/model/update_account_password.dart';
 import 'package:loops/src/model/update_profile_request.dart';
 
@@ -37,10 +38,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SettingsBlockedAccountSearch200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ProfileList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SettingsBlockedAccountSearch200Response>>
-  settingsBlockedAccountSearch({
+  Future<Response<ProfileList>> settingsBlockedAccountSearch({
     required SettingsBlockedAccountSearchRequest
     settingsBlockedAccountSearchRequest,
     CancelToken? cancelToken,
@@ -81,18 +81,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SettingsBlockedAccountSearch200Response? _responseData;
+    ProfileList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SettingsBlockedAccountSearch200Response,
-              SettingsBlockedAccountSearch200Response
-            >(
+          : deserialize<ProfileList, ProfileList>(
               rawData,
-              'SettingsBlockedAccountSearch200Response',
+              'ProfileList',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -105,7 +102,7 @@ class SettingsApi {
       );
     }
 
-    return Response<SettingsBlockedAccountSearch200Response>(
+    return Response<ProfileList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -122,6 +119,7 @@ class SettingsApi {
   ///
   /// Parameters:
   /// * [q]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -129,10 +127,11 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SettingsBlockedAccounts200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SettingsBlockedAccounts] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SettingsBlockedAccounts200Response>> settingsBlockedAccounts({
+  Future<Response<SettingsBlockedAccounts>> settingsBlockedAccounts({
     String? q,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -148,7 +147,10 @@ class SettingsApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{if (q != null) r'q': q};
+    final _queryParameters = <String, dynamic>{
+      if (q != null) r'q': q,
+      if (cursor != null) r'cursor': cursor,
+    };
 
     final _response = await _dio.request<Object>(
       _path,
@@ -159,16 +161,17 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SettingsBlockedAccounts200Response? _responseData;
+    SettingsBlockedAccounts? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SettingsBlockedAccounts200Response,
-              SettingsBlockedAccounts200Response
-            >(rawData, 'SettingsBlockedAccounts200Response', growable: true);
+          : deserialize<SettingsBlockedAccounts, SettingsBlockedAccounts>(
+              rawData,
+              'SettingsBlockedAccounts',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -179,7 +182,7 @@ class SettingsApi {
       );
     }
 
-    return Response<SettingsBlockedAccounts200Response>(
+    return Response<SettingsBlockedAccounts>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -267,10 +270,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SettingsConfirmDeleteAccount] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsConfirmDeleteAccount({
+  Future<Response<SettingsConfirmDeleteAccount>> settingsConfirmDeleteAccount({
     required SettingsConfirmDisableAccountRequest
     settingsConfirmDisableAccountRequest,
     CancelToken? cancelToken,
@@ -311,20 +313,16 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    SettingsConfirmDeleteAccount? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
-              rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
-              growable: true,
-            );
+              SettingsConfirmDeleteAccount,
+              SettingsConfirmDeleteAccount
+            >(rawData, 'SettingsConfirmDeleteAccount', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -335,7 +333,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<SettingsConfirmDeleteAccount>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -359,10 +357,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsConfirmDisableAccount({
+  Future<Response<StatusResult>> settingsConfirmDisableAccount({
     required SettingsConfirmDisableAccountRequest
     settingsConfirmDisableAccountRequest,
     CancelToken? cancelToken,
@@ -403,18 +400,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
+          : deserialize<StatusResult, StatusResult>(
               rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
+              'StatusResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -427,7 +421,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -451,10 +445,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsConfirmTwoFactor({
+  Future<Response<StatusResult>> settingsConfirmTwoFactor({
     required SettingsConfirmTwoFactorRequest settingsConfirmTwoFactorRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -494,18 +487,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
+          : deserialize<StatusResult, StatusResult>(
               rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
+              'StatusResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -518,7 +508,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -605,10 +595,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsDisableTwoFactor({
+  Future<Response<StatusResult>> settingsDisableTwoFactor({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -632,18 +621,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
+          : deserialize<StatusResult, StatusResult>(
               rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
+              'StatusResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -656,7 +642,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -808,10 +794,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsSetBirthdate({
+  Future<Response<StatusResult>> settingsSetBirthdate({
     required SettingsSetBirthdateRequest settingsSetBirthdateRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -851,18 +836,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
+          : deserialize<StatusResult, StatusResult>(
               rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
+              'StatusResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -875,7 +857,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1275,10 +1257,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  settingsUpdatePassword({
+  Future<Response<StatusResult>> settingsUpdatePassword({
     required UpdateAccountPassword updateAccountPassword,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1318,18 +1299,15 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountMarkAllNotificationsAsRead200Response? _responseData;
+    StatusResult? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountMarkAllNotificationsAsRead200Response,
-              AccountMarkAllNotificationsAsRead200Response
-            >(
+          : deserialize<StatusResult, StatusResult>(
               rawData,
-              'AccountMarkAllNotificationsAsRead200Response',
+              'StatusResult',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1342,7 +1320,7 @@ class SettingsApi {
       );
     }
 
-    return Response<AccountMarkAllNotificationsAsRead200Response>(
+    return Response<StatusResult>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

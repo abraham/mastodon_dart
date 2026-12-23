@@ -27,6 +27,6 @@ Future<void> main(List<String> args) async {
     instanceOrigin,
     accessToken: accessToken,
   );
-  final feed = await authenticatedLoops.getFeedApi().feedGetFollowingFeed();
+  final feed = await authenticatedLoops.getFeedApi().getFollowingFeed();
   print('Following feed items: ${feed.data?.data.length ?? 0}');
 }

@@ -12,15 +12,21 @@ Name | Type | Description | Notes
 **type** | **String** |  | 
 **readAt** | [**DateTime**](DateTime.md) |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
-**videoPid** | **Object** |  | [optional] 
+**videoPid** | **String** |  | [optional] 
 **videoId** | **String** |  | [optional] 
-**videoThumbnail** | **Object** |  | [optional] 
+**videoThumbnail** | [**Uri**](Uri.md) |  | [optional] 
 **actor** | [**NotificationResourceActor**](NotificationResourceActor.md) |  | [optional] 
-**kit** | **String** |  | [optional] 
-**url** | **String** |  | [optional] 
+**kit** | [**StarterKitSummary**](StarterKitSummary.md) |  | [optional] 
+**url** | [**Uri**](Uri.md) |  | [optional] 
 **systemType** | **String** |  | [optional] 
-**systemMessage** | **String** |  | [optional] 
-**newMember** | **String** |  | [optional] 
+**systemMessage** | [**NotificationResourceSystemMessage**](NotificationResourceSystemMessage.md) |  | [optional] 
+**newMember** | [**AccountSummary**](AccountSummary.md) |  | [optional] 
+**commentId** | **String** |  | [optional] 
+**commentReplyId** | **String** |  | [optional] 
+**collabId** | **String** |  | [optional] 
+**collabState** | **String** |  | [optional] 
+**reason** | **String** |  | [optional] 
+**by** | **String** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -4,8 +4,13 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/notification_resource_actor.dart';
+import 'package:loops/src/model/notification_resource_system_message.dart';
+import 'package:loops/src/model/account_summary.dart';
+import 'package:loops/src/model/starter_kit_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'notification_resource.g.dart';
 
@@ -44,6 +49,18 @@ class NotificationResource {
     this.systemMessage,
 
     this.newMember,
+
+    this.commentId,
+
+    this.commentReplyId,
+
+    this.collabId,
+
+    this.collabState,
+
+    this.reason,
+
+    this.by,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -59,31 +76,64 @@ class NotificationResource {
   final DateTime? createdAt;
 
   @JsonKey(name: r'video_pid', required: false, includeIfNull: false)
-  final Object? videoPid;
+  final String? videoPid;
 
   @JsonKey(name: r'video_id', required: false, includeIfNull: false)
   final String? videoId;
 
   @JsonKey(name: r'video_thumbnail', required: false, includeIfNull: false)
-  final Object? videoThumbnail;
+  final Uri? videoThumbnail;
 
   @JsonKey(name: r'actor', required: false, includeIfNull: false)
   final NotificationResourceActor? actor;
 
-  @JsonKey(name: r'kit', required: false, includeIfNull: false)
-  final String? kit;
+  @JsonKey(
+    name: r'kit',
+    readValue: readObject,
+    required: false,
+    includeIfNull: false,
+  )
+  final StarterKitSummary? kit;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'systemType', required: false, includeIfNull: false)
   final String? systemType;
 
-  @JsonKey(name: r'systemMessage', required: false, includeIfNull: false)
-  final String? systemMessage;
+  @JsonKey(
+    name: r'systemMessage',
+    readValue: readObject,
+    required: false,
+    includeIfNull: false,
+  )
+  final NotificationResourceSystemMessage? systemMessage;
 
-  @JsonKey(name: r'new_member', required: false, includeIfNull: false)
-  final String? newMember;
+  @JsonKey(
+    name: r'new_member',
+    readValue: readAccount,
+    required: false,
+    includeIfNull: false,
+  )
+  final AccountSummary? newMember;
+
+  @JsonKey(name: r'comment_id', required: false, includeIfNull: false)
+  final String? commentId;
+
+  @JsonKey(name: r'comment_reply_id', required: false, includeIfNull: false)
+  final String? commentReplyId;
+
+  @JsonKey(name: r'collab_id', required: false, includeIfNull: false)
+  final String? collabId;
+
+  @JsonKey(name: r'collab_state', required: false, includeIfNull: false)
+  final String? collabState;
+
+  @JsonKey(name: r'reason', required: false, includeIfNull: false)
+  final String? reason;
+
+  @JsonKey(name: r'by', required: false, includeIfNull: false)
+  final String? by;
 
   @override
   bool operator ==(Object other) =>
@@ -101,7 +151,13 @@ class NotificationResource {
           other.url == url &&
           other.systemType == systemType &&
           other.systemMessage == systemMessage &&
-          other.newMember == newMember;
+          other.newMember == newMember &&
+          other.commentId == commentId &&
+          other.commentReplyId == commentReplyId &&
+          other.collabId == collabId &&
+          other.collabState == collabState &&
+          other.reason == reason &&
+          other.by == by;
 
   @override
   int get hashCode =>
@@ -110,14 +166,20 @@ class NotificationResource {
       (readAt == null ? 0 : readAt.hashCode) +
       (createdAt == null ? 0 : createdAt.hashCode) +
       (videoPid == null ? 0 : videoPid.hashCode) +
-      videoId.hashCode +
+      (videoId == null ? 0 : videoId.hashCode) +
       (videoThumbnail == null ? 0 : videoThumbnail.hashCode) +
       actor.hashCode +
       kit.hashCode +
-      url.hashCode +
+      (url == null ? 0 : url.hashCode) +
       systemType.hashCode +
       systemMessage.hashCode +
-      newMember.hashCode;
+      newMember.hashCode +
+      commentId.hashCode +
+      commentReplyId.hashCode +
+      (collabId == null ? 0 : collabId.hashCode) +
+      (collabState == null ? 0 : collabState.hashCode) +
+      (reason == null ? 0 : reason.hashCode) +
+      (by == null ? 0 : by.hashCode);
 
   factory NotificationResource.fromJson(Map<String, dynamic> json) =>
       _$NotificationResourceFromJson(json);

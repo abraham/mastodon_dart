@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,7 +21,7 @@ class StoreCommentMediaRequestItemFull {
   StoreCommentMediaRequestItemFull({this.url});
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @override
   bool operator ==(Object other) =>

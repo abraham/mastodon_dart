@@ -9,12 +9,12 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**videoSoundGetSoundDetails**](VideoSoundApi.md#videosoundgetsounddetails) | **GET** /v1/sounds/details/{id} | 
-[**videoSoundGetSoundFeed**](VideoSoundApi.md#videosoundgetsoundfeed) | **GET** /v1/sounds/feed/{id} | 
+[**getSoundDetails**](VideoSoundApi.md#getsounddetails) | **GET** /v1/sounds/details/{id} | 
+[**getSoundFeed**](VideoSoundApi.md#getsoundfeed) | **GET** /v1/sounds/feed/{id} | 
 
 
-# **videoSoundGetSoundDetails**
-> Object videoSoundGetSoundDetails(id)
+# **getSoundDetails**
+> Object getSoundDetails(id)
 
 
 
@@ -26,10 +26,10 @@ final api = Loops().getVideoSoundApi();
 final String id = id_example; // String | 
 
 try {
-    final response = api.videoSoundGetSoundDetails(id);
+    final response = api.getSoundDetails(id);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling VideoSoundApi->videoSoundGetSoundDetails: $e\n');
+    print('Exception when calling VideoSoundApi->getSoundDetails: $e\n');
 }
 ```
 
@@ -54,8 +54,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **videoSoundGetSoundFeed**
-> VideoSoundGetSoundFeed200Response videoSoundGetSoundFeed(id, key, cursor)
+# **getSoundFeed**
+> GetSoundFeed getSoundFeed(id, key, cursor)
 
 
 
@@ -69,10 +69,10 @@ final String key = key_example; // String |
 final String cursor = cursor_example; // String | 
 
 try {
-    final response = api.videoSoundGetSoundFeed(id, key, cursor);
+    final response = api.getSoundFeed(id, key, cursor);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling VideoSoundApi->videoSoundGetSoundFeed: $e\n');
+    print('Exception when calling VideoSoundApi->getSoundFeed: $e\n');
 }
 ```
 
@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoSoundGetSoundFeed200Response**](VideoSoundGetSoundFeed200Response.md)
+[**GetSoundFeed**](GetSoundFeed.md)
 
 ### Authorization
 

@@ -9,9 +9,9 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/auth_register_app200_response.dart';
+import 'package:loops/src/model/auth_register_app.dart';
 import 'package:loops/src/model/auth_register_app_request.dart';
-import 'package:loops/src/model/auth_verify_two_factor200_response.dart';
+import 'package:loops/src/model/auth_verify_two_factor.dart';
 import 'package:loops/src/model/auth_verify_two_factor_request.dart';
 
 class AuthApi {
@@ -31,9 +31,9 @@ class AuthApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AuthRegisterApp200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AuthRegisterApp] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AuthRegisterApp200Response>> authRegisterApp({
+  Future<Response<AuthRegisterApp>> authRegisterApp({
     required AuthRegisterAppRequest authRegisterAppRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -73,15 +73,15 @@ class AuthApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AuthRegisterApp200Response? _responseData;
+    AuthRegisterApp? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<AuthRegisterApp200Response, AuthRegisterApp200Response>(
+          : deserialize<AuthRegisterApp, AuthRegisterApp>(
               rawData,
-              'AuthRegisterApp200Response',
+              'AuthRegisterApp',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -94,7 +94,7 @@ class AuthApi {
       );
     }
 
-    return Response<AuthRegisterApp200Response>(
+    return Response<AuthRegisterApp>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -118,9 +118,9 @@ class AuthApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AuthVerifyTwoFactor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AuthVerifyTwoFactor] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AuthVerifyTwoFactor200Response>> authVerifyTwoFactor({
+  Future<Response<AuthVerifyTwoFactor>> authVerifyTwoFactor({
     required AuthVerifyTwoFactorRequest authVerifyTwoFactorRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -160,16 +160,17 @@ class AuthApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AuthVerifyTwoFactor200Response? _responseData;
+    AuthVerifyTwoFactor? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AuthVerifyTwoFactor200Response,
-              AuthVerifyTwoFactor200Response
-            >(rawData, 'AuthVerifyTwoFactor200Response', growable: true);
+          : deserialize<AuthVerifyTwoFactor, AuthVerifyTwoFactor>(
+              rawData,
+              'AuthVerifyTwoFactor',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -180,7 +181,7 @@ class AuthApi {
       );
     }
 
-    return Response<AuthVerifyTwoFactor200Response>(
+    return Response<AuthVerifyTwoFactor>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

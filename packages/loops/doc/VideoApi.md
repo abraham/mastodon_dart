@@ -9,6 +9,9 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**showVideoHistory**](VideoApi.md#showvideohistory) | **GET** /v1/video/history/{id} | 
+[**showVideoLikes**](VideoApi.md#showvideolikes) | **GET** /v1/video/likes/{id} | 
+[**showVideoShares**](VideoApi.md#showvideoshares) | **GET** /v1/video/shares/{id} | 
 [**videoBookmark**](VideoApi.md#videobookmark) | **POST** /v1/video/bookmark/{id} | 
 [**videoDeleteComment**](VideoApi.md#videodeletecomment) | **POST** /v1/comments/delete/{vid}/{id} | 
 [**videoDeleteCommentReply**](VideoApi.md#videodeletecommentreply) | **POST** /v1/comments/delete/{vid}/{pid}/{id} | 
@@ -21,9 +24,6 @@ Method | HTTP request | Description
 [**videoShowCommentReplyHistory**](VideoApi.md#videoshowcommentreplyhistory) | **GET** /v1/comments/history/{vid}/{cid}/{id} | 
 [**videoShowCommentsHistory**](VideoApi.md#videoshowcommentshistory) | **GET** /v1/comments/history/{vid}/{cid} | 
 [**videoShowHiddenComments**](VideoApi.md#videoshowhiddencomments) | **GET** /v1/video/comments/{id}/hidden | 
-[**videoShowVideoHistory**](VideoApi.md#videoshowvideohistory) | **GET** /v1/video/history/{id} | 
-[**videoShowVideoLikes**](VideoApi.md#videoshowvideolikes) | **GET** /v1/video/likes/{id} | 
-[**videoShowVideoShares**](VideoApi.md#videoshowvideoshares) | **GET** /v1/video/shares/{id} | 
 [**videoStore**](VideoApi.md#videostore) | **POST** /v1/studio/upload | Store a newly created resource in storage
 [**videoStoreComment**](VideoApi.md#videostorecomment) | **POST** /v1/video/comments/{vid} | 
 [**videoStoreCommentLike**](VideoApi.md#videostorecommentlike) | **POST** /v1/comments/like/{vid}/{id} | 
@@ -39,8 +39,137 @@ Method | HTTP request | Description
 [**videoUpdate**](VideoApi.md#videoupdate) | **POST** /v1/video/edit/{id} | Update the specified resource in storage
 
 
+# **showVideoHistory**
+> ShowVideoHistory showVideoHistory(id, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
+
+try {
+    final response = api.showVideoHistory(id, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoHistory: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
+
+### Return type
+
+[**ShowVideoHistory**](ShowVideoHistory.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showVideoLikes**
+> ShowVideoLikes showVideoLikes(id, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
+
+try {
+    final response = api.showVideoLikes(id, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoLikes: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
+
+### Return type
+
+[**ShowVideoLikes**](ShowVideoLikes.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showVideoShares**
+> ShowVideoShares showVideoShares(id, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
+
+try {
+    final response = api.showVideoShares(id, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoShares: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
+
+### Return type
+
+[**ShowVideoShares**](ShowVideoShares.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **videoBookmark**
-> VideoLike200Response videoBookmark(id)
+> VideoResource videoBookmark(id)
 
 
 
@@ -67,7 +196,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoResource**](VideoResource.md)
 
 ### Authorization
 
@@ -81,7 +210,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDeleteComment**
-> AccountMarkAllNotificationsAsRead200Response videoDeleteComment(vid, id)
+> StatusResult videoDeleteComment(vid, id)
 
 
 
@@ -110,7 +239,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -124,7 +253,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDeleteCommentReply**
-> AccountMarkAllNotificationsAsRead200Response videoDeleteCommentReply(vid, pid, id)
+> StatusResult videoDeleteCommentReply(vid, pid, id)
 
 
 
@@ -155,7 +284,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -169,7 +298,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDestroy**
-> AccountMarkAllNotificationsAsRead200Response videoDestroy(id)
+> StatusResult videoDestroy(id)
 
 Remove the specified resource from db/storage
 
@@ -196,7 +325,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -210,7 +339,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoHideComment**
-> AccountMarkAllNotificationsAsRead200Response videoHideComment(vid, id)
+> StatusResult videoHideComment(vid, id)
 
 
 
@@ -239,7 +368,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -253,7 +382,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoHideCommentReply**
-> AccountMarkAllNotificationsAsRead200Response videoHideCommentReply(vid, pid, id)
+> StatusResult videoHideCommentReply(vid, pid, id)
 
 
 
@@ -284,7 +413,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -298,7 +427,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoLike**
-> VideoLike200Response videoLike(id)
+> VideoResource videoLike(id)
 
 Like a video
 
@@ -325,7 +454,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoResource**](VideoResource.md)
 
 ### Authorization
 
@@ -339,7 +468,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowAutocompleteAccounts**
-> SettingsBlockedAccountSearch200Response videoShowAutocompleteAccounts(q, limit)
+> ProfileList videoShowAutocompleteAccounts(q, limit)
 
 
 
@@ -368,7 +497,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
+[**ProfileList**](ProfileList.md)
 
 ### Authorization
 
@@ -382,7 +511,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowAutocompleteTags**
-> VideoShowAutocompleteTags200Response videoShowAutocompleteTags(q, limit)
+> VideoShowAutocompleteTags videoShowAutocompleteTags(q, limit)
 
 
 
@@ -411,7 +540,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoShowAutocompleteTags200Response**](VideoShowAutocompleteTags200Response.md)
+[**VideoShowAutocompleteTags**](VideoShowAutocompleteTags.md)
 
 ### Authorization
 
@@ -425,7 +554,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentReplyHistory**
-> VideoShowCommentReplyHistory200Response videoShowCommentReplyHistory(vid, cid, id)
+> VideoShowCommentReplyHistory videoShowCommentReplyHistory(vid, cid, id, cursor)
 
 
 
@@ -437,9 +566,10 @@ final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
 final String cid = cid_example; // String | 
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowCommentReplyHistory(vid, cid, id);
+    final response = api.videoShowCommentReplyHistory(vid, cid, id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentReplyHistory: $e\n');
@@ -453,10 +583,11 @@ Name | Type | Description  | Notes
  **vid** | **String**|  | 
  **cid** | **String**|  | 
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**VideoShowCommentReplyHistory200Response**](VideoShowCommentReplyHistory200Response.md)
+[**VideoShowCommentReplyHistory**](VideoShowCommentReplyHistory.md)
 
 ### Authorization
 
@@ -470,7 +601,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentsHistory**
-> VideoShowCommentsHistory200Response videoShowCommentsHistory(vid, cid)
+> VideoShowCommentsHistory videoShowCommentsHistory(vid, cid, cursor)
 
 
 
@@ -481,9 +612,10 @@ import 'package:loops/api.dart';
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
 final String cid = cid_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowCommentsHistory(vid, cid);
+    final response = api.videoShowCommentsHistory(vid, cid, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentsHistory: $e\n');
@@ -496,10 +628,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vid** | **String**|  | 
  **cid** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**VideoShowCommentsHistory200Response**](VideoShowCommentsHistory200Response.md)
+[**VideoShowCommentsHistory**](VideoShowCommentsHistory.md)
 
 ### Authorization
 
@@ -513,7 +646,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowHiddenComments**
-> VideoStoreCommentUpdate200Response videoShowHiddenComments(id)
+> CommentPage videoShowHiddenComments(id, cursor)
 
 
 
@@ -523,9 +656,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowHiddenComments(id);
+    final response = api.videoShowHiddenComments(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowHiddenComments: $e\n');
@@ -537,133 +671,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoHistory**
-> VideoShowVideoHistory200Response videoShowVideoHistory(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoHistory(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoHistory: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoHistory200Response**](VideoShowVideoHistory200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoLikes**
-> VideoShowVideoLikes200Response videoShowVideoLikes(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoLikes(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoLikes: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoLikes200Response**](VideoShowVideoLikes200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoShares**
-> VideoShowVideoShares200Response videoShowVideoShares(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoShares(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoShares: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoShares200Response**](VideoShowVideoShares200Response.md)
+[**CommentPage**](CommentPage.md)
 
 ### Authorization
 
@@ -677,7 +689,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStore**
-> AccountMarkAllNotificationsAsRead200Response videoStore(video, thumbnail, description, commentState, canDownload, canComment, canDuet, canStitch, canEmbed, isSensitive, altText, containsAi, containsAd, lang)
+> StatusResult videoStore(video, thumbnail, description, commentState, canDownload, canComment, canDuet, canStitch, canEmbed, isSensitive, altText, containsAi, containsAd, lang)
 
 Store a newly created resource in storage
 
@@ -730,7 +742,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
@@ -744,7 +756,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreComment**
-> VideoStoreComment200Response videoStoreComment(vid, storeCommentRequest)
+> VideoStoreComment videoStoreComment(vid, storeCommentRequest)
 
 
 
@@ -773,7 +785,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreComment200Response**](VideoStoreComment200Response.md)
+[**VideoStoreComment**](VideoStoreComment.md)
 
 ### Authorization
 
@@ -787,7 +799,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentLike**
-> VideoStoreCommentLike200Response videoStoreCommentLike(vid, id)
+> CommentResource videoStoreCommentLike(vid, id)
 
 
 
@@ -816,7 +828,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentLike200Response**](VideoStoreCommentLike200Response.md)
+[**CommentResource**](CommentResource.md)
 
 ### Authorization
 
@@ -830,7 +842,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentMedia**
-> VideoStoreCommentUpdate200Response videoStoreCommentMedia(vid, storeCommentMediaRequest)
+> CommentList videoStoreCommentMedia(vid, storeCommentMediaRequest)
 
 
 
@@ -859,7 +871,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
+[**CommentList**](CommentList.md)
 
 ### Authorization
 
@@ -873,7 +885,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyLike**
-> VideoStoreCommentReplyLike200Response videoStoreCommentReplyLike(vid, pid, id)
+> CommentReplyResource videoStoreCommentReplyLike(vid, pid, id)
 
 
 
@@ -904,7 +916,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyLike200Response**](VideoStoreCommentReplyLike200Response.md)
+[**CommentReplyResource**](CommentReplyResource.md)
 
 ### Authorization
 
@@ -918,7 +930,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyUnlike**
-> VideoStoreCommentReplyUnlike200Response videoStoreCommentReplyUnlike(vid, pid, id)
+> VideoStoreCommentReplyUnlike videoStoreCommentReplyUnlike(vid, pid, id)
 
 
 
@@ -949,7 +961,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUnlike200Response**](VideoStoreCommentReplyUnlike200Response.md)
+[**VideoStoreCommentReplyUnlike**](VideoStoreCommentReplyUnlike.md)
 
 ### Authorization
 
@@ -963,7 +975,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyUpdate**
-> VideoStoreCommentReplyUpdate200Response videoStoreCommentReplyUpdate(vid, storeCommentReplyUpdateRequest)
+> CommentReplyList videoStoreCommentReplyUpdate(vid, storeCommentReplyUpdateRequest)
 
 
 
@@ -992,7 +1004,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUpdate200Response**](VideoStoreCommentReplyUpdate200Response.md)
+[**CommentReplyList**](CommentReplyList.md)
 
 ### Authorization
 
@@ -1006,7 +1018,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentUnlike**
-> VideoStoreCommentUnlike200Response videoStoreCommentUnlike(vid, id)
+> VideoStoreCommentUnlike videoStoreCommentUnlike(vid, id)
 
 
 
@@ -1035,7 +1047,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUnlike200Response**](VideoStoreCommentUnlike200Response.md)
+[**VideoStoreCommentUnlike**](VideoStoreCommentUnlike.md)
 
 ### Authorization
 
@@ -1049,7 +1061,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentUpdate**
-> VideoStoreCommentUpdate200Response videoStoreCommentUpdate(vid, storeCommentUpdateRequest)
+> CommentList videoStoreCommentUpdate(vid, storeCommentUpdateRequest)
 
 
 
@@ -1078,7 +1090,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
+[**CommentList**](CommentList.md)
 
 ### Authorization
 
@@ -1092,7 +1104,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnbookmark**
-> VideoLike200Response videoUnbookmark(id)
+> VideoResource videoUnbookmark(id)
 
 
 
@@ -1119,7 +1131,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoResource**](VideoResource.md)
 
 ### Authorization
 
@@ -1133,7 +1145,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnhideComment**
-> VideoUnhideComment200Response videoUnhideComment(vid, id)
+> CommentResult videoUnhideComment(vid, id)
 
 
 
@@ -1162,7 +1174,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnhideComment200Response**](VideoUnhideComment200Response.md)
+[**CommentResult**](CommentResult.md)
 
 ### Authorization
 
@@ -1176,7 +1188,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnlike**
-> VideoLike200Response videoUnlike(id)
+> VideoResource videoUnlike(id)
 
 Unlike a video
 
@@ -1203,7 +1215,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoResource**](VideoResource.md)
 
 ### Authorization
 

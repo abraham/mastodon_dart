@@ -5,9 +5,11 @@
 // ignore_for_file: unused_element
 import 'package:loops/src/model/media_attachment_resource.dart';
 import 'package:loops/src/model/mention.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
+import 'package:loops/src/model/account_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'comment_reply_resource.g.dart';
 
@@ -45,8 +47,6 @@ class CommentReplyResource {
 
     required this.mediaCount,
 
-    required this.media,
-
     required this.remoteUrl,
 
     required this.tombstone,
@@ -58,6 +58,8 @@ class CommentReplyResource {
     required this.isOwner,
 
     required this.createdAt,
+
+    this.media,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -69,8 +71,13 @@ class CommentReplyResource {
   @JsonKey(name: r'p_id', required: true, includeIfNull: true)
   final String? pId;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAccount account;
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
+  final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
@@ -91,16 +98,13 @@ class CommentReplyResource {
   final bool liked;
 
   @JsonKey(name: r'url', required: true, includeIfNull: true)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'media_count', required: true, includeIfNull: false)
   final int mediaCount;
 
-  @JsonKey(name: r'media', required: true, includeIfNull: false)
-  final List<MediaAttachmentResource> media;
-
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'tombstone', required: true, includeIfNull: false)
   final bool tombstone;
@@ -115,7 +119,15 @@ class CommentReplyResource {
   final bool isOwner;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
+
+  @JsonKey(
+    name: r'media',
+    readValue: readList,
+    required: false,
+    includeIfNull: false,
+  )
+  final List<MediaAttachmentResource>? media;
 
   @override
   bool operator ==(Object other) =>
@@ -133,13 +145,13 @@ class CommentReplyResource {
           other.liked == liked &&
           other.url == url &&
           other.mediaCount == mediaCount &&
-          other.media == media &&
           other.remoteUrl == remoteUrl &&
           other.tombstone == tombstone &&
           other.isEdited == isEdited &&
           other.isHidden == isHidden &&
           other.isOwner == isOwner &&
-          other.createdAt == createdAt;
+          other.createdAt == createdAt &&
+          other.media == media;
 
   @override
   int get hashCode =>
@@ -155,13 +167,13 @@ class CommentReplyResource {
       liked.hashCode +
       (url == null ? 0 : url.hashCode) +
       mediaCount.hashCode +
-      media.hashCode +
       (remoteUrl == null ? 0 : remoteUrl.hashCode) +
       tombstone.hashCode +
       isEdited.hashCode +
       isHidden.hashCode +
       isOwner.hashCode +
-      createdAt.hashCode;
+      createdAt.hashCode +
+      media.hashCode;
 
   factory CommentReplyResource.fromJson(Map<String, dynamic> json) =>
       _$CommentReplyResourceFromJson(json);

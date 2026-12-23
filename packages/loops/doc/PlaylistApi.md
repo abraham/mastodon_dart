@@ -13,17 +13,17 @@ Method | HTTP request | Description
 [**playlistGetLimits**](PlaylistApi.md#playlistgetlimits) | **GET** /v1/studio/playlists/limits | 
 [**playlistRemoveVideo**](PlaylistApi.md#playlistremovevideo) | **DELETE** /v1/studio/playlists/{playlist}/videos/{video} | 
 [**playlistReorder**](PlaylistApi.md#playlistreorder) | **PUT** /v1/studio/playlists/{playlist}/reorder | 
-[**playlistReorderPlaylistOrder**](PlaylistApi.md#playlistreorderplaylistorder) | **POST** /v1/studio/playlists/profile-reorder | 
 [**playlistVideos**](PlaylistApi.md#playlistvideos) | **GET** /v1/studio/playlists/{playlist}/videos | 
 [**playlistsDestroy**](PlaylistApi.md#playlistsdestroy) | **DELETE** /v1/studio/playlists/{playlist} | 
 [**playlistsIndex**](PlaylistApi.md#playlistsindex) | **GET** /v1/studio/playlists | 
 [**playlistsShow**](PlaylistApi.md#playlistsshow) | **GET** /v1/studio/playlists/{playlist} | 
 [**playlistsStore**](PlaylistApi.md#playlistsstore) | **POST** /v1/studio/playlists | 
 [**playlistsUpdate**](PlaylistApi.md#playlistsupdate) | **PUT** /v1/studio/playlists/{playlist} | 
+[**reorderPlaylistOrder**](PlaylistApi.md#reorderplaylistorder) | **POST** /v1/studio/playlists/profile-reorder | 
 
 
 # **playlistAddVideo**
-> AccountHideSuggestion200Response playlistAddVideo(playlist, playlistAddVideoRequest)
+> MessageResult playlistAddVideo(playlist, playlistAddVideoRequest)
 
 
 
@@ -52,7 +52,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -103,7 +103,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistRemoveVideo**
-> AccountHideSuggestion200Response playlistRemoveVideo(playlist, video)
+> MessageResult playlistRemoveVideo(playlist, video)
 
 
 
@@ -132,7 +132,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -146,7 +146,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistReorder**
-> AccountHideSuggestion200Response playlistReorder(playlist, playlistReorderRequest)
+> MessageResult playlistReorder(playlist, playlistReorderRequest)
 
 
 
@@ -175,48 +175,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **playlistReorderPlaylistOrder**
-> AccountHideSuggestion200Response playlistReorderPlaylistOrder(playlistReorderPlaylistOrderRequest)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getPlaylistApi();
-final PlaylistReorderPlaylistOrderRequest playlistReorderPlaylistOrderRequest = ; // PlaylistReorderPlaylistOrderRequest | 
-
-try {
-    final response = api.playlistReorderPlaylistOrder(playlistReorderPlaylistOrderRequest);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling PlaylistApi->playlistReorderPlaylistOrder: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **playlistReorderPlaylistOrderRequest** | [**PlaylistReorderPlaylistOrderRequest**](PlaylistReorderPlaylistOrderRequest.md)|  | 
-
-### Return type
-
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 
@@ -230,7 +189,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistVideos**
-> PlaylistVideos200Response playlistVideos(playlist, limit)
+> PlaylistVideoPage playlistVideos(playlist, limit, cursor)
 
 
 
@@ -241,9 +200,10 @@ import 'package:loops/api.dart';
 final api = Loops().getPlaylistApi();
 final int playlist = 56; // int | The playlist ID
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.playlistVideos(playlist, limit);
+    final response = api.playlistVideos(playlist, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistVideos: $e\n');
@@ -256,10 +216,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **playlist** | **int**| The playlist ID | 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**PlaylistVideos200Response**](PlaylistVideos200Response.md)
+[**PlaylistVideoPage**](PlaylistVideoPage.md)
 
 ### Authorization
 
@@ -308,12 +269,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsIndex**
-> PlaylistsIndex200Response playlistsIndex(search, sortField, sortDirection, limit)
+> PlaylistPage playlistsIndex(search, sortField, sortDirection, limit, cursor)
 
 
 
@@ -326,9 +287,10 @@ final String search = search_example; // String |
 final String sortField = sortField_example; // String | 
 final String sortDirection = sortDirection_example; // String | 
 final String limit = limit_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.playlistsIndex(search, sortField, sortDirection, limit);
+    final response = api.playlistsIndex(search, sortField, sortDirection, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsIndex: $e\n');
@@ -343,10 +305,11 @@ Name | Type | Description  | Notes
  **sortField** | **String**|  | [optional] [default to 'order_column']
  **sortDirection** | **String**|  | [optional] [default to 'asc']
  **limit** | **String**|  | [optional] [default to '10']
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**PlaylistsIndex200Response**](PlaylistsIndex200Response.md)
+[**PlaylistPage**](PlaylistPage.md)
 
 ### Authorization
 
@@ -360,7 +323,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsShow**
-> PlaylistsStore200Response playlistsShow(playlist)
+> PlaylistResult playlistsShow(playlist)
 
 
 
@@ -387,7 +350,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistResult**](PlaylistResult.md)
 
 ### Authorization
 
@@ -401,7 +364,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsStore**
-> PlaylistsStore200Response playlistsStore(createPlaylistRequest)
+> PlaylistResult playlistsStore(createPlaylistRequest)
 
 
 
@@ -428,7 +391,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistResult**](PlaylistResult.md)
 
 ### Authorization
 
@@ -442,7 +405,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsUpdate**
-> PlaylistsStore200Response playlistsUpdate(playlist, playlistsUpdateRequest)
+> PlaylistResult playlistsUpdate(playlist, playlistsUpdateRequest)
 
 
 
@@ -471,7 +434,48 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistResult**](PlaylistResult.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reorderPlaylistOrder**
+> MessageResult reorderPlaylistOrder(reorderPlaylistOrderRequest)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getPlaylistApi();
+final ReorderPlaylistOrderRequest reorderPlaylistOrderRequest = ; // ReorderPlaylistOrderRequest | 
+
+try {
+    final response = api.reorderPlaylistOrder(reorderPlaylistOrderRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PlaylistApi->reorderPlaylistOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reorderPlaylistOrderRequest** | [**ReorderPlaylistOrderRequest**](ReorderPlaylistOrderRequest.md)|  | 
+
+### Return type
+
+[**MessageResult**](MessageResult.md)
 
 ### Authorization
 

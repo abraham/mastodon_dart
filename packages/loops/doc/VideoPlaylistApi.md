@@ -10,11 +10,11 @@ All URIs are relative to *https://loops.video/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**videoPlaylistShow**](VideoPlaylistApi.md#videoplaylistshow) | **GET** /v1/playlists/{id} | 
-[**videoPlaylistVideos**](VideoPlaylistApi.md#videoplaylistvideos) | **GET** /v1/playlists/{id}/videos | 
+[**videos**](VideoPlaylistApi.md#videos) | **GET** /v1/playlists/{id}/videos | 
 
 
 # **videoPlaylistShow**
-> PlaylistsStore200Response videoPlaylistShow(id)
+> PlaylistResult videoPlaylistShow(id)
 
 
 
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistResult**](PlaylistResult.md)
 
 ### Authorization
 
@@ -54,8 +54,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **videoPlaylistVideos**
-> PlaylistVideos200Response videoPlaylistVideos(id)
+# **videos**
+> PlaylistVideoPage videos(id, cursor)
 
 
 
@@ -65,12 +65,13 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoPlaylistApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoPlaylistVideos(id);
+    final response = api.videos(id, cursor);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling VideoPlaylistApi->videoPlaylistVideos: $e\n');
+    print('Exception when calling VideoPlaylistApi->videos: $e\n');
 }
 ```
 
@@ -79,10 +80,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**PlaylistVideos200Response**](PlaylistVideos200Response.md)
+[**PlaylistVideoPage**](PlaylistVideoPage.md)
 
 ### Authorization
 

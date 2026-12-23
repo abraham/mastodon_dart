@@ -17,7 +17,7 @@ abstract class _$PlaylistResourceCWProxy {
 
   PlaylistResource visibility(String visibility);
 
-  PlaylistResource coverImage(String? coverImage);
+  PlaylistResource coverImage(Uri? coverImage);
 
   PlaylistResource videosCount(int videosCount);
 
@@ -25,7 +25,7 @@ abstract class _$PlaylistResourceCWProxy {
 
   PlaylistResource updatedAt(DateTime? updatedAt);
 
-  PlaylistResource profile(VideoStoreCommentLike200ResponseAccount profile);
+  PlaylistResource profile(AccountSummary profile);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -41,11 +41,11 @@ abstract class _$PlaylistResourceCWProxy {
     String name,
     String? description,
     String visibility,
-    String? coverImage,
+    Uri? coverImage,
     int videosCount,
     DateTime? createdAt,
     DateTime? updatedAt,
-    VideoStoreCommentLike200ResponseAccount profile,
+    AccountSummary profile,
   });
 }
 
@@ -74,8 +74,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
       call(visibility: visibility);
 
   @override
-  PlaylistResource coverImage(String? coverImage) =>
-      call(coverImage: coverImage);
+  PlaylistResource coverImage(Uri? coverImage) => call(coverImage: coverImage);
 
   @override
   PlaylistResource videosCount(int videosCount) =>
@@ -88,8 +87,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
   PlaylistResource updatedAt(DateTime? updatedAt) => call(updatedAt: updatedAt);
 
   @override
-  PlaylistResource profile(VideoStoreCommentLike200ResponseAccount profile) =>
-      call(profile: profile);
+  PlaylistResource profile(AccountSummary profile) => call(profile: profile);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -137,7 +135,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
       coverImage: coverImage == const $CopyWithPlaceholder()
           ? _value.coverImage
           // ignore: cast_nullable_to_non_nullable
-          : coverImage as String?,
+          : coverImage as Uri?,
       videosCount:
           videosCount == const $CopyWithPlaceholder() || videosCount == null
           ? _value.videosCount
@@ -154,7 +152,7 @@ class _$PlaylistResourceCWProxyImpl implements _$PlaylistResourceCWProxy {
       profile: profile == const $CopyWithPlaceholder() || profile == null
           ? _value.profile
           // ignore: cast_nullable_to_non_nullable
-          : profile as VideoStoreCommentLike200ResponseAccount,
+          : profile as AccountSummary,
     );
   }
 }
@@ -196,7 +194,10 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
           name: $checkedConvert('name', (v) => v as String),
           description: $checkedConvert('description', (v) => v as String?),
           visibility: $checkedConvert('visibility', (v) => v as String),
-          coverImage: $checkedConvert('cover_image', (v) => v as String?),
+          coverImage: $checkedConvert(
+            'cover_image',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           videosCount: $checkedConvert(
             'videos_count',
             (v) => (v as num).toInt(),
@@ -211,9 +212,8 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
           ),
           profile: $checkedConvert(
             'profile',
-            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
-              v as Map<String, dynamic>,
-            ),
+            (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+            readValue: readAccount,
           ),
         );
         return val;
@@ -234,7 +234,7 @@ Map<String, dynamic> _$PlaylistResourceToJson(PlaylistResource instance) =>
       'name': instance.name,
       'description': instance.description,
       'visibility': instance.visibility,
-      'cover_image': instance.coverImage,
+      'cover_image': instance.coverImage?.toString(),
       'videos_count': instance.videosCount,
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **mime** | **String** |  | 
-**url** | **String** |  | 
+**url** | [**Uri**](Uri.md) |  | 
 **description** | **String** |  | 
 **width** | **int** |  | 
 **height** | **int** |  | 

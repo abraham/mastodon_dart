@@ -9,21 +9,22 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/feed_get_account_feed_with_cursor200_response.dart';
-import 'package:loops/src/model/feed_self_account_feed200_response.dart';
+import 'package:loops/src/model/video_list.dart';
+import 'package:loops/src/model/video_page.dart';
 
 class FeedApi {
   final Dio _dio;
 
   const FeedApi(this._dio);
 
-  /// feedGetAccountFeedWithCursor
+  /// getAccountFeedWithCursor
   ///
   ///
   /// Parameters:
   /// * [profileId]
   /// * [id]
   /// * [limit]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -31,13 +32,13 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  feedGetAccountFeedWithCursor({
+  Future<Response<VideoPage>> getAccountFeedWithCursor({
     required String profileId,
     required int id,
     int? limit,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -61,6 +62,7 @@ class FeedApi {
     final _queryParameters = <String, dynamic>{
       r'id': id,
       if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -72,18 +74,15 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'FeedGetAccountFeedWithCursor200Response',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -96,7 +95,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -108,10 +107,11 @@ class FeedApi {
     );
   }
 
-  /// feedGetFollowingFeed
+  /// getFollowingFeed
   ///
   ///
   /// Parameters:
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -119,10 +119,10 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  feedGetFollowingFeed({
+  Future<Response<VideoPage>> getFollowingFeed({
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -138,26 +138,28 @@ class FeedApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    VideoPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
+          : deserialize<VideoPage, VideoPage>(
               rawData,
-              'FeedGetAccountFeedWithCursor200Response',
+              'VideoPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -170,7 +172,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<VideoPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -182,7 +184,7 @@ class FeedApi {
     );
   }
 
-  /// feedSelfAccountFeed
+  /// selfAccountFeed
   ///
   ///
   /// Parameters:
@@ -195,9 +197,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedSelfAccountFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoList] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedSelfAccountFeed200Response>> feedSelfAccountFeed({
+  Future<Response<VideoList>> selfAccountFeed({
     String? sort,
     int? limit,
     CancelToken? cancelToken,
@@ -229,16 +231,17 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedSelfAccountFeed200Response? _responseData;
+    VideoList? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedSelfAccountFeed200Response,
-              FeedSelfAccountFeed200Response
-            >(rawData, 'FeedSelfAccountFeed200Response', growable: true);
+          : deserialize<VideoList, VideoList>(
+              rawData,
+              'VideoList',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -249,7 +252,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedSelfAccountFeed200Response>(
+    return Response<VideoList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -122,11 +122,13 @@ SearchResultResourceData _$SearchResultResourceDataFromJson(
       'users',
       (v) =>
           (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+      readValue: readItems,
     ),
     videos: $checkedConvert(
       'videos',
       (v) =>
           (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+      readValue: readItems,
     ),
     starterKits: $checkedConvert(
       'starter_kits',

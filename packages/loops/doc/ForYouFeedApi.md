@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 
 # **forYouFeedIndex**
-> ForYouFeedIndex200Response forYouFeedIndex(cursor)
+> ForYouFeedIndex forYouFeedIndex(cursor)
 
 
 
@@ -43,7 +43,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ForYouFeedIndex200Response**](ForYouFeedIndex200Response.md)
+[**ForYouFeedIndex**](ForYouFeedIndex.md)
 
 ### Authorization
 
@@ -57,7 +57,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **forYouFeedRecordFeedback**
-> ForYouFeedRecordImpression200Response forYouFeedRecordFeedback(forYouFeedRecordFeedbackRequest)
+> SuccessResult forYouFeedRecordFeedback(forYouFeedRecordFeedbackRequest)
 
 
 
@@ -84,7 +84,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ForYouFeedRecordImpression200Response**](ForYouFeedRecordImpression200Response.md)
+[**SuccessResult**](SuccessResult.md)
 
 ### Authorization
 
@@ -98,7 +98,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **forYouFeedRecordImpression**
-> ForYouFeedRecordImpression200Response forYouFeedRecordImpression(forYouFeedRecordImpressionRequest)
+> SuccessResult forYouFeedRecordImpression(forYouFeedRecordImpressionRequest)
 
 
 
@@ -125,7 +125,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ForYouFeedRecordImpression200Response**](ForYouFeedRecordImpression200Response.md)
+[**SuccessResult**](SuccessResult.md)
 
 ### Authorization
 
@@ -139,7 +139,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **forYouFeedRemoveFeedback**
-> ForYouFeedRecordImpression200Response forYouFeedRemoveFeedback(videoId)
+> SuccessResult forYouFeedRemoveFeedback(videoId)
 
 
 
@@ -166,7 +166,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ForYouFeedRecordImpression200Response**](ForYouFeedRecordImpression200Response.md)
+[**SuccessResult**](SuccessResult.md)
 
 ### Authorization
 

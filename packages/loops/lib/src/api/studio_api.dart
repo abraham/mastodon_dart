@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/studio_get_available_videos_for_playlists200_response.dart';
-import 'package:loops/src/model/studio_get_posts200_response.dart';
+import 'package:loops/src/model/studio_get_available_videos_for_playlists.dart';
+import 'package:loops/src/model/studio_get_posts.dart';
 
 class StudioApi {
   final Dio _dio;
@@ -25,6 +25,7 @@ class StudioApi {
   /// * [limit]
   /// * [sortField]
   /// * [sortDirection]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -32,14 +33,15 @@ class StudioApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioGetAvailableVideosForPlaylists200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StudioGetAvailableVideosForPlaylists] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioGetAvailableVideosForPlaylists200Response>>
+  Future<Response<StudioGetAvailableVideosForPlaylists>>
   studioGetAvailableVideosForPlaylists({
     String? search,
     int? limit,
     String? sortField,
     String? sortDirection,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -60,6 +62,7 @@ class StudioApi {
       if (limit != null) r'limit': limit,
       if (sortField != null) r'sort_field': sortField,
       if (sortDirection != null) r'sort_direction': sortDirection,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -71,20 +74,16 @@ class StudioApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioGetAvailableVideosForPlaylists200Response? _responseData;
+    StudioGetAvailableVideosForPlaylists? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              StudioGetAvailableVideosForPlaylists200Response,
-              StudioGetAvailableVideosForPlaylists200Response
-            >(
-              rawData,
-              'StudioGetAvailableVideosForPlaylists200Response',
-              growable: true,
-            );
+              StudioGetAvailableVideosForPlaylists,
+              StudioGetAvailableVideosForPlaylists
+            >(rawData, 'StudioGetAvailableVideosForPlaylists', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -95,7 +94,7 @@ class StudioApi {
       );
     }
 
-    return Response<StudioGetAvailableVideosForPlaylists200Response>(
+    return Response<StudioGetAvailableVideosForPlaylists>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -117,6 +116,7 @@ class StudioApi {
   /// * [sortDirection]
   /// * [filter]
   /// * [onlyEmbeds]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -124,15 +124,16 @@ class StudioApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioGetPosts200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StudioGetPosts] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioGetPosts200Response>> studioGetPosts({
+  Future<Response<StudioGetPosts>> studioGetPosts({
     String? search,
     int? limit,
     String? sortField,
     String? sortDirection,
     String? filter,
     bool? onlyEmbeds,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -155,6 +156,7 @@ class StudioApi {
       if (sortDirection != null) r'sort_direction': sortDirection,
       if (filter != null) r'filter': filter,
       if (onlyEmbeds != null) r'only_embeds': onlyEmbeds,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -166,15 +168,15 @@ class StudioApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioGetPosts200Response? _responseData;
+    StudioGetPosts? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioGetPosts200Response, StudioGetPosts200Response>(
+          : deserialize<StudioGetPosts, StudioGetPosts>(
               rawData,
-              'StudioGetPosts200Response',
+              'StudioGetPosts',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -187,7 +189,7 @@ class StudioApi {
       );
     }
 
-    return Response<StudioGetPosts200Response>(
+    return Response<StudioGetPosts>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

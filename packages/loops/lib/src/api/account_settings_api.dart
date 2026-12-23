@@ -8,14 +8,14 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_settings_update_sharing_settings_request.dart';
+import 'package:loops/src/model/update_sharing_settings_request.dart';
 
 class AccountSettingsApi {
   final Dio _dio;
 
   const AccountSettingsApi(this._dio);
 
-  /// accountSettingsGetSharingSettings
+  /// getSharingSettings
   ///
   ///
   /// Parameters:
@@ -28,7 +28,7 @@ class AccountSettingsApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> accountSettingsGetSharingSettings({
+  Future<Response<Object>> getSharingSettings({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -79,11 +79,11 @@ class AccountSettingsApi {
     );
   }
 
-  /// accountSettingsUpdateSharingSettings
+  /// updateSharingSettings
   ///
   ///
   /// Parameters:
-  /// * [accountSettingsUpdateSharingSettingsRequest]
+  /// * [updateSharingSettingsRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -93,9 +93,8 @@ class AccountSettingsApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> accountSettingsUpdateSharingSettings({
-    required AccountSettingsUpdateSharingSettingsRequest
-    accountSettingsUpdateSharingSettingsRequest,
+  Future<Response<Object>> updateSharingSettings({
+    required UpdateSharingSettingsRequest updateSharingSettingsRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -115,7 +114,7 @@ class AccountSettingsApi {
     dynamic _bodyData;
 
     try {
-      _bodyData = jsonEncode(accountSettingsUpdateSharingSettingsRequest);
+      _bodyData = jsonEncode(updateSharingSettingsRequest);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),

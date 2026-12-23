@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -46,7 +47,7 @@ class MediaAttachmentResource {
   final String mime;
 
   @JsonKey(name: r'url', required: true, includeIfNull: true)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'description', required: true, includeIfNull: true)
   final String? description;

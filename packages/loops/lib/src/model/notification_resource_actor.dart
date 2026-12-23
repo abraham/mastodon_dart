@@ -3,8 +3,10 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'notification_resource_actor.g.dart';
 
@@ -55,14 +57,19 @@ class NotificationResourceActor {
     this.createdAt,
   });
 
-  @JsonKey(name: r'id', required: true, includeIfNull: true)
-  final Object? id;
+  @JsonKey(
+    name: r'id',
+    readValue: readString,
+    required: true,
+    includeIfNull: false,
+  )
+  final String id;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
 
   @JsonKey(name: r'avatar', required: true, includeIfNull: false)
-  final String avatar;
+  final Uri avatar;
 
   @JsonKey(name: r'username', required: true, includeIfNull: false)
   final String username;
@@ -86,10 +93,10 @@ class NotificationResourceActor {
   final int? followingCount;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'remote_url', required: false, includeIfNull: false)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'is_blocking', required: false, includeIfNull: false)
   final bool? isBlocking;
@@ -111,7 +118,7 @@ class NotificationResourceActor {
   final bool? isAdmin;
 
   @JsonKey(name: r'created_at', required: false, includeIfNull: false)
-  final String? createdAt;
+  final DateTime? createdAt;
 
   @override
   bool operator ==(Object other) =>
@@ -138,7 +145,7 @@ class NotificationResourceActor {
 
   @override
   int get hashCode =>
-      (id == null ? 0 : id.hashCode) +
+      id.hashCode +
       name.hashCode +
       avatar.hashCode +
       username.hashCode +

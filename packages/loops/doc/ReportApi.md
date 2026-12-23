@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **reportStore**
-> AccountMarkAllNotificationsAsRead200Response reportStore(storeReportRequest)
+> StatusResult reportStore(storeReportRequest)
 
 
 
@@ -40,7 +40,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**StatusResult**](StatusResult.md)
 
 ### Authorization
 
