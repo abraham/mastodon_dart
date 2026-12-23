@@ -85,14 +85,14 @@ final oauth = LoopsOAuthClient(Uri.parse('https://loops.video'));
 final app = await oauth.registerApplication(
   clientName: 'My Loops client',
   redirectUri: Uri.parse('myapp://oauth/callback'),
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
 );
 
 final request = OAuthAuthorizationRequest.create(
   instanceOrigin: oauth.instanceOrigin,
   clientId: app.clientId,
   redirectUri: app.redirectUri,
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
 );
 // Open request.authorizationUri in a browser and receive the redirect.
 final callbackUri = Uri.parse('myapp://oauth/callback').replace(
@@ -104,8 +104,9 @@ final callbackUri = Uri.parse('myapp://oauth/callback').replace(
 final code = request.authorizationCodeFromCallback(callbackUri);
 final token = await oauth.exchangeAuthorizationCode(
   clientId: app.clientId,
+  clientSecret: app.clientSecret,
   redirectUri: app.redirectUri,
-  scopes: ['read', 'follow'],
+  scopes: ['user:read', 'video:read'],
   code: code,
   codeVerifier: request.codeVerifier,
 );
@@ -115,8 +116,13 @@ final loops = loopsForInstance(
 );
 ```
 
+The scopes are `user:read`, `user:write`, `video:create` and `video:read`. The
+server refuses to authorize any other.
+
 The authorization request uses `state` and S256 PKCE by default. Keep the
 returned state and verifier with the pending login, validate the callback with
 `authorizationCodeFromCallback`, and store tokens using the host application's
-secure storage. A confidential client may pass its `clientSecret` to the token
-exchange; do not ship that secret in a native or browser application.
+secure storage. The server gives every registered application a secret and
+refuses the token exchange without it. Register when a user first signs in to a
+server, and store the result with their tokens, instead of shipping one secret
+in a native or browser application.

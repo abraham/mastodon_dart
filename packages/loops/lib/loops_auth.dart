@@ -5,30 +5,39 @@ import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:loops/loops_instance.dart';
 
+/// Read access. The server also has `user:write` and `video:create`, and refuses
+/// to authorize any other scope.
+const defaultLoopsScopes = ['user:read', 'video:read'];
+
 /// A registered OAuth application on a Loops instance.
 final class OAuthApplication {
   const OAuthApplication({
-    required this.id,
     required this.name,
-    required this.redirectUri,
+    required this.redirectUris,
     required this.clientId,
     required this.clientSecret,
-    this.website,
   });
 
-  final String id;
   final String name;
-  final Uri? website;
-  final Uri redirectUri;
+  final List<Uri> redirectUris;
   final String clientId;
+
+  /// Needed to exchange codes, since the server gives every application one.
   final String? clientSecret;
 
+  Uri get redirectUri => redirectUris.first;
+
   factory OAuthApplication.fromJson(Map<String, dynamic> json) {
+    final redirectUris = json['redirect_uris'];
+    if (redirectUris is! List ||
+        redirectUris.isEmpty ||
+        redirectUris.any((uri) => uri is! String)) {
+      throw const FormatException('OAuth response has no "redirect_uris".');
+    }
+
     return OAuthApplication(
-      id: _requiredString(json, 'id'),
-      name: _requiredString(json, 'name'),
-      website: _optionalUri(json, 'website'),
-      redirectUri: Uri.parse(_requiredString(json, 'redirect_uri')),
+      name: _requiredString(json, 'client_name'),
+      redirectUris: [for (final uri in redirectUris) Uri.parse(uri as String)],
       clientId: _requiredString(json, 'client_id'),
       clientSecret: _optionalString(json, 'client_secret'),
     );
@@ -40,28 +49,24 @@ final class OAuthToken {
   const OAuthToken({
     required this.accessToken,
     required this.tokenType,
-    required this.scope,
-    required this.createdAt,
+    this.expiresIn,
+    this.refreshToken,
   });
 
   final String accessToken;
   final String tokenType;
-  final String scope;
-  final int createdAt;
+
+  /// How long the token is valid for, from when it was returned.
+  final Duration? expiresIn;
+  final String? refreshToken;
 
   factory OAuthToken.fromJson(Map<String, dynamic> json) {
-    final createdAt = json['created_at'];
-    if (createdAt is! num) {
-      throw const FormatException(
-        'OAuth token response has no numeric created_at.',
-      );
-    }
-
+    final expiresIn = json['expires_in'];
     return OAuthToken(
       accessToken: _requiredString(json, 'access_token'),
       tokenType: _requiredString(json, 'token_type'),
-      scope: _requiredString(json, 'scope'),
-      createdAt: createdAt.toInt(),
+      expiresIn: expiresIn is num ? Duration(seconds: expiresIn.toInt()) : null,
+      refreshToken: _optionalString(json, 'refresh_token'),
     );
   }
 }
@@ -88,7 +93,7 @@ final class OAuthAuthorizationRequest {
     required Uri instanceOrigin,
     required String clientId,
     required Uri redirectUri,
-    Iterable<String> scopes = const ['read'],
+    Iterable<String> scopes = defaultLoopsScopes,
     bool usePkce = true,
   }) {
     final origin = normalizeLoopsInstanceOrigin(instanceOrigin);
@@ -184,7 +189,7 @@ final class LoopsOAuthClient {
   Future<OAuthApplication> registerApplication({
     required String clientName,
     required Uri redirectUri,
-    Iterable<String> scopes = const ['read'],
+    Iterable<String> scopes = defaultLoopsScopes,
     Uri? website,
     CancelToken? cancelToken,
   }) async {
@@ -223,11 +228,14 @@ final class LoopsOAuthClient {
   }
 
   /// Exchange a validated authorization code at the instance's `/oauth/token`.
+  ///
+  /// The server refuses applications from [registerApplication] without their
+  /// [clientSecret].
   Future<OAuthToken> exchangeAuthorizationCode({
     required String clientId,
     required String code,
     required Uri redirectUri,
-    Iterable<String> scopes = const ['read'],
+    Iterable<String> scopes = defaultLoopsScopes,
     String? clientSecret,
     String? codeVerifier,
     CancelToken? cancelToken,
@@ -352,14 +360,4 @@ String? _optionalString(Map<String, dynamic> json, String key) {
     throw FormatException('OAuth response "$key" must be a string or null.');
   }
   return value;
-}
-
-Uri? _optionalUri(Map<String, dynamic> json, String key) {
-  final value = _optionalString(json, key);
-  if (value == null || value.isEmpty) return null;
-  final uri = Uri.tryParse(value);
-  if (uri == null || !uri.isAbsolute) {
-    throw FormatException('OAuth response "$key" must be an absolute URI.');
-  }
-  return uri;
 }

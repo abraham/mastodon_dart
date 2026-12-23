@@ -15,7 +15,7 @@ void main() {
         instanceOrigin: Uri.parse(_instance),
         clientId: 'client-id',
         redirectUri: Uri.parse(_redirect),
-        scopes: ['read', 'follow'],
+        scopes: ['user:read', 'video:read'],
       );
       final query = request.authorizationUri.queryParameters;
       final verifier = request.codeVerifier!;
@@ -25,7 +25,7 @@ void main() {
       expect(query['response_type'], 'code');
       expect(query['client_id'], 'client-id');
       expect(query['redirect_uri'], _redirect);
-      expect(query['scope'], 'read follow');
+      expect(query['scope'], 'user:read video:read');
       expect(query['state'], request.state);
       expect(request.state, matches(RegExp(r'^[A-Za-z0-9_-]{43}$')));
       expect(verifier, matches(RegExp(r'^[A-Za-z0-9_-]{43}$')));
@@ -99,35 +99,36 @@ void main() {
     });
   });
 
-  test('registers an app with the documented fields', () async {
+  test('registers an app', () async {
     final requests = <RequestOptions>[];
     final client = _oauthClient(
       requests,
       responseData: {
-        'id': '1234',
-        'name': 'Client',
-        'website': 'https://example.test',
-        'redirect_uri': _redirect,
         'client_id': 'client-id',
+        'client_name': 'Client',
         'client_secret': 'secret',
+        'redirect_uris': [_redirect],
+        'vapid_key': null,
       },
     );
 
     final app = await client.registerApplication(
       clientName: 'Client',
       redirectUri: Uri.parse(_redirect),
-      scopes: ['read', 'follow'],
+      scopes: ['user:read', 'video:read'],
       website: Uri.parse('https://example.test'),
     );
 
     expect(app.clientId, 'client-id');
     expect(app.clientSecret, 'secret');
+    expect(app.name, 'Client');
+    expect(app.redirectUri, Uri.parse(_redirect));
     expect(requests.single.uri.toString(), '$_instance/api/v1/apps');
     expect(requests.single.headers['accept'], 'application/json');
     expect(requests.single.data, {
       'client_name': 'Client',
       'redirect_uris': _redirect,
-      'scopes': 'read follow',
+      'scopes': 'user:read video:read',
       'website': 'https://example.test',
     });
   });
@@ -138,10 +139,10 @@ void main() {
     final client = _oauthClient(
       requests,
       responseData: {
-        'access_token': 'access-token',
         'token_type': 'Bearer',
-        'scope': 'read follow',
-        'created_at': 1733443200,
+        'expires_in': 31536000,
+        'access_token': 'access-token',
+        'refresh_token': 'refresh-token',
       },
     );
 
@@ -149,14 +150,15 @@ void main() {
       clientId: 'client-id',
       code: 'auth-code',
       redirectUri: Uri.parse(_redirect),
-      scopes: ['read', 'follow'],
+      scopes: ['user:read', 'video:read'],
+      clientSecret: 'secret',
       codeVerifier: verifier,
     );
 
     expect(token.accessToken, 'access-token');
     expect(token.tokenType, 'Bearer');
-    expect(token.scope, 'read follow');
-    expect(token.createdAt, 1733443200);
+    expect(token.expiresIn, const Duration(days: 365));
+    expect(token.refreshToken, 'refresh-token');
     expect(requests.single.uri.toString(), '$_instance/oauth/token');
     expect(requests.single.headers['accept'], 'application/json');
     expect(requests.single.data, {
@@ -164,7 +166,8 @@ void main() {
       'client_id': 'client-id',
       'redirect_uri': _redirect,
       'code': 'auth-code',
-      'scope': 'read follow',
+      'scope': 'user:read video:read',
+      'client_secret': 'secret',
       'code_verifier': verifier,
     });
   });

@@ -25,33 +25,33 @@ Future<({List<VideoResource> videos, String? nextCursor})> followingFeed(
   return (videos: page.data, nextCursor: page.meta.nextCursor);
 }
 
-/// Starts signing in. Open `authorizationUri` in a browser, and keep the
-/// request until the redirect comes back.
+/// Starts signing in with an [app] from `oauth.registerApplication`. Open
+/// `authorizationUri` in a browser, and keep the request until the redirect
+/// comes back.
 OAuthAuthorizationRequest startSignIn(
-  LoopsOAuthClient oauth, {
-  required String clientId,
-  required Uri redirectUri,
-}) {
+  LoopsOAuthClient oauth,
+  OAuthApplication app,
+) {
   return OAuthAuthorizationRequest.create(
     instanceOrigin: oauth.instanceOrigin,
-    clientId: clientId,
-    redirectUri: redirectUri,
-    scopes: ['read'],
+    clientId: app.clientId,
+    redirectUri: app.redirectUri,
+    scopes: ['user:read', 'video:read'],
   );
 }
 
 /// Finishes signing in with the redirect that the browser opened.
 Future<String> finishSignIn(
   LoopsOAuthClient oauth,
+  OAuthApplication app,
   OAuthAuthorizationRequest request,
-  Uri callback, {
-  required String clientId,
-  required Uri redirectUri,
-}) async {
+  Uri callback,
+) async {
   final token = await oauth.exchangeAuthorizationCode(
-    clientId: clientId,
-    redirectUri: redirectUri,
-    scopes: ['read'],
+    clientId: app.clientId,
+    clientSecret: app.clientSecret,
+    redirectUri: app.redirectUri,
+    scopes: ['user:read', 'video:read'],
     // Throws if the state doesn't match the request.
     code: request.authorizationCodeFromCallback(callback),
     codeVerifier: request.codeVerifier,

@@ -46,7 +46,9 @@ jq -r '.packages[] | select(.name == "loops") | .rootUri' .dart_tool/package_con
 
 ## Sign-in
 
-Use `LoopsOAuthClient` and `OAuthAuthorizationRequest`, which handle `state` and PKCE. Keep the request until the redirect arrives, and pass the redirect to `authorizationCodeFromCallback`, which checks it. Don't ship a client secret in a mobile, desktop or web app.
+Use `LoopsOAuthClient` and `OAuthAuthorizationRequest`, which handle `state` and PKCE. Keep the request until the redirect arrives, and pass the redirect to `authorizationCodeFromCallback`, which checks it. Register with `registerApplication` the first time a user signs in to a server, and store the result securely: the server refuses the token exchange without its `clientSecret`. Don't ship one secret in the app.
+
+This needs 0.2.0 or later. Earlier versions can't read the server's replies to registration or the token exchange.
 
 ## Upgrade
 
