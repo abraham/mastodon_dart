@@ -41,6 +41,17 @@ esac
 
 cd "packages/${CLIENT}_generator"
 
+# The generator downloads this if it's missing, but waits forever if that stalls.
+VERSION=$(jq -r '.openapiGeneratorVersion' openapi_generator_config.json)
+JAR=.dart_tool/openapi_generator_cache/openapi-generator-cli-$VERSION.jar
+if [ ! -f "$JAR" ]; then
+  curl --fail --silent --show-error --create-dirs --output "$JAR.part" \
+    --connect-timeout 10 --speed-limit 10000 --speed-time 15 \
+    --retry 5 --retry-all-errors \
+    "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/$VERSION/openapi-generator-cli-$VERSION.jar"
+  mv "$JAR.part" "$JAR"
+fi
+
 dart run build_runner clean
 dart run build_runner build
 
