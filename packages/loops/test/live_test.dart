@@ -32,8 +32,17 @@ void main() {
     });
 
     test('comments', () async {
-      final response = await api.webPublicComments(id: videoId);
-      expect(response.data?.data, isNotEmpty);
+      final first = (await api.webPublicComments(id: videoId)).data!;
+      expect(first.data, isNotEmpty);
+
+      final cursor = first.meta.nextCursor;
+      expect(cursor, isNotNull);
+      final second = await api.webPublicComments(id: videoId, cursor: cursor);
+      expect(second.data!.data, isNotEmpty);
+      expect(
+        second.data!.data.map((comment) => comment.id),
+        isNot(anyElement(isIn(first.data.map((comment) => comment.id)))),
+      );
     });
 
     final reads = <String, Future<Object?> Function()>{

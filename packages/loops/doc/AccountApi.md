@@ -729,7 +729,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountNotifications**
-> AccountNotifications accountNotifications(type)
+> AccountNotifications accountNotifications(type, cursor)
 
 
 
@@ -739,9 +739,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getAccountApi();
 final String type = type_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.accountNotifications(type);
+    final response = api.accountNotifications(type, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling AccountApi->accountNotifications: $e\n');
@@ -753,6 +754,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **type** | **String**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

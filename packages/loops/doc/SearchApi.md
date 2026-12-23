@@ -63,7 +63,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchGetUsers**
-> SearchGetUsers searchGetUsers(searchRequest)
+> SearchGetUsers searchGetUsers(searchRequest, cursor)
 
 
 
@@ -73,9 +73,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getSearchApi();
 final SearchRequest searchRequest = ; // SearchRequest | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.searchGetUsers(searchRequest);
+    final response = api.searchGetUsers(searchRequest, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling SearchApi->searchGetUsers: $e\n');
@@ -87,6 +88,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **searchRequest** | [**SearchRequest**](SearchRequest.md)|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

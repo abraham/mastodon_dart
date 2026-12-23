@@ -9,6 +9,10 @@ part of 'settings_blocked_accounts.dart';
 abstract class _$SettingsBlockedAccountsCWProxy {
   SettingsBlockedAccounts data(List<BlockedAccountResource> data);
 
+  SettingsBlockedAccounts links(PageLinks links);
+
+  SettingsBlockedAccounts meta(PageMeta meta);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SettingsBlockedAccounts(...).copyWith.fieldName(value)`.
@@ -17,7 +21,11 @@ abstract class _$SettingsBlockedAccountsCWProxy {
   /// ```dart
   /// SettingsBlockedAccounts(...).copyWith(id: 12, name: "My name")
   /// ```
-  SettingsBlockedAccounts call({List<BlockedAccountResource> data});
+  SettingsBlockedAccounts call({
+    List<BlockedAccountResource> data,
+    PageLinks links,
+    PageMeta meta,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -32,6 +40,12 @@ class _$SettingsBlockedAccountsCWProxyImpl
   SettingsBlockedAccounts data(List<BlockedAccountResource> data) =>
       call(data: data);
 
+  @override
+  SettingsBlockedAccounts links(PageLinks links) => call(links: links);
+
+  @override
+  SettingsBlockedAccounts meta(PageMeta meta) => call(meta: meta);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `SettingsBlockedAccounts(...).copyWith.fieldName(value)`.
@@ -41,12 +55,24 @@ class _$SettingsBlockedAccountsCWProxyImpl
   /// SettingsBlockedAccounts(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  SettingsBlockedAccounts call({Object? data = const $CopyWithPlaceholder()}) {
+  SettingsBlockedAccounts call({
+    Object? data = const $CopyWithPlaceholder(),
+    Object? links = const $CopyWithPlaceholder(),
+    Object? meta = const $CopyWithPlaceholder(),
+  }) {
     return SettingsBlockedAccounts(
       data: data == const $CopyWithPlaceholder() || data == null
           ? _value.data
           // ignore: cast_nullable_to_non_nullable
           : data as List<BlockedAccountResource>,
+      links: links == const $CopyWithPlaceholder() || links == null
+          ? _value.links
+          // ignore: cast_nullable_to_non_nullable
+          : links as PageLinks,
+      meta: meta == const $CopyWithPlaceholder() || meta == null
+          ? _value.meta
+          // ignore: cast_nullable_to_non_nullable
+          : meta as PageMeta,
     );
   }
 }
@@ -66,7 +92,7 @@ extension $SettingsBlockedAccountsCopyWith on SettingsBlockedAccounts {
 SettingsBlockedAccounts _$SettingsBlockedAccountsFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('SettingsBlockedAccounts', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['data']);
+  $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
   final val = SettingsBlockedAccounts(
     data: $checkedConvert(
       'data',
@@ -76,10 +102,22 @@ SettingsBlockedAccounts _$SettingsBlockedAccountsFromJson(
           )
           .toList(),
     ),
+    links: $checkedConvert(
+      'links',
+      (v) => PageLinks.fromJson(v as Map<String, dynamic>),
+    ),
+    meta: $checkedConvert(
+      'meta',
+      (v) => PageMeta.fromJson(v as Map<String, dynamic>),
+    ),
   );
   return val;
 });
 
 Map<String, dynamic> _$SettingsBlockedAccountsToJson(
   SettingsBlockedAccounts instance,
-) => <String, dynamic>{'data': instance.data.map((e) => e.toJson()).toList()};
+) => <String, dynamic>{
+  'data': instance.data.map((e) => e.toJson()).toList(),
+  'links': instance.links.toJson(),
+  'meta': instance.meta.toJson(),
+};

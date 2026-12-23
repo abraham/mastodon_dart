@@ -17,7 +17,7 @@ import 'package:loops/src/model/get_my_kits.dart';
 import 'package:loops/src/model/handle_kit_membership_request.dart';
 import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/ok_result.dart';
-import 'package:loops/src/model/starter_kit_account_list.dart';
+import 'package:loops/src/model/starter_kit_account_page.dart';
 import 'package:loops/src/model/starter_kit_account_search_request.dart';
 import 'package:loops/src/model/starter_kit_add_account.dart';
 import 'package:loops/src/model/starter_kit_hashtag_search.dart';
@@ -112,6 +112,7 @@ class StarterKitApi {
   /// Parameters:
   /// * [id]
   /// * [editKitAccountSearchRequest]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -119,11 +120,12 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StarterKitAccountList] as data
+  /// Returns a [Future] containing a [Response] with a [StarterKitAccountPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StarterKitAccountList>> editKitAccountSearch({
+  Future<Response<StarterKitAccountPage>> editKitAccountSearch({
     required String id,
     required EditKitAccountSearchRequest editKitAccountSearchRequest,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -145,13 +147,21 @@ class StarterKitApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     dynamic _bodyData;
 
     try {
       _bodyData = jsonEncode(editKitAccountSearchRequest);
     } catch (error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(_dio.options, _path),
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
         type: DioExceptionType.unknown,
         error: error,
         stackTrace: stackTrace,
@@ -162,20 +172,21 @@ class StarterKitApi {
       _path,
       data: _bodyData,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    StarterKitAccountList? _responseData;
+    StarterKitAccountPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StarterKitAccountList, StarterKitAccountList>(
+          : deserialize<StarterKitAccountPage, StarterKitAccountPage>(
               rawData,
-              'StarterKitAccountList',
+              'StarterKitAccountPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -188,7 +199,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<StarterKitAccountList>(
+    return Response<StarterKitAccountPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -761,6 +772,7 @@ class StarterKitApi {
   ///
   /// Parameters:
   /// * [starterKitAccountSearchRequest]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -768,10 +780,11 @@ class StarterKitApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StarterKitAccountList] as data
+  /// Returns a [Future] containing a [Response] with a [StarterKitAccountPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StarterKitAccountList>> starterKitAccountSearch({
+  Future<Response<StarterKitAccountPage>> starterKitAccountSearch({
     required StarterKitAccountSearchRequest starterKitAccountSearchRequest,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -788,13 +801,21 @@ class StarterKitApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     dynamic _bodyData;
 
     try {
       _bodyData = jsonEncode(starterKitAccountSearchRequest);
     } catch (error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(_dio.options, _path),
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
         type: DioExceptionType.unknown,
         error: error,
         stackTrace: stackTrace,
@@ -805,20 +826,21 @@ class StarterKitApi {
       _path,
       data: _bodyData,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    StarterKitAccountList? _responseData;
+    StarterKitAccountPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StarterKitAccountList, StarterKitAccountList>(
+          : deserialize<StarterKitAccountPage, StarterKitAccountPage>(
               rawData,
-              'StarterKitAccountList',
+              'StarterKitAccountPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -831,7 +853,7 @@ class StarterKitApi {
       );
     }
 
-    return Response<StarterKitAccountList>(
+    return Response<StarterKitAccountPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1237,6 +1259,7 @@ class StarterKitApi {
   ///
   /// Parameters:
   /// * [starterKitHashtagSearchRequest]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1248,6 +1271,7 @@ class StarterKitApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<StarterKitHashtagSearch>> starterKitHashtagSearch({
     required StarterKitHashtagSearchRequest starterKitHashtagSearchRequest,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1264,13 +1288,21 @@ class StarterKitApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     dynamic _bodyData;
 
     try {
       _bodyData = jsonEncode(starterKitHashtagSearchRequest);
     } catch (error, stackTrace) {
       throw DioException(
-        requestOptions: _options.compose(_dio.options, _path),
+        requestOptions: _options.compose(
+          _dio.options,
+          _path,
+          queryParameters: _queryParameters,
+        ),
         type: DioExceptionType.unknown,
         error: error,
         stackTrace: stackTrace,
@@ -1281,6 +1313,7 @@ class StarterKitApi {
       _path,
       data: _bodyData,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,

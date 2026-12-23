@@ -11,6 +11,8 @@ abstract class _$StudioGetPostsCWProxy {
 
   StudioGetPosts meta(StudioGetPostsMeta meta);
 
+  StudioGetPosts links(PageLinks links);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StudioGetPosts(...).copyWith.fieldName(value)`.
@@ -22,6 +24,7 @@ abstract class _$StudioGetPostsCWProxy {
   StudioGetPosts call({
     List<StudioVideoResource> data,
     StudioGetPostsMeta meta,
+    PageLinks links,
   });
 }
 
@@ -38,6 +41,9 @@ class _$StudioGetPostsCWProxyImpl implements _$StudioGetPostsCWProxy {
   @override
   StudioGetPosts meta(StudioGetPostsMeta meta) => call(meta: meta);
 
+  @override
+  StudioGetPosts links(PageLinks links) => call(links: links);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StudioGetPosts(...).copyWith.fieldName(value)`.
@@ -50,6 +56,7 @@ class _$StudioGetPostsCWProxyImpl implements _$StudioGetPostsCWProxy {
   StudioGetPosts call({
     Object? data = const $CopyWithPlaceholder(),
     Object? meta = const $CopyWithPlaceholder(),
+    Object? links = const $CopyWithPlaceholder(),
   }) {
     return StudioGetPosts(
       data: data == const $CopyWithPlaceholder() || data == null
@@ -60,6 +67,10 @@ class _$StudioGetPostsCWProxyImpl implements _$StudioGetPostsCWProxy {
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
           : meta as StudioGetPostsMeta,
+      links: links == const $CopyWithPlaceholder() || links == null
+          ? _value.links
+          // ignore: cast_nullable_to_non_nullable
+          : links as PageLinks,
     );
   }
 }
@@ -77,7 +88,7 @@ extension $StudioGetPostsCopyWith on StudioGetPosts {
 
 StudioGetPosts _$StudioGetPostsFromJson(Map<String, dynamic> json) =>
     $checkedCreate('StudioGetPosts', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['data', 'meta']);
+      $checkKeys(json, requiredKeys: const ['data', 'meta', 'links']);
       final val = StudioGetPosts(
         data: $checkedConvert(
           'data',
@@ -91,6 +102,10 @@ StudioGetPosts _$StudioGetPostsFromJson(Map<String, dynamic> json) =>
           'meta',
           (v) => StudioGetPostsMeta.fromJson(v as Map<String, dynamic>),
         ),
+        links: $checkedConvert(
+          'links',
+          (v) => PageLinks.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
@@ -99,4 +114,5 @@ Map<String, dynamic> _$StudioGetPostsToJson(StudioGetPosts instance) =>
     <String, dynamic>{
       'data': instance.data.map((e) => e.toJson()).toList(),
       'meta': instance.meta.toJson(),
+      'links': instance.links.toJson(),
     };

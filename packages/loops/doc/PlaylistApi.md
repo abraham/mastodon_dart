@@ -189,7 +189,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistVideos**
-> PlaylistVideoPage playlistVideos(playlist, limit)
+> PlaylistVideoPage playlistVideos(playlist, limit, cursor)
 
 
 
@@ -200,9 +200,10 @@ import 'package:loops/api.dart';
 final api = Loops().getPlaylistApi();
 final int playlist = 56; // int | The playlist ID
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.playlistVideos(playlist, limit);
+    final response = api.playlistVideos(playlist, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistVideos: $e\n');
@@ -215,6 +216,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **playlist** | **int**| The playlist ID | 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -272,7 +274,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsIndex**
-> PlaylistPage playlistsIndex(search, sortField, sortDirection, limit)
+> PlaylistPage playlistsIndex(search, sortField, sortDirection, limit, cursor)
 
 
 
@@ -285,9 +287,10 @@ final String search = search_example; // String |
 final String sortField = sortField_example; // String | 
 final String sortDirection = sortDirection_example; // String | 
 final String limit = limit_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.playlistsIndex(search, sortField, sortDirection, limit);
+    final response = api.playlistsIndex(search, sortField, sortDirection, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling PlaylistApi->playlistsIndex: $e\n');
@@ -302,6 +305,7 @@ Name | Type | Description  | Notes
  **sortField** | **String**|  | [optional] [default to 'order_column']
  **sortDirection** | **String**|  | [optional] [default to 'asc']
  **limit** | **String**|  | [optional] [default to '10']
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

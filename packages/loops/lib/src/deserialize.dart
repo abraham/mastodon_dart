@@ -24,8 +24,10 @@ import 'package:loops/src/model/blocked_account_resource.dart';
 import 'package:loops/src/model/change_email_request.dart';
 import 'package:loops/src/model/comment_caption_edit_resource.dart';
 import 'package:loops/src/model/comment_list.dart';
+import 'package:loops/src/model/comment_page.dart';
 import 'package:loops/src/model/comment_reply_caption_edit_resource.dart';
 import 'package:loops/src/model/comment_reply_list.dart';
+import 'package:loops/src/model/comment_reply_page.dart';
 import 'package:loops/src/model/comment_reply_resource.dart';
 import 'package:loops/src/model/comment_resource.dart';
 import 'package:loops/src/model/comment_result.dart';
@@ -87,7 +89,7 @@ import 'package:loops/src/model/settings_update_privacy_request.dart';
 import 'package:loops/src/model/show_video_history.dart';
 import 'package:loops/src/model/show_video_likes.dart';
 import 'package:loops/src/model/show_video_shares.dart';
-import 'package:loops/src/model/starter_kit_account_list.dart';
+import 'package:loops/src/model/starter_kit_account_page.dart';
 import 'package:loops/src/model/starter_kit_account_search_request.dart';
 import 'package:loops/src/model/starter_kit_add_account.dart';
 import 'package:loops/src/model/starter_kit_add_account_account.dart';
@@ -274,6 +276,8 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CommentList':
       return CommentList.fromJson(value as Map<String, dynamic>) as ReturnType;
+    case 'CommentPage':
+      return CommentPage.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'CommentReplyCaptionEditResource':
       return CommentReplyCaptionEditResource.fromJson(
             value as Map<String, dynamic>,
@@ -281,6 +285,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CommentReplyList':
       return CommentReplyList.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CommentReplyPage':
+      return CommentReplyPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'CommentReplyResource':
       return CommentReplyResource.fromJson(value as Map<String, dynamic>)
@@ -470,8 +477,8 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'ShowVideoShares':
       return ShowVideoShares.fromJson(value as Map<String, dynamic>)
           as ReturnType;
-    case 'StarterKitAccountList':
-      return StarterKitAccountList.fromJson(value as Map<String, dynamic>)
+    case 'StarterKitAccountPage':
+      return StarterKitAccountPage.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StarterKitAccountSearchRequest':
       return StarterKitAccountSearchRequest.fromJson(

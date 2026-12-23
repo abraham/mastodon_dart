@@ -161,7 +161,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountPlaylists**
-> PlaylistPage webPublicAccountPlaylists(id)
+> PlaylistPage webPublicAccountPlaylists(id, cursor)
 
 
 
@@ -171,9 +171,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicAccountPlaylists(id);
+    final response = api.webPublicAccountPlaylists(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicAccountPlaylists: $e\n');
@@ -185,6 +186,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -239,7 +241,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicComments**
-> WebPublicComments webPublicComments(id)
+> WebPublicComments webPublicComments(id, cursor)
 
 Get video comments
 
@@ -249,9 +251,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicComments(id);
+    final response = api.webPublicComments(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicComments: $e\n');
@@ -263,6 +266,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -280,7 +284,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicCommentsThread**
-> CommentReplyList webPublicCommentsThread(id, cr)
+> CommentReplyPage webPublicCommentsThread(id, cr, cursor)
 
 Get video comment replies
 
@@ -291,9 +295,10 @@ import 'package:loops/api.dart';
 final api = Loops().getWebPublicApi();
 final String id = id_example; // String | 
 final int cr = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.webPublicCommentsThread(id, cr);
+    final response = api.webPublicCommentsThread(id, cr, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling WebPublicApi->webPublicCommentsThread: $e\n');
@@ -306,10 +311,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **cr** | **int**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**CommentReplyList**](CommentReplyList.md)
+[**CommentReplyPage**](CommentReplyPage.md)
 
 ### Authorization
 

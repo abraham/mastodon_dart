@@ -8,7 +8,11 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**unreadCounts** | [**AccountNotificationsMetaUnreadCounts**](AccountNotificationsMetaUnreadCounts.md) |  | 
+**path** | [**Uri**](Uri.md) |  | 
+**perPage** | **int** |  | 
+**nextCursor** | **String** |  | 
+**prevCursor** | **String** |  | 
+**unreadCounts** | [**AccountNotificationsMetaUnreadCounts**](AccountNotificationsMetaUnreadCounts.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

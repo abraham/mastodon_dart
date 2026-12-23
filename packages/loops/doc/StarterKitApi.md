@@ -76,7 +76,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **editKitAccountSearch**
-> StarterKitAccountList editKitAccountSearch(id, editKitAccountSearchRequest)
+> StarterKitAccountPage editKitAccountSearch(id, editKitAccountSearchRequest, cursor)
 
 
 
@@ -87,9 +87,10 @@ import 'package:loops/api.dart';
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
 final EditKitAccountSearchRequest editKitAccountSearchRequest = ; // EditKitAccountSearchRequest | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.editKitAccountSearch(id, editKitAccountSearchRequest);
+    final response = api.editKitAccountSearch(id, editKitAccountSearchRequest, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling StarterKitApi->editKitAccountSearch: $e\n');
@@ -102,10 +103,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
  **editKitAccountSearchRequest** | [**EditKitAccountSearchRequest**](EditKitAccountSearchRequest.md)|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**StarterKitAccountList**](StarterKitAccountList.md)
+[**StarterKitAccountPage**](StarterKitAccountPage.md)
 
 ### Authorization
 
@@ -416,7 +418,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitAccountSearch**
-> StarterKitAccountList starterKitAccountSearch(starterKitAccountSearchRequest)
+> StarterKitAccountPage starterKitAccountSearch(starterKitAccountSearchRequest, cursor)
 
 
 
@@ -426,9 +428,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getStarterKitApi();
 final StarterKitAccountSearchRequest starterKitAccountSearchRequest = ; // StarterKitAccountSearchRequest | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.starterKitAccountSearch(starterKitAccountSearchRequest);
+    final response = api.starterKitAccountSearch(starterKitAccountSearchRequest, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitAccountSearch: $e\n');
@@ -440,10 +443,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **starterKitAccountSearchRequest** | [**StarterKitAccountSearchRequest**](StarterKitAccountSearchRequest.md)|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**StarterKitAccountList**](StarterKitAccountList.md)
+[**StarterKitAccountPage**](StarterKitAccountPage.md)
 
 ### Authorization
 
@@ -660,7 +664,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitHashtagSearch**
-> StarterKitHashtagSearch starterKitHashtagSearch(starterKitHashtagSearchRequest)
+> StarterKitHashtagSearch starterKitHashtagSearch(starterKitHashtagSearchRequest, cursor)
 
 
 
@@ -670,9 +674,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getStarterKitApi();
 final StarterKitHashtagSearchRequest starterKitHashtagSearchRequest = ; // StarterKitHashtagSearchRequest | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.starterKitHashtagSearch(starterKitHashtagSearchRequest);
+    final response = api.starterKitHashtagSearch(starterKitHashtagSearchRequest, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling StarterKitApi->starterKitHashtagSearch: $e\n');
@@ -684,6 +689,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **starterKitHashtagSearchRequest** | [**StarterKitHashtagSearchRequest**](StarterKitHashtagSearchRequest.md)|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

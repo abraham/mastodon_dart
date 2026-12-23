@@ -33,6 +33,20 @@ print(feed.data?.data);
 The following feed requires an access token; the public video endpoint does
 not. OAuth authorization and token storage are left to the calling application.
 
+## Paging
+
+Lists come in pages. Pass a page's `meta.nextCursor` as the `cursor` for the next
+one. It's null on the last page.
+
+```dart
+String? cursor;
+do {
+  final page = (await loops.getFeedApi().getFollowingFeed(cursor: cursor)).data!;
+  page.data.forEach(print);
+  cursor = page.meta.nextCursor;
+} while (cursor != null);
+```
+
 ## Uploads
 
 Pass files as Dio `MultipartFile`s:

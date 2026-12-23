@@ -12,19 +12,6 @@ Loops createClient(Uri server, {String? accessToken}) {
   client.dio.options
     ..connectTimeout = const Duration(seconds: 5)
     ..receiveTimeout = const Duration(seconds: 30);
-  // Some operations return a cursor but have no parameter for it. This sends
-  // whatever a call passes as extra: {'query': {...}}.
-  client.dio.interceptors.add(
-    InterceptorsWrapper(
-      onRequest: (options, handler) {
-        final query = options.extra['query'];
-        if (query is Map<String, dynamic>) {
-          options.queryParameters.addAll(query);
-        }
-        handler.next(options);
-      },
-    ),
-  );
   return client;
 }
 
@@ -33,11 +20,7 @@ Future<({List<VideoResource> videos, String? nextCursor})> followingFeed(
   Loops client, {
   String? cursor,
 }) async {
-  final response = await client.getFeedApi().getFollowingFeed(
-    extra: {
-      'query': {'cursor': ?cursor},
-    },
-  );
+  final response = await client.getFeedApi().getFollowingFeed(cursor: cursor);
   final page = response.data!;
   return (videos: page.data, nextCursor: page.meta.nextCursor);
 }

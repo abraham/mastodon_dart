@@ -25,6 +25,7 @@ class StudioApi {
   /// * [limit]
   /// * [sortField]
   /// * [sortDirection]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -40,6 +41,7 @@ class StudioApi {
     int? limit,
     String? sortField,
     String? sortDirection,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -60,6 +62,7 @@ class StudioApi {
       if (limit != null) r'limit': limit,
       if (sortField != null) r'sort_field': sortField,
       if (sortDirection != null) r'sort_direction': sortDirection,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -113,6 +116,7 @@ class StudioApi {
   /// * [sortDirection]
   /// * [filter]
   /// * [onlyEmbeds]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -129,6 +133,7 @@ class StudioApi {
     String? sortDirection,
     String? filter,
     bool? onlyEmbeds,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -151,6 +156,7 @@ class StudioApi {
       if (sortDirection != null) r'sort_direction': sortDirection,
       if (filter != null) r'filter': filter,
       if (onlyEmbeds != null) r'only_embeds': onlyEmbeds,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(

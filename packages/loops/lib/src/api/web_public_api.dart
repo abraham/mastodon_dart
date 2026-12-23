@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/comment_reply_list.dart';
+import 'package:loops/src/model/comment_reply_page.dart';
 import 'package:loops/src/model/comment_result.dart';
 import 'package:loops/src/model/playlist_page.dart';
 import 'package:loops/src/model/system_notification_result.dart';
@@ -269,6 +269,7 @@ class WebPublicApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -280,6 +281,7 @@ class WebPublicApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<PlaylistPage>> webPublicAccountPlaylists({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -300,9 +302,14 @@ class WebPublicApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -410,6 +417,7 @@ class WebPublicApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -421,6 +429,7 @@ class WebPublicApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<WebPublicComments>> webPublicComments({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -441,9 +450,14 @@ class WebPublicApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -488,6 +502,7 @@ class WebPublicApi {
   /// Parameters:
   /// * [id]
   /// * [cr]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -495,11 +510,12 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [CommentReplyList] as data
+  /// Returns a [Future] containing a [Response] with a [CommentReplyPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<CommentReplyList>> webPublicCommentsThread({
+  Future<Response<CommentReplyPage>> webPublicCommentsThread({
     required String id,
     required int cr,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -520,7 +536,10 @@ class WebPublicApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{r'cr': cr};
+    final _queryParameters = <String, dynamic>{
+      r'cr': cr,
+      if (cursor != null) r'cursor': cursor,
+    };
 
     final _response = await _dio.request<Object>(
       _path,
@@ -531,15 +550,15 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    CommentReplyList? _responseData;
+    CommentReplyPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<CommentReplyList, CommentReplyList>(
+          : deserialize<CommentReplyPage, CommentReplyPage>(
               rawData,
-              'CommentReplyList',
+              'CommentReplyPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -552,7 +571,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<CommentReplyList>(
+    return Response<CommentReplyPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -7,6 +7,14 @@ part of 'web_public_comments_meta.dart';
 // **************************************************************************
 
 abstract class _$WebPublicCommentsMetaCWProxy {
+  WebPublicCommentsMeta path(Uri? path);
+
+  WebPublicCommentsMeta perPage(int perPage);
+
+  WebPublicCommentsMeta nextCursor(String? nextCursor);
+
+  WebPublicCommentsMeta prevCursor(String? prevCursor);
+
   WebPublicCommentsMeta hasHiddenComments(bool? hasHiddenComments);
 
   /// Creates a new instance with the provided field values.
@@ -17,7 +25,13 @@ abstract class _$WebPublicCommentsMetaCWProxy {
   /// ```dart
   /// WebPublicCommentsMeta(...).copyWith(id: 12, name: "My name")
   /// ```
-  WebPublicCommentsMeta call({bool? hasHiddenComments});
+  WebPublicCommentsMeta call({
+    Uri? path,
+    int perPage,
+    String? nextCursor,
+    String? prevCursor,
+    bool? hasHiddenComments,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -27,6 +41,20 @@ class _$WebPublicCommentsMetaCWProxyImpl
   const _$WebPublicCommentsMetaCWProxyImpl(this._value);
 
   final WebPublicCommentsMeta _value;
+
+  @override
+  WebPublicCommentsMeta path(Uri? path) => call(path: path);
+
+  @override
+  WebPublicCommentsMeta perPage(int perPage) => call(perPage: perPage);
+
+  @override
+  WebPublicCommentsMeta nextCursor(String? nextCursor) =>
+      call(nextCursor: nextCursor);
+
+  @override
+  WebPublicCommentsMeta prevCursor(String? prevCursor) =>
+      call(prevCursor: prevCursor);
 
   @override
   WebPublicCommentsMeta hasHiddenComments(bool? hasHiddenComments) =>
@@ -42,9 +70,29 @@ class _$WebPublicCommentsMetaCWProxyImpl
   /// ```
   @override
   WebPublicCommentsMeta call({
+    Object? path = const $CopyWithPlaceholder(),
+    Object? perPage = const $CopyWithPlaceholder(),
+    Object? nextCursor = const $CopyWithPlaceholder(),
+    Object? prevCursor = const $CopyWithPlaceholder(),
     Object? hasHiddenComments = const $CopyWithPlaceholder(),
   }) {
     return WebPublicCommentsMeta(
+      path: path == const $CopyWithPlaceholder()
+          ? _value.path
+          // ignore: cast_nullable_to_non_nullable
+          : path as Uri?,
+      perPage: perPage == const $CopyWithPlaceholder() || perPage == null
+          ? _value.perPage
+          // ignore: cast_nullable_to_non_nullable
+          : perPage as int,
+      nextCursor: nextCursor == const $CopyWithPlaceholder()
+          ? _value.nextCursor
+          // ignore: cast_nullable_to_non_nullable
+          : nextCursor as String?,
+      prevCursor: prevCursor == const $CopyWithPlaceholder()
+          ? _value.prevCursor
+          // ignore: cast_nullable_to_non_nullable
+          : prevCursor as String?,
       hasHiddenComments: hasHiddenComments == const $CopyWithPlaceholder()
           ? _value.hasHiddenComments
           // ignore: cast_nullable_to_non_nullable
@@ -67,16 +115,43 @@ extension $WebPublicCommentsMetaCopyWith on WebPublicCommentsMeta {
 
 WebPublicCommentsMeta _$WebPublicCommentsMetaFromJson(
   Map<String, dynamic> json,
-) => $checkedCreate('WebPublicCommentsMeta', json, ($checkedConvert) {
-  final val = WebPublicCommentsMeta(
-    hasHiddenComments: $checkedConvert(
-      'has_hidden_comments',
-      (v) => v as bool?,
-    ),
-  );
-  return val;
-}, fieldKeyMap: const {'hasHiddenComments': 'has_hidden_comments'});
+) => $checkedCreate(
+  'WebPublicCommentsMeta',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      requiredKeys: const ['path', 'per_page', 'next_cursor', 'prev_cursor'],
+    );
+    final val = WebPublicCommentsMeta(
+      path: $checkedConvert(
+        'path',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
+      perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
+      nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
+      prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
+      hasHiddenComments: $checkedConvert(
+        'has_hidden_comments',
+        (v) => v as bool?,
+      ),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'perPage': 'per_page',
+    'nextCursor': 'next_cursor',
+    'prevCursor': 'prev_cursor',
+    'hasHiddenComments': 'has_hidden_comments',
+  },
+);
 
 Map<String, dynamic> _$WebPublicCommentsMetaToJson(
   WebPublicCommentsMeta instance,
-) => <String, dynamic>{'has_hidden_comments': ?instance.hasHiddenComments};
+) => <String, dynamic>{
+  'path': instance.path?.toString(),
+  'per_page': instance.perPage,
+  'next_cursor': instance.nextCursor,
+  'prev_cursor': instance.prevCursor,
+  'has_hidden_comments': ?instance.hasHiddenComments,
+};

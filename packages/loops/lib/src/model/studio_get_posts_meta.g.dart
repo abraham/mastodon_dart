@@ -7,7 +7,15 @@ part of 'studio_get_posts_meta.dart';
 // **************************************************************************
 
 abstract class _$StudioGetPostsMetaCWProxy {
-  StudioGetPostsMeta totalVideos(String totalVideos);
+  StudioGetPostsMeta path(Uri? path);
+
+  StudioGetPostsMeta perPage(int perPage);
+
+  StudioGetPostsMeta nextCursor(String? nextCursor);
+
+  StudioGetPostsMeta prevCursor(String? prevCursor);
+
+  StudioGetPostsMeta totalVideos(int totalVideos);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +25,13 @@ abstract class _$StudioGetPostsMetaCWProxy {
   /// ```dart
   /// StudioGetPostsMeta(...).copyWith(id: 12, name: "My name")
   /// ```
-  StudioGetPostsMeta call({String totalVideos});
+  StudioGetPostsMeta call({
+    Uri? path,
+    int perPage,
+    String? nextCursor,
+    String? prevCursor,
+    int totalVideos,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -28,7 +42,21 @@ class _$StudioGetPostsMetaCWProxyImpl implements _$StudioGetPostsMetaCWProxy {
   final StudioGetPostsMeta _value;
 
   @override
-  StudioGetPostsMeta totalVideos(String totalVideos) =>
+  StudioGetPostsMeta path(Uri? path) => call(path: path);
+
+  @override
+  StudioGetPostsMeta perPage(int perPage) => call(perPage: perPage);
+
+  @override
+  StudioGetPostsMeta nextCursor(String? nextCursor) =>
+      call(nextCursor: nextCursor);
+
+  @override
+  StudioGetPostsMeta prevCursor(String? prevCursor) =>
+      call(prevCursor: prevCursor);
+
+  @override
+  StudioGetPostsMeta totalVideos(int totalVideos) =>
       call(totalVideos: totalVideos);
 
   /// Creates a new instance with the provided field values.
@@ -41,14 +69,34 @@ class _$StudioGetPostsMetaCWProxyImpl implements _$StudioGetPostsMetaCWProxy {
   /// ```
   @override
   StudioGetPostsMeta call({
+    Object? path = const $CopyWithPlaceholder(),
+    Object? perPage = const $CopyWithPlaceholder(),
+    Object? nextCursor = const $CopyWithPlaceholder(),
+    Object? prevCursor = const $CopyWithPlaceholder(),
     Object? totalVideos = const $CopyWithPlaceholder(),
   }) {
     return StudioGetPostsMeta(
+      path: path == const $CopyWithPlaceholder()
+          ? _value.path
+          // ignore: cast_nullable_to_non_nullable
+          : path as Uri?,
+      perPage: perPage == const $CopyWithPlaceholder() || perPage == null
+          ? _value.perPage
+          // ignore: cast_nullable_to_non_nullable
+          : perPage as int,
+      nextCursor: nextCursor == const $CopyWithPlaceholder()
+          ? _value.nextCursor
+          // ignore: cast_nullable_to_non_nullable
+          : nextCursor as String?,
+      prevCursor: prevCursor == const $CopyWithPlaceholder()
+          ? _value.prevCursor
+          // ignore: cast_nullable_to_non_nullable
+          : prevCursor as String?,
       totalVideos:
           totalVideos == const $CopyWithPlaceholder() || totalVideos == null
           ? _value.totalVideos
           // ignore: cast_nullable_to_non_nullable
-          : totalVideos as String,
+          : totalVideos as int,
     );
   }
 }
@@ -66,13 +114,48 @@ extension $StudioGetPostsMetaCopyWith on StudioGetPostsMeta {
 // **************************************************************************
 
 StudioGetPostsMeta _$StudioGetPostsMetaFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('StudioGetPostsMeta', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['total_videos']);
-      final val = StudioGetPostsMeta(
-        totalVideos: $checkedConvert('total_videos', (v) => v as String),
-      );
-      return val;
-    }, fieldKeyMap: const {'totalVideos': 'total_videos'});
+    $checkedCreate(
+      'StudioGetPostsMeta',
+      json,
+      ($checkedConvert) {
+        $checkKeys(
+          json,
+          requiredKeys: const [
+            'path',
+            'per_page',
+            'next_cursor',
+            'prev_cursor',
+            'total_videos',
+          ],
+        );
+        final val = StudioGetPostsMeta(
+          path: $checkedConvert(
+            'path',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
+          perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
+          nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
+          prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
+          totalVideos: $checkedConvert(
+            'total_videos',
+            (v) => (v as num).toInt(),
+          ),
+        );
+        return val;
+      },
+      fieldKeyMap: const {
+        'perPage': 'per_page',
+        'nextCursor': 'next_cursor',
+        'prevCursor': 'prev_cursor',
+        'totalVideos': 'total_videos',
+      },
+    );
 
 Map<String, dynamic> _$StudioGetPostsMetaToJson(StudioGetPostsMeta instance) =>
-    <String, dynamic>{'total_videos': instance.totalVideos};
+    <String, dynamic>{
+      'path': instance.path?.toString(),
+      'per_page': instance.perPage,
+      'next_cursor': instance.nextCursor,
+      'prev_cursor': instance.prevCursor,
+      'total_videos': instance.totalVideos,
+    };

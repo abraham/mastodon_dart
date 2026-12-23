@@ -23,15 +23,18 @@ class GetJoinedKits {
   GetJoinedKits({
     required this.data,
 
+    required this.stats,
+
     required this.links,
 
     required this.meta,
-
-    required this.stats,
   });
 
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<StarterKitResource> data;
+
+  @JsonKey(name: r'stats', required: true, includeIfNull: true)
+  final Object? stats;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
   final PageLinks links;
@@ -39,24 +42,21 @@ class GetJoinedKits {
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
   final PageMeta meta;
 
-  @JsonKey(name: r'stats', required: true, includeIfNull: true)
-  final Object? stats;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is GetJoinedKits &&
           other.data == data &&
+          other.stats == stats &&
           other.links == links &&
-          other.meta == meta &&
-          other.stats == stats;
+          other.meta == meta;
 
   @override
   int get hashCode =>
       data.hashCode +
+      (stats == null ? 0 : stats.hashCode) +
       links.hashCode +
-      meta.hashCode +
-      (stats == null ? 0 : stats.hashCode);
+      meta.hashCode;
 
   factory GetJoinedKits.fromJson(Map<String, dynamic> json) =>
       _$GetJoinedKitsFromJson(json);

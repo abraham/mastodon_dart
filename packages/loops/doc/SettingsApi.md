@@ -71,7 +71,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsBlockedAccounts**
-> SettingsBlockedAccounts settingsBlockedAccounts(q)
+> SettingsBlockedAccounts settingsBlockedAccounts(q, cursor)
 
 
 
@@ -81,9 +81,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getSettingsApi();
 final String q = q_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.settingsBlockedAccounts(q);
+    final response = api.settingsBlockedAccounts(q, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling SettingsApi->settingsBlockedAccounts: $e\n');
@@ -95,6 +96,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **String**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

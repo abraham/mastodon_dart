@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **bookmarks**
-> VideoPage bookmarks(sort, limit)
+> VideoPage bookmarks(sort, limit, cursor)
 
 
 
@@ -24,9 +24,10 @@ import 'package:loops/api.dart';
 final api = Loops().getVideoBookmarkApi();
 final String sort = sort_example; // String | 
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.bookmarks(sort, limit);
+    final response = api.bookmarks(sort, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoBookmarkApi->bookmarks: $e\n');
@@ -39,6 +40,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **sort** | **String**|  | [optional] 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

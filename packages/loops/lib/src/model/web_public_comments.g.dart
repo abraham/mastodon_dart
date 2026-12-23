@@ -9,7 +9,9 @@ part of 'web_public_comments.dart';
 abstract class _$WebPublicCommentsCWProxy {
   WebPublicComments data(List<CommentResource> data);
 
-  WebPublicComments meta(WebPublicCommentsMeta? meta);
+  WebPublicComments meta(WebPublicCommentsMeta meta);
+
+  WebPublicComments links(PageLinks links);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -21,7 +23,8 @@ abstract class _$WebPublicCommentsCWProxy {
   /// ```
   WebPublicComments call({
     List<CommentResource> data,
-    WebPublicCommentsMeta? meta,
+    WebPublicCommentsMeta meta,
+    PageLinks links,
   });
 }
 
@@ -36,7 +39,10 @@ class _$WebPublicCommentsCWProxyImpl implements _$WebPublicCommentsCWProxy {
   WebPublicComments data(List<CommentResource> data) => call(data: data);
 
   @override
-  WebPublicComments meta(WebPublicCommentsMeta? meta) => call(meta: meta);
+  WebPublicComments meta(WebPublicCommentsMeta meta) => call(meta: meta);
+
+  @override
+  WebPublicComments links(PageLinks links) => call(links: links);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -50,16 +56,21 @@ class _$WebPublicCommentsCWProxyImpl implements _$WebPublicCommentsCWProxy {
   WebPublicComments call({
     Object? data = const $CopyWithPlaceholder(),
     Object? meta = const $CopyWithPlaceholder(),
+    Object? links = const $CopyWithPlaceholder(),
   }) {
     return WebPublicComments(
       data: data == const $CopyWithPlaceholder() || data == null
           ? _value.data
           // ignore: cast_nullable_to_non_nullable
           : data as List<CommentResource>,
-      meta: meta == const $CopyWithPlaceholder()
+      meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as WebPublicCommentsMeta?,
+          : meta as WebPublicCommentsMeta,
+      links: links == const $CopyWithPlaceholder() || links == null
+          ? _value.links
+          // ignore: cast_nullable_to_non_nullable
+          : links as PageLinks,
     );
   }
 }
@@ -78,7 +89,7 @@ extension $WebPublicCommentsCopyWith on WebPublicComments {
 
 WebPublicComments _$WebPublicCommentsFromJson(Map<String, dynamic> json) =>
     $checkedCreate('WebPublicComments', json, ($checkedConvert) {
-      $checkKeys(json, requiredKeys: const ['data']);
+      $checkKeys(json, requiredKeys: const ['data', 'meta', 'links']);
       final val = WebPublicComments(
         data: $checkedConvert(
           'data',
@@ -88,9 +99,11 @@ WebPublicComments _$WebPublicCommentsFromJson(Map<String, dynamic> json) =>
         ),
         meta: $checkedConvert(
           'meta',
-          (v) => v == null
-              ? null
-              : WebPublicCommentsMeta.fromJson(v as Map<String, dynamic>),
+          (v) => WebPublicCommentsMeta.fromJson(v as Map<String, dynamic>),
+        ),
+        links: $checkedConvert(
+          'links',
+          (v) => PageLinks.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;
@@ -99,5 +112,6 @@ WebPublicComments _$WebPublicCommentsFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$WebPublicCommentsToJson(WebPublicComments instance) =>
     <String, dynamic>{
       'data': instance.data.map((e) => e.toJson()).toList(),
-      'meta': ?instance.meta?.toJson(),
+      'meta': instance.meta.toJson(),
+      'links': instance.links.toJson(),
     };

@@ -368,6 +368,7 @@ class PlaylistApi {
   /// Parameters:
   /// * [playlist] - The playlist ID
   /// * [limit]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -380,6 +381,7 @@ class PlaylistApi {
   Future<Response<PlaylistVideoPage>> playlistVideos({
     required int playlist,
     int? limit,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -402,6 +404,7 @@ class PlaylistApi {
 
     final _queryParameters = <String, dynamic>{
       if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(
@@ -501,6 +504,7 @@ class PlaylistApi {
   /// * [sortField]
   /// * [sortDirection]
   /// * [limit]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -515,6 +519,7 @@ class PlaylistApi {
     String? sortField = 'order_column',
     String? sortDirection = 'asc',
     String? limit = '10',
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -535,6 +540,7 @@ class PlaylistApi {
       if (sortField != null) r'sort_field': sortField,
       if (sortDirection != null) r'sort_direction': sortDirection,
       if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(

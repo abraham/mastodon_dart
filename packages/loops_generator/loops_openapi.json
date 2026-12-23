@@ -747,6 +747,14 @@
                 "starterKits"
               ]
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1776,6 +1784,14 @@
               "minimum": 1,
               "maximum": 20
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1824,7 +1840,17 @@
           "403": {
             "description": ""
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/v0/feed/recommended": {
@@ -2243,6 +2269,14 @@
               "type": "string",
               "default": 10
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2465,6 +2499,14 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 10
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2871,7 +2913,17 @@
           "422": {
             "$ref": "#/components/responses/ValidationException"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/v1/search/remote/status": {
@@ -3365,6 +3417,14 @@
               "minLength": 1,
               "maxLength": 50
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3556,7 +3616,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitAccountList"
+                  "$ref": "#/components/schemas/StarterKitAccountPage"
                 }
               }
             }
@@ -3567,7 +3627,17 @@
           "422": {
             "$ref": "#/components/responses/ValidationException"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/v1/starter-kits/compose/search/hashtags": {
@@ -3612,7 +3682,17 @@
           "422": {
             "$ref": "#/components/responses/ValidationException"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
       }
     },
     "/v1/starter-kits/edit/search/accounts/{id}": {
@@ -3626,6 +3706,14 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
             "schema": {
               "type": "string"
             }
@@ -3656,7 +3744,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StarterKitAccountList"
+                  "$ref": "#/components/schemas/StarterKitAccountPage"
                 }
               }
             }
@@ -4696,6 +4784,14 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -4767,6 +4863,14 @@
                 "asc",
                 "desc"
               ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -5548,6 +5652,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5594,6 +5706,14 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
             "schema": {
               "type": "string"
             }
@@ -5838,6 +5958,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -5846,7 +5974,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CommentList"
+                  "$ref": "#/components/schemas/CommentPage"
                 }
               }
             }
@@ -6103,6 +6231,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6136,6 +6272,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6166,6 +6310,14 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
             "schema": {
               "type": "string"
             }
@@ -6316,6 +6468,14 @@
               "minimum": 1,
               "maximum": 20
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -6349,6 +6509,14 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
             "schema": {
               "type": "string"
             }
@@ -6700,6 +6868,14 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
             "schema": {
               "type": "string"
             }
@@ -7138,6 +7314,14 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7183,6 +7367,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "The nextCursor or prevCursor of another page.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -7191,7 +7383,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CommentReplyList"
+                  "$ref": "#/components/schemas/CommentReplyPage"
                 }
               }
             }
@@ -10022,20 +10214,6 @@
           "data"
         ]
       },
-      "StarterKitAccountList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/StarterKitAccountSearchResource"
-            }
-          }
-        },
-        "required": [
-          "data"
-        ]
-      },
       "VideoList": {
         "type": "object",
         "properties": {
@@ -10160,6 +10338,72 @@
           "meta"
         ]
       },
+      "StarterKitAccountPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StarterKitAccountSearchResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
+      "CommentPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
+      "CommentReplyPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommentReplyResource"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
+        },
+        "required": [
+          "data",
+          "links",
+          "meta"
+        ]
+      },
       "AccountFollowers": {
         "type": "object",
         "properties": {
@@ -10230,20 +10474,42 @@
           "meta": {
             "type": "object",
             "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prev_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "unread_counts": {
                 "type": "object",
                 "properties": {
                   "activity": {
-                    "type": "string"
+                    "type": "integer"
                   },
                   "followers": {
-                    "type": "string"
+                    "type": "integer"
                   },
                   "system": {
-                    "type": "string"
+                    "type": "integer"
                   },
                   "starterKits": {
-                    "type": "string"
+                    "type": "integer"
                   }
                 },
                 "required": [
@@ -10255,12 +10521,20 @@
               }
             },
             "required": [
-              "unread_counts"
+              "path",
+              "per_page",
+              "next_cursor",
+              "prev_cursor"
             ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "AccountMarkNotificationAsRead": {
@@ -10598,10 +10872,18 @@
             "items": {
               "$ref": "#/components/schemas/BlockedAccountResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "StarterKitHashtagSearch": {
@@ -10635,11 +10917,19 @@
               "$ref": "#/components/schemas/StarterKitResource"
             }
           },
-          "stats": {}
+          "stats": {},
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
+          }
         },
         "required": [
           "data",
-          "stats"
+          "stats",
+          "links",
+          "meta"
         ]
       },
       "GetJoinedKits": {
@@ -10814,18 +11104,48 @@
           "meta": {
             "type": "object",
             "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prev_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "total_videos": {
-                "type": "string"
+                "type": "integer"
               }
             },
             "required": [
+              "path",
+              "per_page",
+              "next_cursor",
+              "prev_cursor",
               "total_videos"
             ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
           }
         },
         "required": [
           "data",
-          "meta"
+          "meta",
+          "links"
         ]
       },
       "StudioGetAvailableVideosForPlaylists": {
@@ -10836,10 +11156,18 @@
             "items": {
               "$ref": "#/components/schemas/StudioVideoResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "StudioAnalyticsVideoViews": {
@@ -11082,10 +11410,18 @@
             "items": {
               "$ref": "#/components/schemas/CommentCaptionEditResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "VideoShowCommentReplyHistory": {
@@ -11096,10 +11432,18 @@
             "items": {
               "$ref": "#/components/schemas/CommentReplyCaptionEditResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "VideoStoreComment": {
@@ -11122,10 +11466,18 @@
             "items": {
               "$ref": "#/components/schemas/VideoCaptionEditResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "ShowVideoLikes": {
@@ -11136,6 +11488,12 @@
             "items": {
               "$ref": "#/components/schemas/VideoLikeResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -11150,6 +11508,12 @@
             "items": {
               "$ref": "#/components/schemas/VideoRepostResource"
             }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PageMeta"
           }
         },
         "required": [
@@ -11449,15 +11813,47 @@
           "meta": {
             "type": "object",
             "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "per_page": {
+                "type": "integer"
+              },
+              "next_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "prev_cursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "has_hidden_comments": {
                 "type": "boolean"
               }
             },
-            "required": []
+            "required": [
+              "path",
+              "per_page",
+              "next_cursor",
+              "prev_cursor"
+            ]
+          },
+          "links": {
+            "$ref": "#/components/schemas/PageLinks"
           }
         },
         "required": [
-          "data"
+          "data",
+          "links",
+          "meta"
         ]
       },
       "WebPublicGetReplyById": {

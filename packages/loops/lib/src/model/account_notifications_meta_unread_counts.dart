@@ -28,16 +28,16 @@ class AccountNotificationsMetaUnreadCounts {
   });
 
   @JsonKey(name: r'activity', required: true, includeIfNull: false)
-  final String activity;
+  final int activity;
 
   @JsonKey(name: r'followers', required: true, includeIfNull: false)
-  final String followers;
+  final int followers;
 
   @JsonKey(name: r'system', required: true, includeIfNull: false)
-  final String system;
+  final int system;
 
   @JsonKey(name: r'starterKits', required: true, includeIfNull: false)
-  final String starterKits;
+  final int starterKits;
 
   @override
   bool operator ==(Object other) =>

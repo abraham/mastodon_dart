@@ -40,7 +40,7 @@ jq -r '.packages[] | select(.name == "loops") | .rootUri' .dart_tool/package_con
 - **It sets no timeouts.** Set `connectTimeout` and `receiveTimeout` on `client.dio.options`.
 - **Use 0.1.1 or later.** In 0.1.0, an expired token doesn't give a 401. The server's HTML login page comes back instead, and fails as an unreadable response.
 - **Some operations have no usable response type.** They return the decoded JSON as an `Object`. Check its shape before reading it.
-- **Some lists return `meta.nextCursor` but have no `cursor` parameter**, including the following feed. The server accepts `cursor` anyway, and the example file shows how to send it. Check the installed version first, since the parameter may have been added.
+- **Page with the cursor.** Pass a page's `meta.nextCursor` as `cursor` to get the next one, until it's null. Classes ending in `List` have no more pages. Versions before 0.2.0 can't page every list.
 - **An unreadable response also throws a `DioException`**, with type `unknown`. If the body doesn't match the model, `response` is set and `error` names the model and field. If it isn't valid JSON, `response` is null and `error` is a `FormatException`. New fields are ignored, but a missing required field fails the whole response. Report it as an [issue](https://github.com/abraham/fediverse_dart/issues) rather than treating it as a network error.
 - **Signed-in requests, uploads and other writes are less tested** than public reads. Try them on a test account before relying on them.
 

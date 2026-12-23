@@ -40,7 +40,7 @@ Method | HTTP request | Description
 
 
 # **showVideoHistory**
-> ShowVideoHistory showVideoHistory(id)
+> ShowVideoHistory showVideoHistory(id, cursor)
 
 
 
@@ -50,9 +50,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.showVideoHistory(id);
+    final response = api.showVideoHistory(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->showVideoHistory: $e\n');
@@ -64,6 +65,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -81,7 +83,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **showVideoLikes**
-> ShowVideoLikes showVideoLikes(id)
+> ShowVideoLikes showVideoLikes(id, cursor)
 
 
 
@@ -91,9 +93,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.showVideoLikes(id);
+    final response = api.showVideoLikes(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->showVideoLikes: $e\n');
@@ -105,6 +108,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -122,7 +126,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **showVideoShares**
-> ShowVideoShares showVideoShares(id)
+> ShowVideoShares showVideoShares(id, cursor)
 
 
 
@@ -132,9 +136,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.showVideoShares(id);
+    final response = api.showVideoShares(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->showVideoShares: $e\n');
@@ -146,6 +151,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -548,7 +554,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentReplyHistory**
-> VideoShowCommentReplyHistory videoShowCommentReplyHistory(vid, cid, id)
+> VideoShowCommentReplyHistory videoShowCommentReplyHistory(vid, cid, id, cursor)
 
 
 
@@ -560,9 +566,10 @@ final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
 final String cid = cid_example; // String | 
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowCommentReplyHistory(vid, cid, id);
+    final response = api.videoShowCommentReplyHistory(vid, cid, id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentReplyHistory: $e\n');
@@ -576,6 +583,7 @@ Name | Type | Description  | Notes
  **vid** | **String**|  | 
  **cid** | **String**|  | 
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -593,7 +601,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentsHistory**
-> VideoShowCommentsHistory videoShowCommentsHistory(vid, cid)
+> VideoShowCommentsHistory videoShowCommentsHistory(vid, cid, cursor)
 
 
 
@@ -604,9 +612,10 @@ import 'package:loops/api.dart';
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
 final String cid = cid_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowCommentsHistory(vid, cid);
+    final response = api.videoShowCommentsHistory(vid, cid, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowCommentsHistory: $e\n');
@@ -619,6 +628,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **vid** | **String**|  | 
  **cid** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -636,7 +646,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowHiddenComments**
-> CommentList videoShowHiddenComments(id)
+> CommentPage videoShowHiddenComments(id, cursor)
 
 
 
@@ -646,9 +656,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videoShowHiddenComments(id);
+    final response = api.videoShowHiddenComments(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoApi->videoShowHiddenComments: $e\n');
@@ -660,10 +671,11 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
-[**CommentList**](CommentList.md)
+[**CommentPage**](CommentPage.md)
 
 ### Authorization
 

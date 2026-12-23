@@ -55,7 +55,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videos**
-> PlaylistVideoPage videos(id)
+> PlaylistVideoPage videos(id, cursor)
 
 
 
@@ -65,9 +65,10 @@ import 'package:loops/api.dart';
 
 final api = Loops().getVideoPlaylistApi();
 final String id = id_example; // String | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.videos(id);
+    final response = api.videos(id, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling VideoPlaylistApi->videos: $e\n');
@@ -79,6 +80,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

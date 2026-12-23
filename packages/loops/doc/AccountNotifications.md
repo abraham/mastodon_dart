@@ -9,7 +9,8 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List&lt;NotificationResource&gt;**](NotificationResource.md) |  | 
-**meta** | [**AccountNotificationsMeta**](AccountNotificationsMeta.md) |  | [optional] 
+**meta** | [**AccountNotificationsMeta**](AccountNotificationsMeta.md) |  | 
+**links** | [**PageLinks**](PageLinks.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -26,6 +26,7 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
         operation['responses'] = normalized;
         _untypeUninferredBody(_map(normalized['200']));
         _correctResponse(operation['operationId'], _map(normalized['200']));
+        _addPage(_map(operation));
       }
     }
   }
@@ -107,7 +108,6 @@ const _sharedResponses = {
   'video.storeCommentReplyUpdate': 'CommentReplyList',
   'video.storeCommentUpdate': 'CommentList',
   'settings.blockedAccountSearch': 'ProfileList',
-  'starterKit.accountSearch': 'StarterKitAccountList',
   'selfAccountFeed': 'VideoList',
   'studioAnalytics.likes': 'StudioAnalyticsSeries',
   // One page of items.
@@ -115,6 +115,9 @@ const _sharedResponses = {
   'playlists.index': 'PlaylistPage',
   'playlist.videos': 'PlaylistVideoPage',
   'getFollowingFeed': 'VideoPage',
+  'starterKit.accountSearch': 'StarterKitAccountPage',
+  'video.showHiddenComments': 'CommentPage',
+  'webPublic.commentsThread': 'CommentReplyPage',
 };
 
 /// Names for objects that are part of others, by where one of them is.
@@ -335,6 +338,82 @@ Map<String, dynamic> _requiredObject(Map<String, dynamic> properties) => {
   'required': properties.keys.toList(),
 };
 
+/// Lists that the server returns in pages, although the spec doesn't say so.
+const _pagedLists = {
+  'account.notifications',
+  'settings.blockedAccounts',
+  'starterKit.accountSearch',
+  'starterKit.editKitAccountSearch',
+  'starterKit.getMyKits',
+  'studio.getAvailableVideosForPlaylists',
+  'studio.getPosts',
+  'video.showCommentReplyHistory',
+  'video.showCommentsHistory',
+  'video.showHiddenComments',
+  'video.showVideoHistory',
+  ..._ownerPagedLists,
+  'webPublic.comments',
+  'webPublic.commentsThread',
+};
+
+/// Lists that only have pages for the video's owner. Others get the latest ten.
+const _ownerPagedLists = {'video.showVideoLikes', 'video.showVideoShares'};
+
+/// Has the shape of a page, but always holds every result.
+const _unpagedList = 'search.remoteLookup';
+
+/// Adds what is needed to load the next page of a list: its links and cursor in
+/// the response, and a parameter to pass the cursor back.
+void _addPage(Map<String, dynamic> operation) {
+  final id = operation['operationId'];
+  final response = _map(_map(operation['responses'])['200']);
+  final body = _map(_map(response['content'])['application/json']);
+  final schema = _map(body['schema']);
+  final properties = _map(schema['properties']);
+  if (_pagedLists.contains(id) && properties.isNotEmpty) {
+    const text = {
+      'type': ['string', 'null'],
+    };
+    final page = <String, dynamic>{
+      'path': {...text, 'format': 'uri'},
+      'per_page': {'type': 'integer'},
+      'next_cursor': text,
+      'prev_cursor': text,
+    };
+    final meta = _map(properties['meta']);
+    properties['links'] = _requiredObject({
+      for (final name in ['first', 'last', 'prev', 'next'])
+        name: {...text, 'format': 'uri'},
+    });
+    properties['meta'] = <String, dynamic>{
+      'type': 'object',
+      'properties': {...page, ..._map(meta['properties'])},
+      'required': [...page.keys, ...?meta['required'] as List?],
+    };
+    if (!_ownerPagedLists.contains(id)) {
+      schema['required'] = {
+        ...?schema['required'] as List?,
+        'links',
+        'meta',
+      }.toList();
+    }
+  }
+
+  final meta = _map(properties['meta']);
+  final parameters = (operation['parameters'] ??= <dynamic>[]) as List;
+  if (id != _unpagedList &&
+      _map(meta['properties']).containsKey('next_cursor') &&
+      !parameters.any((parameter) => _map(parameter)['name'] == 'cursor')) {
+    parameters.add(<String, dynamic>{
+      'name': 'cursor',
+      'in': 'query',
+      'description': 'The nextCursor or prevCursor of another page.',
+      'schema': {'type': 'string'},
+    });
+  }
+  if (parameters.isEmpty) operation.remove('parameters');
+}
+
 void _correctResponse(dynamic operationId, Map<String, dynamic> response) {
   final correction = _responseCorrections[operationId];
   final body = _map(_map(response['content'])['application/json']);
@@ -357,7 +436,7 @@ void _untypeUninferredBody(Map<String, dynamic> response) {
 }
 
 /// Properties the server omits although the spec requires them.
-const _optionalProperties = {'has_hidden_comments'};
+const _optionalProperties = {'has_hidden_comments', 'unread_counts'};
 
 /// Types for properties the spec only knows as `null`, or mistypes as strings.
 const _nullPropertyTypes = {
@@ -379,6 +458,12 @@ const _stringPropertyCorrections = {
   'is_owner': 'boolean',
   'can_embed': 'boolean',
   'likes': 'integer',
+  'total_videos': 'integer',
+  // Unread notifications.
+  'activity': 'integer',
+  'followers': 'integer',
+  'system': 'integer',
+  'starterKits': 'integer',
 };
 
 /// Links whose names don't end in `url`.

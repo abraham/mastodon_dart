@@ -240,6 +240,68 @@ void main() {
     });
   });
 
+  group('lists', () {
+    final items = {
+      'data': {'type': 'array', 'items': <String, dynamic>{}},
+    };
+    List<Object?> parameters(Map<String, dynamic> spec) => [
+      for (final parameter
+          in (((spec['paths'] as Map)['/v1/0'] as Map)['get']
+                      as Map)['parameters']
+                  as List? ??
+              [])
+        (parameter as Map)['name'],
+    ];
+
+    test('that return a cursor take one', () {
+      final page = _object({
+        ...items,
+        'meta': _object({
+          'next_cursor': {'type': 'null'},
+        }),
+      });
+
+      expect(parameters(_operations({'feed.getFollowingFeed': page})), [
+        'cursor',
+      ]);
+      expect(parameters(_operations({'search.remoteLookup': page})), isEmpty);
+      expect(parameters(_operations({'video.like': _object(items)})), isEmpty);
+    });
+
+    test('that the spec has no pages for get them', () {
+      final spec = _operations({
+        'account.notifications': _object({
+          ...items,
+          'meta': _object({
+            'unread_counts': _object({
+              'system': {'type': 'string'},
+            }),
+          }),
+        }),
+      });
+
+      expect(parameters(spec), ['cursor']);
+      final page = _schemas(spec)['AccountNotifications'] as Map;
+      expect(page['required'], ['data', 'meta', 'links']);
+      final meta = (page['properties'] as Map)['meta'] as Map;
+      expect((meta['properties'] as Map).keys, [
+        'path',
+        'per_page',
+        'next_cursor',
+        'prev_cursor',
+        'unread_counts',
+      ]);
+      // Only the first page has it.
+      expect(meta['required'], isNot(contains('unread_counts')));
+    });
+
+    test('that only have pages for some people allow none', () {
+      final spec = _operations({'video.showVideoLikes': _object(items)});
+
+      expect((_schemas(spec)['ShowVideoLikes'] as Map)['required'], ['data']);
+    });
+  });
+
   test('drops the bodies of error responses', () {
     final spec = _spec(_object({}));
     Map<String, dynamic> responses() =>

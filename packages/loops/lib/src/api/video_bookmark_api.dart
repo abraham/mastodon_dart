@@ -22,6 +22,7 @@ class VideoBookmarkApi {
   /// Parameters:
   /// * [sort]
   /// * [limit]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -34,6 +35,7 @@ class VideoBookmarkApi {
   Future<Response<VideoPage>> bookmarks({
     String? sort,
     int? limit,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -52,6 +54,7 @@ class VideoBookmarkApi {
     final _queryParameters = <String, dynamic>{
       if (sort != null) r'sort': sort,
       if (limit != null) r'limit': limit,
+      if (cursor != null) r'cursor': cursor,
     };
 
     final _response = await _dio.request<Object>(

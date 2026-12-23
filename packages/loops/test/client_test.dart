@@ -157,6 +157,50 @@ void main() {
     expect(links?.data.single.clicks, 4);
   });
 
+  test('pages through notifications', () async {
+    final requests = <RequestOptions>[];
+    final client = loopsForInstance(Uri.parse(instanceOrigin));
+    client.dio.httpClientAdapter = _Adapter((options) {
+      requests.add(options);
+      final isFirst = !options.queryParameters.containsKey('cursor');
+      return ResponseBody.fromString(
+        jsonEncode({
+          'data': <Object>[],
+          'links': {'first': null, 'last': null, 'prev': null, 'next': null},
+          'meta': {
+            'path': '$instanceOrigin/api/v1/account/notifications',
+            'per_page': 20,
+            'next_cursor': isFirst ? 'page-2' : null,
+            'prev_cursor': null,
+            // The server only sends these with the first page.
+            if (isFirst)
+              'unread_counts': {
+                'activity': 3,
+                'followers': 0,
+                'system': 1,
+                'starterKits': 0,
+              },
+          },
+        }),
+        200,
+        headers: {
+          Headers.contentTypeHeader: ['application/json'],
+        },
+      );
+    });
+    final api = client.getAccountApi();
+
+    final first = (await api.accountNotifications()).data!;
+    expect(first.meta.unreadCounts?.activity, 3);
+
+    final second = await api.accountNotifications(
+      cursor: first.meta.nextCursor,
+    );
+    expect(requests.last.queryParameters, {'cursor': 'page-2'});
+    expect(second.data!.meta.unreadCounts, isNull);
+    expect(second.data!.meta.nextCursor, isNull);
+  });
+
   test('decodes system notifications', () async {
     final requests = <RequestOptions>[];
     final client = loopsForInstance(Uri.parse(instanceOrigin));

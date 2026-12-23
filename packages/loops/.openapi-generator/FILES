@@ -30,8 +30,10 @@ doc/BlockedAccountResource.md
 doc/ChangeEmailRequest.md
 doc/CommentCaptionEditResource.md
 doc/CommentList.md
+doc/CommentPage.md
 doc/CommentReplyCaptionEditResource.md
 doc/CommentReplyList.md
+doc/CommentReplyPage.md
 doc/CommentReplyResource.md
 doc/CommentResource.md
 doc/CommentResult.md
@@ -102,7 +104,7 @@ doc/SettingsUpdatePrivacyRequest.md
 doc/ShowVideoHistory.md
 doc/ShowVideoLikes.md
 doc/ShowVideoShares.md
-doc/StarterKitAccountList.md
+doc/StarterKitAccountPage.md
 doc/StarterKitAccountSearchRequest.md
 doc/StarterKitAddAccount.md
 doc/StarterKitAddAccountAccount.md
@@ -237,8 +239,10 @@ lib/src/model/blocked_account_resource.dart
 lib/src/model/change_email_request.dart
 lib/src/model/comment_caption_edit_resource.dart
 lib/src/model/comment_list.dart
+lib/src/model/comment_page.dart
 lib/src/model/comment_reply_caption_edit_resource.dart
 lib/src/model/comment_reply_list.dart
+lib/src/model/comment_reply_page.dart
 lib/src/model/comment_reply_resource.dart
 lib/src/model/comment_resource.dart
 lib/src/model/comment_result.dart
@@ -300,7 +304,7 @@ lib/src/model/settings_update_privacy_request.dart
 lib/src/model/show_video_history.dart
 lib/src/model/show_video_likes.dart
 lib/src/model/show_video_shares.dart
-lib/src/model/starter_kit_account_list.dart
+lib/src/model/starter_kit_account_page.dart
 lib/src/model/starter_kit_account_search_request.dart
 lib/src/model/starter_kit_add_account.dart
 lib/src/model/starter_kit_add_account_account.dart

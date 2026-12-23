@@ -1325,6 +1325,7 @@ class AccountApi {
   ///
   /// Parameters:
   /// * [type]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1336,6 +1337,7 @@ class AccountApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<AccountNotifications>> accountNotifications({
     String? type,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1351,7 +1353,10 @@ class AccountApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{if (type != null) r'type': type};
+    final _queryParameters = <String, dynamic>{
+      if (type != null) r'type': type,
+      if (cursor != null) r'cursor': cursor,
+    };
 
     final _response = await _dio.request<Object>(
       _path,

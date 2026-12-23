@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getAccountFeedWithCursor**
-> VideoPage getAccountFeedWithCursor(profileId, id, limit)
+> VideoPage getAccountFeedWithCursor(profileId, id, limit, cursor)
 
 
 
@@ -27,9 +27,10 @@ final api = Loops().getFeedApi();
 final String profileId = profileId_example; // String | 
 final int id = 56; // int | 
 final int limit = 56; // int | 
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.getAccountFeedWithCursor(profileId, id, limit);
+    final response = api.getAccountFeedWithCursor(profileId, id, limit, cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling FeedApi->getAccountFeedWithCursor: $e\n');
@@ -43,6 +44,7 @@ Name | Type | Description  | Notes
  **profileId** | **String**|  | 
  **id** | **int**|  | 
  **limit** | **int**|  | [optional] 
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 
@@ -60,7 +62,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFollowingFeed**
-> VideoPage getFollowingFeed()
+> VideoPage getFollowingFeed(cursor)
 
 
 
@@ -69,9 +71,10 @@ No authorization required
 import 'package:loops/api.dart';
 
 final api = Loops().getFeedApi();
+final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
 
 try {
-    final response = api.getFollowingFeed();
+    final response = api.getFollowingFeed(cursor);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling FeedApi->getFollowingFeed: $e\n');
@@ -79,7 +82,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cursor** | **String**| The nextCursor or prevCursor of another page. | [optional] 
 
 ### Return type
 

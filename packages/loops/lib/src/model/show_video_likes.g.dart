@@ -9,6 +9,10 @@ part of 'show_video_likes.dart';
 abstract class _$ShowVideoLikesCWProxy {
   ShowVideoLikes data(List<Map<String, Object?>> data);
 
+  ShowVideoLikes links(PageLinks? links);
+
+  ShowVideoLikes meta(PageMeta? meta);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ShowVideoLikes(...).copyWith.fieldName(value)`.
@@ -17,7 +21,11 @@ abstract class _$ShowVideoLikesCWProxy {
   /// ```dart
   /// ShowVideoLikes(...).copyWith(id: 12, name: "My name")
   /// ```
-  ShowVideoLikes call({List<Map<String, Object?>> data});
+  ShowVideoLikes call({
+    List<Map<String, Object?>> data,
+    PageLinks? links,
+    PageMeta? meta,
+  });
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -30,6 +38,12 @@ class _$ShowVideoLikesCWProxyImpl implements _$ShowVideoLikesCWProxy {
   @override
   ShowVideoLikes data(List<Map<String, Object?>> data) => call(data: data);
 
+  @override
+  ShowVideoLikes links(PageLinks? links) => call(links: links);
+
+  @override
+  ShowVideoLikes meta(PageMeta? meta) => call(meta: meta);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `ShowVideoLikes(...).copyWith.fieldName(value)`.
@@ -39,12 +53,24 @@ class _$ShowVideoLikesCWProxyImpl implements _$ShowVideoLikesCWProxy {
   /// ShowVideoLikes(...).copyWith(id: 12, name: "My name")
   /// ```
   @override
-  ShowVideoLikes call({Object? data = const $CopyWithPlaceholder()}) {
+  ShowVideoLikes call({
+    Object? data = const $CopyWithPlaceholder(),
+    Object? links = const $CopyWithPlaceholder(),
+    Object? meta = const $CopyWithPlaceholder(),
+  }) {
     return ShowVideoLikes(
       data: data == const $CopyWithPlaceholder() || data == null
           ? _value.data
           // ignore: cast_nullable_to_non_nullable
           : data as List<Map<String, Object?>>,
+      links: links == const $CopyWithPlaceholder()
+          ? _value.links
+          // ignore: cast_nullable_to_non_nullable
+          : links as PageLinks?,
+      meta: meta == const $CopyWithPlaceholder()
+          ? _value.meta
+          // ignore: cast_nullable_to_non_nullable
+          : meta as PageMeta?,
     );
   }
 }
@@ -70,9 +96,23 @@ ShowVideoLikes _$ShowVideoLikesFromJson(Map<String, dynamic> json) =>
               .map((e) => e as Map<String, dynamic>)
               .toList(),
         ),
+        links: $checkedConvert(
+          'links',
+          (v) =>
+              v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
+        ),
+        meta: $checkedConvert(
+          'meta',
+          (v) =>
+              v == null ? null : PageMeta.fromJson(v as Map<String, dynamic>),
+        ),
       );
       return val;
     });
 
 Map<String, dynamic> _$ShowVideoLikesToJson(ShowVideoLikes instance) =>
-    <String, dynamic>{'data': instance.data};
+    <String, dynamic>{
+      'data': instance.data,
+      'links': ?instance.links?.toJson(),
+      'meta': ?instance.meta?.toJson(),
+    };

@@ -10,6 +10,7 @@ import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:loops/src/model/comment_list.dart';
+import 'package:loops/src/model/comment_page.dart';
 import 'package:loops/src/model/comment_reply_list.dart';
 import 'package:loops/src/model/comment_reply_resource.dart';
 import 'package:loops/src/model/comment_resource.dart';
@@ -42,6 +43,7 @@ class VideoApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -53,6 +55,7 @@ class VideoApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ShowVideoHistory>> showVideoHistory({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -73,9 +76,14 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -119,6 +127,7 @@ class VideoApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -130,6 +139,7 @@ class VideoApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ShowVideoLikes>> showVideoLikes({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -150,9 +160,14 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -196,6 +211,7 @@ class VideoApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -207,6 +223,7 @@ class VideoApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ShowVideoShares>> showVideoShares({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -227,9 +244,14 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -1026,6 +1048,7 @@ class VideoApi {
   /// * [vid]
   /// * [cid]
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1039,6 +1062,7 @@ class VideoApi {
     required String vid,
     required String cid,
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1072,9 +1096,14 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -1118,6 +1147,7 @@ class VideoApi {
   /// Parameters:
   /// * [vid]
   /// * [cid]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1130,6 +1160,7 @@ class VideoApi {
   Future<Response<VideoShowCommentsHistory>> videoShowCommentsHistory({
     required String vid,
     required String cid,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1157,9 +1188,14 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
@@ -1203,6 +1239,7 @@ class VideoApi {
   ///
   /// Parameters:
   /// * [id]
+  /// * [cursor] - The nextCursor or prevCursor of another page.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1210,10 +1247,11 @@ class VideoApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [CommentList] as data
+  /// Returns a [Future] containing a [Response] with a [CommentPage] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<CommentList>> videoShowHiddenComments({
+  Future<Response<CommentPage>> videoShowHiddenComments({
     required String id,
+    String? cursor,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1234,23 +1272,28 @@ class VideoApi {
       validateStatus: validateStatus,
     );
 
+    final _queryParameters = <String, dynamic>{
+      if (cursor != null) r'cursor': cursor,
+    };
+
     final _response = await _dio.request<Object>(
       _path,
       options: _options,
+      queryParameters: _queryParameters,
       cancelToken: cancelToken,
       onSendProgress: onSendProgress,
       onReceiveProgress: onReceiveProgress,
     );
 
-    CommentList? _responseData;
+    CommentPage? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<CommentList, CommentList>(
+          : deserialize<CommentPage, CommentPage>(
               rawData,
-              'CommentList',
+              'CommentPage',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -1263,7 +1306,7 @@ class VideoApi {
       );
     }
 
-    return Response<CommentList>(
+    return Response<CommentPage>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

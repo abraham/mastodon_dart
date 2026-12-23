@@ -7,13 +7,13 @@ part of 'account_notifications_meta_unread_counts.dart';
 // **************************************************************************
 
 abstract class _$AccountNotificationsMetaUnreadCountsCWProxy {
-  AccountNotificationsMetaUnreadCounts activity(String activity);
+  AccountNotificationsMetaUnreadCounts activity(int activity);
 
-  AccountNotificationsMetaUnreadCounts followers(String followers);
+  AccountNotificationsMetaUnreadCounts followers(int followers);
 
-  AccountNotificationsMetaUnreadCounts system(String system);
+  AccountNotificationsMetaUnreadCounts system(int system);
 
-  AccountNotificationsMetaUnreadCounts starterKits(String starterKits);
+  AccountNotificationsMetaUnreadCounts starterKits(int starterKits);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -24,10 +24,10 @@ abstract class _$AccountNotificationsMetaUnreadCountsCWProxy {
   /// AccountNotificationsMetaUnreadCounts(...).copyWith(id: 12, name: "My name")
   /// ```
   AccountNotificationsMetaUnreadCounts call({
-    String activity,
-    String followers,
-    String system,
-    String starterKits,
+    int activity,
+    int followers,
+    int system,
+    int starterKits,
   });
 }
 
@@ -40,19 +40,19 @@ class _$AccountNotificationsMetaUnreadCountsCWProxyImpl
   final AccountNotificationsMetaUnreadCounts _value;
 
   @override
-  AccountNotificationsMetaUnreadCounts activity(String activity) =>
+  AccountNotificationsMetaUnreadCounts activity(int activity) =>
       call(activity: activity);
 
   @override
-  AccountNotificationsMetaUnreadCounts followers(String followers) =>
+  AccountNotificationsMetaUnreadCounts followers(int followers) =>
       call(followers: followers);
 
   @override
-  AccountNotificationsMetaUnreadCounts system(String system) =>
+  AccountNotificationsMetaUnreadCounts system(int system) =>
       call(system: system);
 
   @override
-  AccountNotificationsMetaUnreadCounts starterKits(String starterKits) =>
+  AccountNotificationsMetaUnreadCounts starterKits(int starterKits) =>
       call(starterKits: starterKits);
 
   /// Creates a new instance with the provided field values.
@@ -74,20 +74,20 @@ class _$AccountNotificationsMetaUnreadCountsCWProxyImpl
       activity: activity == const $CopyWithPlaceholder() || activity == null
           ? _value.activity
           // ignore: cast_nullable_to_non_nullable
-          : activity as String,
+          : activity as int,
       followers: followers == const $CopyWithPlaceholder() || followers == null
           ? _value.followers
           // ignore: cast_nullable_to_non_nullable
-          : followers as String,
+          : followers as int,
       system: system == const $CopyWithPlaceholder() || system == null
           ? _value.system
           // ignore: cast_nullable_to_non_nullable
-          : system as String,
+          : system as int,
       starterKits:
           starterKits == const $CopyWithPlaceholder() || starterKits == null
           ? _value.starterKits
           // ignore: cast_nullable_to_non_nullable
-          : starterKits as String,
+          : starterKits as int,
     );
   }
 }
@@ -115,10 +115,10 @@ _$AccountNotificationsMetaUnreadCountsFromJson(Map<String, dynamic> json) =>
         requiredKeys: const ['activity', 'followers', 'system', 'starterKits'],
       );
       final val = AccountNotificationsMetaUnreadCounts(
-        activity: $checkedConvert('activity', (v) => v as String),
-        followers: $checkedConvert('followers', (v) => v as String),
-        system: $checkedConvert('system', (v) => v as String),
-        starterKits: $checkedConvert('starterKits', (v) => v as String),
+        activity: $checkedConvert('activity', (v) => (v as num).toInt()),
+        followers: $checkedConvert('followers', (v) => (v as num).toInt()),
+        system: $checkedConvert('system', (v) => (v as num).toInt()),
+        starterKits: $checkedConvert('starterKits', (v) => (v as num).toInt()),
       );
       return val;
     });
