@@ -41,15 +41,27 @@ esac
 
 cd "packages/${CLIENT}_generator"
 
-# The generator downloads this if it's missing, but waits forever if that stalls.
+# The generator downloads this if it's missing, but can hang when that fails.
+# Maven Central often limits requests from CI, so fall back to Google's mirror.
 VERSION=$(jq -r '.openapiGeneratorVersion' openapi_generator_config.json)
-JAR=.dart_tool/openapi_generator_cache/openapi-generator-cli-$VERSION.jar
-if [ ! -f "$JAR" ]; then
-  curl --fail --silent --show-error --create-dirs --output "$JAR.part" \
+NAME=openapi-generator-cli-$VERSION.jar
+JAR=.dart_tool/openapi_generator_cache/$NAME
+for MAVEN in \
+  https://repo1.maven.org/maven2 \
+  https://maven-central.storage-download.googleapis.com/maven2; do
+  if [ -f "$JAR" ]; then
+    break
+  fi
+  if curl --fail --silent --show-error --create-dirs --output "$JAR.part" \
     --connect-timeout 10 --speed-limit 10000 --speed-time 15 \
-    --retry 5 --retry-all-errors \
-    "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/$VERSION/openapi-generator-cli-$VERSION.jar"
-  mv "$JAR.part" "$JAR"
+    --retry 2 --retry-all-errors \
+    "$MAVEN/org/openapitools/openapi-generator-cli/$VERSION/$NAME"; then
+    mv "$JAR.part" "$JAR"
+  fi
+done
+if [ ! -f "$JAR" ]; then
+  echo "Could not download $NAME" >&2
+  exit 1
 fi
 
 dart run build_runner clean
