@@ -12,6 +12,8 @@ This starts an empty server, adds test accounts, runs the tests in [packages/loo
 - `KEEP_SERVER=1` leaves the server running, at `http://localhost:18080`. Sign in as `alice@example.com` with `password`. The next run replaces it.
 - `LOOPS_SERVER_PORT` changes the port.
 
+CI runs these tests on every pull request. It downloads the image that [test_server.yml](../../.github/workflows/test_server.yml) publishes from `main`, or builds it if the pull request changes the server. That image is only for Intel, so other computers always build their own.
+
 ## Server version
 
 [loops_server.json](../../loops_server.json) has the commit of the server to use. The [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action opens a pull request each week for the latest one. If the tests fail on it, the server's API has probably changed. To update it yourself, run `./scripts/update_sha loops_server`.

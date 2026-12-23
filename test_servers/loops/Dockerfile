@@ -6,6 +6,10 @@ ADD https://github.com/joinloops/loops-server.git#${SERVER_SHA} /
 
 FROM serversideup/php:8.5-frankenphp
 
+LABEL org.opencontainers.image.source=https://github.com/abraham/fediverse_dart
+LABEL org.opencontainers.image.description="Loops server for testing the loops Dart client. Source: test_servers/loops"
+LABEL org.opencontainers.image.licenses=AGPL-3.0
+
 USER root
 
 RUN apt-get update \

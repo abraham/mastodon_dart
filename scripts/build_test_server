@@ -2,6 +2,9 @@
 # Builds the image of a client's test server, unless it was already built, and
 # prints its name. The name changes with the server's version and our files.
 # Usage: ./scripts/build_test_server <client>
+#
+# Set TEST_SERVER_REGISTRY to download the image from there if it has it, as CI
+# does with the one that scripts/ci/publish_test_server uploads.
 set -euo pipefail
 
 CLIENT=${1:?Usage: ./scripts/build_test_server <client>}
@@ -13,7 +16,12 @@ TAG=$(cat "${CLIENT}_server.json" "$SERVER/Dockerfile" "$SERVER/server.patch" |
   git hash-object --stdin | cut -c1-12)
 IMAGE=$NAME:$TAG
 
-if ! docker image inspect "$IMAGE" > /dev/null 2>&1; then
+if docker image inspect "$IMAGE" > /dev/null 2>&1; then
+  echo "Using $IMAGE" >&2
+elif [ -n "${TEST_SERVER_REGISTRY:-}" ] &&
+  docker pull --quiet "$TEST_SERVER_REGISTRY/$CLIENT-server:$TAG" >&2; then
+  docker tag "$TEST_SERVER_REGISTRY/$CLIENT-server:$TAG" "$IMAGE"
+else
   docker build --build-arg "SERVER_SHA=$SHA" --tag "$IMAGE" "$SERVER" >&2
 
   # Each image takes about 2 GB, so only keep the current one.

@@ -30,6 +30,24 @@ jobs:
       - run: dart pub get
       - run: ./scripts/check_client "$CLIENT"
 
+  # Uses the image from test_server.yml. It's built here if a pull request
+  # changes it.
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_SERVER_REGISTRY: ghcr.io/abraham/fediverse_dart
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dart-lang/setup-dart@v1.9.0
+        with:
+          sdk: ${{ env.DART_SDK_VERSION }}
+
+      - run: dart pub get
+      - run: ./scripts/test_server loops
+
   lint:
     runs-on: ubuntu-latest
     env:
@@ -65,7 +83,7 @@ jobs:
 
   ci-required:
     if: ${{ !cancelled() }}
-    needs: [build, lint, commits]
+    needs: [build, server, lint, commits]
     runs-on: ubuntu-latest
     permissions: {}
     steps:
