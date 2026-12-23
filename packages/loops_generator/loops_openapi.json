@@ -4802,7 +4802,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StudioAnalyticsSeries"
+                  "$ref": "#/components/schemas/StudioAnalyticsVideoViews"
                 }
               }
             }
@@ -4932,7 +4932,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TextResult"
+                  "$ref": "#/components/schemas/StudioAnalyticsProfileLinks"
                 }
               }
             }
@@ -9591,14 +9591,47 @@
           "date": {
             "type": "string",
             "format": "date"
+          },
+          "count": {
+            "type": "integer"
           }
         },
         "required": [
-          "date"
-        ],
-        "additionalProperties": {
-          "type": "integer"
-        }
+          "date",
+          "count"
+        ]
+      },
+      "StudioAnalyticsViewsPoint": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "views": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "date",
+          "views"
+        ]
+      },
+      "ProfileLinkClicks": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "clicks": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "url",
+          "clicks"
+        ]
       },
       "StatusResult": {
         "type": "object",
@@ -9988,7 +10021,7 @@
             }
           },
           "total": {
-            "type": "string"
+            "type": "integer"
           },
           "range": {
             "type": "integer"
@@ -10763,6 +10796,42 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/StudioVideoResource"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "StudioAnalyticsVideoViews": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudioAnalyticsViewsPoint"
+            }
+          },
+          "total": {
+            "type": "integer"
+          },
+          "range": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "range"
+        ]
+      },
+      "StudioAnalyticsProfileLinks": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileLinkClicks"
             }
           }
         },

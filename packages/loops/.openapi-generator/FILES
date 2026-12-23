@@ -76,6 +76,7 @@ doc/PlaylistResource.md
 doc/PlaylistResult.md
 doc/PlaylistVideoPage.md
 doc/PlaylistsUpdateRequest.md
+doc/ProfileLinkClicks.md
 doc/ProfileList.md
 doc/ProfileResource.md
 doc/ReorderPlaylistOrderRequest.md
@@ -126,7 +127,10 @@ doc/StoreCommentUpdateRequest.md
 doc/StoreReportRequest.md
 doc/StudioAnalyticsApi.md
 doc/StudioAnalyticsPoint.md
+doc/StudioAnalyticsProfileLinks.md
 doc/StudioAnalyticsSeries.md
+doc/StudioAnalyticsVideoViews.md
+doc/StudioAnalyticsViewsPoint.md
 doc/StudioApi.md
 doc/StudioGetAvailableVideosForPlaylists.md
 doc/StudioGetPosts.md
@@ -272,6 +276,7 @@ lib/src/model/playlist_resource.dart
 lib/src/model/playlist_result.dart
 lib/src/model/playlist_video_page.dart
 lib/src/model/playlists_update_request.dart
+lib/src/model/profile_link_clicks.dart
 lib/src/model/profile_list.dart
 lib/src/model/profile_resource.dart
 lib/src/model/reorder_playlist_order_request.dart
@@ -317,7 +322,10 @@ lib/src/model/store_comment_request.dart
 lib/src/model/store_comment_update_request.dart
 lib/src/model/store_report_request.dart
 lib/src/model/studio_analytics_point.dart
+lib/src/model/studio_analytics_profile_links.dart
 lib/src/model/studio_analytics_series.dart
+lib/src/model/studio_analytics_video_views.dart
+lib/src/model/studio_analytics_views_point.dart
 lib/src/model/studio_get_available_videos_for_playlists.dart
 lib/src/model/studio_get_posts.dart
 lib/src/model/studio_get_posts_meta.dart

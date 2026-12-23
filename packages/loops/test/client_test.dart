@@ -110,6 +110,53 @@ void main() {
     expect(requests.single.headers['Authorization'], 'Bearer test-token');
   });
 
+  test('decodes studio analytics', () async {
+    Future<T?> get<T>(
+      Object body,
+      Future<Response<T>> Function(StudioAnalyticsApi api) request,
+    ) async {
+      final client = loopsForInstance(Uri.parse(instanceOrigin));
+      client.dio.httpClientAdapter = _Adapter(
+        (_) => ResponseBody.fromString(
+          jsonEncode(body),
+          200,
+          headers: {
+            Headers.contentTypeHeader: ['application/json'],
+          },
+        ),
+      );
+      return (await request(client.getStudioAnalyticsApi())).data;
+    }
+
+    final likes = await get({
+      'data': [
+        {'date': '2026-12-01', 'count': 3},
+        {'date': '2026-12-02', 'count': 0},
+      ],
+      'total': 3,
+      'range': 30,
+    }, (api) => api.studioAnalyticsLikes());
+    expect(likes?.total, 3);
+    expect(likes?.data.first.count, 3);
+    expect(likes?.data.first.date, DateTime(2026, 12));
+
+    final views = await get({
+      'data': [
+        {'date': '2026-12-01', 'views': 5},
+      ],
+      'total': 5,
+      'range': 7,
+    }, (api) => api.studioAnalyticsVideoViews());
+    expect(views?.data.single.views, 5);
+
+    final links = await get({
+      'data': [
+        {'url': 'https://example.test', 'clicks': 4},
+      ],
+    }, (api) => api.studioAnalyticsProfileLinks());
+    expect(links?.data.single.clicks, 4);
+  });
+
   test('escapes links in query parameters', () async {
     final requests = <RequestOptions>[];
     const link = 'https://remote.example/v/1?a=1&b=2';

@@ -25,6 +25,7 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
         final normalized = _map(_normalizeResponse(responses));
         operation['responses'] = normalized;
         _untypeUninferredBody(_map(normalized['200']));
+        _correctResponse(operation['operationId'], _map(normalized['200']));
       }
     }
   }
@@ -108,7 +109,7 @@ const _sharedResponses = {
   'settings.blockedAccountSearch': 'ProfileList',
   'starterKit.accountSearch': 'StarterKitAccountList',
   'selfAccountFeed': 'VideoList',
-  'studioAnalytics.videoViews': 'StudioAnalyticsSeries',
+  'studioAnalytics.likes': 'StudioAnalyticsSeries',
   // One page of items.
   'accountFollowing': 'FollowingPage',
   'playlists.index': 'PlaylistPage',
@@ -116,7 +117,7 @@ const _sharedResponses = {
   'getFollowingFeed': 'VideoPage',
 };
 
-/// Names for objects that are part of several others, by where one of them is.
+/// Names for objects that are part of others, by where one of them is.
 const _sharedParts = {
   'BlockedAccountResource.account': 'AccountSummary',
   'SearchResultResource.links': 'PageLinks',
@@ -124,7 +125,9 @@ const _sharedParts = {
   'account.markAllNotificationsAsRead.error': 'StatusError',
   'klipy.trending.items.preview': 'KlipyMedia',
   'klipy.trending.items': 'KlipyItem',
-  'studioAnalytics.videoViews.data': 'StudioAnalyticsPoint',
+  'studioAnalytics.likes.data': 'StudioAnalyticsPoint',
+  'studioAnalytics.videoViews.data': 'StudioAnalyticsViewsPoint',
+  'studioAnalytics.profileLinks.data': 'ProfileLinkClicks',
 };
 
 /// Moves returned objects to named schemas.
@@ -281,6 +284,44 @@ Set<String> _words(String name) => {
   for (final match in RegExp('[A-Za-z][a-z0-9]*').allMatches(name))
     match[0]!.toLowerCase().replaceFirst(RegExp(r's$'), ''),
 };
+
+/// Responses the spec gets wrong, from what the server's source returns.
+final _responseCorrections = {
+  'studioAnalytics.videoViews': _analyticsSeries('views'),
+  for (final name in ['comments', 'likes', 'newFollowers', 'shares'])
+    'studioAnalytics.$name': _analyticsSeries('count'),
+  'studioAnalytics.profileLinks': _requiredObject({
+    'data': _list({'url': 'string', 'clicks': 'integer'}),
+  }),
+};
+
+/// A count for each day. The spec has the total as a string, and no counts.
+Map<String, dynamic> _analyticsSeries(String count) => _requiredObject({
+  'data': _list({'date': 'string', count: 'integer'}),
+  'total': {'type': 'integer'},
+  'range': {'type': 'integer'},
+});
+
+Map<String, dynamic> _list(Map<String, String> fields) => {
+  'type': 'array',
+  'items': _requiredObject({
+    for (final MapEntry(:key, :value) in fields.entries) key: {'type': value},
+  }),
+};
+
+Map<String, dynamic> _requiredObject(Map<String, dynamic> properties) => {
+  'type': 'object',
+  'properties': properties,
+  'required': properties.keys.toList(),
+};
+
+void _correctResponse(dynamic operationId, Map<String, dynamic> response) {
+  final correction = _responseCorrections[operationId];
+  final body = _map(_map(response['content'])['application/json']);
+  // A reference means that the snapshot is already normalized.
+  if (correction == null || _map(body['schema']).containsKey(r'$ref')) return;
+  body['schema'] = _normalizeResponse(correction);
+}
 
 /// Drops the body type of a [response] whose shape the spec could not infer.
 ///

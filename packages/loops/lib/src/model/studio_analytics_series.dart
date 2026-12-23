@@ -30,7 +30,7 @@ class StudioAnalyticsSeries {
   final List<StudioAnalyticsPoint> data;
 
   @JsonKey(name: r'total', required: true, includeIfNull: false)
-  final String total;
+  final int total;
 
   @JsonKey(name: r'range', required: true, includeIfNull: false)
   final int range;

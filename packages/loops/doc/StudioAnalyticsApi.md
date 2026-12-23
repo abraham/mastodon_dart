@@ -130,7 +130,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsProfileLinks**
-> TextResult studioAnalyticsProfileLinks()
+> StudioAnalyticsProfileLinks studioAnalyticsProfileLinks()
 
 
 
@@ -153,7 +153,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**TextResult**](TextResult.md)
+[**StudioAnalyticsProfileLinks**](StudioAnalyticsProfileLinks.md)
 
 ### Authorization
 
@@ -241,7 +241,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsVideoViews**
-> StudioAnalyticsSeries studioAnalyticsVideoViews()
+> StudioAnalyticsVideoViews studioAnalyticsVideoViews()
 
 
 
@@ -264,7 +264,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsSeries**](StudioAnalyticsSeries.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 

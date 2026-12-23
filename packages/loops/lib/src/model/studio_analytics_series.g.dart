@@ -9,7 +9,7 @@ part of 'studio_analytics_series.dart';
 abstract class _$StudioAnalyticsSeriesCWProxy {
   StudioAnalyticsSeries data(List<StudioAnalyticsPoint> data);
 
-  StudioAnalyticsSeries total(String total);
+  StudioAnalyticsSeries total(int total);
 
   StudioAnalyticsSeries range(int range);
 
@@ -23,7 +23,7 @@ abstract class _$StudioAnalyticsSeriesCWProxy {
   /// ```
   StudioAnalyticsSeries call({
     List<StudioAnalyticsPoint> data,
-    String total,
+    int total,
     int range,
   });
 }
@@ -41,7 +41,7 @@ class _$StudioAnalyticsSeriesCWProxyImpl
       call(data: data);
 
   @override
-  StudioAnalyticsSeries total(String total) => call(total: total);
+  StudioAnalyticsSeries total(int total) => call(total: total);
 
   @override
   StudioAnalyticsSeries range(int range) => call(range: range);
@@ -68,7 +68,7 @@ class _$StudioAnalyticsSeriesCWProxyImpl
       total: total == const $CopyWithPlaceholder() || total == null
           ? _value.total
           // ignore: cast_nullable_to_non_nullable
-          : total as String,
+          : total as int,
       range: range == const $CopyWithPlaceholder() || range == null
           ? _value.range
           // ignore: cast_nullable_to_non_nullable
@@ -100,7 +100,7 @@ StudioAnalyticsSeries _$StudioAnalyticsSeriesFromJson(
           .map((e) => StudioAnalyticsPoint.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
-    total: $checkedConvert('total', (v) => v as String),
+    total: $checkedConvert('total', (v) => (v as num).toInt()),
     range: $checkedConvert('range', (v) => (v as num).toInt()),
   );
   return val;

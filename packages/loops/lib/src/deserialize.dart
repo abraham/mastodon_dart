@@ -64,6 +64,7 @@ import 'package:loops/src/model/playlist_resource.dart';
 import 'package:loops/src/model/playlist_result.dart';
 import 'package:loops/src/model/playlist_video_page.dart';
 import 'package:loops/src/model/playlists_update_request.dart';
+import 'package:loops/src/model/profile_link_clicks.dart';
 import 'package:loops/src/model/profile_list.dart';
 import 'package:loops/src/model/profile_resource.dart';
 import 'package:loops/src/model/reorder_playlist_order_request.dart';
@@ -109,7 +110,10 @@ import 'package:loops/src/model/store_comment_request.dart';
 import 'package:loops/src/model/store_comment_update_request.dart';
 import 'package:loops/src/model/store_report_request.dart';
 import 'package:loops/src/model/studio_analytics_point.dart';
+import 'package:loops/src/model/studio_analytics_profile_links.dart';
 import 'package:loops/src/model/studio_analytics_series.dart';
+import 'package:loops/src/model/studio_analytics_video_views.dart';
+import 'package:loops/src/model/studio_analytics_views_point.dart';
 import 'package:loops/src/model/studio_get_available_videos_for_playlists.dart';
 import 'package:loops/src/model/studio_get_posts.dart';
 import 'package:loops/src/model/studio_get_posts_meta.dart';
@@ -387,6 +391,9 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'PlaylistsUpdateRequest':
       return PlaylistsUpdateRequest.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'ProfileLinkClicks':
+      return ProfileLinkClicks.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'ProfileList':
       return ProfileList.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'ProfileResource':
@@ -539,8 +546,17 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'StudioAnalyticsPoint':
       return StudioAnalyticsPoint.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'StudioAnalyticsProfileLinks':
+      return StudioAnalyticsProfileLinks.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
     case 'StudioAnalyticsSeries':
       return StudioAnalyticsSeries.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsVideoViews':
+      return StudioAnalyticsVideoViews.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioAnalyticsViewsPoint':
+      return StudioAnalyticsViewsPoint.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StudioGetAvailableVideosForPlaylists':
       return StudioGetAvailableVideosForPlaylists.fromJson(

@@ -17,18 +17,23 @@ part 'studio_analytics_point.g.dart';
 )
 class StudioAnalyticsPoint {
   /// Returns a new [StudioAnalyticsPoint] instance.
-  StudioAnalyticsPoint({required this.date});
+  StudioAnalyticsPoint({required this.date, required this.count});
 
   @JsonKey(name: r'date', required: true, includeIfNull: false)
   final DateTime date;
 
+  @JsonKey(name: r'count', required: true, includeIfNull: false)
+  final int count;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is StudioAnalyticsPoint && other.date == date;
+      other is StudioAnalyticsPoint &&
+          other.date == date &&
+          other.count == count;
 
   @override
-  int get hashCode => date.hashCode;
+  int get hashCode => date.hashCode + count.hashCode;
 
   factory StudioAnalyticsPoint.fromJson(Map<String, dynamic> json) =>
       _$StudioAnalyticsPointFromJson(json);
