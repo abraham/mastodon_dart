@@ -33,7 +33,7 @@ Building needs Dart, Java, `git`, `curl` and `jq`. Checking also needs Node. `[c
 - `./scripts/build [client]` to generate the code
 - `./scripts/test [client]` to run the tests, after a build
 - `./scripts/test_live loops` to run read-only checks against a real server
-- `./scripts/test_server loops` to test against a [local server](./test_servers/loops) in Docker
+- `./scripts/test_server <client>` to test Loops or Pixelfed against a [local server](./test_servers) in Docker
 - `./scripts/analyze` to lint the code
 - `./scripts/format` to format the code
 

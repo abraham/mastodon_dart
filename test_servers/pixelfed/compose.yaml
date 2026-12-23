@@ -1,0 +1,63 @@
+name: pixelfed-test-server
+
+services:
+  app:
+    # The first version with every endpoint in the docs. Dependabot doesn't
+    # update a beta, so change this to v0.16.0 when it's released.
+    image: ghcr.io/pixelfed/pixelfed:v0.16.0-beta1
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:${TEST_SERVER_PORT:-18080}:8080
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      # Only for this server, which is reachable from this computer alone.
+      APP_KEY: base64:MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=
+      APP_URL: http://localhost:${TEST_SERVER_PORT:-18080}
+      APP_DOMAIN: localhost
+      ADMIN_DOMAIN: localhost
+      FORCE_HTTPS_URLS: "false"
+      SSL_MODE: "off"
+      SESSION_SECURE_COOKIE: "false"
+      OAUTH_ENABLED: "true"
+      STORIES_ENABLED: "true"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_DATABASE: pixelfed
+      DB_USERNAME: pixelfed
+      DB_PASSWORD: pixelfed
+      REDIS_HOST: redis
+      # The server's cache can change the type of some fields, so test with it.
+      CACHE_STORE: redis
+      # Finish jobs before responding, so tests don't need to wait for them.
+      QUEUE_CONNECTION: sync
+      IMAGE_DRIVER: vips
+      BROADCAST_DRIVER: log
+      LOG_CHANNEL: stderr
+      MAIL_DRIVER: log
+      AUTORUN_ENABLED: "true"
+
+  db:
+    # Pixelfed can't create its tables on MySQL 9, which no longer has md5.
+    image: mariadb:12
+    environment:
+      MARIADB_DATABASE: pixelfed
+      MARIADB_USER: pixelfed
+      MARIADB_PASSWORD: pixelfed
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs: /var/lib/mysql
+    healthcheck:
+      test: healthcheck.sh --connect --innodb_initialized
+      interval: 2s
+      retries: 60
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: redis-cli ping
+      interval: 2s
+      retries: 30

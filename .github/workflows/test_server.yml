@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - sources.json
-      - test_servers/**
+      - test_servers/loops/**
       - scripts/build_test_server
       - scripts/ci/publish_test_server
       - .github/workflows/test_server.yml

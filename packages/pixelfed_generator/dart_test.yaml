@@ -1,0 +1,3 @@
+tags:
+  server:
+    skip: "Needs a test server. Run ./scripts/test_server pixelfed from the repository root."
