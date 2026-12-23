@@ -11,9 +11,11 @@ CLIENT=${1:?Usage: ./scripts/build_test_server <client>}
 SERVER=test_servers/$CLIENT
 NAME=fediverse-dart/$CLIENT-server
 
-SHA=$(jq -r '.sha' "${CLIENT}_server.json")
-TAG=$(cat "${CLIENT}_server.json" "$SERVER/Dockerfile" "$SERVER/server.patch" |
-  git hash-object --stdin | cut -c1-12)
+SHA=$(jq -er --arg source "${CLIENT}_server" '.[$source].sha' sources.json)
+TAG=$({
+  echo "$SHA"
+  cat "$SERVER/Dockerfile" "$SERVER/server.patch"
+} | git hash-object --stdin | cut -c1-12)
 IMAGE=$NAME:$TAG
 
 if docker image inspect "$IMAGE" > /dev/null 2>&1; then

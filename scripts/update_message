@@ -7,9 +7,17 @@ set -euo pipefail
 
 CLIENT=${1:?Usage: ./scripts/update_message <client|loops_server>}
 
+old_sha() {
+  git show HEAD:sources.json | jq -r ".$CLIENT.sha"
+}
+
+new_sha() {
+  jq -r ".$CLIENT.sha" sources.json
+}
+
 if [ "$CLIENT" = loops_server ]; then
-  OLD=$(git show HEAD:loops_server.json | jq -r .sha)
-  NEW=$(jq -r .sha loops_server.json)
+  OLD=$(old_sha)
+  NEW=$(new_sha)
   echo "test(loops): update the test server to ${NEW:0:7}"
   echo
   echo "Server-changes: https://github.com/joinloops/loops-server/compare/${OLD:0:7}...${NEW:0:7}"
@@ -31,15 +39,15 @@ case "$CLIENT" in
     if [ "$OLD" = "$NEW" ]; then
       NAME="mastodon-openapi spec"
       REPO=abraham/mastodon-openapi
-      OLD=$(git show HEAD:mastodon_openapi.json | jq -r .sha)
-      NEW=$(jq -r .sha mastodon_openapi.json)
+      OLD=$(old_sha)
+      NEW=$(new_sha)
     fi
     ;;
   pixelfed)
     NAME="Pixelfed API docs"
     REPO=pixelfed/api-docs
-    OLD=$(git show HEAD:pixelfed_docs.json | jq -r .sha)
-    NEW=$(jq -r .sha pixelfed_docs.json)
+    OLD=$(old_sha)
+    NEW=$(new_sha)
     ;;
   *)
     echo "No spec source to compare for: $CLIENT" >&2

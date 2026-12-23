@@ -14,7 +14,7 @@ CLIENT=$1
 
 case "$CLIENT" in
   mastodon)
-    SHA=$(jq -r '.sha' mastodon_openapi.json)
+    SHA=$(jq -r '.mastodon.sha' sources.json)
     curl --silent --show-error --location \
       "https://github.com/abraham/mastodon-openapi/raw/${SHA}/dist/schema.json" \
       --output packages/mastodon_generator/mastodon_openapi.json
@@ -23,7 +23,7 @@ case "$CLIENT" in
     (cd packages/loops_generator && dart run tool/normalize_spec.dart)
     ;;
   pixelfed)
-    SHA=$(jq -r '.sha' pixelfed_docs.json)
+    SHA=$(jq -r '.pixelfed.sha' sources.json)
     DOCS=packages/pixelfed_openapi/.docs
     if [ ! -d "$DOCS/.git" ]; then
       git clone --quiet https://github.com/pixelfed/api-docs "$DOCS"

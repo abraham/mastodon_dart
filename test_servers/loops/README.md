@@ -16,7 +16,7 @@ CI runs these tests on every pull request. It downloads the image that [test_ser
 
 ## Server version
 
-[loops_server.json](../../loops_server.json) has the commit of the server to use. The [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action opens a pull request each week for the latest one. If the tests fail on it, the server's API has probably changed. To update it yourself, run `./scripts/update_sha loops_server`.
+`loops_server` in [sources.json](../../sources.json) has the commit of the server to use. The [update](https://github.com/abraham/fediverse_dart/actions/workflows/update.yml) action opens a pull request each week for the latest one. If the tests fail on it, the server's API has probably changed. To update it yourself, run `./scripts/update_sha loops_server`.
 
 [server.patch](./server.patch) makes two changes to the server's configuration: it stores files locally instead of on S3, and processes videos before responding. If it no longer applies after an update, make the same changes in a clone of the server at that commit, and save them with `git diff`.
 

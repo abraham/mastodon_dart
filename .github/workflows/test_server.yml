@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - loops_server.json
+      - sources.json
       - test_servers/**
       - scripts/build_test_server
       - scripts/ci/publish_test_server

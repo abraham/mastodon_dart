@@ -1,0 +1,14 @@
+{
+  "mastodon": {
+    "repo": "abraham/mastodon-openapi",
+    "sha": "001c5ae1862a4310617842035b59bf395c9ee518"
+  },
+  "pixelfed": {
+    "repo": "pixelfed/api-docs",
+    "sha": "8ad5dea02b6348e1b399f8274030b19731c3de71"
+  },
+  "loops_server": {
+    "repo": "joinloops/loops-server",
+    "sha": "00f851c33faaf38347cc2873c21691e3f6fc77a9"
+  }
+}
