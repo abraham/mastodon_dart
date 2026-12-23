@@ -10,7 +10,7 @@ This starts an empty server, adds test accounts, runs the tests in [packages/loo
 
 - Arguments after `loops` go to `dart test`, such as `--name commenting`.
 - `KEEP_SERVER=1` leaves the server running, at `http://localhost:18080`. Sign in as `alice@example.com` with `password`. The next run replaces it.
-- `LOOPS_SERVER_PORT` changes the port.
+- `TEST_SERVER_PORT` changes the port.
 
 CI runs these tests on every pull request. It downloads the image that [test_server.yml](../../.github/workflows/test_server.yml) publishes from `main`, or builds it if the pull request changes the server. That image is only for Intel, so other computers always build their own.
 

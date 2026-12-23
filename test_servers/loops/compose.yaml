@@ -2,20 +2,20 @@ name: loops-test-server
 
 services:
   app:
-    image: ${LOOPS_SERVER_IMAGE:?Run ./scripts/test_server loops}
+    image: ${TEST_SERVER_IMAGE:?Run ./scripts/test_server loops}
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
     ports:
-      - 127.0.0.1:${LOOPS_SERVER_PORT:-18080}:8080
+      - 127.0.0.1:${TEST_SERVER_PORT:-18080}:8080
     environment:
       APP_ENV: local
       APP_DEBUG: "true"
       # Only for this server, which is reachable from this computer alone.
       APP_KEY: base64:MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=
-      APP_URL: http://localhost:${LOOPS_SERVER_PORT:-18080}
+      APP_URL: http://localhost:${TEST_SERVER_PORT:-18080}
       FORCE_HTTPS: "false"
       SSL_MODE: "off"
       SESSION_SECURE_COOKIE: "false"
@@ -30,7 +30,7 @@ services:
       # Finish jobs before responding, so tests don't need to wait for them.
       QUEUE_CONNECTION: sync
       # server.patch stores these files locally.
-      AWS_URL: http://localhost:${LOOPS_SERVER_PORT:-18080}/storage
+      AWS_URL: http://localhost:${TEST_SERVER_PORT:-18080}/storage
       BROADCAST_CONNECTION: log
       LOG_CHANNEL: stderr
       MAIL_MAILER: log

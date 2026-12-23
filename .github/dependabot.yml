@@ -35,7 +35,8 @@ updates:
       prefix: "chore"
       include: "scope"
   - package-ecosystem: "docker-compose"
-    directory: "/test_servers/loops"
+    directories:
+      - "/test_servers/*"
     schedule:
       interval: "weekly"
     commit-message:

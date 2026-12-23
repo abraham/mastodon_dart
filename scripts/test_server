@@ -14,8 +14,11 @@ if [ ! -f "$SERVER/compose.yaml" ]; then
   exit 1
 fi
 
-IMAGE=$(./scripts/build_test_server "$CLIENT")
-export LOOPS_SERVER_IMAGE=$IMAGE
+# Without a Dockerfile, compose.yaml uses an image that the server publishes.
+if [ -f "$SERVER/Dockerfile" ]; then
+  TEST_SERVER_IMAGE=$(./scripts/build_test_server "$CLIENT")
+  export TEST_SERVER_IMAGE
+fi
 
 compose() {
   docker compose --file "$SERVER/compose.yaml" "$@"
@@ -42,8 +45,16 @@ compose exec -T app sh -c '
   ffmpeg -v error -f lavfi -i testsrc=size=360x640:duration=1 \
     -f lavfi -i sine=duration=1 -pix_fmt yuv420p /tmp/video.mp4
   cat /tmp/video.mp4' > "$FILES/video.mp4"
+compose exec -T app sh -c '
+  ffmpeg -v error -f lavfi -i testsrc=size=640x640 -frames:v 1 /tmp/photo.jpg
+  cat /tmp/photo.jpg' > "$FILES/photo.jpg"
 
-export TEST_SERVER_URL=http://localhost:${LOOPS_SERVER_PORT:-18080}
+export TEST_SERVER_URL=http://localhost:${TEST_SERVER_PORT:-18080}
 export TEST_SERVER_FILES=$FILES
-# The test files share the server's accounts, so run one at a time.
-(cd "packages/$CLIENT" && dart test --run-skipped --tags server --concurrency 1 "$@" test/server)
+# The tests are with the client, or with its generator if the build replaces
+# the client's tests.
+TESTS=$(ls -d "packages/$CLIENT"*/test/server)
+# The test files share the server's accounts, so run one at a time. The default
+# reporter leaves out the responses that failed.
+(cd "${TESTS%/test/server}" &&
+  dart test --run-skipped --tags server --concurrency 1 --reporter expanded "$@" test/server)

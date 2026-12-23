@@ -10,6 +10,7 @@ Building needs Dart, Java, `git` and `jq`. From the root of this repository:
 - `./scripts/analyze` to lint the code
 - `./scripts/format` to format the code
 - `./scripts/test pixelfed` to run the tests, after a build
+- `./scripts/test_server pixelfed` to test against a [real server](../../test_servers/pixelfed/README.md) in Docker
 
 Everything in `packages/pixelfed` is generated except `lib/pagination.dart`, `lib/json_readers.dart`, `example/`, `pubspec.yaml` and `CHANGELOG.md`.
 
@@ -19,4 +20,4 @@ Everything in `packages/pixelfed` is generated except `lib/pagination.dart`, `li
 - `openapi_generator_cli_config.json`: more options, including Dart names for parameters such as `_pe` and `types[]`.
 - `lib/hacks.dart`: patches applied to the generated code. The build fails when one no longer matches anything.
 - `readme_introduction.md`: the first part of the `pixelfed` README.
-- `test/`: tests of the generated client, including decoding every sample in the Pixelfed docs.
+- `test/`: tests of the generated client, including decoding every sample in the Pixelfed docs. Those in `test/server` need a real server. They're here because the build replaces the tests in `packages/pixelfed`.
