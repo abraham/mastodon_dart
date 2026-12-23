@@ -53,7 +53,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/blocked-account-search';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -143,7 +143,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/blocked-accounts';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -215,7 +215,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/birthdate';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -283,7 +283,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/account/delete';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -375,7 +375,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/account/disable';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -466,7 +466,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/confirm-2fa';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -554,7 +554,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/delete-avatar';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -619,7 +619,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/disable-2fa';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -692,7 +692,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/privacy';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -756,7 +756,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/security-config';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -823,7 +823,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/birthdate';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -911,7 +911,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/setup-2fa';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -977,7 +977,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/bio';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -1058,7 +1058,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/profile-bio';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -1137,7 +1137,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/total-blocked-accounts';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -1205,7 +1205,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/update-avatar';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'multipart/form-data',
       validateStatus: validateStatus,
@@ -1290,7 +1290,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/update-password';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -1380,7 +1380,7 @@ class SettingsApi {
     final _path = r'/v1/account/settings/privacy';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,

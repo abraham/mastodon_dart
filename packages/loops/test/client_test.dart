@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:loops/loops.dart';
@@ -126,6 +127,35 @@ void main() {
     expect(published.mentions.single.username, 'bob');
     expect(deleted.tombstone, isTrue);
     expect(deleted.url, isNull);
+  });
+
+  test('reports an expired token as a 401', () async {
+    final client = loopsForInstance(
+      Uri.parse(instanceOrigin),
+      accessToken: 'expired',
+    );
+    // Like the server, redirects to the HTML login page unless asked for JSON.
+    client.dio.httpClientAdapter = _Adapter((options) {
+      final json = options.headers[Headers.acceptHeader] == 'application/json';
+      return ResponseBody.fromString(
+        json ? '{"message":"Unauthenticated."}' : '<!DOCTYPE html>',
+        json ? 401 : 200,
+        headers: {
+          Headers.contentTypeHeader: [json ? 'application/json' : 'text/html'],
+        },
+      );
+    });
+
+    await expectLater(
+      client.getFeedApi().feedGetFollowingFeed(),
+      throwsA(
+        isA<DioException>()
+            .having((error) => error.response?.statusCode, 'status', 401)
+            .having((error) => error.response?.data, 'body', {
+              'message': 'Unauthenticated.',
+            }),
+      ),
+    );
   });
 
   test('returns bodies the spec does not describe as decoded JSON', () async {
@@ -446,3 +476,19 @@ final _commentsResponse = {
     'prev_cursor': null,
   },
 };
+
+class _Adapter implements HttpClientAdapter {
+  _Adapter(this.respond);
+
+  final ResponseBody Function(RequestOptions options) respond;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async => respond(options);
+
+  @override
+  void close({bool force = false}) {}
+}

@@ -123,6 +123,7 @@ void main() {
     expect(app.clientId, 'client-id');
     expect(app.clientSecret, 'secret');
     expect(requests.single.uri.toString(), '$_instance/api/v1/apps');
+    expect(requests.single.headers['accept'], 'application/json');
     expect(requests.single.data, {
       'client_name': 'Client',
       'redirect_uris': _redirect,
@@ -157,6 +158,7 @@ void main() {
     expect(token.scope, 'read follow');
     expect(token.createdAt, 1733443200);
     expect(requests.single.uri.toString(), '$_instance/oauth/token');
+    expect(requests.single.headers['accept'], 'application/json');
     expect(requests.single.data, {
       'grant_type': 'authorization_code',
       'client_id': 'client-id',
