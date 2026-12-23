@@ -53,7 +53,7 @@ class FeedApi {
     );
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -133,7 +133,7 @@ class FeedApi {
     final _path = r'/v1/feed/following';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -210,7 +210,7 @@ class FeedApi {
     final _path = r'/v1/feed/account/self';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );

@@ -47,7 +47,7 @@ class SearchApi {
     final _path = r'/v1/search/users';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -134,7 +134,7 @@ class SearchApi {
     final _path = r'/v1/search/remote';
     final _options = Options(
       method: r'POST',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       contentType: 'application/json',
       validateStatus: validateStatus,
@@ -220,7 +220,7 @@ class SearchApi {
     final _path = r'/v1/search/remote/status';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );
@@ -300,7 +300,7 @@ class SearchApi {
     final _path = r'/v1/search';
     final _options = Options(
       method: r'GET',
-      headers: <String, dynamic>{...?headers},
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
       extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
       validateStatus: validateStatus,
     );

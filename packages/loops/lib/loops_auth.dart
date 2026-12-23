@@ -210,7 +210,7 @@ final class LoopsOAuthClient {
         'scopes': scope,
         if (website != null) 'website': website.toString(),
       },
-      options: Options(contentType: Headers.jsonContentType),
+      options: _jsonOptions,
       cancelToken: cancelToken,
     );
     final data = response.data;
@@ -254,7 +254,7 @@ final class LoopsOAuthClient {
         if (clientSecret != null) 'client_secret': clientSecret,
         if (codeVerifier != null) 'code_verifier': codeVerifier,
       },
-      options: Options(contentType: Headers.jsonContentType),
+      options: _jsonOptions,
       cancelToken: cancelToken,
     );
     final data = response.data;
@@ -266,6 +266,12 @@ final class LoopsOAuthClient {
     return OAuthToken.fromJson(data);
   }
 }
+
+/// Without the Accept header, the server answers errors with a redirect to HTML.
+Options get _jsonOptions => Options(
+  contentType: Headers.jsonContentType,
+  headers: {Headers.acceptHeader: Headers.jsonContentType},
+);
 
 String _joinScopes(Iterable<String> scopes) {
   final values = scopes.toList(growable: false);

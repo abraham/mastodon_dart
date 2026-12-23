@@ -3,6 +3,7 @@ library;
 
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:loops/loops_instance.dart';
 import 'package:test/test.dart';
 
@@ -51,6 +52,20 @@ void main() {
     for (final MapEntry(:key, :value) in reads.entries) {
       test(key, value);
     }
+  });
+
+  test('an invalid token is rejected with a 401', () async {
+    final client = loopsForInstance(instance, accessToken: 'invalid');
+    await expectLater(
+      client.getFeedApi().feedGetFollowingFeed(),
+      throwsA(
+        isA<DioException>().having(
+          (error) => error.response?.statusCode,
+          'status',
+          401,
+        ),
+      ),
+    );
   });
 
   if (token.isEmpty) {
