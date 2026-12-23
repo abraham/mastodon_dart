@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getForYouFeedApi();
 final String cursor = cursor_example; // String | 
@@ -63,7 +63,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getForYouFeedApi();
 final ForYouFeedRecordFeedbackRequest forYouFeedRecordFeedbackRequest = ; // ForYouFeedRecordFeedbackRequest | 
@@ -104,7 +104,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getForYouFeedApi();
 final ForYouFeedRecordImpressionRequest forYouFeedRecordImpressionRequest = ; // ForYouFeedRecordImpressionRequest | 
@@ -145,7 +145,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getForYouFeedApi();
 final int videoId = 56; // int | 

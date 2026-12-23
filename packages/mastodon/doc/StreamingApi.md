@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -30,7 +30,7 @@ Returns events for received direct messages.  Version history:  2.4.0 - added\\ 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -73,7 +73,7 @@ Returns all public statuses for a particular hashtag  Version history:  1.0.0 - 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -120,7 +120,7 @@ Returns all local public statuses for a particular hashtag  Version history:  1.
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -167,7 +167,7 @@ Verify that the streaming service is alive before connecting to it  Version hist
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getStreamingApi();
 
@@ -205,7 +205,7 @@ Returns statuses for a list  Version history:  2.1.0 - added\\ 3.5.0 - now retur
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -252,7 +252,7 @@ Returns all public statuses  Version history:  1.0.0 - added\\ 2.4.0 - add `only
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -299,7 +299,7 @@ Returns all local public statuses  Version history:  1.1.0 - added\\ 2.4.0 - add
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -346,7 +346,7 @@ Returns all public statuses from remote servers.  Version history:  3.1.4 - adde
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -393,7 +393,7 @@ Returns events that are relevant to the authorized user, i.e. home timeline and 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -436,7 +436,7 @@ Returns events for received notifications  Version history:  1.4.2 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2

@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -39,7 +39,7 @@ Clear all notifications from the server.  Version history:  0.0.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -81,7 +81,7 @@ Accepts multiple notification requests, which merges the filtered notifications 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -123,7 +123,7 @@ Dismiss multiple notification requests, which hides them and prevent them from c
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -165,7 +165,7 @@ View information about a notification with a given ID.  Version history:  0.0.0 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -214,7 +214,7 @@ Version history:  4.3.0 (`mastodon` [API version] 2) - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -261,7 +261,7 @@ Notifications filtering policy for the user.  Version history:  4.3.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -304,7 +304,7 @@ View information about a notification request with a given ID.  Version history:
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -351,7 +351,7 @@ Check whether accepted notification requests have been merged.  Version history:
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -394,7 +394,7 @@ Notification requests for notifications filtered by the user's policy. This API 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -447,7 +447,7 @@ Get the (capped) number of unread notifications for the current user.
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -500,7 +500,7 @@ Get the (capped) number of unread notification groups for the current user.
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -555,7 +555,7 @@ View information about a specific notification group with a given group key.  Ve
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -604,7 +604,7 @@ Notifications concerning the user. This API returns Link headers containing link
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -667,7 +667,7 @@ Return grouped notifications concerning the user. This API returns Link headers 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -734,7 +734,7 @@ Update the user's notifications filtering policy.  Version history:  4.3.0 - add
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -777,7 +777,7 @@ Dismiss a single notification from the server.  Version history:  1.3.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -823,7 +823,7 @@ Dismiss a single notification group from the server.  Version history:  4.3.0 (`
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -869,7 +869,7 @@ Accept a notification request, which merges the filtered notifications from that
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -915,7 +915,7 @@ Dismiss a notification request, which hides it and prevent it from contributing 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2

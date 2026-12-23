@@ -2,7 +2,7 @@
 
 ## Load the model package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 ## Properties

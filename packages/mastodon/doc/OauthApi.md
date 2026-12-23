@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -24,7 +24,7 @@ Displays an authorization form to the user. If approved, it will create and retu
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getOauthApi();
 final String clientId = clientId_example; // String | The client ID, obtained during app registration.
@@ -86,7 +86,7 @@ Retrieves standardised OIDC [claims](https://www.iana.org/assignments/jwt/jwt.xh
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -128,7 +128,7 @@ Revoke an access token to make it no longer valid for use.  Version history:  0.
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getOauthApi();
 final PostOauthRevokeRequest postOauthRevokeRequest = ; // PostOauthRevokeRequest | JSON request body parameters
@@ -170,7 +170,7 @@ Obtain an access token, to be used during API calls that are not public.  Versio
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getOauthApi();
 final PostOauthTokenRequest postOauthTokenRequest = ; // PostOauthTokenRequest | JSON request body parameters

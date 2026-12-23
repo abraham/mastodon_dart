@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -23,7 +23,7 @@ Links that have been shared more than others.  Version history:  3.5.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getTrendsApi();
 final int limit = 56; // int | Maximum number of results to return. Defaults to 10 links. Max 20 links.
@@ -68,7 +68,7 @@ Statuses that have been interacted with more than others.  Version history:  3.5
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getTrendsApi();
 final int limit = 56; // int | Maximum number of results to return. Defaults to 20 statuses. Max 40 statuses.
@@ -113,7 +113,7 @@ Tags that are being used more frequently within the past week.  Version history:
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getTrendsApi();
 final int limit = 56; // int | Maximum number of results to return. Defaults to 10 tags. Max 20 tags.

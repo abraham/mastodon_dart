@@ -13,7 +13,7 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
   inputSpec: InputSpec(path: 'mastodon_openapi.json'),
   apiPackage: 'mastodon',
   generatorName: Generator.dio,
-  runSourceGenOnOutput: true,
+  runSourceGenOnOutput: false,
   nameMappings: {'update': 'edit'},
   typeMappings: {'null': 'Object', 'string+uri': 'Uri'},
   importMappings: {

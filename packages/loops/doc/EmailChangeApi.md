@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getEmailChangeApi();
 
@@ -60,7 +60,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getEmailChangeApi();
 final ChangeEmailRequest changeEmailRequest = ; // ChangeEmailRequest | 
@@ -101,7 +101,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getEmailChangeApi();
 
@@ -138,7 +138,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getEmailChangeApi();
 final ResendEmailChangeRequest resendEmailChangeRequest = ; // ResendEmailChangeRequest | 
@@ -179,7 +179,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getEmailChangeApi();
 final VerifyEmailChangeRequest verifyEmailChangeRequest = ; // VerifyEmailChangeRequest | 

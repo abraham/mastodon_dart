@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -22,7 +22,7 @@ Create a new application to obtain OAuth2 credentials.  Version history:  0.0.0 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getAppsApi();
 final CreateAppRequest createAppRequest = ; // CreateAppRequest | JSON request body parameters
@@ -65,7 +65,7 @@ Confirm that the app's OAuth2 credentials work.  Version history:  2.0.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2

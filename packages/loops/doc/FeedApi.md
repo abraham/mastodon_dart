@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getFeedApi();
 final String profileId = profileId_example; // String | 
@@ -68,7 +68,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getFeedApi();
 final String cursor = cursor_example; // String | The nextCursor or prevCursor of another page.
@@ -109,7 +109,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getFeedApi();
 final String sort = sort_example; // String | 

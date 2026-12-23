@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -21,7 +21,7 @@ List accounts visible in the directory.  Version history:  3.0.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getDirectoryApi();
 final int limit = 56; // int | How many accounts to load. Defaults to 40 accounts. Max 80 accounts.

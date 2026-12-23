@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -31,7 +31,7 @@ Obtain general information about the server. See [api/v2/instance](https://docs.
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -70,7 +70,7 @@ Server activity over the last 3 months, binned weekly.  Version history:  2.1.2 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -109,7 +109,7 @@ Obtain a list of domains that have been blocked.  Version history:  4.0.0 - adde
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -152,7 +152,7 @@ Obtain an extended description of this server.  Version history:  4.0.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -191,7 +191,7 @@ Domains that this server is aware of.  Version history:  2.1.2 - added\\ 3.0.0 -
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -230,7 +230,7 @@ Obtain the contents of this server's privacy policy.  Version history:  4.0.0 - 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -269,7 +269,7 @@ Rules that the users of this service should follow.  Version history:  3.4.0 - a
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -308,7 +308,7 @@ Obtain the contents of this server's terms of service, if configured.  Version h
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -347,7 +347,7 @@ Obtain the contents of this server's terms of service, for a specified date, if 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 final String date = date_example; // String | date parameter
@@ -390,7 +390,7 @@ Translation language pairs supported by the translation engine used by the serve
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 
@@ -428,7 +428,7 @@ Obtain general information about the server.  Version history:  4.0.0 - added\\ 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 
 final api = Mastodon().getInstanceApi();
 

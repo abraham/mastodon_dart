@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -41,7 +41,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -82,7 +82,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -127,7 +127,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final int limit = 56; // int | 
@@ -172,7 +172,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -213,7 +213,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final int limit = 56; // int | 
@@ -258,7 +258,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -301,7 +301,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -342,7 +342,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -383,7 +383,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -424,7 +424,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final StarterKitAccountSearchRequest starterKitAccountSearchRequest = ; // StarterKitAccountSearchRequest | 
@@ -467,7 +467,7 @@ Add an account to a starter kit
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -510,7 +510,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -551,7 +551,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -592,7 +592,7 @@ Remove the specified starter kit
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -633,7 +633,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 
@@ -670,7 +670,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final StarterKitHashtagSearchRequest starterKitHashtagSearchRequest = ; // StarterKitHashtagSearchRequest | 
@@ -713,7 +713,7 @@ Remove an account from a starter kit
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -756,7 +756,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -797,7 +797,7 @@ Store a newly created starter kit
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final StarterKitStoreRequest starterKitStoreRequest = ; // StarterKitStoreRequest | 
@@ -838,7 +838,7 @@ Update the specified starter kit
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -881,7 +881,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -924,7 +924,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
@@ -967,7 +967,7 @@ Use/apply a starter kit (follow all accounts)
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getStarterKitApi();
 final String id = id_example; // String | 
