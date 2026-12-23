@@ -1,3 +1,9 @@
+## v1.9.0
+
+**Features**
+
+- Update to the Mastodon API docs at 53d3c56 ([changes](https://github.com/mastodon/documentation/compare/1fc0e56...53d3c56))
+
 ## v1.8.0
 
 **Changes**
