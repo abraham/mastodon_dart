@@ -45,7 +45,12 @@ class PlaylistResource {
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'profile_id', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'profile_id',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int profileId;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
@@ -60,7 +65,12 @@ class PlaylistResource {
   @JsonKey(name: r'cover_image', required: true, includeIfNull: true)
   final Uri? coverImage;
 
-  @JsonKey(name: r'videos_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'videos_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int videosCount;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: true)

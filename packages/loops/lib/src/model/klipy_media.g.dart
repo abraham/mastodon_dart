@@ -97,9 +97,21 @@ KlipyMedia _$KlipyMediaFromJson(Map<String, dynamic> json) =>
       $checkKeys(json, requiredKeys: const ['url', 'width', 'height', 'size']);
       final val = KlipyMedia(
         url: $checkedConvert('url', (v) => Uri.parse(v as String)),
-        width: $checkedConvert('width', (v) => (v as num).toInt()),
-        height: $checkedConvert('height', (v) => (v as num).toInt()),
-        size: $checkedConvert('size', (v) => (v as num).toInt()),
+        width: $checkedConvert(
+          'width',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        height: $checkedConvert(
+          'height',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        size: $checkedConvert(
+          'size',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
       );
       return val;
     });

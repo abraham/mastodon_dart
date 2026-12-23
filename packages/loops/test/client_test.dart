@@ -349,6 +349,13 @@ void main() {
       }).getAccountApi().getAccountInfo(id: 'account-1');
 
       expect(response.data!.data.isAdmin, isNull);
+
+      final blocked = await client({
+        ..._accountFields,
+        'is_blocking': true,
+        'is_admin': <String, Object>{},
+      }).getAccountApi().accountBlock(id: 'account-1');
+      expect(blocked.data!.isAdmin, isNull);
     });
 
     test('a public profile without a feed', () async {
@@ -358,6 +365,16 @@ void main() {
 
       expect(response.data!.data.likesCount, 10);
       expect(response.data!.data.hasAtom, isNull);
+    });
+
+    test('counts that the server read from its cache', () async {
+      final response = await client({
+        'data': <Object>[],
+        ...page,
+        'meta': {...page['meta']!, 'total_videos': '2'},
+      }).getStudioApi().studioGetPosts();
+
+      expect(response.data!.meta.totalVideos, 2);
     });
 
     test('users found by a search', () async {

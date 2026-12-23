@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_block_result.g.dart';
 
@@ -51,9 +52,9 @@ class AccountBlockResult {
 
     required this.hasPlaylists,
 
-    required this.isAdmin,
-
     required this.createdAt,
+
+    this.isAdmin,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -77,13 +78,28 @@ class AccountBlockResult {
   @JsonKey(name: r'bio', required: true, includeIfNull: false)
   final String bio;
 
-  @JsonKey(name: r'post_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'post_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int postCount;
 
-  @JsonKey(name: r'follower_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'follower_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followerCount;
 
-  @JsonKey(name: r'following_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'following_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followingCount;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
@@ -108,11 +124,16 @@ class AccountBlockResult {
   @JsonKey(name: r'has_playlists', required: true, includeIfNull: false)
   final bool hasPlaylists;
 
-  @JsonKey(name: r'is_admin', required: true, includeIfNull: false)
-  final bool isAdmin;
-
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
+
+  @JsonKey(
+    name: r'is_admin',
+    readValue: readBool,
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? isAdmin;
 
   @override
   bool operator ==(Object other) =>
@@ -134,8 +155,8 @@ class AccountBlockResult {
           other.manuallyApprovesFollowers == manuallyApprovesFollowers &&
           other.links == links &&
           other.hasPlaylists == hasPlaylists &&
-          other.isAdmin == isAdmin &&
-          other.createdAt == createdAt;
+          other.createdAt == createdAt &&
+          other.isAdmin == isAdmin;
 
   @override
   int get hashCode =>
@@ -155,8 +176,8 @@ class AccountBlockResult {
       manuallyApprovesFollowers.hashCode +
       links.hashCode +
       hasPlaylists.hashCode +
-      isAdmin.hashCode +
-      createdAt.hashCode;
+      createdAt.hashCode +
+      isAdmin.hashCode;
 
   factory AccountBlockResult.fromJson(Map<String, dynamic> json) =>
       _$AccountBlockResultFromJson(json);

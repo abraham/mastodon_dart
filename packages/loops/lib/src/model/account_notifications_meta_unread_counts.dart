@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_notifications_meta_unread_counts.g.dart';
 
@@ -27,16 +28,36 @@ class AccountNotificationsMetaUnreadCounts {
     required this.starterKits,
   });
 
-  @JsonKey(name: r'activity', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'activity',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int activity;
 
-  @JsonKey(name: r'followers', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'followers',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followers;
 
-  @JsonKey(name: r'system', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'system',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int system;
 
-  @JsonKey(name: r'starterKits', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'starterKits',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int starterKits;
 
   @override

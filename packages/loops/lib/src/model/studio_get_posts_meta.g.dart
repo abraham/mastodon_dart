@@ -133,12 +133,17 @@ StudioGetPostsMeta _$StudioGetPostsMetaFromJson(Map<String, dynamic> json) =>
             'path',
             (v) => v == null ? null : Uri.parse(v as String),
           ),
-          perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
+          perPage: $checkedConvert(
+            'per_page',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
           prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
           totalVideos: $checkedConvert(
             'total_videos',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
         );
         return val;

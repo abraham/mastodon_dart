@@ -6,6 +6,7 @@
 import 'package:loops/src/model/studio_analytics_views_point.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'studio_analytics_video_views.g.dart';
 
@@ -29,10 +30,20 @@ class StudioAnalyticsVideoViews {
   @JsonKey(name: r'data', required: true, includeIfNull: false)
   final List<StudioAnalyticsViewsPoint> data;
 
-  @JsonKey(name: r'total', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'total',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int total;
 
-  @JsonKey(name: r'range', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'range',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int range;
 
   @override

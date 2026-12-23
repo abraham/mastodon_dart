@@ -110,13 +110,28 @@ class StarterKitResource {
   )
   final AccountSummary creator;
 
-  @JsonKey(name: r'uses', required: true, includeIfNull: true)
+  @JsonKey(
+    name: r'uses',
+    readValue: readNum,
+    required: true,
+    includeIfNull: true,
+  )
   final int? uses;
 
-  @JsonKey(name: r'total_accounts', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'total_accounts',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int totalAccounts;
 
-  @JsonKey(name: r'approved_accounts', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'approved_accounts',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int approvedAccounts;
 
   @JsonKey(name: r'accounts', required: true, includeIfNull: false)
@@ -128,7 +143,12 @@ class StarterKitResource {
   @JsonKey(name: r'icon_url', required: true, includeIfNull: true)
   final Uri? iconUrl;
 
-  @JsonKey(name: r'status', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'status',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int status;
 
   @JsonKey(name: r'status_text', required: true, includeIfNull: false)

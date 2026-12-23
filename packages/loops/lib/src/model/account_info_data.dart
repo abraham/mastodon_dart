@@ -80,13 +80,28 @@ class AccountInfoData {
   @JsonKey(name: r'bio', required: true, includeIfNull: false)
   final String bio;
 
-  @JsonKey(name: r'post_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'post_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int postCount;
 
-  @JsonKey(name: r'follower_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'follower_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followerCount;
 
-  @JsonKey(name: r'following_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'following_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followingCount;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
@@ -114,7 +129,12 @@ class AccountInfoData {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
-  @JsonKey(name: r'likes_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'likes_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int likesCount;
 
   @JsonKey(

@@ -121,8 +121,16 @@ KlipySearch _$KlipySearchFromJson(Map<String, dynamic> json) =>
               .map((e) => KlipyItem.fromJson(e as Map<String, dynamic>))
               .toList(),
         ),
-        page: $checkedConvert('page', (v) => (v as num).toInt()),
-        perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
+        page: $checkedConvert(
+          'page',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        perPage: $checkedConvert(
+          'per_page',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
         hasNext: $checkedConvert('has_next', (v) => v as bool),
         meta: $checkedConvert('meta', (v) => v as String?),
       );

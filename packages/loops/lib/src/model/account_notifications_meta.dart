@@ -7,6 +7,7 @@ import 'package:loops/src/model/account_notifications_meta_unread_counts.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_notifications_meta.g.dart';
 
@@ -34,7 +35,12 @@ class AccountNotificationsMeta {
   @JsonKey(name: r'path', required: true, includeIfNull: true)
   final Uri? path;
 
-  @JsonKey(name: r'per_page', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'per_page',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int perPage;
 
   @JsonKey(name: r'next_cursor', required: true, includeIfNull: true)

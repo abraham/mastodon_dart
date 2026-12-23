@@ -231,8 +231,16 @@ KlipyItem _$KlipyItemFromJson(Map<String, dynamic> json) =>
               v == null ? null : KlipyMedia.fromJson(v as Map<String, dynamic>),
         ),
         blurPreview: $checkedConvert('blur_preview', (v) => v as String),
-        width: $checkedConvert('width', (v) => (v as num).toInt()),
-        height: $checkedConvert('height', (v) => (v as num).toInt()),
+        width: $checkedConvert(
+          'width',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        height: $checkedConvert(
+          'height',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
         isAd: $checkedConvert('is_ad', (v) => v as bool),
       );
       return val;

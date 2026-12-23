@@ -81,7 +81,12 @@ class CommentResource {
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;
 
-  @JsonKey(name: r'replies', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'replies',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int replies;
 
   @JsonKey(name: r'children', required: true, includeIfNull: false)
@@ -93,10 +98,20 @@ class CommentResource {
   @JsonKey(name: r'mentions', required: true, includeIfNull: false)
   final List<Mention> mentions;
 
-  @JsonKey(name: r'likes', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'likes',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int likes;
 
-  @JsonKey(name: r'shares', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'shares',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int shares;
 
   @JsonKey(name: r'liked', required: true, includeIfNull: false)
@@ -105,7 +120,12 @@ class CommentResource {
   @JsonKey(name: r'url', required: true, includeIfNull: true)
   final Uri? url;
 
-  @JsonKey(name: r'media_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'media_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int mediaCount;
 
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)

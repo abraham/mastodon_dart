@@ -78,7 +78,11 @@ ProfileLinkClicks _$ProfileLinkClicksFromJson(Map<String, dynamic> json) =>
       $checkKeys(json, requiredKeys: const ['url', 'clicks']);
       final val = ProfileLinkClicks(
         url: $checkedConvert('url', (v) => Uri.parse(v as String)),
-        clicks: $checkedConvert('clicks', (v) => (v as num).toInt()),
+        clicks: $checkedConvert(
+          'clicks',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
       );
       return val;
     });

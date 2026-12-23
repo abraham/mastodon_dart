@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'mention.g.dart';
 
@@ -32,10 +33,20 @@ class Mention {
   @JsonKey(name: r'username', required: true, includeIfNull: false)
   final String username;
 
-  @JsonKey(name: r'start_index', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'start_index',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int startIndex;
 
-  @JsonKey(name: r'end_index', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'end_index',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int endIndex;
 
   @JsonKey(name: r'is_local', required: true, includeIfNull: false)

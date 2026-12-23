@@ -110,16 +110,36 @@ class VideoResource {
   @JsonKey(name: r'pinned', required: true, includeIfNull: false)
   final bool pinned;
 
-  @JsonKey(name: r'likes', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'likes',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int likes;
 
-  @JsonKey(name: r'shares', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'shares',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int shares;
 
-  @JsonKey(name: r'comments', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'comments',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int comments;
 
-  @JsonKey(name: r'bookmarks', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'bookmarks',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int bookmarks;
 
   @JsonKey(name: r'has_liked', required: true, includeIfNull: false)

@@ -103,8 +103,16 @@ StudioAnalyticsVideoViews _$StudioAnalyticsVideoViewsFromJson(
           )
           .toList(),
     ),
-    total: $checkedConvert('total', (v) => (v as num).toInt()),
-    range: $checkedConvert('range', (v) => (v as num).toInt()),
+    total: $checkedConvert(
+      'total',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
+    range: $checkedConvert(
+      'range',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
   );
   return val;
 });

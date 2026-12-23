@@ -106,7 +106,11 @@ StudioVideoResourceAudio _$StudioVideoResourceAudioFromJson(
   final val = StudioVideoResourceAudio(
     hasAudio: $checkedConvert('has_audio', (v) => v as bool),
     id: $checkedConvert('id', (v) => v as String),
-    count: $checkedConvert('count', (v) => (v as num).toInt()),
+    count: $checkedConvert(
+      'count',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
     key: $checkedConvert('key', (v) => v as String),
   );
   return val;

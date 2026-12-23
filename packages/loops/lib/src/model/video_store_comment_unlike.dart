@@ -86,7 +86,12 @@ class VideoStoreCommentUnlike {
   @JsonKey(name: r'caption', required: false, includeIfNull: false)
   final String? caption;
 
-  @JsonKey(name: r'replies', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'replies',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? replies;
 
   @JsonKey(name: r'children', required: false, includeIfNull: false)
@@ -98,10 +103,20 @@ class VideoStoreCommentUnlike {
   @JsonKey(name: r'mentions', required: false, includeIfNull: false)
   final List<Mention>? mentions;
 
-  @JsonKey(name: r'likes', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'likes',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? likes;
 
-  @JsonKey(name: r'shares', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'shares',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? shares;
 
   @JsonKey(name: r'liked', required: false, includeIfNull: false)
@@ -110,7 +125,12 @@ class VideoStoreCommentUnlike {
   @JsonKey(name: r'url', required: false, includeIfNull: false)
   final Uri? url;
 
-  @JsonKey(name: r'media_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'media_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? mediaCount;
 
   @JsonKey(

@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'studio_get_posts_meta.g.dart';
 
@@ -33,7 +34,12 @@ class StudioGetPostsMeta {
   @JsonKey(name: r'path', required: true, includeIfNull: true)
   final Uri? path;
 
-  @JsonKey(name: r'per_page', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'per_page',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int perPage;
 
   @JsonKey(name: r'next_cursor', required: true, includeIfNull: true)
@@ -42,7 +48,12 @@ class StudioGetPostsMeta {
   @JsonKey(name: r'prev_cursor', required: true, includeIfNull: true)
   final String? prevCursor;
 
-  @JsonKey(name: r'total_videos', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'total_videos',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int totalVideos;
 
   @override

@@ -162,9 +162,21 @@ VideoResourceMedia _$VideoResourceMediaFromJson(Map<String, dynamic> json) =>
             (v) => v == null ? null : Uri.parse(v as String),
           ),
           altText: $checkedConvert('alt_text', (v) => v as String?),
-          duration: $checkedConvert('duration', (v) => (v as num?)?.toInt()),
-          width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
-          height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
+          duration: $checkedConvert(
+            'duration',
+            (v) => (v as num?)?.toInt(),
+            readValue: readNum,
+          ),
+          width: $checkedConvert(
+            'width',
+            (v) => (v as num?)?.toInt(),
+            readValue: readNum,
+          ),
+          height: $checkedConvert(
+            'height',
+            (v) => (v as num?)?.toInt(),
+            readValue: readNum,
+          ),
         );
         return val;
       },

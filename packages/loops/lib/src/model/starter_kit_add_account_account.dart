@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'starter_kit_add_account_account.g.dart';
 
@@ -42,7 +43,12 @@ class StarterKitAddAccountAccount {
   @JsonKey(name: r'profile_id', required: true, includeIfNull: false)
   final String profileId;
 
-  @JsonKey(name: r'kit_status', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'kit_status',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int kitStatus;
 
   @JsonKey(name: r'approved_at', required: true, includeIfNull: true)

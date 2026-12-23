@@ -190,7 +190,11 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
         );
         final val = PlaylistResource(
           id: $checkedConvert('id', (v) => v as String),
-          profileId: $checkedConvert('profile_id', (v) => (v as num).toInt()),
+          profileId: $checkedConvert(
+            'profile_id',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           name: $checkedConvert('name', (v) => v as String),
           description: $checkedConvert('description', (v) => v as String?),
           visibility: $checkedConvert('visibility', (v) => v as String),
@@ -201,6 +205,7 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
           videosCount: $checkedConvert(
             'videos_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           createdAt: $checkedConvert(
             'created_at',

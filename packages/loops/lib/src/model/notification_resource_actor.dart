@@ -83,13 +83,28 @@ class NotificationResourceActor {
   @JsonKey(name: r'bio', required: false, includeIfNull: false)
   final String? bio;
 
-  @JsonKey(name: r'post_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'post_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? postCount;
 
-  @JsonKey(name: r'follower_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'follower_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? followerCount;
 
-  @JsonKey(name: r'following_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'following_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? followingCount;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)

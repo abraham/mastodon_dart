@@ -87,10 +87,20 @@ class VideoStoreCommentReplyUnlike {
   @JsonKey(name: r'caption', required: false, includeIfNull: false)
   final String? caption;
 
-  @JsonKey(name: r'likes', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'likes',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? likes;
 
-  @JsonKey(name: r'shares', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'shares',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? shares;
 
   @JsonKey(name: r'tags', required: false, includeIfNull: false)
@@ -105,7 +115,12 @@ class VideoStoreCommentReplyUnlike {
   @JsonKey(name: r'url', required: false, includeIfNull: false)
   final Uri? url;
 
-  @JsonKey(name: r'media_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'media_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? mediaCount;
 
   @JsonKey(

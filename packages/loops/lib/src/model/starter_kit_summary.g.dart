@@ -356,14 +356,20 @@ StarterKitSummary _$StarterKitSummaryFromJson(Map<String, dynamic> json) =>
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
             readValue: readAccount,
           ),
-          uses: $checkedConvert('uses', (v) => (v as num?)?.toInt()),
+          uses: $checkedConvert(
+            'uses',
+            (v) => (v as num?)?.toInt(),
+            readValue: readNum,
+          ),
           totalAccounts: $checkedConvert(
             'total_accounts',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           approvedAccounts: $checkedConvert(
             'approved_accounts',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           headerUrl: $checkedConvert(
             'header_url',
@@ -373,7 +379,11 @@ StarterKitSummary _$StarterKitSummaryFromJson(Map<String, dynamic> json) =>
             'icon_url',
             (v) => v == null ? null : Uri.parse(v as String),
           ),
-          status: $checkedConvert('status', (v) => (v as num).toInt()),
+          status: $checkedConvert(
+            'status',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           statusText: $checkedConvert('status_text', (v) => v as String),
           hashtags: $checkedConvert(
             'hashtags',

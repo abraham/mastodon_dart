@@ -10116,7 +10116,6 @@
           "manually_approves_followers",
           "links",
           "has_playlists",
-          "is_admin",
           "created_at"
         ]
       },

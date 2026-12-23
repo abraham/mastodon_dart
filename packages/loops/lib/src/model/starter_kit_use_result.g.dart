@@ -124,14 +124,17 @@ StarterKitUseResult _$StarterKitUseResultFromJson(Map<String, dynamic> json) =>
           followedCount: $checkedConvert(
             'followed_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           alreadyFollowingCount: $checkedConvert(
             'already_following_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           totalAccounts: $checkedConvert(
             'total_accounts',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
         );
         return val;

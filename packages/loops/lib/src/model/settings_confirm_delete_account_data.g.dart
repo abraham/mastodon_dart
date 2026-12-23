@@ -133,7 +133,11 @@ SettingsConfirmDeleteAccountData _$SettingsConfirmDeleteAccountDataFromJson(
         'delete_after',
         (v) => DateTime.parse(v as String),
       ),
-      graceDays: $checkedConvert('grace_days', (v) => (v as num).toInt()),
+      graceDays: $checkedConvert(
+        'grace_days',
+        (v) => (v as num).toInt(),
+        readValue: readNum,
+      ),
       loggedIn: $checkedConvert('logged_in', (v) => v as bool?),
       activeId: $checkedConvert('active_id', (v) => v as String?),
     );
