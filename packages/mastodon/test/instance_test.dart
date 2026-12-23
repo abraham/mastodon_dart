@@ -86,7 +86,7 @@ void main() {
     });
 
     // The current Wrapstodon ([Annual report](https://docs.joinmastodon.org/methods/annual_reports/) campaign identifier (year), if any.
-    // String wrapstodon
+    // int wrapstodon
     test('to test the property `wrapstodon`', () async {
       // TODO
     });

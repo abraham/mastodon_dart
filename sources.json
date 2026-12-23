@@ -1,7 +1,7 @@
 {
   "mastodon": {
     "repo": "abraham/mastodon-openapi",
-    "sha": "001c5ae1862a4310617842035b59bf395c9ee518"
+    "sha": "18a904fecb83d9df2e882bd9d54503e44a05fa49"
   },
   "pixelfed": {
     "repo": "pixelfed/api-docs",

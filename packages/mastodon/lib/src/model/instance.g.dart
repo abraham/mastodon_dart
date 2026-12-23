@@ -35,7 +35,7 @@ abstract class _$InstanceCWProxy {
 
   Instance version(String version);
 
-  Instance wrapstodon(String? wrapstodon);
+  Instance wrapstodon(int? wrapstodon);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -60,7 +60,7 @@ abstract class _$InstanceCWProxy {
     String title,
     InstanceUsage usage,
     String version,
-    String? wrapstodon,
+    int? wrapstodon,
   });
 }
 
@@ -117,7 +117,7 @@ class _$InstanceCWProxyImpl implements _$InstanceCWProxy {
   Instance version(String version) => call(version: version);
 
   @override
-  Instance wrapstodon(String? wrapstodon) => call(wrapstodon: wrapstodon);
+  Instance wrapstodon(int? wrapstodon) => call(wrapstodon: wrapstodon);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -209,7 +209,7 @@ class _$InstanceCWProxyImpl implements _$InstanceCWProxy {
       wrapstodon: wrapstodon == const $CopyWithPlaceholder()
           ? _value.wrapstodon
           // ignore: cast_nullable_to_non_nullable
-          : wrapstodon as String?,
+          : wrapstodon as int?,
     );
   }
 }
@@ -294,7 +294,7 @@ Instance _$InstanceFromJson(Map<String, dynamic> json) => $checkedCreate(
         (v) => InstanceUsage.fromJson(v as Map<String, dynamic>),
       ),
       version: $checkedConvert('version', (v) => v as String),
-      wrapstodon: $checkedConvert('wrapstodon', (v) => v as String?),
+      wrapstodon: $checkedConvert('wrapstodon', (v) => (v as num?)?.toInt()),
     );
     return val;
   },
