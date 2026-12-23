@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'starter_kit_use_result.g.dart';
 
@@ -30,17 +31,28 @@ class StarterKitUseResult {
   @JsonKey(name: r'message', required: true, includeIfNull: false)
   final String message;
 
-  @JsonKey(name: r'followed_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'followed_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followedCount;
 
   @JsonKey(
     name: r'already_following_count',
+    readValue: readNum,
     required: true,
     includeIfNull: false,
   )
   final int alreadyFollowingCount;
 
-  @JsonKey(name: r'total_accounts', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'total_accounts',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int totalAccounts;
 
   @override

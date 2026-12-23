@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'page_meta.g.dart';
 
@@ -34,7 +35,12 @@ class PageMeta {
 
   /// Number of items shown per page.
   // minimum: 0
-  @JsonKey(name: r'per_page', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'per_page',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int perPage;
 
   /// The \"cursor\" that points to the next set of items.

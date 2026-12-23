@@ -131,7 +131,11 @@ AccountNotificationsMeta _$AccountNotificationsMetaFromJson(
         'path',
         (v) => v == null ? null : Uri.parse(v as String),
       ),
-      perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
+      perPage: $checkedConvert(
+        'per_page',
+        (v) => (v as num).toInt(),
+        readValue: readNum,
+      ),
       nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
       prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
       unreadCounts: $checkedConvert(

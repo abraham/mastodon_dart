@@ -84,13 +84,28 @@ class WebPublicGetAccountInfoByUsernameData {
   @JsonKey(name: r'bio', required: true, includeIfNull: false)
   final String bio;
 
-  @JsonKey(name: r'post_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'post_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int postCount;
 
-  @JsonKey(name: r'follower_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'follower_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followerCount;
 
-  @JsonKey(name: r'following_count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'following_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int followingCount;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)

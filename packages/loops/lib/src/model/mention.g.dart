@@ -125,8 +125,16 @@ Mention _$MentionFromJson(Map<String, dynamic> json) => $checkedCreate(
     );
     final val = Mention(
       username: $checkedConvert('username', (v) => v as String),
-      startIndex: $checkedConvert('start_index', (v) => (v as num).toInt()),
-      endIndex: $checkedConvert('end_index', (v) => (v as num).toInt()),
+      startIndex: $checkedConvert(
+        'start_index',
+        (v) => (v as num).toInt(),
+        readValue: readNum,
+      ),
+      endIndex: $checkedConvert(
+        'end_index',
+        (v) => (v as num).toInt(),
+        readValue: readNum,
+      ),
       isLocal: $checkedConvert('is_local', (v) => v as bool),
       profileId: $checkedConvert('profile_id', (v) => v as String?),
     );

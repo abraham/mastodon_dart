@@ -315,8 +315,16 @@ VideoStoreCommentReplyUnlike _$VideoStoreCommentReplyUnlikeFromJson(
         readValue: readAccount,
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
-      likes: $checkedConvert('likes', (v) => (v as num?)?.toInt()),
-      shares: $checkedConvert('shares', (v) => (v as num?)?.toInt()),
+      likes: $checkedConvert(
+        'likes',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
+      shares: $checkedConvert(
+        'shares',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
       tags: $checkedConvert(
         'tags',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList(),
@@ -332,7 +340,11 @@ VideoStoreCommentReplyUnlike _$VideoStoreCommentReplyUnlikeFromJson(
         'url',
         (v) => v == null ? null : Uri.parse(v as String),
       ),
-      mediaCount: $checkedConvert('media_count', (v) => (v as num?)?.toInt()),
+      mediaCount: $checkedConvert(
+        'media_count',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
       media: $checkedConvert(
         'media',
         (v) => (v as List<dynamic>?)

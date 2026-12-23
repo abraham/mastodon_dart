@@ -115,10 +115,26 @@ _$AccountNotificationsMetaUnreadCountsFromJson(Map<String, dynamic> json) =>
         requiredKeys: const ['activity', 'followers', 'system', 'starterKits'],
       );
       final val = AccountNotificationsMetaUnreadCounts(
-        activity: $checkedConvert('activity', (v) => (v as num).toInt()),
-        followers: $checkedConvert('followers', (v) => (v as num).toInt()),
-        system: $checkedConvert('system', (v) => (v as num).toInt()),
-        starterKits: $checkedConvert('starterKits', (v) => (v as num).toInt()),
+        activity: $checkedConvert(
+          'activity',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        followers: $checkedConvert(
+          'followers',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        system: $checkedConvert(
+          'system',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
+        starterKits: $checkedConvert(
+          'starterKits',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
       );
       return val;
     });

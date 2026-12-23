@@ -6,6 +6,7 @@
 import 'package:loops/src/model/klipy_media.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'klipy_item.g.dart';
 
@@ -71,10 +72,20 @@ class KlipyItem {
   @JsonKey(name: r'blur_preview', required: true, includeIfNull: false)
   final String blurPreview;
 
-  @JsonKey(name: r'width', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'width',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int width;
 
-  @JsonKey(name: r'height', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'height',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int height;
 
   @JsonKey(name: r'is_ad', required: true, includeIfNull: false)

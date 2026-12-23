@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'klipy_media.g.dart';
 
@@ -31,13 +32,28 @@ class KlipyMedia {
   @JsonKey(name: r'url', required: true, includeIfNull: false)
   final Uri url;
 
-  @JsonKey(name: r'width', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'width',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int width;
 
-  @JsonKey(name: r'height', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'height',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int height;
 
-  @JsonKey(name: r'size', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'size',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int size;
 
   @override

@@ -427,6 +427,7 @@ const _omittedProperties = {
   },
   // Not sent as a boolean for another local account.
   'AccountInfo.data': {'is_admin'},
+  'AccountBlockResult': {'is_admin'},
   'WebPublicGetAccountInfoByUsername.data': {'has_atom', 'has_atom_url'},
   // Null without pending changes.
   'GetKitPendingChanges': {'data'},

@@ -91,13 +91,28 @@ class StudioVideoResource {
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
   final bool isOwner;
 
-  @JsonKey(name: r'likes', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'likes',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int likes;
 
-  @JsonKey(name: r'shares', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'shares',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int shares;
 
-  @JsonKey(name: r'comments', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'comments',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int comments;
 
   @JsonKey(name: r'is_sensitive', required: true, includeIfNull: false)
@@ -118,7 +133,12 @@ class StudioVideoResource {
   @JsonKey(name: r'privacy', required: false, includeIfNull: false)
   final String? privacy;
 
-  @JsonKey(name: r'views_count', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'views_count',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? viewsCount;
 
   @JsonKey(name: r'has_liked', required: false, includeIfNull: false)

@@ -322,7 +322,11 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
         readValue: readAccount,
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
-      replies: $checkedConvert('replies', (v) => (v as num?)?.toInt()),
+      replies: $checkedConvert(
+        'replies',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
       children: $checkedConvert(
         'children',
         (v) => (v as List<dynamic>?)?.map((e) => e as Object).toList(),
@@ -337,14 +341,26 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
             ?.map((e) => Mention.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
-      likes: $checkedConvert('likes', (v) => (v as num?)?.toInt()),
-      shares: $checkedConvert('shares', (v) => (v as num?)?.toInt()),
+      likes: $checkedConvert(
+        'likes',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
+      shares: $checkedConvert(
+        'shares',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
       liked: $checkedConvert('liked', (v) => v as bool?),
       url: $checkedConvert(
         'url',
         (v) => v == null ? null : Uri.parse(v as String),
       ),
-      mediaCount: $checkedConvert('media_count', (v) => (v as num?)?.toInt()),
+      mediaCount: $checkedConvert(
+        'media_count',
+        (v) => (v as num?)?.toInt(),
+        readValue: readNum,
+      ),
       media: $checkedConvert(
         'media',
         (v) => (v as List<dynamic>?)

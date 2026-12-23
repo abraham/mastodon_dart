@@ -309,14 +309,20 @@ AccountInfoData _$AccountInfoDataFromJson(Map<String, dynamic> json) =>
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           local: $checkedConvert('local', (v) => v as bool),
           bio: $checkedConvert('bio', (v) => v as String),
-          postCount: $checkedConvert('post_count', (v) => (v as num).toInt()),
+          postCount: $checkedConvert(
+            'post_count',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           followerCount: $checkedConvert(
             'follower_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           followingCount: $checkedConvert(
             'following_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           url: $checkedConvert('url', (v) => Uri.parse(v as String)),
           remoteUrl: $checkedConvert(
@@ -337,7 +343,11 @@ AccountInfoData _$AccountInfoDataFromJson(Map<String, dynamic> json) =>
             'created_at',
             (v) => DateTime.parse(v as String),
           ),
-          likesCount: $checkedConvert('likes_count', (v) => (v as num).toInt()),
+          likesCount: $checkedConvert(
+            'likes_count',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           isAdmin: $checkedConvert(
             'is_admin',
             (v) => v as bool?,

@@ -80,7 +80,11 @@ StudioAnalyticsViewsPoint _$StudioAnalyticsViewsPointFromJson(
   $checkKeys(json, requiredKeys: const ['date', 'views']);
   final val = StudioAnalyticsViewsPoint(
     date: $checkedConvert('date', (v) => DateTime.parse(v as String)),
-    views: $checkedConvert('views', (v) => (v as num).toInt()),
+    views: $checkedConvert(
+      'views',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
   );
   return val;
 });

@@ -161,7 +161,11 @@ StarterKitAddAccountAccount _$StarterKitAddAccountAccountFromJson(
       id: $checkedConvert('id', (v) => v as String),
       starterKitId: $checkedConvert('starter_kit_id', (v) => v as String),
       profileId: $checkedConvert('profile_id', (v) => v as String),
-      kitStatus: $checkedConvert('kit_status', (v) => (v as num).toInt()),
+      kitStatus: $checkedConvert(
+        'kit_status',
+        (v) => (v as num).toInt(),
+        readValue: readNum,
+      ),
       approvedAt: $checkedConvert(
         'approved_at',
         (v) => v == null ? null : DateTime.parse(v as String),

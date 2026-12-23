@@ -100,8 +100,16 @@ StudioAnalyticsSeries _$StudioAnalyticsSeriesFromJson(
           .map((e) => StudioAnalyticsPoint.fromJson(e as Map<String, dynamic>))
           .toList(),
     ),
-    total: $checkedConvert('total', (v) => (v as num).toInt()),
-    range: $checkedConvert('range', (v) => (v as num).toInt()),
+    total: $checkedConvert(
+      'total',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
+    range: $checkedConvert(
+      'range',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
   );
   return val;
 });

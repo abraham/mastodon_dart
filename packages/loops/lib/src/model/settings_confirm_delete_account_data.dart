@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'settings_confirm_delete_account_data.g.dart';
 
@@ -35,7 +36,12 @@ class SettingsConfirmDeleteAccountData {
   @JsonKey(name: r'delete_after', required: true, includeIfNull: false)
   final DateTime deleteAfter;
 
-  @JsonKey(name: r'grace_days', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'grace_days',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int graceDays;
 
   @JsonKey(name: r'logged_in', required: false, includeIfNull: false)

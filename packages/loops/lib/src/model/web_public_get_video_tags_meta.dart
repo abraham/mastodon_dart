@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'web_public_get_video_tags_meta.g.dart';
 
@@ -41,7 +42,12 @@ class WebPublicGetVideoTagsMeta {
   @JsonKey(name: r'path', required: false, includeIfNull: false)
   final Uri? path;
 
-  @JsonKey(name: r'per_page', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'per_page',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? perPage;
 
   @JsonKey(name: r'next_cursor', required: false, includeIfNull: false)
@@ -50,10 +56,20 @@ class WebPublicGetVideoTagsMeta {
   @JsonKey(name: r'prev_cursor', required: false, includeIfNull: false)
   final String? prevCursor;
 
-  @JsonKey(name: r'total_results', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'total_results',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? totalResults;
 
-  @JsonKey(name: r'limit', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'limit',
+    readValue: readNum,
+    required: false,
+    includeIfNull: false,
+  )
   final int? limit;
 
   @JsonKey(name: r'has_more', required: false, includeIfNull: false)

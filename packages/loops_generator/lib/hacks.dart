@@ -18,6 +18,9 @@ const _modelPath = 'packages/loops/lib/src/model';
 const _typeReaders = {
   'AccountSummary': 'readAccount',
   'List<Map<String, Object?>>': 'readItems',
+  // The server's cache returns numbers as strings, so the first response can
+  // have a number and later ones a string.
+  'int': 'readNum',
 };
 
 /// Readers for other fields that the server sends as more than one type, by
@@ -28,7 +31,7 @@ const _readers = {
   'video_store_comment_unlike': {'media': 'readList'},
   'video_store_comment_reply_unlike': {'media': 'readList'},
   'account_info_data': {'is_admin': 'readBool'},
-  'web_public_get_account_info_by_username_data': {'likes_count': 'readNum'},
+  'account_block_result': {'is_admin': 'readBool'},
   'web_public_get_reply_by_id_meta': {'video_id': 'readString'},
   'web_public_get_video_tags': {'links': 'readObject'},
   'get_kit_pending_changes_data': {'changes': 'readMap'},
@@ -82,7 +85,9 @@ void _addReaders() {
     r"@JsonKey\((\s*)name: r'(\w+)',([^)]*)\)(\s+final )([^;]+?)(\??) (\w+);",
   );
   for (final file in Directory(_modelPath).listSync().whereType<File>()) {
-    if (file.path.endsWith('.g.dart')) continue;
+    if (file.path.endsWith('.g.dart') || file.path.endsWith('_request.dart')) {
+      continue;
+    }
     final model = file.uri.pathSegments.last.replaceFirst('.dart', '');
     final content = file.readAsStringSync();
     final patched = content.replaceAllMapped(field, (match) {

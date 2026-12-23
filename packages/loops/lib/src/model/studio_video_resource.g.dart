@@ -330,9 +330,21 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           ),
           status: $checkedConvert('status', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
-          likes: $checkedConvert('likes', (v) => (v as num).toInt()),
-          shares: $checkedConvert('shares', (v) => (v as num).toInt()),
-          comments: $checkedConvert('comments', (v) => (v as num).toInt()),
+          likes: $checkedConvert(
+            'likes',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
+          shares: $checkedConvert(
+            'shares',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
+          comments: $checkedConvert(
+            'comments',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
           createdAt: $checkedConvert(
             'created_at',
@@ -348,6 +360,7 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           viewsCount: $checkedConvert(
             'views_count',
             (v) => (v as num?)?.toInt(),
+            readValue: readNum,
           ),
           hasLiked: $checkedConvert('has_liked', (v) => v as bool?),
           permissions: $checkedConvert(

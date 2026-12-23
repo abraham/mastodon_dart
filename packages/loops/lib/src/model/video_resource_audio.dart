@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'video_resource_audio.g.dart';
 
@@ -35,7 +36,12 @@ class VideoResourceAudio {
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'count', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int count;
 
   @JsonKey(name: r'key', required: true, includeIfNull: false)

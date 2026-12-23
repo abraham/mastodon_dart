@@ -6,6 +6,7 @@
 import 'package:loops/src/model/klipy_item.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'klipy_trending.g.dart';
 
@@ -33,10 +34,20 @@ class KlipyTrending {
   @JsonKey(name: r'items', required: true, includeIfNull: false)
   final List<KlipyItem> items;
 
-  @JsonKey(name: r'page', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'page',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int page;
 
-  @JsonKey(name: r'per_page', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'per_page',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
   final int perPage;
 
   @JsonKey(name: r'has_next', required: true, includeIfNull: false)

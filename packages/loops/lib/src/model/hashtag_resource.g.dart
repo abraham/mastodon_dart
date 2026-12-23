@@ -115,10 +115,18 @@ HashtagResource _$HashtagResourceFromJson(Map<String, dynamic> json) =>
         requiredKeys: const ['id', 'name', 'slug', 'count', 'created_at'],
       );
       final val = HashtagResource(
-        id: $checkedConvert('id', (v) => (v as num).toInt()),
+        id: $checkedConvert(
+          'id',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
         name: $checkedConvert('name', (v) => v as String),
         slug: $checkedConvert('slug', (v) => v as String),
-        count: $checkedConvert('count', (v) => (v as num).toInt()),
+        count: $checkedConvert(
+          'count',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
         createdAt: $checkedConvert(
           'created_at',
           (v) => v == null ? null : DateTime.parse(v as String),

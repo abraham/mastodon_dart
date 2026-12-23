@@ -80,7 +80,11 @@ StudioAnalyticsPoint _$StudioAnalyticsPointFromJson(
   $checkKeys(json, requiredKeys: const ['date', 'count']);
   final val = StudioAnalyticsPoint(
     date: $checkedConvert('date', (v) => DateTime.parse(v as String)),
-    count: $checkedConvert('count', (v) => (v as num).toInt()),
+    count: $checkedConvert(
+      'count',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
   );
   return val;
 });

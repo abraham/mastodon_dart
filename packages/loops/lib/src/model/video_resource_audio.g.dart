@@ -118,7 +118,11 @@ VideoResourceAudio _$VideoResourceAudioFromJson(Map<String, dynamic> json) =>
       final val = VideoResourceAudio(
         hasAudio: $checkedConvert('has_audio', (v) => v as bool),
         id: $checkedConvert('id', (v) => v as String),
-        count: $checkedConvert('count', (v) => (v as num).toInt()),
+        count: $checkedConvert(
+          'count',
+          (v) => (v as num).toInt(),
+          readValue: readNum,
+        ),
         key: $checkedConvert('key', (v) => v as String),
         soundId: $checkedConvert('sound_id', (v) => v as String?),
       );

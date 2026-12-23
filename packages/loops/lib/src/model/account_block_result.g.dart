@@ -39,9 +39,9 @@ abstract class _$AccountBlockResultCWProxy {
 
   AccountBlockResult hasPlaylists(bool hasPlaylists);
 
-  AccountBlockResult isAdmin(bool isAdmin);
-
   AccountBlockResult createdAt(DateTime createdAt);
+
+  AccountBlockResult isAdmin(bool? isAdmin);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -68,8 +68,8 @@ abstract class _$AccountBlockResultCWProxy {
     bool manuallyApprovesFollowers,
     List<Object> links,
     bool hasPlaylists,
-    bool isAdmin,
     DateTime createdAt,
+    bool? isAdmin,
   });
 }
 
@@ -135,11 +135,11 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
       call(hasPlaylists: hasPlaylists);
 
   @override
-  AccountBlockResult isAdmin(bool isAdmin) => call(isAdmin: isAdmin);
-
-  @override
   AccountBlockResult createdAt(DateTime createdAt) =>
       call(createdAt: createdAt);
+
+  @override
+  AccountBlockResult isAdmin(bool? isAdmin) => call(isAdmin: isAdmin);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -167,8 +167,8 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
     Object? manuallyApprovesFollowers = const $CopyWithPlaceholder(),
     Object? links = const $CopyWithPlaceholder(),
     Object? hasPlaylists = const $CopyWithPlaceholder(),
-    Object? isAdmin = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? isAdmin = const $CopyWithPlaceholder(),
   }) {
     return AccountBlockResult(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -242,14 +242,14 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
           ? _value.hasPlaylists
           // ignore: cast_nullable_to_non_nullable
           : hasPlaylists as bool,
-      isAdmin: isAdmin == const $CopyWithPlaceholder() || isAdmin == null
-          ? _value.isAdmin
-          // ignore: cast_nullable_to_non_nullable
-          : isAdmin as bool,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime,
+      isAdmin: isAdmin == const $CopyWithPlaceholder()
+          ? _value.isAdmin
+          // ignore: cast_nullable_to_non_nullable
+          : isAdmin as bool?,
     );
   }
 }
@@ -290,7 +290,6 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
             'manually_approves_followers',
             'links',
             'has_playlists',
-            'is_admin',
             'created_at',
           ],
         );
@@ -302,14 +301,20 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           local: $checkedConvert('local', (v) => v as bool),
           bio: $checkedConvert('bio', (v) => v as String),
-          postCount: $checkedConvert('post_count', (v) => (v as num).toInt()),
+          postCount: $checkedConvert(
+            'post_count',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
           followerCount: $checkedConvert(
             'follower_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           followingCount: $checkedConvert(
             'following_count',
             (v) => (v as num).toInt(),
+            readValue: readNum,
           ),
           url: $checkedConvert('url', (v) => Uri.parse(v as String)),
           remoteUrl: $checkedConvert(
@@ -326,10 +331,14 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
             (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
           hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
-          isAdmin: $checkedConvert('is_admin', (v) => v as bool),
           createdAt: $checkedConvert(
             'created_at',
             (v) => DateTime.parse(v as String),
+          ),
+          isAdmin: $checkedConvert(
+            'is_admin',
+            (v) => v as bool?,
+            readValue: readBool,
           ),
         );
         return val;
@@ -343,8 +352,8 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
         'isBlocking': 'is_blocking',
         'manuallyApprovesFollowers': 'manually_approves_followers',
         'hasPlaylists': 'has_playlists',
-        'isAdmin': 'is_admin',
         'createdAt': 'created_at',
+        'isAdmin': 'is_admin',
       },
     );
 
@@ -366,6 +375,6 @@ Map<String, dynamic> _$AccountBlockResultToJson(AccountBlockResult instance) =>
       'manually_approves_followers': instance.manuallyApprovesFollowers,
       'links': instance.links,
       'has_playlists': instance.hasPlaylists,
-      'is_admin': instance.isAdmin,
       'created_at': instance.createdAt.toIso8601String(),
+      'is_admin': ?instance.isAdmin,
     };

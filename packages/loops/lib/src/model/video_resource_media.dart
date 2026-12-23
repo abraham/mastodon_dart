@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'video_resource_media.g.dart';
 
@@ -46,13 +47,28 @@ class VideoResourceMedia {
   @JsonKey(name: r'alt_text', required: true, includeIfNull: true)
   final String? altText;
 
-  @JsonKey(name: r'duration', required: true, includeIfNull: true)
+  @JsonKey(
+    name: r'duration',
+    readValue: readNum,
+    required: true,
+    includeIfNull: true,
+  )
   final int? duration;
 
-  @JsonKey(name: r'width', required: true, includeIfNull: true)
+  @JsonKey(
+    name: r'width',
+    readValue: readNum,
+    required: true,
+    includeIfNull: true,
+  )
   final int? width;
 
-  @JsonKey(name: r'height', required: true, includeIfNull: true)
+  @JsonKey(
+    name: r'height',
+    readValue: readNum,
+    required: true,
+    includeIfNull: true,
+  )
   final int? height;
 
   @override

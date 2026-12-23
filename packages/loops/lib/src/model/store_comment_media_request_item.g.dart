@@ -168,8 +168,16 @@ StoreCommentMediaRequestItem _$StoreCommentMediaRequestItemFromJson(
   $checkKeys(json, requiredKeys: const ['id', 'width', 'height', 'slug']);
   final val = StoreCommentMediaRequestItem(
     id: $checkedConvert('id', (v) => v as String),
-    width: $checkedConvert('width', (v) => (v as num).toInt()),
-    height: $checkedConvert('height', (v) => (v as num).toInt()),
+    width: $checkedConvert(
+      'width',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
+    height: $checkedConvert(
+      'height',
+      (v) => (v as num).toInt(),
+      readValue: readNum,
+    ),
     slug: $checkedConvert('slug', (v) => v as String),
     title: $checkedConvert('title', (v) => v as String?),
     full: $checkedConvert(
