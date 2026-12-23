@@ -7,6 +7,7 @@ import 'package:loops/src/model/page_links.dart';
 import 'package:loops/src/model/page_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_video_likes.g.dart';
 
@@ -27,7 +28,12 @@ class AccountVideoLikes {
     required this.meta,
   });
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'data',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)

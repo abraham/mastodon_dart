@@ -21,13 +21,13 @@ Name | Type | Description | Notes
 **liked** | **bool** |  | 
 **url** | [**Uri**](Uri.md) |  | 
 **mediaCount** | **int** |  | 
-**media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | 
 **remoteUrl** | [**Uri**](Uri.md) |  | 
 **tombstone** | **bool** |  | 
 **isEdited** | **bool** |  | 
 **isHidden** | **bool** |  | 
 **isOwner** | **bool** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
+**media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

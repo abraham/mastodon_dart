@@ -9,6 +9,7 @@ import 'package:loops/src/model/account_summary.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'comment_resource.g.dart';
 
@@ -48,8 +49,6 @@ class CommentResource {
 
     required this.mediaCount,
 
-    required this.media,
-
     required this.remoteUrl,
 
     required this.tombstone,
@@ -61,6 +60,8 @@ class CommentResource {
     required this.isOwner,
 
     required this.createdAt,
+
+    this.media,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -69,7 +70,12 @@ class CommentResource {
   @JsonKey(name: r'v_id', required: true, includeIfNull: false)
   final String vId;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
   final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
@@ -102,9 +108,6 @@ class CommentResource {
   @JsonKey(name: r'media_count', required: true, includeIfNull: false)
   final int mediaCount;
 
-  @JsonKey(name: r'media', required: true, includeIfNull: false)
-  final List<MediaAttachmentResource> media;
-
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
   final Uri? remoteUrl;
 
@@ -123,6 +126,14 @@ class CommentResource {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
+  @JsonKey(
+    name: r'media',
+    readValue: readList,
+    required: false,
+    includeIfNull: false,
+  )
+  final List<MediaAttachmentResource>? media;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -140,13 +151,13 @@ class CommentResource {
           other.liked == liked &&
           other.url == url &&
           other.mediaCount == mediaCount &&
-          other.media == media &&
           other.remoteUrl == remoteUrl &&
           other.tombstone == tombstone &&
           other.isEdited == isEdited &&
           other.isHidden == isHidden &&
           other.isOwner == isOwner &&
-          other.createdAt == createdAt;
+          other.createdAt == createdAt &&
+          other.media == media;
 
   @override
   int get hashCode =>
@@ -163,13 +174,13 @@ class CommentResource {
       liked.hashCode +
       (url == null ? 0 : url.hashCode) +
       mediaCount.hashCode +
-      media.hashCode +
       (remoteUrl == null ? 0 : remoteUrl.hashCode) +
       tombstone.hashCode +
       isEdited.hashCode +
       isHidden.hashCode +
       isOwner.hashCode +
-      createdAt.hashCode;
+      createdAt.hashCode +
+      media.hashCode;
 
   factory CommentResource.fromJson(Map<String, dynamic> json) =>
       _$CommentResourceFromJson(json);

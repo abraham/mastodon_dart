@@ -302,6 +302,36 @@ void main() {
     });
   });
 
+  test('corrects named schemas', () {
+    final text = {'type': 'string'};
+    final spec = _operations(
+      {
+        'starterKit.show': {r'$ref': '#/components/schemas/StarterKitResource'},
+      },
+      {
+        'StarterKitResource': _object({
+          'id': text,
+          'uses': {'type': 'integer'},
+          'accounts': {'type': 'array', 'items': text},
+        }),
+        'CommentResource': _object({
+          'id': text,
+          'media': {'type': 'array', 'items': text},
+        }),
+      },
+    );
+    final schemas = _schemas(spec);
+
+    expect((schemas['CommentResource'] as Map)['required'], ['id']);
+    final kit = schemas['StarterKitResource'] as Map;
+    expect((kit['properties'] as Map)['uses'], {
+      'type': ['integer', 'null'],
+    });
+    final summary = schemas['StarterKitSummary'] as Map;
+    expect((summary['properties'] as Map).keys, ['id', 'uses']);
+    expect(summary['required'], ['id', 'uses']);
+  });
+
   test('drops the bodies of error responses', () {
     final spec = _spec(_object({}));
     Map<String, dynamic> responses() =>

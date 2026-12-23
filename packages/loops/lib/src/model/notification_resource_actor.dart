@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'notification_resource_actor.g.dart';
 
@@ -56,8 +57,13 @@ class NotificationResourceActor {
     this.createdAt,
   });
 
-  @JsonKey(name: r'id', required: true, includeIfNull: true)
-  final Object? id;
+  @JsonKey(
+    name: r'id',
+    readValue: readString,
+    required: true,
+    includeIfNull: false,
+  )
+  final String id;
 
   @JsonKey(name: r'name', required: true, includeIfNull: false)
   final String name;
@@ -139,7 +145,7 @@ class NotificationResourceActor {
 
   @override
   int get hashCode =>
-      (id == null ? 0 : id.hashCode) +
+      id.hashCode +
       name.hashCode +
       avatar.hashCode +
       username.hashCode +

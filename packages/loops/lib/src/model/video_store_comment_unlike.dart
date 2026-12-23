@@ -10,6 +10,7 @@ import 'package:loops/src/model/account_summary.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'video_store_comment_unlike.g.dart';
 
@@ -74,7 +75,12 @@ class VideoStoreCommentUnlike {
   @JsonKey(name: r'v_id', required: false, includeIfNull: false)
   final String? vId;
 
-  @JsonKey(name: r'account', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: false,
+    includeIfNull: false,
+  )
   final AccountSummary? account;
 
   @JsonKey(name: r'caption', required: false, includeIfNull: false)
@@ -107,7 +113,12 @@ class VideoStoreCommentUnlike {
   @JsonKey(name: r'media_count', required: false, includeIfNull: false)
   final int? mediaCount;
 
-  @JsonKey(name: r'media', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'media',
+    readValue: readList,
+    required: false,
+    includeIfNull: false,
+  )
   final List<MediaAttachmentResource>? media;
 
   @JsonKey(name: r'remote_url', required: false, includeIfNull: false)

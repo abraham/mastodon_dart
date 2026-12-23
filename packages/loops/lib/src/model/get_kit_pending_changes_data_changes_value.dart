@@ -34,8 +34,8 @@ class GetKitPendingChangesDataChangesValue {
   @JsonKey(name: r'preview_url', required: true, includeIfNull: true)
   final Uri? previewUrl;
 
-  @JsonKey(name: r'action', required: true, includeIfNull: false)
-  final String action;
+  @JsonKey(name: r'action', required: true, includeIfNull: true)
+  final String? action;
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
   final String status;
@@ -53,7 +53,7 @@ class GetKitPendingChangesDataChangesValue {
   int get hashCode =>
       (value == null ? 0 : value.hashCode) +
       (previewUrl == null ? 0 : previewUrl.hashCode) +
-      action.hashCode +
+      (action == null ? 0 : action.hashCode) +
       status.hashCode;
 
   factory GetKitPendingChangesDataChangesValue.fromJson(

@@ -45,11 +45,11 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
 
   WebPublicGetAccountInfoByUsernameData createdAt(DateTime createdAt);
 
-  WebPublicGetAccountInfoByUsernameData likesCount(String likesCount);
+  WebPublicGetAccountInfoByUsernameData likesCount(int likesCount);
 
-  WebPublicGetAccountInfoByUsernameData hasAtom(bool hasAtom);
+  WebPublicGetAccountInfoByUsernameData hasAtom(bool? hasAtom);
 
-  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri hasAtomUrl);
+  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri? hasAtomUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -78,9 +78,9 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
     bool hasPlaylists,
     bool isAdmin,
     DateTime createdAt,
-    String likesCount,
-    bool hasAtom,
-    Uri hasAtomUrl,
+    int likesCount,
+    bool? hasAtom,
+    Uri? hasAtomUrl,
   });
 }
 
@@ -161,15 +161,15 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       call(createdAt: createdAt);
 
   @override
-  WebPublicGetAccountInfoByUsernameData likesCount(String likesCount) =>
+  WebPublicGetAccountInfoByUsernameData likesCount(int likesCount) =>
       call(likesCount: likesCount);
 
   @override
-  WebPublicGetAccountInfoByUsernameData hasAtom(bool hasAtom) =>
+  WebPublicGetAccountInfoByUsernameData hasAtom(bool? hasAtom) =>
       call(hasAtom: hasAtom);
 
   @override
-  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri hasAtomUrl) =>
+  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri? hasAtomUrl) =>
       call(hasAtomUrl: hasAtomUrl);
 
   /// Creates a new instance with the provided field values.
@@ -287,16 +287,15 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
           likesCount == const $CopyWithPlaceholder() || likesCount == null
           ? _value.likesCount
           // ignore: cast_nullable_to_non_nullable
-          : likesCount as String,
-      hasAtom: hasAtom == const $CopyWithPlaceholder() || hasAtom == null
+          : likesCount as int,
+      hasAtom: hasAtom == const $CopyWithPlaceholder()
           ? _value.hasAtom
           // ignore: cast_nullable_to_non_nullable
-          : hasAtom as bool,
-      hasAtomUrl:
-          hasAtomUrl == const $CopyWithPlaceholder() || hasAtomUrl == null
+          : hasAtom as bool?,
+      hasAtomUrl: hasAtomUrl == const $CopyWithPlaceholder()
           ? _value.hasAtomUrl
           // ignore: cast_nullable_to_non_nullable
-          : hasAtomUrl as Uri,
+          : hasAtomUrl as Uri?,
     );
   }
 }
@@ -342,8 +341,6 @@ _$WebPublicGetAccountInfoByUsernameDataFromJson(Map<String, dynamic> json) =>
             'is_admin',
             'created_at',
             'likes_count',
-            'has_atom',
-            'has_atom_url',
           ],
         );
         final val = WebPublicGetAccountInfoByUsernameData(
@@ -383,11 +380,15 @@ _$WebPublicGetAccountInfoByUsernameDataFromJson(Map<String, dynamic> json) =>
             'created_at',
             (v) => DateTime.parse(v as String),
           ),
-          likesCount: $checkedConvert('likes_count', (v) => v as String),
-          hasAtom: $checkedConvert('has_atom', (v) => v as bool),
+          likesCount: $checkedConvert(
+            'likes_count',
+            (v) => (v as num).toInt(),
+            readValue: readNum,
+          ),
+          hasAtom: $checkedConvert('has_atom', (v) => v as bool?),
           hasAtomUrl: $checkedConvert(
             'has_atom_url',
-            (v) => Uri.parse(v as String),
+            (v) => v == null ? null : Uri.parse(v as String),
           ),
         );
         return val;
@@ -431,6 +432,6 @@ Map<String, dynamic> _$WebPublicGetAccountInfoByUsernameDataToJson(
   'is_admin': instance.isAdmin,
   'created_at': instance.createdAt.toIso8601String(),
   'likes_count': instance.likesCount,
-  'has_atom': instance.hasAtom,
-  'has_atom_url': instance.hasAtomUrl.toString(),
+  'has_atom': ?instance.hasAtom,
+  'has_atom_url': ?instance.hasAtomUrl?.toString(),
 };

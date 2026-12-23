@@ -319,6 +319,7 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
         (v) => v == null
             ? null
             : AccountSummary.fromJson(v as Map<String, dynamic>),
+        readValue: readAccount,
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
       replies: $checkedConvert('replies', (v) => (v as num?)?.toInt()),
@@ -352,6 +353,7 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
                   MediaAttachmentResource.fromJson(e as Map<String, dynamic>),
             )
             .toList(),
+        readValue: readList,
       ),
       remoteUrl: $checkedConvert(
         'remote_url',

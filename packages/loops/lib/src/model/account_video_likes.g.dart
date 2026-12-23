@@ -96,6 +96,7 @@ AccountVideoLikes _$AccountVideoLikesFromJson(Map<String, dynamic> json) =>
           (v) => (v as List<dynamic>)
               .map((e) => e as Map<String, dynamic>)
               .toList(),
+          readValue: readItems,
         ),
         links: $checkedConvert(
           'links',

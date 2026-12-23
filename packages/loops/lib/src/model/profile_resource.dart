@@ -98,15 +98,15 @@ class ProfileResource {
   @JsonKey(
     name: r'manually_approves_followers',
     required: true,
-    includeIfNull: false,
+    includeIfNull: true,
   )
-  final bool manuallyApprovesFollowers;
+  final bool? manuallyApprovesFollowers;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
   final List<Object> links;
 
-  @JsonKey(name: r'has_playlists', required: true, includeIfNull: false)
-  final bool hasPlaylists;
+  @JsonKey(name: r'has_playlists', required: true, includeIfNull: true)
+  final bool? hasPlaylists;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
@@ -152,9 +152,11 @@ class ProfileResource {
       url.hashCode +
       (remoteUrl == null ? 0 : remoteUrl.hashCode) +
       (isBlocking == null ? 0 : isBlocking.hashCode) +
-      manuallyApprovesFollowers.hashCode +
+      (manuallyApprovesFollowers == null
+          ? 0
+          : manuallyApprovesFollowers.hashCode) +
       links.hashCode +
-      hasPlaylists.hashCode +
+      (hasPlaylists == null ? 0 : hasPlaylists.hashCode) +
       createdAt.hashCode +
       isAdmin.hashCode;
 

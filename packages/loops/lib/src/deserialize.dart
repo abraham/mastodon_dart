@@ -56,6 +56,7 @@ import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/notification_resource.dart';
 import 'package:loops/src/model/notification_resource_actor.dart';
+import 'package:loops/src/model/notification_resource_system_message.dart';
 import 'package:loops/src/model/ok_result.dart';
 import 'package:loops/src/model/page_links.dart';
 import 'package:loops/src/model/page_meta.dart';
@@ -82,6 +83,8 @@ import 'package:loops/src/model/search_result_resource.dart';
 import 'package:loops/src/model/search_result_resource_data.dart';
 import 'package:loops/src/model/settings_blocked_account_search_request.dart';
 import 'package:loops/src/model/settings_blocked_accounts.dart';
+import 'package:loops/src/model/settings_confirm_delete_account.dart';
+import 'package:loops/src/model/settings_confirm_delete_account_data.dart';
 import 'package:loops/src/model/settings_confirm_disable_account_request.dart';
 import 'package:loops/src/model/settings_confirm_two_factor_request.dart';
 import 'package:loops/src/model/settings_set_birthdate_request.dart';
@@ -98,6 +101,7 @@ import 'package:loops/src/model/starter_kit_hashtag_search_request.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
 import 'package:loops/src/model/starter_kit_result.dart';
 import 'package:loops/src/model/starter_kit_store_request.dart';
+import 'package:loops/src/model/starter_kit_summary.dart';
 import 'package:loops/src/model/starter_kit_update_request.dart';
 import 'package:loops/src/model/starter_kit_upload_header.dart';
 import 'package:loops/src/model/starter_kit_upload_icon.dart';
@@ -121,6 +125,7 @@ import 'package:loops/src/model/studio_get_posts.dart';
 import 'package:loops/src/model/studio_get_posts_meta.dart';
 import 'package:loops/src/model/studio_video_resource.dart';
 import 'package:loops/src/model/studio_video_resource_audio.dart';
+import 'package:loops/src/model/studio_video_resource_collab.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
 import 'package:loops/src/model/success_result.dart';
@@ -373,6 +378,11 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'NotificationResourceActor':
       return NotificationResourceActor.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'NotificationResourceSystemMessage':
+      return NotificationResourceSystemMessage.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'OkResult':
       return OkResult.fromJson(value as Map<String, dynamic>) as ReturnType;
     case 'PageLinks':
@@ -450,6 +460,16 @@ ReturnType deserialize<ReturnType, BaseType>(
     case 'SettingsBlockedAccounts':
       return SettingsBlockedAccounts.fromJson(value as Map<String, dynamic>)
           as ReturnType;
+    case 'SettingsConfirmDeleteAccount':
+      return SettingsConfirmDeleteAccount.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
+    case 'SettingsConfirmDeleteAccountData':
+      return SettingsConfirmDeleteAccountData.fromJson(
+            value as Map<String, dynamic>,
+          )
+          as ReturnType;
     case 'SettingsConfirmDisableAccountRequest':
       return SettingsConfirmDisableAccountRequest.fromJson(
             value as Map<String, dynamic>,
@@ -507,6 +527,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'StarterKitStoreRequest':
       return StarterKitStoreRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StarterKitSummary':
+      return StarterKitSummary.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StarterKitUpdateRequest':
       return StarterKitUpdateRequest.fromJson(value as Map<String, dynamic>)
@@ -582,6 +605,9 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'StudioVideoResourceAudio':
       return StudioVideoResourceAudio.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'StudioVideoResourceCollab':
+      return StudioVideoResourceCollab.fromJson(value as Map<String, dynamic>)
           as ReturnType;
     case 'StudioVideoResourceMedia':
       return StudioVideoResourceMedia.fromJson(value as Map<String, dynamic>)

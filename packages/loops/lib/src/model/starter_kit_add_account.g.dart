@@ -11,7 +11,7 @@ abstract class _$StarterKitAddAccountCWProxy {
 
   StarterKitAddAccount account(StarterKitAddAccountAccount account);
 
-  StarterKitAddAccount requiresApproval(String requiresApproval);
+  StarterKitAddAccount requiresApproval(bool requiresApproval);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -24,7 +24,7 @@ abstract class _$StarterKitAddAccountCWProxy {
   StarterKitAddAccount call({
     String message,
     StarterKitAddAccountAccount account,
-    String requiresApproval,
+    bool requiresApproval,
   });
 }
 
@@ -44,7 +44,7 @@ class _$StarterKitAddAccountCWProxyImpl
       call(account: account);
 
   @override
-  StarterKitAddAccount requiresApproval(String requiresApproval) =>
+  StarterKitAddAccount requiresApproval(bool requiresApproval) =>
       call(requiresApproval: requiresApproval);
 
   /// Creates a new instance with the provided field values.
@@ -75,7 +75,7 @@ class _$StarterKitAddAccountCWProxyImpl
               requiresApproval == null
           ? _value.requiresApproval
           // ignore: cast_nullable_to_non_nullable
-          : requiresApproval as String,
+          : requiresApproval as bool,
     );
   }
 }
@@ -105,7 +105,7 @@ StarterKitAddAccount _$StarterKitAddAccountFromJson(
       'account',
       (v) => StarterKitAddAccountAccount.fromJson(v as Map<String, dynamic>),
     ),
-    requiresApproval: $checkedConvert('requires_approval', (v) => v as String),
+    requiresApproval: $checkedConvert('requires_approval', (v) => v as bool),
   );
   return val;
 }, fieldKeyMap: const {'requiresApproval': 'requires_approval'});

@@ -33,7 +33,7 @@ abstract class _$StarterKitResourceCWProxy {
 
   StarterKitResource creator(AccountSummary creator);
 
-  StarterKitResource uses(int uses);
+  StarterKitResource uses(int? uses);
 
   StarterKitResource totalAccounts(int totalAccounts);
 
@@ -73,7 +73,7 @@ abstract class _$StarterKitResourceCWProxy {
     DateTime updatedAt,
     bool isOwner,
     AccountSummary creator,
-    int uses,
+    int? uses,
     int totalAccounts,
     int approvedAccounts,
     List<Object> accounts,
@@ -137,7 +137,7 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
   StarterKitResource creator(AccountSummary creator) => call(creator: creator);
 
   @override
-  StarterKitResource uses(int uses) => call(uses: uses);
+  StarterKitResource uses(int? uses) => call(uses: uses);
 
   @override
   StarterKitResource totalAccounts(int totalAccounts) =>
@@ -257,10 +257,10 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
           ? _value.creator
           // ignore: cast_nullable_to_non_nullable
           : creator as AccountSummary,
-      uses: uses == const $CopyWithPlaceholder() || uses == null
+      uses: uses == const $CopyWithPlaceholder()
           ? _value.uses
           // ignore: cast_nullable_to_non_nullable
-          : uses as int,
+          : uses as int?,
       totalAccounts:
           totalAccounts == const $CopyWithPlaceholder() || totalAccounts == null
           ? _value.totalAccounts
@@ -370,8 +370,9 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
           creator: $checkedConvert(
             'creator',
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+            readValue: readAccount,
           ),
-          uses: $checkedConvert('uses', (v) => (v as num).toInt()),
+          uses: $checkedConvert('uses', (v) => (v as num?)?.toInt()),
           totalAccounts: $checkedConvert(
             'total_accounts',
             (v) => (v as num).toInt(),

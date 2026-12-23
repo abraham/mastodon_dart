@@ -6,6 +6,7 @@
 import 'package:loops/src/model/account_summary.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'blocked_account_resource.g.dart';
 
@@ -20,7 +21,12 @@ class BlockedAccountResource {
   /// Returns a new [BlockedAccountResource] instance.
   BlockedAccountResource({required this.account, required this.blockedAt});
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
   final AccountSummary account;
 
   @JsonKey(name: r'blocked_at', required: true, includeIfNull: true)

@@ -213,6 +213,7 @@ PlaylistResource _$PlaylistResourceFromJson(Map<String, dynamic> json) =>
           profile: $checkedConvert(
             'profile',
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+            readValue: readAccount,
           ),
         );
         return val;

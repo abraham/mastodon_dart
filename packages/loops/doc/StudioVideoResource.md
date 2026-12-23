@@ -8,14 +8,6 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**hid** | **String** |  | 
-**url** | [**Uri**](Uri.md) |  | 
-**pinned** | **bool** |  | 
-**privacy** | **String** |  | 
-**viewsCount** | **int** |  | 
-**hasLiked** | **bool** |  | 
-**permissions** | [**StudioVideoResourcePermissions**](StudioVideoResourcePermissions.md) |  | 
-**audio** | [**StudioVideoResourceAudio**](StudioVideoResourceAudio.md) |  | 
 **id** | **String** |  | 
 **account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
@@ -27,6 +19,16 @@ Name | Type | Description | Notes
 **comments** | **int** |  | 
 **isSensitive** | **bool** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
+**hid** | **String** |  | [optional] 
+**url** | [**Uri**](Uri.md) |  | [optional] 
+**pinned** | **bool** |  | [optional] 
+**privacy** | **String** |  | [optional] 
+**viewsCount** | **int** |  | [optional] 
+**hasLiked** | **bool** |  | [optional] 
+**permissions** | [**StudioVideoResourcePermissions**](StudioVideoResourcePermissions.md) |  | [optional] 
+**audio** | [**StudioVideoResourceAudio**](StudioVideoResourceAudio.md) |  | [optional] 
+**scheduledAt** | [**DateTime**](DateTime.md) |  | [optional] 
+**collab** | [**StudioVideoResourceCollab**](StudioVideoResourceCollab.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

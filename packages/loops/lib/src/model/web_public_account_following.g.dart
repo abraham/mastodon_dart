@@ -74,6 +74,7 @@ WebPublicAccountFollowing _$WebPublicAccountFollowingFromJson(
       'data',
       (v) =>
           (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+      readValue: readItems,
     ),
   );
   return val;

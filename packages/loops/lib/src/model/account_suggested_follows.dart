@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_suggested_follows.g.dart';
 
@@ -19,7 +20,12 @@ class AccountSuggestedFollows {
   /// Returns a new [AccountSuggestedFollows] instance.
   AccountSuggestedFollows({required this.data});
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'data',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> data;
 
   @override

@@ -21,7 +21,9 @@ with the server. Add corrections there instead of editing generated code.
 It also names the classes. One that a single method returns is named after the
 method. When several methods return the same data, the build asks for a name for it.
 Fixes that the spec can't express are in [hacks.dart](./lib/hacks.dart), which
-patches the generated code.
+patches the generated code. It also attaches
+[json_readers.dart](../loops/lib/json_readers.dart) to fields that the server
+sends as more than one type.
 
 After replacing the snapshot, commit it with the rebuilt client as
 `feat(loops): update to Loops API <version>`. The release notes use that message.

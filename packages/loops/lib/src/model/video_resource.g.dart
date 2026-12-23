@@ -361,6 +361,7 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           account: $checkedConvert(
             'account',
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+            readValue: readAccount,
           ),
           caption: $checkedConvert('caption', (v) => v as String?),
           url: $checkedConvert('url', (v) => Uri.parse(v as String)),

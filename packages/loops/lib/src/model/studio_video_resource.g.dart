@@ -7,22 +7,6 @@ part of 'studio_video_resource.dart';
 // **************************************************************************
 
 abstract class _$StudioVideoResourceCWProxy {
-  StudioVideoResource hid(String hid);
-
-  StudioVideoResource url(Uri url);
-
-  StudioVideoResource pinned(bool pinned);
-
-  StudioVideoResource privacy(String privacy);
-
-  StudioVideoResource viewsCount(int viewsCount);
-
-  StudioVideoResource hasLiked(bool? hasLiked);
-
-  StudioVideoResource permissions(StudioVideoResourcePermissions permissions);
-
-  StudioVideoResource audio(StudioVideoResourceAudio audio);
-
   StudioVideoResource id(String id);
 
   StudioVideoResource account(AccountSummary account);
@@ -45,6 +29,26 @@ abstract class _$StudioVideoResourceCWProxy {
 
   StudioVideoResource createdAt(DateTime createdAt);
 
+  StudioVideoResource hid(String? hid);
+
+  StudioVideoResource url(Uri? url);
+
+  StudioVideoResource pinned(bool? pinned);
+
+  StudioVideoResource privacy(String? privacy);
+
+  StudioVideoResource viewsCount(int? viewsCount);
+
+  StudioVideoResource hasLiked(bool? hasLiked);
+
+  StudioVideoResource permissions(StudioVideoResourcePermissions? permissions);
+
+  StudioVideoResource audio(StudioVideoResourceAudio? audio);
+
+  StudioVideoResource scheduledAt(DateTime? scheduledAt);
+
+  StudioVideoResource collab(StudioVideoResourceCollab? collab);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StudioVideoResource(...).copyWith.fieldName(value)`.
@@ -54,14 +58,6 @@ abstract class _$StudioVideoResourceCWProxy {
   /// StudioVideoResource(...).copyWith(id: 12, name: "My name")
   /// ```
   StudioVideoResource call({
-    String hid,
-    Uri url,
-    bool pinned,
-    String privacy,
-    int viewsCount,
-    bool? hasLiked,
-    StudioVideoResourcePermissions permissions,
-    StudioVideoResourceAudio audio,
     String id,
     AccountSummary account,
     String? caption,
@@ -73,6 +69,16 @@ abstract class _$StudioVideoResourceCWProxy {
     int comments,
     bool isSensitive,
     DateTime createdAt,
+    String? hid,
+    Uri? url,
+    bool? pinned,
+    String? privacy,
+    int? viewsCount,
+    bool? hasLiked,
+    StudioVideoResourcePermissions? permissions,
+    StudioVideoResourceAudio? audio,
+    DateTime? scheduledAt,
+    StudioVideoResourceCollab? collab,
   });
 }
 
@@ -82,33 +88,6 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
   const _$StudioVideoResourceCWProxyImpl(this._value);
 
   final StudioVideoResource _value;
-
-  @override
-  StudioVideoResource hid(String hid) => call(hid: hid);
-
-  @override
-  StudioVideoResource url(Uri url) => call(url: url);
-
-  @override
-  StudioVideoResource pinned(bool pinned) => call(pinned: pinned);
-
-  @override
-  StudioVideoResource privacy(String privacy) => call(privacy: privacy);
-
-  @override
-  StudioVideoResource viewsCount(int viewsCount) =>
-      call(viewsCount: viewsCount);
-
-  @override
-  StudioVideoResource hasLiked(bool? hasLiked) => call(hasLiked: hasLiked);
-
-  @override
-  StudioVideoResource permissions(StudioVideoResourcePermissions permissions) =>
-      call(permissions: permissions);
-
-  @override
-  StudioVideoResource audio(StudioVideoResourceAudio audio) =>
-      call(audio: audio);
 
   @override
   StudioVideoResource id(String id) => call(id: id);
@@ -146,6 +125,42 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
   StudioVideoResource createdAt(DateTime createdAt) =>
       call(createdAt: createdAt);
 
+  @override
+  StudioVideoResource hid(String? hid) => call(hid: hid);
+
+  @override
+  StudioVideoResource url(Uri? url) => call(url: url);
+
+  @override
+  StudioVideoResource pinned(bool? pinned) => call(pinned: pinned);
+
+  @override
+  StudioVideoResource privacy(String? privacy) => call(privacy: privacy);
+
+  @override
+  StudioVideoResource viewsCount(int? viewsCount) =>
+      call(viewsCount: viewsCount);
+
+  @override
+  StudioVideoResource hasLiked(bool? hasLiked) => call(hasLiked: hasLiked);
+
+  @override
+  StudioVideoResource permissions(
+    StudioVideoResourcePermissions? permissions,
+  ) => call(permissions: permissions);
+
+  @override
+  StudioVideoResource audio(StudioVideoResourceAudio? audio) =>
+      call(audio: audio);
+
+  @override
+  StudioVideoResource scheduledAt(DateTime? scheduledAt) =>
+      call(scheduledAt: scheduledAt);
+
+  @override
+  StudioVideoResource collab(StudioVideoResourceCollab? collab) =>
+      call(collab: collab);
+
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
   /// The public API rejects `null` for non-nullable fields. To update a single field use `StudioVideoResource(...).copyWith.fieldName(value)`.
@@ -156,14 +171,6 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
   /// ```
   @override
   StudioVideoResource call({
-    Object? hid = const $CopyWithPlaceholder(),
-    Object? url = const $CopyWithPlaceholder(),
-    Object? pinned = const $CopyWithPlaceholder(),
-    Object? privacy = const $CopyWithPlaceholder(),
-    Object? viewsCount = const $CopyWithPlaceholder(),
-    Object? hasLiked = const $CopyWithPlaceholder(),
-    Object? permissions = const $CopyWithPlaceholder(),
-    Object? audio = const $CopyWithPlaceholder(),
     Object? id = const $CopyWithPlaceholder(),
     Object? account = const $CopyWithPlaceholder(),
     Object? caption = const $CopyWithPlaceholder(),
@@ -175,42 +182,18 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
     Object? comments = const $CopyWithPlaceholder(),
     Object? isSensitive = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
+    Object? hid = const $CopyWithPlaceholder(),
+    Object? url = const $CopyWithPlaceholder(),
+    Object? pinned = const $CopyWithPlaceholder(),
+    Object? privacy = const $CopyWithPlaceholder(),
+    Object? viewsCount = const $CopyWithPlaceholder(),
+    Object? hasLiked = const $CopyWithPlaceholder(),
+    Object? permissions = const $CopyWithPlaceholder(),
+    Object? audio = const $CopyWithPlaceholder(),
+    Object? scheduledAt = const $CopyWithPlaceholder(),
+    Object? collab = const $CopyWithPlaceholder(),
   }) {
     return StudioVideoResource(
-      hid: hid == const $CopyWithPlaceholder() || hid == null
-          ? _value.hid
-          // ignore: cast_nullable_to_non_nullable
-          : hid as String,
-      url: url == const $CopyWithPlaceholder() || url == null
-          ? _value.url
-          // ignore: cast_nullable_to_non_nullable
-          : url as Uri,
-      pinned: pinned == const $CopyWithPlaceholder() || pinned == null
-          ? _value.pinned
-          // ignore: cast_nullable_to_non_nullable
-          : pinned as bool,
-      privacy: privacy == const $CopyWithPlaceholder() || privacy == null
-          ? _value.privacy
-          // ignore: cast_nullable_to_non_nullable
-          : privacy as String,
-      viewsCount:
-          viewsCount == const $CopyWithPlaceholder() || viewsCount == null
-          ? _value.viewsCount
-          // ignore: cast_nullable_to_non_nullable
-          : viewsCount as int,
-      hasLiked: hasLiked == const $CopyWithPlaceholder()
-          ? _value.hasLiked
-          // ignore: cast_nullable_to_non_nullable
-          : hasLiked as bool?,
-      permissions:
-          permissions == const $CopyWithPlaceholder() || permissions == null
-          ? _value.permissions
-          // ignore: cast_nullable_to_non_nullable
-          : permissions as StudioVideoResourcePermissions,
-      audio: audio == const $CopyWithPlaceholder() || audio == null
-          ? _value.audio
-          // ignore: cast_nullable_to_non_nullable
-          : audio as StudioVideoResourceAudio,
       id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
@@ -256,6 +239,46 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
           : createdAt as DateTime,
+      hid: hid == const $CopyWithPlaceholder()
+          ? _value.hid
+          // ignore: cast_nullable_to_non_nullable
+          : hid as String?,
+      url: url == const $CopyWithPlaceholder()
+          ? _value.url
+          // ignore: cast_nullable_to_non_nullable
+          : url as Uri?,
+      pinned: pinned == const $CopyWithPlaceholder()
+          ? _value.pinned
+          // ignore: cast_nullable_to_non_nullable
+          : pinned as bool?,
+      privacy: privacy == const $CopyWithPlaceholder()
+          ? _value.privacy
+          // ignore: cast_nullable_to_non_nullable
+          : privacy as String?,
+      viewsCount: viewsCount == const $CopyWithPlaceholder()
+          ? _value.viewsCount
+          // ignore: cast_nullable_to_non_nullable
+          : viewsCount as int?,
+      hasLiked: hasLiked == const $CopyWithPlaceholder()
+          ? _value.hasLiked
+          // ignore: cast_nullable_to_non_nullable
+          : hasLiked as bool?,
+      permissions: permissions == const $CopyWithPlaceholder()
+          ? _value.permissions
+          // ignore: cast_nullable_to_non_nullable
+          : permissions as StudioVideoResourcePermissions?,
+      audio: audio == const $CopyWithPlaceholder()
+          ? _value.audio
+          // ignore: cast_nullable_to_non_nullable
+          : audio as StudioVideoResourceAudio?,
+      scheduledAt: scheduledAt == const $CopyWithPlaceholder()
+          ? _value.scheduledAt
+          // ignore: cast_nullable_to_non_nullable
+          : scheduledAt as DateTime?,
+      collab: collab == const $CopyWithPlaceholder()
+          ? _value.collab
+          // ignore: cast_nullable_to_non_nullable
+          : collab as StudioVideoResourceCollab?,
     );
   }
 }
@@ -280,14 +303,6 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
         $checkKeys(
           json,
           requiredKeys: const [
-            'hid',
-            'url',
-            'pinned',
-            'privacy',
-            'views_count',
-            'has_liked',
-            'permissions',
-            'audio',
             'id',
             'account',
             'caption',
@@ -302,26 +317,11 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           ],
         );
         final val = StudioVideoResource(
-          hid: $checkedConvert('hid', (v) => v as String),
-          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
-          pinned: $checkedConvert('pinned', (v) => v as bool),
-          privacy: $checkedConvert('privacy', (v) => v as String),
-          viewsCount: $checkedConvert('views_count', (v) => (v as num).toInt()),
-          hasLiked: $checkedConvert('has_liked', (v) => v as bool?),
-          permissions: $checkedConvert(
-            'permissions',
-            (v) => StudioVideoResourcePermissions.fromJson(
-              v as Map<String, dynamic>,
-            ),
-          ),
-          audio: $checkedConvert(
-            'audio',
-            (v) => StudioVideoResourceAudio.fromJson(v as Map<String, dynamic>),
-          ),
           id: $checkedConvert('id', (v) => v as String),
           account: $checkedConvert(
             'account',
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+            readValue: readAccount,
           ),
           caption: $checkedConvert('caption', (v) => v as String?),
           media: $checkedConvert(
@@ -338,29 +338,58 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
             'created_at',
             (v) => DateTime.parse(v as String),
           ),
+          hid: $checkedConvert('hid', (v) => v as String?),
+          url: $checkedConvert(
+            'url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
+          pinned: $checkedConvert('pinned', (v) => v as bool?),
+          privacy: $checkedConvert('privacy', (v) => v as String?),
+          viewsCount: $checkedConvert(
+            'views_count',
+            (v) => (v as num?)?.toInt(),
+          ),
+          hasLiked: $checkedConvert('has_liked', (v) => v as bool?),
+          permissions: $checkedConvert(
+            'permissions',
+            (v) => v == null
+                ? null
+                : StudioVideoResourcePermissions.fromJson(
+                    v as Map<String, dynamic>,
+                  ),
+          ),
+          audio: $checkedConvert(
+            'audio',
+            (v) => v == null
+                ? null
+                : StudioVideoResourceAudio.fromJson(v as Map<String, dynamic>),
+          ),
+          scheduledAt: $checkedConvert(
+            'scheduled_at',
+            (v) => v == null ? null : DateTime.parse(v as String),
+          ),
+          collab: $checkedConvert(
+            'collab',
+            (v) => v == null
+                ? null
+                : StudioVideoResourceCollab.fromJson(v as Map<String, dynamic>),
+          ),
         );
         return val;
       },
       fieldKeyMap: const {
-        'viewsCount': 'views_count',
-        'hasLiked': 'has_liked',
         'isOwner': 'is_owner',
         'isSensitive': 'is_sensitive',
         'createdAt': 'created_at',
+        'viewsCount': 'views_count',
+        'hasLiked': 'has_liked',
+        'scheduledAt': 'scheduled_at',
       },
     );
 
 Map<String, dynamic> _$StudioVideoResourceToJson(
   StudioVideoResource instance,
 ) => <String, dynamic>{
-  'hid': instance.hid,
-  'url': instance.url.toString(),
-  'pinned': instance.pinned,
-  'privacy': instance.privacy,
-  'views_count': instance.viewsCount,
-  'has_liked': instance.hasLiked,
-  'permissions': instance.permissions.toJson(),
-  'audio': instance.audio.toJson(),
   'id': instance.id,
   'account': instance.account.toJson(),
   'caption': instance.caption,
@@ -372,4 +401,14 @@ Map<String, dynamic> _$StudioVideoResourceToJson(
   'comments': instance.comments,
   'is_sensitive': instance.isSensitive,
   'created_at': instance.createdAt.toIso8601String(),
+  'hid': ?instance.hid,
+  'url': ?instance.url?.toString(),
+  'pinned': ?instance.pinned,
+  'privacy': ?instance.privacy,
+  'views_count': ?instance.viewsCount,
+  'has_liked': ?instance.hasLiked,
+  'permissions': ?instance.permissions?.toJson(),
+  'audio': ?instance.audio?.toJson(),
+  'scheduled_at': ?instance.scheduledAt?.toIso8601String(),
+  'collab': ?instance.collab?.toJson(),
 };

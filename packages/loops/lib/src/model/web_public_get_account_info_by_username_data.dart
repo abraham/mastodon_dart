@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'web_public_get_account_info_by_username_data.g.dart';
 
@@ -57,9 +58,9 @@ class WebPublicGetAccountInfoByUsernameData {
 
     required this.likesCount,
 
-    required this.hasAtom,
+    this.hasAtom,
 
-    required this.hasAtomUrl,
+    this.hasAtomUrl,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -120,14 +121,19 @@ class WebPublicGetAccountInfoByUsernameData {
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
-  @JsonKey(name: r'likes_count', required: true, includeIfNull: false)
-  final String likesCount;
+  @JsonKey(
+    name: r'likes_count',
+    readValue: readNum,
+    required: true,
+    includeIfNull: false,
+  )
+  final int likesCount;
 
-  @JsonKey(name: r'has_atom', required: true, includeIfNull: false)
-  final bool hasAtom;
+  @JsonKey(name: r'has_atom', required: false, includeIfNull: false)
+  final bool? hasAtom;
 
-  @JsonKey(name: r'has_atom_url', required: true, includeIfNull: false)
-  final Uri hasAtomUrl;
+  @JsonKey(name: r'has_atom_url', required: false, includeIfNull: false)
+  final Uri? hasAtomUrl;
 
   @override
   bool operator ==(Object other) =>

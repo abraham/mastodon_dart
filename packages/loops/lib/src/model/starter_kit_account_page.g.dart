@@ -98,6 +98,7 @@ StarterKitAccountPage _$StarterKitAccountPageFromJson(
       'data',
       (v) =>
           (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+      readValue: readItems,
     ),
     links: $checkedConvert(
       'links',

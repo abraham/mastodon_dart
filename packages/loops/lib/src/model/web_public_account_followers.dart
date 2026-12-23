@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'web_public_account_followers.g.dart';
 
@@ -19,7 +20,12 @@ class WebPublicAccountFollowers {
   /// Returns a new [WebPublicAccountFollowers] instance.
   WebPublicAccountFollowers({required this.data});
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'data',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> data;
 
   @override

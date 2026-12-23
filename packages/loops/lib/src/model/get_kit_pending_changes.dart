@@ -18,10 +18,10 @@ part 'get_kit_pending_changes.g.dart';
 )
 class GetKitPendingChanges {
   /// Returns a new [GetKitPendingChanges] instance.
-  GetKitPendingChanges({required this.data});
+  GetKitPendingChanges({this.data});
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
-  final GetKitPendingChangesData data;
+  @JsonKey(name: r'data', required: false, includeIfNull: false)
+  final GetKitPendingChangesData? data;
 
   @override
   bool operator ==(Object other) =>

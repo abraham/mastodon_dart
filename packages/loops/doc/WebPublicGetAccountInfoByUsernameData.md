@@ -26,9 +26,9 @@ Name | Type | Description | Notes
 **hasPlaylists** | **bool** |  | 
 **isAdmin** | **bool** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
-**likesCount** | **String** |  | 
-**hasAtom** | **bool** |  | 
-**hasAtomUrl** | [**Uri**](Uri.md) |  | 
+**likesCount** | **int** |  | 
+**hasAtom** | **bool** |  | [optional] 
+**hasAtomUrl** | [**Uri**](Uri.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

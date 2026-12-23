@@ -7,7 +7,7 @@ part of 'get_kit_pending_changes.dart';
 // **************************************************************************
 
 abstract class _$GetKitPendingChangesCWProxy {
-  GetKitPendingChanges data(GetKitPendingChangesData data);
+  GetKitPendingChanges data(GetKitPendingChangesData? data);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +17,7 @@ abstract class _$GetKitPendingChangesCWProxy {
   /// ```dart
   /// GetKitPendingChanges(...).copyWith(id: 12, name: "My name")
   /// ```
-  GetKitPendingChanges call({GetKitPendingChangesData data});
+  GetKitPendingChanges call({GetKitPendingChangesData? data});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -29,7 +29,7 @@ class _$GetKitPendingChangesCWProxyImpl
   final GetKitPendingChanges _value;
 
   @override
-  GetKitPendingChanges data(GetKitPendingChangesData data) => call(data: data);
+  GetKitPendingChanges data(GetKitPendingChangesData? data) => call(data: data);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -42,10 +42,10 @@ class _$GetKitPendingChangesCWProxyImpl
   @override
   GetKitPendingChanges call({Object? data = const $CopyWithPlaceholder()}) {
     return GetKitPendingChanges(
-      data: data == const $CopyWithPlaceholder() || data == null
+      data: data == const $CopyWithPlaceholder()
           ? _value.data
           // ignore: cast_nullable_to_non_nullable
-          : data as GetKitPendingChangesData,
+          : data as GetKitPendingChangesData?,
     );
   }
 }
@@ -65,11 +65,12 @@ extension $GetKitPendingChangesCopyWith on GetKitPendingChanges {
 GetKitPendingChanges _$GetKitPendingChangesFromJson(
   Map<String, dynamic> json,
 ) => $checkedCreate('GetKitPendingChanges', json, ($checkedConvert) {
-  $checkKeys(json, requiredKeys: const ['data']);
   final val = GetKitPendingChanges(
     data: $checkedConvert(
       'data',
-      (v) => GetKitPendingChangesData.fromJson(v as Map<String, dynamic>),
+      (v) => v == null
+          ? null
+          : GetKitPendingChangesData.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;
@@ -77,4 +78,4 @@ GetKitPendingChanges _$GetKitPendingChangesFromJson(
 
 Map<String, dynamic> _$GetKitPendingChangesToJson(
   GetKitPendingChanges instance,
-) => <String, dynamic>{'data': instance.data.toJson()};
+) => <String, dynamic>{'data': ?instance.data?.toJson()};

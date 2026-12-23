@@ -8,7 +8,7 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Object** |  | 
+**id** | **String** |  | 
 **name** | **String** |  | 
 **avatar** | [**Uri**](Uri.md) |  | 
 **username** | **String** |  | 

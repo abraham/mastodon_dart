@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:loops/src/model/profile_list.dart';
 import 'package:loops/src/model/settings_blocked_account_search_request.dart';
 import 'package:loops/src/model/settings_blocked_accounts.dart';
+import 'package:loops/src/model/settings_confirm_delete_account.dart';
 import 'package:loops/src/model/settings_confirm_disable_account_request.dart';
 import 'package:loops/src/model/settings_confirm_two_factor_request.dart';
 import 'package:loops/src/model/settings_set_birthdate_request.dart';
@@ -269,9 +270,9 @@ class SettingsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StatusResult] as data
+  /// Returns a [Future] containing a [Response] with a [SettingsConfirmDeleteAccount] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StatusResult>> settingsConfirmDeleteAccount({
+  Future<Response<SettingsConfirmDeleteAccount>> settingsConfirmDeleteAccount({
     required SettingsConfirmDisableAccountRequest
     settingsConfirmDisableAccountRequest,
     CancelToken? cancelToken,
@@ -312,17 +313,16 @@ class SettingsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StatusResult? _responseData;
+    SettingsConfirmDeleteAccount? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StatusResult, StatusResult>(
-              rawData,
-              'StatusResult',
-              growable: true,
-            );
+          : deserialize<
+              SettingsConfirmDeleteAccount,
+              SettingsConfirmDeleteAccount
+            >(rawData, 'SettingsConfirmDeleteAccount', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -333,7 +333,7 @@ class SettingsApi {
       );
     }
 
-    return Response<StatusResult>(
+    return Response<SettingsConfirmDeleteAccount>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

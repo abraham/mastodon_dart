@@ -6,6 +6,7 @@
 import 'package:loops/src/model/get_kit_pending_changes_data_changes_value.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'get_kit_pending_changes_data.g.dart';
 
@@ -20,7 +21,12 @@ class GetKitPendingChangesData {
   /// Returns a new [GetKitPendingChangesData] instance.
   GetKitPendingChangesData({required this.changes});
 
-  @JsonKey(name: r'changes', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'changes',
+    readValue: readMap,
+    required: true,
+    includeIfNull: false,
+  )
   final Map<String, GetKitPendingChangesDataChangesValue> changes;
 
   @override

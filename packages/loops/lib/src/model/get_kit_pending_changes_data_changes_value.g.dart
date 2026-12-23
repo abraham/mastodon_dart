@@ -11,7 +11,7 @@ abstract class _$GetKitPendingChangesDataChangesValueCWProxy {
 
   GetKitPendingChangesDataChangesValue previewUrl(Uri? previewUrl);
 
-  GetKitPendingChangesDataChangesValue action(String action);
+  GetKitPendingChangesDataChangesValue action(String? action);
 
   GetKitPendingChangesDataChangesValue status(String status);
 
@@ -26,7 +26,7 @@ abstract class _$GetKitPendingChangesDataChangesValueCWProxy {
   GetKitPendingChangesDataChangesValue call({
     String? value,
     Uri? previewUrl,
-    String action,
+    String? action,
     String status,
   });
 }
@@ -48,7 +48,7 @@ class _$GetKitPendingChangesDataChangesValueCWProxyImpl
       call(previewUrl: previewUrl);
 
   @override
-  GetKitPendingChangesDataChangesValue action(String action) =>
+  GetKitPendingChangesDataChangesValue action(String? action) =>
       call(action: action);
 
   @override
@@ -79,10 +79,10 @@ class _$GetKitPendingChangesDataChangesValueCWProxyImpl
           ? _value.previewUrl
           // ignore: cast_nullable_to_non_nullable
           : previewUrl as Uri?,
-      action: action == const $CopyWithPlaceholder() || action == null
+      action: action == const $CopyWithPlaceholder()
           ? _value.action
           // ignore: cast_nullable_to_non_nullable
-          : action as String,
+          : action as String?,
       status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -119,7 +119,7 @@ _$GetKitPendingChangesDataChangesValueFromJson(Map<String, dynamic> json) =>
           'preview_url',
           (v) => v == null ? null : Uri.parse(v as String),
         ),
-        action: $checkedConvert('action', (v) => v as String),
+        action: $checkedConvert('action', (v) => v as String?),
         status: $checkedConvert('status', (v) => v as String),
       );
       return val;

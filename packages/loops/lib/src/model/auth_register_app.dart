@@ -19,56 +19,42 @@ part 'auth_register_app.g.dart';
 class AuthRegisterApp {
   /// Returns a new [AuthRegisterApp] instance.
   AuthRegisterApp({
-    required this.id,
-
-    required this.name,
-
-    required this.redirectUri,
-
     required this.clientId,
+
+    required this.clientName,
 
     required this.clientSecret,
 
-    this.website,
+    required this.redirectUris,
   });
-
-  @JsonKey(name: r'id', required: true, includeIfNull: false)
-  final String id;
-
-  @JsonKey(name: r'name', required: true, includeIfNull: false)
-  final String name;
-
-  @JsonKey(name: r'redirect_uri', required: true, includeIfNull: false)
-  final String redirectUri;
 
   @JsonKey(name: r'client_id', required: true, includeIfNull: false)
   final String clientId;
 
+  @JsonKey(name: r'client_name', required: true, includeIfNull: false)
+  final String clientName;
+
   @JsonKey(name: r'client_secret', required: true, includeIfNull: true)
   final String? clientSecret;
 
-  @JsonKey(name: r'website', required: false, includeIfNull: false)
-  final Uri? website;
+  @JsonKey(name: r'redirect_uris', required: true, includeIfNull: false)
+  final List<Uri> redirectUris;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AuthRegisterApp &&
-          other.id == id &&
-          other.name == name &&
-          other.redirectUri == redirectUri &&
           other.clientId == clientId &&
+          other.clientName == clientName &&
           other.clientSecret == clientSecret &&
-          other.website == website;
+          other.redirectUris == redirectUris;
 
   @override
   int get hashCode =>
-      id.hashCode +
-      name.hashCode +
-      redirectUri.hashCode +
       clientId.hashCode +
+      clientName.hashCode +
       (clientSecret == null ? 0 : clientSecret.hashCode) +
-      (website == null ? 0 : website.hashCode);
+      redirectUris.hashCode;
 
   factory AuthRegisterApp.fromJson(Map<String, dynamic> json) =>
       _$AuthRegisterAppFromJson(json);

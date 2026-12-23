@@ -15,7 +15,7 @@ abstract class _$NotificationResourceCWProxy {
 
   NotificationResource createdAt(DateTime? createdAt);
 
-  NotificationResource videoPid(Object? videoPid);
+  NotificationResource videoPid(String? videoPid);
 
   NotificationResource videoId(String? videoId);
 
@@ -23,15 +23,29 @@ abstract class _$NotificationResourceCWProxy {
 
   NotificationResource actor(NotificationResourceActor? actor);
 
-  NotificationResource kit(String? kit);
+  NotificationResource kit(StarterKitSummary? kit);
 
   NotificationResource url(Uri? url);
 
   NotificationResource systemType(String? systemType);
 
-  NotificationResource systemMessage(String? systemMessage);
+  NotificationResource systemMessage(
+    NotificationResourceSystemMessage? systemMessage,
+  );
 
-  NotificationResource newMember(String? newMember);
+  NotificationResource newMember(AccountSummary? newMember);
+
+  NotificationResource commentId(String? commentId);
+
+  NotificationResource commentReplyId(String? commentReplyId);
+
+  NotificationResource collabId(String? collabId);
+
+  NotificationResource collabState(String? collabState);
+
+  NotificationResource reason(String? reason);
+
+  NotificationResource by(String? by);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -46,15 +60,21 @@ abstract class _$NotificationResourceCWProxy {
     String type,
     DateTime? readAt,
     DateTime? createdAt,
-    Object? videoPid,
+    String? videoPid,
     String? videoId,
     Uri? videoThumbnail,
     NotificationResourceActor? actor,
-    String? kit,
+    StarterKitSummary? kit,
     Uri? url,
     String? systemType,
-    String? systemMessage,
-    String? newMember,
+    NotificationResourceSystemMessage? systemMessage,
+    AccountSummary? newMember,
+    String? commentId,
+    String? commentReplyId,
+    String? collabId,
+    String? collabState,
+    String? reason,
+    String? by,
   });
 }
 
@@ -80,7 +100,7 @@ class _$NotificationResourceCWProxyImpl
       call(createdAt: createdAt);
 
   @override
-  NotificationResource videoPid(Object? videoPid) => call(videoPid: videoPid);
+  NotificationResource videoPid(String? videoPid) => call(videoPid: videoPid);
 
   @override
   NotificationResource videoId(String? videoId) => call(videoId: videoId);
@@ -94,7 +114,7 @@ class _$NotificationResourceCWProxyImpl
       call(actor: actor);
 
   @override
-  NotificationResource kit(String? kit) => call(kit: kit);
+  NotificationResource kit(StarterKitSummary? kit) => call(kit: kit);
 
   @override
   NotificationResource url(Uri? url) => call(url: url);
@@ -104,12 +124,34 @@ class _$NotificationResourceCWProxyImpl
       call(systemType: systemType);
 
   @override
-  NotificationResource systemMessage(String? systemMessage) =>
-      call(systemMessage: systemMessage);
+  NotificationResource systemMessage(
+    NotificationResourceSystemMessage? systemMessage,
+  ) => call(systemMessage: systemMessage);
 
   @override
-  NotificationResource newMember(String? newMember) =>
+  NotificationResource newMember(AccountSummary? newMember) =>
       call(newMember: newMember);
+
+  @override
+  NotificationResource commentId(String? commentId) =>
+      call(commentId: commentId);
+
+  @override
+  NotificationResource commentReplyId(String? commentReplyId) =>
+      call(commentReplyId: commentReplyId);
+
+  @override
+  NotificationResource collabId(String? collabId) => call(collabId: collabId);
+
+  @override
+  NotificationResource collabState(String? collabState) =>
+      call(collabState: collabState);
+
+  @override
+  NotificationResource reason(String? reason) => call(reason: reason);
+
+  @override
+  NotificationResource by(String? by) => call(by: by);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -134,6 +176,12 @@ class _$NotificationResourceCWProxyImpl
     Object? systemType = const $CopyWithPlaceholder(),
     Object? systemMessage = const $CopyWithPlaceholder(),
     Object? newMember = const $CopyWithPlaceholder(),
+    Object? commentId = const $CopyWithPlaceholder(),
+    Object? commentReplyId = const $CopyWithPlaceholder(),
+    Object? collabId = const $CopyWithPlaceholder(),
+    Object? collabState = const $CopyWithPlaceholder(),
+    Object? reason = const $CopyWithPlaceholder(),
+    Object? by = const $CopyWithPlaceholder(),
   }) {
     return NotificationResource(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -155,7 +203,7 @@ class _$NotificationResourceCWProxyImpl
       videoPid: videoPid == const $CopyWithPlaceholder()
           ? _value.videoPid
           // ignore: cast_nullable_to_non_nullable
-          : videoPid as Object?,
+          : videoPid as String?,
       videoId: videoId == const $CopyWithPlaceholder()
           ? _value.videoId
           // ignore: cast_nullable_to_non_nullable
@@ -171,7 +219,7 @@ class _$NotificationResourceCWProxyImpl
       kit: kit == const $CopyWithPlaceholder()
           ? _value.kit
           // ignore: cast_nullable_to_non_nullable
-          : kit as String?,
+          : kit as StarterKitSummary?,
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
@@ -183,11 +231,35 @@ class _$NotificationResourceCWProxyImpl
       systemMessage: systemMessage == const $CopyWithPlaceholder()
           ? _value.systemMessage
           // ignore: cast_nullable_to_non_nullable
-          : systemMessage as String?,
+          : systemMessage as NotificationResourceSystemMessage?,
       newMember: newMember == const $CopyWithPlaceholder()
           ? _value.newMember
           // ignore: cast_nullable_to_non_nullable
-          : newMember as String?,
+          : newMember as AccountSummary?,
+      commentId: commentId == const $CopyWithPlaceholder()
+          ? _value.commentId
+          // ignore: cast_nullable_to_non_nullable
+          : commentId as String?,
+      commentReplyId: commentReplyId == const $CopyWithPlaceholder()
+          ? _value.commentReplyId
+          // ignore: cast_nullable_to_non_nullable
+          : commentReplyId as String?,
+      collabId: collabId == const $CopyWithPlaceholder()
+          ? _value.collabId
+          // ignore: cast_nullable_to_non_nullable
+          : collabId as String?,
+      collabState: collabState == const $CopyWithPlaceholder()
+          ? _value.collabState
+          // ignore: cast_nullable_to_non_nullable
+          : collabState as String?,
+      reason: reason == const $CopyWithPlaceholder()
+          ? _value.reason
+          // ignore: cast_nullable_to_non_nullable
+          : reason as String?,
+      by: by == const $CopyWithPlaceholder()
+          ? _value.by
+          // ignore: cast_nullable_to_non_nullable
+          : by as String?,
     );
   }
 }
@@ -225,7 +297,7 @@ NotificationResource _$NotificationResourceFromJson(
         'created_at',
         (v) => v == null ? null : DateTime.parse(v as String),
       ),
-      videoPid: $checkedConvert('video_pid', (v) => v),
+      videoPid: $checkedConvert('video_pid', (v) => v as String?),
       videoId: $checkedConvert('video_id', (v) => v as String?),
       videoThumbnail: $checkedConvert(
         'video_thumbnail',
@@ -237,14 +309,40 @@ NotificationResource _$NotificationResourceFromJson(
             ? null
             : NotificationResourceActor.fromJson(v as Map<String, dynamic>),
       ),
-      kit: $checkedConvert('kit', (v) => v as String?),
+      kit: $checkedConvert(
+        'kit',
+        (v) => v == null
+            ? null
+            : StarterKitSummary.fromJson(v as Map<String, dynamic>),
+        readValue: readObject,
+      ),
       url: $checkedConvert(
         'url',
         (v) => v == null ? null : Uri.parse(v as String),
       ),
       systemType: $checkedConvert('systemType', (v) => v as String?),
-      systemMessage: $checkedConvert('systemMessage', (v) => v as String?),
-      newMember: $checkedConvert('new_member', (v) => v as String?),
+      systemMessage: $checkedConvert(
+        'systemMessage',
+        (v) => v == null
+            ? null
+            : NotificationResourceSystemMessage.fromJson(
+                v as Map<String, dynamic>,
+              ),
+        readValue: readObject,
+      ),
+      newMember: $checkedConvert(
+        'new_member',
+        (v) => v == null
+            ? null
+            : AccountSummary.fromJson(v as Map<String, dynamic>),
+        readValue: readAccount,
+      ),
+      commentId: $checkedConvert('comment_id', (v) => v as String?),
+      commentReplyId: $checkedConvert('comment_reply_id', (v) => v as String?),
+      collabId: $checkedConvert('collab_id', (v) => v as String?),
+      collabState: $checkedConvert('collab_state', (v) => v as String?),
+      reason: $checkedConvert('reason', (v) => v as String?),
+      by: $checkedConvert('by', (v) => v as String?),
     );
     return val;
   },
@@ -255,6 +353,10 @@ NotificationResource _$NotificationResourceFromJson(
     'videoId': 'video_id',
     'videoThumbnail': 'video_thumbnail',
     'newMember': 'new_member',
+    'commentId': 'comment_id',
+    'commentReplyId': 'comment_reply_id',
+    'collabId': 'collab_id',
+    'collabState': 'collab_state',
   },
 );
 
@@ -269,9 +371,15 @@ Map<String, dynamic> _$NotificationResourceToJson(
   'video_id': ?instance.videoId,
   'video_thumbnail': ?instance.videoThumbnail?.toString(),
   'actor': ?instance.actor?.toJson(),
-  'kit': ?instance.kit,
+  'kit': ?instance.kit?.toJson(),
   'url': ?instance.url?.toString(),
   'systemType': ?instance.systemType,
-  'systemMessage': ?instance.systemMessage,
-  'new_member': ?instance.newMember,
+  'systemMessage': ?instance.systemMessage?.toJson(),
+  'new_member': ?instance.newMember?.toJson(),
+  'comment_id': ?instance.commentId,
+  'comment_reply_id': ?instance.commentReplyId,
+  'collab_id': ?instance.collabId,
+  'collab_state': ?instance.collabState,
+  'reason': ?instance.reason,
+  'by': ?instance.by,
 };

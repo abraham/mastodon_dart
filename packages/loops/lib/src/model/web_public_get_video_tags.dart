@@ -7,6 +7,7 @@ import 'package:loops/src/model/web_public_get_video_tags_meta.dart';
 import 'package:loops/src/model/page_links.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'web_public_get_video_tags.g.dart';
 
@@ -21,13 +22,23 @@ class WebPublicGetVideoTags {
   /// Returns a new [WebPublicGetVideoTags] instance.
   WebPublicGetVideoTags({required this.data, required this.meta, this.links});
 
-  @JsonKey(name: r'data', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'data',
+    readValue: readItems,
+    required: true,
+    includeIfNull: false,
+  )
   final List<Map<String, Object?>> data;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
   final WebPublicGetVideoTagsMeta meta;
 
-  @JsonKey(name: r'links', required: false, includeIfNull: false)
+  @JsonKey(
+    name: r'links',
+    readValue: readObject,
+    required: false,
+    includeIfNull: false,
+  )
   final PageLinks? links;
 
   @override

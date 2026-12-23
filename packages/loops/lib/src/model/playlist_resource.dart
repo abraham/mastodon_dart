@@ -7,6 +7,7 @@ import 'package:loops/src/model/account_summary.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'playlist_resource.g.dart';
 
@@ -68,7 +69,12 @@ class PlaylistResource {
   @JsonKey(name: r'updated_at', required: true, includeIfNull: true)
   final DateTime? updatedAt;
 
-  @JsonKey(name: r'profile', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'profile',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
   final AccountSummary profile;
 
   @override

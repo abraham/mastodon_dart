@@ -33,7 +33,7 @@ class StarterKitAddAccount {
   final StarterKitAddAccountAccount account;
 
   @JsonKey(name: r'requires_approval', required: true, includeIfNull: false)
-  final String requiresApproval;
+  final bool requiresApproval;
 
   @override
   bool operator ==(Object other) =>

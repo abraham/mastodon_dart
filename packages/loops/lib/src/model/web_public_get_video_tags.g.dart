@@ -99,6 +99,7 @@ WebPublicGetVideoTags _$WebPublicGetVideoTagsFromJson(
       'data',
       (v) =>
           (v as List<dynamic>).map((e) => e as Map<String, dynamic>).toList(),
+      readValue: readItems,
     ),
     meta: $checkedConvert(
       'meta',
@@ -107,6 +108,7 @@ WebPublicGetVideoTags _$WebPublicGetVideoTagsFromJson(
     links: $checkedConvert(
       'links',
       (v) => v == null ? null : PageLinks.fromJson(v as Map<String, dynamic>),
+      readValue: readObject,
     ),
   );
   return val;

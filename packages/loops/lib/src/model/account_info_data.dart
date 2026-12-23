@@ -6,6 +6,7 @@
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'account_info_data.g.dart';
 
@@ -51,11 +52,11 @@ class AccountInfoData {
 
     required this.hasPlaylists,
 
-    required this.isAdmin,
-
     required this.createdAt,
 
     required this.likesCount,
+
+    this.isAdmin,
   });
 
   @JsonKey(name: r'id', required: true, includeIfNull: false)
@@ -110,14 +111,19 @@ class AccountInfoData {
   @JsonKey(name: r'has_playlists', required: true, includeIfNull: false)
   final bool hasPlaylists;
 
-  @JsonKey(name: r'is_admin', required: true, includeIfNull: false)
-  final bool isAdmin;
-
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
   final DateTime createdAt;
 
   @JsonKey(name: r'likes_count', required: true, includeIfNull: false)
   final int likesCount;
+
+  @JsonKey(
+    name: r'is_admin',
+    readValue: readBool,
+    required: false,
+    includeIfNull: false,
+  )
+  final bool? isAdmin;
 
   @override
   bool operator ==(Object other) =>
@@ -139,9 +145,9 @@ class AccountInfoData {
           other.manuallyApprovesFollowers == manuallyApprovesFollowers &&
           other.links == links &&
           other.hasPlaylists == hasPlaylists &&
-          other.isAdmin == isAdmin &&
           other.createdAt == createdAt &&
-          other.likesCount == likesCount;
+          other.likesCount == likesCount &&
+          other.isAdmin == isAdmin;
 
   @override
   int get hashCode =>
@@ -161,9 +167,9 @@ class AccountInfoData {
       manuallyApprovesFollowers.hashCode +
       links.hashCode +
       hasPlaylists.hashCode +
-      isAdmin.hashCode +
       createdAt.hashCode +
-      likesCount.hashCode;
+      likesCount.hashCode +
+      isAdmin.hashCode;
 
   factory AccountInfoData.fromJson(Map<String, dynamic> json) =>
       _$AccountInfoDataFromJson(json);

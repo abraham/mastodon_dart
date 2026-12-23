@@ -67,6 +67,7 @@ doc/Mention.md
 doc/MessageResult.md
 doc/NotificationResource.md
 doc/NotificationResourceActor.md
+doc/NotificationResourceSystemMessage.md
 doc/OkResult.md
 doc/PageLinks.md
 doc/PageMeta.md
@@ -97,6 +98,8 @@ doc/SearchResultResourceData.md
 doc/SettingsApi.md
 doc/SettingsBlockedAccountSearchRequest.md
 doc/SettingsBlockedAccounts.md
+doc/SettingsConfirmDeleteAccount.md
+doc/SettingsConfirmDeleteAccountData.md
 doc/SettingsConfirmDisableAccountRequest.md
 doc/SettingsConfirmTwoFactorRequest.md
 doc/SettingsSetBirthdateRequest.md
@@ -114,6 +117,7 @@ doc/StarterKitHashtagSearchRequest.md
 doc/StarterKitResource.md
 doc/StarterKitResult.md
 doc/StarterKitStoreRequest.md
+doc/StarterKitSummary.md
 doc/StarterKitUpdateRequest.md
 doc/StarterKitUploadHeader.md
 doc/StarterKitUploadIcon.md
@@ -139,6 +143,7 @@ doc/StudioGetPosts.md
 doc/StudioGetPostsMeta.md
 doc/StudioVideoResource.md
 doc/StudioVideoResourceAudio.md
+doc/StudioVideoResourceCollab.md
 doc/StudioVideoResourceMedia.md
 doc/StudioVideoResourcePermissions.md
 doc/SuccessResult.md
@@ -271,6 +276,7 @@ lib/src/model/mention.dart
 lib/src/model/message_result.dart
 lib/src/model/notification_resource.dart
 lib/src/model/notification_resource_actor.dart
+lib/src/model/notification_resource_system_message.dart
 lib/src/model/ok_result.dart
 lib/src/model/page_links.dart
 lib/src/model/page_meta.dart
@@ -297,6 +303,8 @@ lib/src/model/search_result_resource.dart
 lib/src/model/search_result_resource_data.dart
 lib/src/model/settings_blocked_account_search_request.dart
 lib/src/model/settings_blocked_accounts.dart
+lib/src/model/settings_confirm_delete_account.dart
+lib/src/model/settings_confirm_delete_account_data.dart
 lib/src/model/settings_confirm_disable_account_request.dart
 lib/src/model/settings_confirm_two_factor_request.dart
 lib/src/model/settings_set_birthdate_request.dart
@@ -313,6 +321,7 @@ lib/src/model/starter_kit_hashtag_search_request.dart
 lib/src/model/starter_kit_resource.dart
 lib/src/model/starter_kit_result.dart
 lib/src/model/starter_kit_store_request.dart
+lib/src/model/starter_kit_summary.dart
 lib/src/model/starter_kit_update_request.dart
 lib/src/model/starter_kit_upload_header.dart
 lib/src/model/starter_kit_upload_icon.dart
@@ -336,6 +345,7 @@ lib/src/model/studio_get_posts.dart
 lib/src/model/studio_get_posts_meta.dart
 lib/src/model/studio_video_resource.dart
 lib/src/model/studio_video_resource_audio.dart
+lib/src/model/studio_video_resource_collab.dart
 lib/src/model/studio_video_resource_media.dart
 lib/src/model/studio_video_resource_permissions.dart
 lib/src/model/success_result.dart

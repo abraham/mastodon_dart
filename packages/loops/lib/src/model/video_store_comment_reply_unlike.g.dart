@@ -312,6 +312,7 @@ VideoStoreCommentReplyUnlike _$VideoStoreCommentReplyUnlikeFromJson(
         (v) => v == null
             ? null
             : AccountSummary.fromJson(v as Map<String, dynamic>),
+        readValue: readAccount,
       ),
       caption: $checkedConvert('caption', (v) => v as String?),
       likes: $checkedConvert('likes', (v) => (v as num?)?.toInt()),
@@ -340,6 +341,7 @@ VideoStoreCommentReplyUnlike _$VideoStoreCommentReplyUnlikeFromJson(
                   MediaAttachmentResource.fromJson(e as Map<String, dynamic>),
             )
             .toList(),
+        readValue: readList,
       ),
       remoteUrl: $checkedConvert(
         'remote_url',

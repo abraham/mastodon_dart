@@ -24,9 +24,9 @@ Name | Type | Description | Notes
 **manuallyApprovesFollowers** | **bool** |  | 
 **links** | **List&lt;Object&gt;** |  | 
 **hasPlaylists** | **bool** |  | 
-**isAdmin** | **bool** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **likesCount** | **int** |  | 
+**isAdmin** | **bool** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -39,11 +39,11 @@ abstract class _$AccountInfoDataCWProxy {
 
   AccountInfoData hasPlaylists(bool hasPlaylists);
 
-  AccountInfoData isAdmin(bool isAdmin);
-
   AccountInfoData createdAt(DateTime createdAt);
 
   AccountInfoData likesCount(int likesCount);
+
+  AccountInfoData isAdmin(bool? isAdmin);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -70,9 +70,9 @@ abstract class _$AccountInfoDataCWProxy {
     bool manuallyApprovesFollowers,
     List<Object> links,
     bool hasPlaylists,
-    bool isAdmin,
     DateTime createdAt,
     int likesCount,
+    bool? isAdmin,
   });
 }
 
@@ -136,13 +136,13 @@ class _$AccountInfoDataCWProxyImpl implements _$AccountInfoDataCWProxy {
       call(hasPlaylists: hasPlaylists);
 
   @override
-  AccountInfoData isAdmin(bool isAdmin) => call(isAdmin: isAdmin);
-
-  @override
   AccountInfoData createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   @override
   AccountInfoData likesCount(int likesCount) => call(likesCount: likesCount);
+
+  @override
+  AccountInfoData isAdmin(bool? isAdmin) => call(isAdmin: isAdmin);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -170,9 +170,9 @@ class _$AccountInfoDataCWProxyImpl implements _$AccountInfoDataCWProxy {
     Object? manuallyApprovesFollowers = const $CopyWithPlaceholder(),
     Object? links = const $CopyWithPlaceholder(),
     Object? hasPlaylists = const $CopyWithPlaceholder(),
-    Object? isAdmin = const $CopyWithPlaceholder(),
     Object? createdAt = const $CopyWithPlaceholder(),
     Object? likesCount = const $CopyWithPlaceholder(),
+    Object? isAdmin = const $CopyWithPlaceholder(),
   }) {
     return AccountInfoData(
       id: id == const $CopyWithPlaceholder() || id == null
@@ -245,10 +245,6 @@ class _$AccountInfoDataCWProxyImpl implements _$AccountInfoDataCWProxy {
           ? _value.hasPlaylists
           // ignore: cast_nullable_to_non_nullable
           : hasPlaylists as bool,
-      isAdmin: isAdmin == const $CopyWithPlaceholder() || isAdmin == null
-          ? _value.isAdmin
-          // ignore: cast_nullable_to_non_nullable
-          : isAdmin as bool,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -258,6 +254,10 @@ class _$AccountInfoDataCWProxyImpl implements _$AccountInfoDataCWProxy {
           ? _value.likesCount
           // ignore: cast_nullable_to_non_nullable
           : likesCount as int,
+      isAdmin: isAdmin == const $CopyWithPlaceholder()
+          ? _value.isAdmin
+          // ignore: cast_nullable_to_non_nullable
+          : isAdmin as bool?,
     );
   }
 }
@@ -297,7 +297,6 @@ AccountInfoData _$AccountInfoDataFromJson(Map<String, dynamic> json) =>
             'manually_approves_followers',
             'links',
             'has_playlists',
-            'is_admin',
             'created_at',
             'likes_count',
           ],
@@ -334,12 +333,16 @@ AccountInfoData _$AccountInfoDataFromJson(Map<String, dynamic> json) =>
             (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
           hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
-          isAdmin: $checkedConvert('is_admin', (v) => v as bool),
           createdAt: $checkedConvert(
             'created_at',
             (v) => DateTime.parse(v as String),
           ),
           likesCount: $checkedConvert('likes_count', (v) => (v as num).toInt()),
+          isAdmin: $checkedConvert(
+            'is_admin',
+            (v) => v as bool?,
+            readValue: readBool,
+          ),
         );
         return val;
       },
@@ -352,9 +355,9 @@ AccountInfoData _$AccountInfoDataFromJson(Map<String, dynamic> json) =>
         'isBlocking': 'is_blocking',
         'manuallyApprovesFollowers': 'manually_approves_followers',
         'hasPlaylists': 'has_playlists',
-        'isAdmin': 'is_admin',
         'createdAt': 'created_at',
         'likesCount': 'likes_count',
+        'isAdmin': 'is_admin',
       },
     );
 
@@ -376,7 +379,7 @@ Map<String, dynamic> _$AccountInfoDataToJson(AccountInfoData instance) =>
       'manually_approves_followers': instance.manuallyApprovesFollowers,
       'links': instance.links,
       'has_playlists': instance.hasPlaylists,
-      'is_admin': instance.isAdmin,
       'created_at': instance.createdAt.toIso8601String(),
       'likes_count': instance.likesCount,
+      'is_admin': ?instance.isAdmin,
     };

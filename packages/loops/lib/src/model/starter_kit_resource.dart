@@ -7,6 +7,7 @@ import 'package:loops/src/model/account_summary.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'starter_kit_resource.g.dart';
 
@@ -101,11 +102,16 @@ class StarterKitResource {
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
   final bool isOwner;
 
-  @JsonKey(name: r'creator', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'creator',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
   final AccountSummary creator;
 
-  @JsonKey(name: r'uses', required: true, includeIfNull: false)
-  final int uses;
+  @JsonKey(name: r'uses', required: true, includeIfNull: true)
+  final int? uses;
 
   @JsonKey(name: r'total_accounts', required: true, includeIfNull: false)
   final int totalAccounts;
@@ -173,7 +179,7 @@ class StarterKitResource {
       updatedAt.hashCode +
       isOwner.hashCode +
       creator.hashCode +
-      uses.hashCode +
+      (uses == null ? 0 : uses.hashCode) +
       totalAccounts.hashCode +
       approvedAccounts.hashCode +
       accounts.hashCode +

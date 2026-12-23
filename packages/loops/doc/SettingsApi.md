@@ -151,7 +151,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDeleteAccount**
-> StatusResult settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
+> SettingsConfirmDeleteAccount settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -178,7 +178,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StatusResult**](StatusResult.md)
+[**SettingsConfirmDeleteAccount**](SettingsConfirmDeleteAccount.md)
 
 ### Authorization
 

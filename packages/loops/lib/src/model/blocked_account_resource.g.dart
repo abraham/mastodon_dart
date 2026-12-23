@@ -84,6 +84,7 @@ BlockedAccountResource _$BlockedAccountResourceFromJson(
     account: $checkedConvert(
       'account',
       (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
+      readValue: readAccount,
     ),
     blockedAt: $checkedConvert(
       'blocked_at',

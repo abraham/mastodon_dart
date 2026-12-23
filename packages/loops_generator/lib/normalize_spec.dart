@@ -33,6 +33,7 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
   _shortenOperationIds(spec);
   _dropErrorBodies(spec);
   _nameResponses(spec);
+  _correctSchemas(schemas);
 
   // The server validates this as an image file; the spec says it is a string.
   final upload = schemas['StoreVideoRequest'];
@@ -299,7 +300,166 @@ final _responseCorrections = {
   }),
   'account.getSystemNotification': _systemNotification,
   'webPublic.getPublicSystemNotification': _systemNotification,
+  // The session is only sent to browsers.
+  'settings.confirmDeleteAccount': _requiredObject({
+    'data': {
+      'type': 'object',
+      'properties': {
+        'immediate': {'type': 'boolean'},
+        'delete_after': {'type': 'string', 'format': 'date-time'},
+        'grace_days': {'type': 'integer'},
+        'logged_in': {'type': 'boolean'},
+        'active_id': _nullableText,
+      },
+      'required': ['immediate', 'delete_after', 'grace_days'],
+    },
+  }),
+  'auth.registerApp': _requiredObject({
+    'client_id': {'type': 'string'},
+    'client_name': {'type': 'string'},
+    'client_secret': _nullableText,
+    'redirect_uris': {
+      'type': 'array',
+      'items': {'type': 'string', 'format': 'uri'},
+    },
+  }),
 };
+
+/// Properties the spec gets wrong or leaves out, by where they are.
+const _propertyCorrections = <String, Map<String, dynamic>>{
+  // The kit, message and new member are strings in the spec.
+  'NotificationResource': {
+    'video_pid': _nullableText,
+    'video_id': _nullableText,
+    'comment_id': {'type': 'string'},
+    'comment_reply_id': {'type': 'string'},
+    'url': _nullableLink,
+    'kit': {r'$ref': '#/components/schemas/StarterKitSummary'},
+    'new_member': {r'$ref': '#/components/schemas/AccountSummary'},
+    'systemMessage': {
+      'type': 'object',
+      'properties': {
+        'id': {'type': 'string'},
+        'title': _nullableText,
+        'summary': {'type': 'string'},
+        'link': _nullableLink,
+        'published_at': {'type': 'string', 'format': 'date-time'},
+      },
+      'required': ['id', 'title', 'summary', 'link', 'published_at'],
+    },
+    'collab_id': _nullableText,
+    'collab_state': _nullableText,
+    'reason': _nullableText,
+    'by': _nullableText,
+  },
+  'NotificationResource.actor': {
+    'id': {'type': 'string'},
+  },
+  'StudioVideoResource': {
+    'scheduled_at': {'type': 'string', 'format': 'date-time'},
+    'collab': {
+      'type': 'object',
+      'properties': {
+        'id': {'type': 'string'},
+        'state': {'type': 'string'},
+        'auto_approved': {'type': 'boolean'},
+        'account': {r'$ref': '#/components/schemas/AccountSummary'},
+        'expires_at': _nullableDate,
+        'responded_at': _nullableDate,
+      },
+      'required': [
+        'id',
+        'state',
+        'auto_approved',
+        'account',
+        'expires_at',
+        'responded_at',
+      ],
+    },
+  },
+  // Null for accounts found by a search that doesn't load them.
+  'ProfileResource': {
+    'manually_approves_followers': _nullableBoolean,
+    'has_playlists': _nullableBoolean,
+  },
+  // Null for a kit that was just created.
+  'StarterKitResource': {
+    'uses': {
+      'type': ['integer', 'null'],
+    },
+  },
+  'GetKitPendingChanges.data.changes': {'action': _nullableText},
+  'WebPublicGetAccountInfoByUsername.data': {
+    'likes_count': {'type': 'integer'},
+  },
+};
+
+const _nullableText = {
+  'type': ['string', 'null'],
+};
+const _nullableLink = {
+  'type': ['string', 'null'],
+  'format': 'uri',
+};
+const _nullableDate = {
+  'type': ['string', 'null'],
+  'format': 'date-time',
+};
+const _nullableBoolean = {
+  'type': ['boolean', 'null'],
+};
+
+/// Properties the server omits in some cases, although the spec requires them.
+const _omittedProperties = {
+  // Only sent when the server loaded the attachments.
+  'CommentResource': {'media'},
+  'CommentReplyResource': {'media'},
+  // Only sent for published videos.
+  'StudioVideoResource': {
+    'hid',
+    'url',
+    'pinned',
+    'privacy',
+    'views_count',
+    'has_liked',
+    'permissions',
+    'audio',
+  },
+  // Not sent as a boolean for another local account.
+  'AccountInfo.data': {'is_admin'},
+  'WebPublicGetAccountInfoByUsername.data': {'has_atom', 'has_atom_url'},
+  // Null without pending changes.
+  'GetKitPendingChanges': {'data'},
+};
+
+/// Corrects [schemas] by the names that [_nameResponses] gave them.
+void _correctSchemas(Map<String, dynamic> schemas) {
+  Map<String, dynamic>? find(String place) =>
+      _find(place, schemas, const {}) ??
+      schemas[place] as Map<String, dynamic>?;
+
+  for (final MapEntry(:key, :value) in _propertyCorrections.entries) {
+    if (find(key) case final schema?) {
+      final values = schema['additionalProperties'];
+      _map(
+        (values is Map ? _map(values) : schema)['properties'],
+      ).addAll(_map(jsonDecode(jsonEncode(value))));
+    }
+  }
+  for (final MapEntry(:key, :value) in _omittedProperties.entries) {
+    (find(key)?['required'] as List?)?.removeWhere(value.contains);
+  }
+
+  // A kit within a notification, which has everything but the accounts.
+  if (schemas['StarterKitResource'] case final Map<String, dynamic> kit) {
+    schemas['StarterKitSummary'] = <String, dynamic>{
+      ...kit,
+      'title': 'StarterKitSummary',
+      'properties': {..._map(kit['properties'])}..remove('accounts'),
+      'required': [...kit['required'] as List]..remove('accounts'),
+    };
+  }
+}
 
 /// The spec has the notification as a string.
 final _systemNotification = _requiredObject({
@@ -459,6 +619,8 @@ const _stringPropertyCorrections = {
   'can_embed': 'boolean',
   'likes': 'integer',
   'total_videos': 'integer',
+  'total_accounts': 'integer',
+  'requires_approval': 'boolean',
   // Unread notifications.
   'activity': 'integer',
   'followers': 'integer',

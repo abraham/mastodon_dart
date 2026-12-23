@@ -33,11 +33,11 @@ abstract class _$ProfileResourceCWProxy {
 
   ProfileResource isBlocking(bool? isBlocking);
 
-  ProfileResource manuallyApprovesFollowers(bool manuallyApprovesFollowers);
+  ProfileResource manuallyApprovesFollowers(bool? manuallyApprovesFollowers);
 
   ProfileResource links(List<Object> links);
 
-  ProfileResource hasPlaylists(bool hasPlaylists);
+  ProfileResource hasPlaylists(bool? hasPlaylists);
 
   ProfileResource createdAt(DateTime createdAt);
 
@@ -65,9 +65,9 @@ abstract class _$ProfileResourceCWProxy {
     Uri url,
     Uri? remoteUrl,
     bool? isBlocking,
-    bool manuallyApprovesFollowers,
+    bool? manuallyApprovesFollowers,
     List<Object> links,
-    bool hasPlaylists,
+    bool? hasPlaylists,
     DateTime createdAt,
     bool? isAdmin,
   });
@@ -122,14 +122,14 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
   ProfileResource isBlocking(bool? isBlocking) => call(isBlocking: isBlocking);
 
   @override
-  ProfileResource manuallyApprovesFollowers(bool manuallyApprovesFollowers) =>
+  ProfileResource manuallyApprovesFollowers(bool? manuallyApprovesFollowers) =>
       call(manuallyApprovesFollowers: manuallyApprovesFollowers);
 
   @override
   ProfileResource links(List<Object> links) => call(links: links);
 
   @override
-  ProfileResource hasPlaylists(bool hasPlaylists) =>
+  ProfileResource hasPlaylists(bool? hasPlaylists) =>
       call(hasPlaylists: hasPlaylists);
 
   @override
@@ -224,20 +224,18 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
           // ignore: cast_nullable_to_non_nullable
           : isBlocking as bool?,
       manuallyApprovesFollowers:
-          manuallyApprovesFollowers == const $CopyWithPlaceholder() ||
-              manuallyApprovesFollowers == null
+          manuallyApprovesFollowers == const $CopyWithPlaceholder()
           ? _value.manuallyApprovesFollowers
           // ignore: cast_nullable_to_non_nullable
-          : manuallyApprovesFollowers as bool,
+          : manuallyApprovesFollowers as bool?,
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
           : links as List<Object>,
-      hasPlaylists:
-          hasPlaylists == const $CopyWithPlaceholder() || hasPlaylists == null
+      hasPlaylists: hasPlaylists == const $CopyWithPlaceholder()
           ? _value.hasPlaylists
           // ignore: cast_nullable_to_non_nullable
-          : hasPlaylists as bool,
+          : hasPlaylists as bool?,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -313,13 +311,13 @@ ProfileResource _$ProfileResourceFromJson(Map<String, dynamic> json) =>
           isBlocking: $checkedConvert('is_blocking', (v) => v as bool?),
           manuallyApprovesFollowers: $checkedConvert(
             'manually_approves_followers',
-            (v) => v as bool,
+            (v) => v as bool?,
           ),
           links: $checkedConvert(
             'links',
             (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
-          hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
+          hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool?),
           createdAt: $checkedConvert(
             'created_at',
             (v) => DateTime.parse(v as String),

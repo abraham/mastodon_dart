@@ -102,7 +102,11 @@ WebPublicGetReplyByIdMeta _$WebPublicGetReplyByIdMetaFromJson(
     );
     final val = WebPublicGetReplyByIdMeta(
       type: $checkedConvert('type', (v) => v as String),
-      videoId: $checkedConvert('video_id', (v) => v as String),
+      videoId: $checkedConvert(
+        'video_id',
+        (v) => v as String,
+        readValue: readString,
+      ),
       parentComment: $checkedConvert(
         'parent_comment',
         (v) => CommentResource.fromJson(v as Map<String, dynamic>),

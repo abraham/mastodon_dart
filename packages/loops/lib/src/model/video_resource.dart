@@ -12,6 +12,7 @@ import 'package:loops/src/model/video_resource_meta.dart';
 import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:loops/json_readers.dart';
 
 part 'video_resource.g.dart';
 
@@ -77,7 +78,12 @@ class VideoResource {
   @JsonKey(name: r'id', required: true, includeIfNull: false)
   final String id;
 
-  @JsonKey(name: r'account', required: true, includeIfNull: false)
+  @JsonKey(
+    name: r'account',
+    readValue: readAccount,
+    required: true,
+    includeIfNull: false,
+  )
   final AccountSummary account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)

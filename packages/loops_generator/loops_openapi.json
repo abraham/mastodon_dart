@@ -3571,7 +3571,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/StatusResult"
+                  "$ref": "#/components/schemas/SettingsConfirmDeleteAccount"
                 }
               }
             }
@@ -7759,7 +7759,6 @@
           "liked",
           "url",
           "media_count",
-          "media",
           "remote_url",
           "tombstone",
           "is_edited",
@@ -7872,7 +7871,6 @@
           "liked",
           "url",
           "media_count",
-          "media",
           "remote_url",
           "tombstone",
           "is_edited",
@@ -8065,9 +8063,17 @@
           "type": {
             "type": "string"
           },
-          "video_pid": {},
+          "video_pid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "video_id": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "video_thumbnail": {
             "type": [
@@ -8079,7 +8085,9 @@
           "actor": {
             "type": "object",
             "properties": {
-              "id": {},
+              "id": {
+                "type": "string"
+              },
               "name": {
                 "type": "string"
               },
@@ -8165,20 +8173,85 @@
             "format": "date-time"
           },
           "kit": {
-            "type": "string"
+            "$ref": "#/components/schemas/StarterKitSummary"
           },
           "url": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "systemType": {
             "type": "string"
           },
           "systemMessage": {
-            "type": "string"
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "link": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "published_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "summary",
+              "link",
+              "published_at"
+            ]
           },
           "new_member": {
+            "$ref": "#/components/schemas/AccountSummary"
+          },
+          "comment_id": {
             "type": "string"
+          },
+          "comment_reply_id": {
+            "type": "string"
+          },
+          "collab_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "collab_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -8310,14 +8383,20 @@
             ]
           },
           "manually_approves_followers": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "links": {
             "type": "array",
             "items": {}
           },
           "has_playlists": {
-            "type": "boolean"
+            "type": [
+              "boolean",
+              "null"
+            ]
           },
           "is_admin": {
             "type": "boolean"
@@ -8480,7 +8559,10 @@
             "$ref": "#/components/schemas/AccountSummary"
           },
           "uses": {
-            "type": "integer"
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "total_accounts": {
             "type": "integer"
@@ -9032,17 +9114,52 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "scheduled_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "collab": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string"
+              },
+              "auto_approved": {
+                "type": "boolean"
+              },
+              "account": {
+                "$ref": "#/components/schemas/AccountSummary"
+              },
+              "expires_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "responded_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "state",
+              "auto_approved",
+              "account",
+              "expires_at",
+              "responded_at"
+            ]
           }
         },
         "required": [
-          "hid",
-          "url",
-          "pinned",
-          "privacy",
-          "views_count",
-          "has_liked",
-          "permissions",
-          "audio",
           "id",
           "account",
           "caption",
@@ -10095,7 +10212,6 @@
               "manually_approves_followers",
               "links",
               "has_playlists",
-              "is_admin",
               "created_at",
               "likes_count"
             ]
@@ -10162,7 +10278,7 @@
             "type": "integer"
           },
           "total_accounts": {
-            "type": "string"
+            "type": "integer"
           }
         },
         "required": [
@@ -10551,23 +10667,10 @@
       "AuthRegisterApp": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "website": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uri"
-          },
-          "redirect_uri": {
-            "type": "string"
-          },
           "client_id": {
+            "type": "string"
+          },
+          "client_name": {
             "type": "string"
           },
           "client_secret": {
@@ -10575,14 +10678,20 @@
               "string",
               "null"
             ]
+          },
+          "redirect_uris": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
           }
         },
         "required": [
-          "id",
-          "name",
-          "redirect_uri",
           "client_id",
-          "client_secret"
+          "client_name",
+          "client_secret",
+          "redirect_uris"
         ]
       },
       "AuthVerifyTwoFactor": {
@@ -10886,6 +10995,43 @@
           "meta"
         ]
       },
+      "SettingsConfirmDeleteAccount": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "immediate": {
+                "type": "boolean"
+              },
+              "delete_after": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "grace_days": {
+                "type": "integer"
+              },
+              "logged_in": {
+                "type": "boolean"
+              },
+              "active_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "immediate",
+              "delete_after",
+              "grace_days"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "StarterKitHashtagSearch": {
         "type": "object",
         "properties": {
@@ -10981,7 +11127,10 @@
                       "format": "uri"
                     },
                     "action": {
-                      "type": "string"
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "status": {
                       "type": "string"
@@ -11001,9 +11150,7 @@
             ]
           }
         },
-        "required": [
-          "data"
-        ]
+        "required": []
       },
       "StarterKitAddAccount": {
         "type": "object",
@@ -11059,7 +11206,7 @@
             ]
           },
           "requires_approval": {
-            "type": "string"
+            "type": "boolean"
           }
         },
         "required": [
@@ -11656,7 +11803,7 @@
                 "format": "date-time"
               },
               "likes_count": {
-                "type": "string"
+                "type": "integer"
               },
               "has_atom": {
                 "type": "boolean"
@@ -11685,9 +11832,7 @@
               "has_playlists",
               "is_admin",
               "created_at",
-              "likes_count",
-              "has_atom",
-              "has_atom_url"
+              "likes_count"
             ]
           }
         },
@@ -11897,6 +12042,128 @@
         "required": [
           "data"
         ]
+      },
+      "StarterKitSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "remote_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "is_local": {
+            "type": "boolean"
+          },
+          "is_discoverable": {
+            "type": "boolean"
+          },
+          "is_sensitive": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "is_owner": {
+            "type": "boolean"
+          },
+          "creator": {
+            "$ref": "#/components/schemas/AccountSummary"
+          },
+          "uses": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "total_accounts": {
+            "type": "integer"
+          },
+          "approved_accounts": {
+            "type": "integer"
+          },
+          "header_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "icon_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "status_text": {
+            "type": "string"
+          },
+          "hashtags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "url",
+          "path",
+          "remote_url",
+          "is_local",
+          "is_discoverable",
+          "is_sensitive",
+          "created_at",
+          "updated_at",
+          "is_owner",
+          "creator",
+          "uses",
+          "total_accounts",
+          "approved_accounts",
+          "header_url",
+          "icon_url",
+          "status",
+          "status_text",
+          "hashtags"
+        ],
+        "title": "StarterKitSummary"
       }
     },
     "responses": {

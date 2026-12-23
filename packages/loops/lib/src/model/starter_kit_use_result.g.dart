@@ -13,7 +13,7 @@ abstract class _$StarterKitUseResultCWProxy {
 
   StarterKitUseResult alreadyFollowingCount(int alreadyFollowingCount);
 
-  StarterKitUseResult totalAccounts(String totalAccounts);
+  StarterKitUseResult totalAccounts(int totalAccounts);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -27,7 +27,7 @@ abstract class _$StarterKitUseResultCWProxy {
     String message,
     int followedCount,
     int alreadyFollowingCount,
-    String totalAccounts,
+    int totalAccounts,
   });
 }
 
@@ -50,7 +50,7 @@ class _$StarterKitUseResultCWProxyImpl implements _$StarterKitUseResultCWProxy {
       call(alreadyFollowingCount: alreadyFollowingCount);
 
   @override
-  StarterKitUseResult totalAccounts(String totalAccounts) =>
+  StarterKitUseResult totalAccounts(int totalAccounts) =>
       call(totalAccounts: totalAccounts);
 
   /// Creates a new instance with the provided field values.
@@ -88,7 +88,7 @@ class _$StarterKitUseResultCWProxyImpl implements _$StarterKitUseResultCWProxy {
           totalAccounts == const $CopyWithPlaceholder() || totalAccounts == null
           ? _value.totalAccounts
           // ignore: cast_nullable_to_non_nullable
-          : totalAccounts as String,
+          : totalAccounts as int,
     );
   }
 }
@@ -129,7 +129,10 @@ StarterKitUseResult _$StarterKitUseResultFromJson(Map<String, dynamic> json) =>
             'already_following_count',
             (v) => (v as num).toInt(),
           ),
-          totalAccounts: $checkedConvert('total_accounts', (v) => v as String),
+          totalAccounts: $checkedConvert(
+            'total_accounts',
+            (v) => (v as num).toInt(),
+          ),
         );
         return val;
       },

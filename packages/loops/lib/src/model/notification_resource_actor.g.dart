@@ -7,7 +7,7 @@ part of 'notification_resource_actor.dart';
 // **************************************************************************
 
 abstract class _$NotificationResourceActorCWProxy {
-  NotificationResourceActor id(Object? id);
+  NotificationResourceActor id(String id);
 
   NotificationResourceActor name(String name);
 
@@ -54,7 +54,7 @@ abstract class _$NotificationResourceActorCWProxy {
   /// NotificationResourceActor(...).copyWith(id: 12, name: "My name")
   /// ```
   NotificationResourceActor call({
-    Object? id,
+    String id,
     String name,
     Uri avatar,
     String username,
@@ -84,7 +84,7 @@ class _$NotificationResourceActorCWProxyImpl
   final NotificationResourceActor _value;
 
   @override
-  NotificationResourceActor id(Object? id) => call(id: id);
+  NotificationResourceActor id(String id) => call(id: id);
 
   @override
   NotificationResourceActor name(String name) => call(name: name);
@@ -177,10 +177,10 @@ class _$NotificationResourceActorCWProxyImpl
     Object? createdAt = const $CopyWithPlaceholder(),
   }) {
     return NotificationResourceActor(
-      id: id == const $CopyWithPlaceholder()
+      id: id == const $CopyWithPlaceholder() || id == null
           ? _value.id
           // ignore: cast_nullable_to_non_nullable
-          : id as Object?,
+          : id as String,
       name: name == const $CopyWithPlaceholder() || name == null
           ? _value.name
           // ignore: cast_nullable_to_non_nullable
@@ -274,7 +274,7 @@ NotificationResourceActor _$NotificationResourceActorFromJson(
   ($checkedConvert) {
     $checkKeys(json, requiredKeys: const ['id', 'name', 'avatar', 'username']);
     final val = NotificationResourceActor(
-      id: $checkedConvert('id', (v) => v),
+      id: $checkedConvert('id', (v) => v as String, readValue: readString),
       name: $checkedConvert('name', (v) => v as String),
       avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
       username: $checkedConvert('username', (v) => v as String),

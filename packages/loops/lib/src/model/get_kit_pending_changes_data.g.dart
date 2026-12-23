@@ -85,6 +85,7 @@ GetKitPendingChangesData _$GetKitPendingChangesDataFromJson(
           ),
         ),
       ),
+      readValue: readMap,
     ),
   );
   return val;

@@ -41,7 +41,7 @@ class StarterKitUseResult {
   final int alreadyFollowingCount;
 
   @JsonKey(name: r'total_accounts', required: true, includeIfNull: false)
-  final String totalAccounts;
+  final int totalAccounts;
 
   @override
   bool operator ==(Object other) =>
