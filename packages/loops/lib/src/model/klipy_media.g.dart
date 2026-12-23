@@ -7,7 +7,7 @@ part of 'klipy_media.dart';
 // **************************************************************************
 
 abstract class _$KlipyMediaCWProxy {
-  KlipyMedia url(String url);
+  KlipyMedia url(Uri url);
 
   KlipyMedia width(int width);
 
@@ -23,7 +23,7 @@ abstract class _$KlipyMediaCWProxy {
   /// ```dart
   /// KlipyMedia(...).copyWith(id: 12, name: "My name")
   /// ```
-  KlipyMedia call({String url, int width, int height, int size});
+  KlipyMedia call({Uri url, int width, int height, int size});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -34,7 +34,7 @@ class _$KlipyMediaCWProxyImpl implements _$KlipyMediaCWProxy {
   final KlipyMedia _value;
 
   @override
-  KlipyMedia url(String url) => call(url: url);
+  KlipyMedia url(Uri url) => call(url: url);
 
   @override
   KlipyMedia width(int width) => call(width: width);
@@ -64,7 +64,7 @@ class _$KlipyMediaCWProxyImpl implements _$KlipyMediaCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       width: width == const $CopyWithPlaceholder() || width == null
           ? _value.width
           // ignore: cast_nullable_to_non_nullable
@@ -96,7 +96,7 @@ KlipyMedia _$KlipyMediaFromJson(Map<String, dynamic> json) =>
     $checkedCreate('KlipyMedia', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['url', 'width', 'height', 'size']);
       final val = KlipyMedia(
-        url: $checkedConvert('url', (v) => v as String),
+        url: $checkedConvert('url', (v) => Uri.parse(v as String)),
         width: $checkedConvert('width', (v) => (v as num).toInt()),
         height: $checkedConvert('height', (v) => (v as num).toInt()),
         size: $checkedConvert('size', (v) => (v as num).toInt()),
@@ -106,7 +106,7 @@ KlipyMedia _$KlipyMediaFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$KlipyMediaToJson(KlipyMedia instance) =>
     <String, dynamic>{
-      'url': instance.url,
+      'url': instance.url.toString(),
       'width': instance.width,
       'height': instance.height,
       'size': instance.size,

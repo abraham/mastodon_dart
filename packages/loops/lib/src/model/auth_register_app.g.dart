@@ -17,7 +17,7 @@ abstract class _$AuthRegisterAppCWProxy {
 
   AuthRegisterApp clientSecret(String? clientSecret);
 
-  AuthRegisterApp website(String? website);
+  AuthRegisterApp website(Uri? website);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -33,7 +33,7 @@ abstract class _$AuthRegisterAppCWProxy {
     String redirectUri,
     String clientId,
     String? clientSecret,
-    String? website,
+    Uri? website,
   });
 }
 
@@ -62,7 +62,7 @@ class _$AuthRegisterAppCWProxyImpl implements _$AuthRegisterAppCWProxy {
       call(clientSecret: clientSecret);
 
   @override
-  AuthRegisterApp website(String? website) => call(website: website);
+  AuthRegisterApp website(Uri? website) => call(website: website);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -106,7 +106,7 @@ class _$AuthRegisterAppCWProxyImpl implements _$AuthRegisterAppCWProxy {
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
-          : website as String?,
+          : website as Uri?,
     );
   }
 }
@@ -143,7 +143,10 @@ AuthRegisterApp _$AuthRegisterAppFromJson(Map<String, dynamic> json) =>
           redirectUri: $checkedConvert('redirect_uri', (v) => v as String),
           clientId: $checkedConvert('client_id', (v) => v as String),
           clientSecret: $checkedConvert('client_secret', (v) => v as String?),
-          website: $checkedConvert('website', (v) => v as String?),
+          website: $checkedConvert(
+            'website',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
         );
         return val;
       },
@@ -161,5 +164,5 @@ Map<String, dynamic> _$AuthRegisterAppToJson(AuthRegisterApp instance) =>
       'redirect_uri': instance.redirectUri,
       'client_id': instance.clientId,
       'client_secret': instance.clientSecret,
-      'website': ?instance.website,
+      'website': ?instance.website?.toString(),
     };

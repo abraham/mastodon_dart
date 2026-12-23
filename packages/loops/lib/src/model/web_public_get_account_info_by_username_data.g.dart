@@ -11,7 +11,7 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
 
   WebPublicGetAccountInfoByUsernameData name(String name);
 
-  WebPublicGetAccountInfoByUsernameData avatar(String avatar);
+  WebPublicGetAccountInfoByUsernameData avatar(Uri avatar);
 
   WebPublicGetAccountInfoByUsernameData username(String username);
 
@@ -27,9 +27,9 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
 
   WebPublicGetAccountInfoByUsernameData followingCount(int followingCount);
 
-  WebPublicGetAccountInfoByUsernameData url(String url);
+  WebPublicGetAccountInfoByUsernameData url(Uri url);
 
-  WebPublicGetAccountInfoByUsernameData remoteUrl(String? remoteUrl);
+  WebPublicGetAccountInfoByUsernameData remoteUrl(Uri? remoteUrl);
 
   WebPublicGetAccountInfoByUsernameData isBlocking(bool? isBlocking);
 
@@ -43,13 +43,13 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
 
   WebPublicGetAccountInfoByUsernameData isAdmin(bool isAdmin);
 
-  WebPublicGetAccountInfoByUsernameData createdAt(String createdAt);
+  WebPublicGetAccountInfoByUsernameData createdAt(DateTime createdAt);
 
   WebPublicGetAccountInfoByUsernameData likesCount(String likesCount);
 
   WebPublicGetAccountInfoByUsernameData hasAtom(bool hasAtom);
 
-  WebPublicGetAccountInfoByUsernameData hasAtomUrl(String hasAtomUrl);
+  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri hasAtomUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -62,7 +62,7 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
   WebPublicGetAccountInfoByUsernameData call({
     String id,
     String name,
-    String avatar,
+    Uri avatar,
     String username,
     bool isOwner,
     bool local,
@@ -70,17 +70,17 @@ abstract class _$WebPublicGetAccountInfoByUsernameDataCWProxy {
     int postCount,
     int followerCount,
     int followingCount,
-    String url,
-    String? remoteUrl,
+    Uri url,
+    Uri? remoteUrl,
     bool? isBlocking,
     bool manuallyApprovesFollowers,
     List<Object> links,
     bool hasPlaylists,
     bool isAdmin,
-    String createdAt,
+    DateTime createdAt,
     String likesCount,
     bool hasAtom,
-    String hasAtomUrl,
+    Uri hasAtomUrl,
   });
 }
 
@@ -99,7 +99,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
   WebPublicGetAccountInfoByUsernameData name(String name) => call(name: name);
 
   @override
-  WebPublicGetAccountInfoByUsernameData avatar(String avatar) =>
+  WebPublicGetAccountInfoByUsernameData avatar(Uri avatar) =>
       call(avatar: avatar);
 
   @override
@@ -129,10 +129,10 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       call(followingCount: followingCount);
 
   @override
-  WebPublicGetAccountInfoByUsernameData url(String url) => call(url: url);
+  WebPublicGetAccountInfoByUsernameData url(Uri url) => call(url: url);
 
   @override
-  WebPublicGetAccountInfoByUsernameData remoteUrl(String? remoteUrl) =>
+  WebPublicGetAccountInfoByUsernameData remoteUrl(Uri? remoteUrl) =>
       call(remoteUrl: remoteUrl);
 
   @override
@@ -157,7 +157,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       call(isAdmin: isAdmin);
 
   @override
-  WebPublicGetAccountInfoByUsernameData createdAt(String createdAt) =>
+  WebPublicGetAccountInfoByUsernameData createdAt(DateTime createdAt) =>
       call(createdAt: createdAt);
 
   @override
@@ -169,7 +169,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       call(hasAtom: hasAtom);
 
   @override
-  WebPublicGetAccountInfoByUsernameData hasAtomUrl(String hasAtomUrl) =>
+  WebPublicGetAccountInfoByUsernameData hasAtomUrl(Uri hasAtomUrl) =>
       call(hasAtomUrl: hasAtomUrl);
 
   /// Creates a new instance with the provided field values.
@@ -216,7 +216,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       avatar: avatar == const $CopyWithPlaceholder() || avatar == null
           ? _value.avatar
           // ignore: cast_nullable_to_non_nullable
-          : avatar as String,
+          : avatar as Uri,
       username: username == const $CopyWithPlaceholder() || username == null
           ? _value.username
           // ignore: cast_nullable_to_non_nullable
@@ -251,11 +251,11 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       isBlocking: isBlocking == const $CopyWithPlaceholder()
           ? _value.isBlocking
           // ignore: cast_nullable_to_non_nullable
@@ -282,7 +282,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
       likesCount:
           likesCount == const $CopyWithPlaceholder() || likesCount == null
           ? _value.likesCount
@@ -296,7 +296,7 @@ class _$WebPublicGetAccountInfoByUsernameDataCWProxyImpl
           hasAtomUrl == const $CopyWithPlaceholder() || hasAtomUrl == null
           ? _value.hasAtomUrl
           // ignore: cast_nullable_to_non_nullable
-          : hasAtomUrl as String,
+          : hasAtomUrl as Uri,
     );
   }
 }
@@ -349,7 +349,7 @@ _$WebPublicGetAccountInfoByUsernameDataFromJson(Map<String, dynamic> json) =>
         final val = WebPublicGetAccountInfoByUsernameData(
           id: $checkedConvert('id', (v) => v as String),
           name: $checkedConvert('name', (v) => v as String),
-          avatar: $checkedConvert('avatar', (v) => v as String),
+          avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
           username: $checkedConvert('username', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           local: $checkedConvert('local', (v) => v as bool),
@@ -363,8 +363,11 @@ _$WebPublicGetAccountInfoByUsernameDataFromJson(Map<String, dynamic> json) =>
             'following_count',
             (v) => (v as num).toInt(),
           ),
-          url: $checkedConvert('url', (v) => v as String),
-          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
+          remoteUrl: $checkedConvert(
+            'remote_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           isBlocking: $checkedConvert('is_blocking', (v) => v as bool?),
           manuallyApprovesFollowers: $checkedConvert(
             'manually_approves_followers',
@@ -376,10 +379,16 @@ _$WebPublicGetAccountInfoByUsernameDataFromJson(Map<String, dynamic> json) =>
           ),
           hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
           isAdmin: $checkedConvert('is_admin', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
           likesCount: $checkedConvert('likes_count', (v) => v as String),
           hasAtom: $checkedConvert('has_atom', (v) => v as bool),
-          hasAtomUrl: $checkedConvert('has_atom_url', (v) => v as String),
+          hasAtomUrl: $checkedConvert(
+            'has_atom_url',
+            (v) => Uri.parse(v as String),
+          ),
         );
         return val;
       },
@@ -405,7 +414,7 @@ Map<String, dynamic> _$WebPublicGetAccountInfoByUsernameDataToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'avatar': instance.avatar,
+  'avatar': instance.avatar.toString(),
   'username': instance.username,
   'is_owner': instance.isOwner,
   'local': instance.local,
@@ -413,15 +422,15 @@ Map<String, dynamic> _$WebPublicGetAccountInfoByUsernameDataToJson(
   'post_count': instance.postCount,
   'follower_count': instance.followerCount,
   'following_count': instance.followingCount,
-  'url': instance.url,
-  'remote_url': instance.remoteUrl,
+  'url': instance.url.toString(),
+  'remote_url': instance.remoteUrl?.toString(),
   'is_blocking': instance.isBlocking,
   'manually_approves_followers': instance.manuallyApprovesFollowers,
   'links': instance.links,
   'has_playlists': instance.hasPlaylists,
   'is_admin': instance.isAdmin,
-  'created_at': instance.createdAt,
+  'created_at': instance.createdAt.toIso8601String(),
   'likes_count': instance.likesCount,
   'has_atom': instance.hasAtom,
-  'has_atom_url': instance.hasAtomUrl,
+  'has_atom_url': instance.hasAtomUrl.toString(),
 };

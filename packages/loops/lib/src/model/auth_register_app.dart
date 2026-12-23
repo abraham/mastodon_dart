@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -47,7 +48,7 @@ class AuthRegisterApp {
   final String? clientSecret;
 
   @JsonKey(name: r'website', required: false, includeIfNull: false)
-  final String? website;
+  final Uri? website;
 
   @override
   bool operator ==(Object other) =>

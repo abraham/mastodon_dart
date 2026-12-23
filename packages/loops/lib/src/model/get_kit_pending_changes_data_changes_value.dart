@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -31,7 +32,7 @@ class GetKitPendingChangesDataChangesValue {
   final String? value;
 
   @JsonKey(name: r'preview_url', required: true, includeIfNull: true)
-  final String? previewUrl;
+  final Uri? previewUrl;
 
   @JsonKey(name: r'action', required: true, includeIfNull: false)
   final String action;

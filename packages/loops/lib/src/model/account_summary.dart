@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -37,7 +38,7 @@ class AccountSummary {
   final String username;
 
   @JsonKey(name: r'avatar', required: true, includeIfNull: false)
-  final String avatar;
+  final Uri avatar;
 
   @override
   bool operator ==(Object other) =>

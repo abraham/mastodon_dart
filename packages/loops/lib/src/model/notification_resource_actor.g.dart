@@ -11,7 +11,7 @@ abstract class _$NotificationResourceActorCWProxy {
 
   NotificationResourceActor name(String name);
 
-  NotificationResourceActor avatar(String avatar);
+  NotificationResourceActor avatar(Uri avatar);
 
   NotificationResourceActor username(String username);
 
@@ -27,9 +27,9 @@ abstract class _$NotificationResourceActorCWProxy {
 
   NotificationResourceActor followingCount(int? followingCount);
 
-  NotificationResourceActor url(String? url);
+  NotificationResourceActor url(Uri? url);
 
-  NotificationResourceActor remoteUrl(String? remoteUrl);
+  NotificationResourceActor remoteUrl(Uri? remoteUrl);
 
   NotificationResourceActor isBlocking(bool? isBlocking);
 
@@ -43,7 +43,7 @@ abstract class _$NotificationResourceActorCWProxy {
 
   NotificationResourceActor isAdmin(bool? isAdmin);
 
-  NotificationResourceActor createdAt(String? createdAt);
+  NotificationResourceActor createdAt(DateTime? createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -56,7 +56,7 @@ abstract class _$NotificationResourceActorCWProxy {
   NotificationResourceActor call({
     Object? id,
     String name,
-    String avatar,
+    Uri avatar,
     String username,
     bool? isOwner,
     bool? local,
@@ -64,14 +64,14 @@ abstract class _$NotificationResourceActorCWProxy {
     int? postCount,
     int? followerCount,
     int? followingCount,
-    String? url,
-    String? remoteUrl,
+    Uri? url,
+    Uri? remoteUrl,
     bool? isBlocking,
     bool? manuallyApprovesFollowers,
     List<Object>? links,
     bool? hasPlaylists,
     bool? isAdmin,
-    String? createdAt,
+    DateTime? createdAt,
   });
 }
 
@@ -90,7 +90,7 @@ class _$NotificationResourceActorCWProxyImpl
   NotificationResourceActor name(String name) => call(name: name);
 
   @override
-  NotificationResourceActor avatar(String avatar) => call(avatar: avatar);
+  NotificationResourceActor avatar(Uri avatar) => call(avatar: avatar);
 
   @override
   NotificationResourceActor username(String username) =>
@@ -118,10 +118,10 @@ class _$NotificationResourceActorCWProxyImpl
       call(followingCount: followingCount);
 
   @override
-  NotificationResourceActor url(String? url) => call(url: url);
+  NotificationResourceActor url(Uri? url) => call(url: url);
 
   @override
-  NotificationResourceActor remoteUrl(String? remoteUrl) =>
+  NotificationResourceActor remoteUrl(Uri? remoteUrl) =>
       call(remoteUrl: remoteUrl);
 
   @override
@@ -144,7 +144,7 @@ class _$NotificationResourceActorCWProxyImpl
   NotificationResourceActor isAdmin(bool? isAdmin) => call(isAdmin: isAdmin);
 
   @override
-  NotificationResourceActor createdAt(String? createdAt) =>
+  NotificationResourceActor createdAt(DateTime? createdAt) =>
       call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
@@ -188,7 +188,7 @@ class _$NotificationResourceActorCWProxyImpl
       avatar: avatar == const $CopyWithPlaceholder() || avatar == null
           ? _value.avatar
           // ignore: cast_nullable_to_non_nullable
-          : avatar as String,
+          : avatar as Uri,
       username: username == const $CopyWithPlaceholder() || username == null
           ? _value.username
           // ignore: cast_nullable_to_non_nullable
@@ -220,11 +220,11 @@ class _$NotificationResourceActorCWProxyImpl
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       isBlocking: isBlocking == const $CopyWithPlaceholder()
           ? _value.isBlocking
           // ignore: cast_nullable_to_non_nullable
@@ -249,7 +249,7 @@ class _$NotificationResourceActorCWProxyImpl
       createdAt: createdAt == const $CopyWithPlaceholder()
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String?,
+          : createdAt as DateTime?,
     );
   }
 }
@@ -276,7 +276,7 @@ NotificationResourceActor _$NotificationResourceActorFromJson(
     final val = NotificationResourceActor(
       id: $checkedConvert('id', (v) => v),
       name: $checkedConvert('name', (v) => v as String),
-      avatar: $checkedConvert('avatar', (v) => v as String),
+      avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
       username: $checkedConvert('username', (v) => v as String),
       isOwner: $checkedConvert('is_owner', (v) => v as bool?),
       local: $checkedConvert('local', (v) => v as bool?),
@@ -290,8 +290,14 @@ NotificationResourceActor _$NotificationResourceActorFromJson(
         'following_count',
         (v) => (v as num?)?.toInt(),
       ),
-      url: $checkedConvert('url', (v) => v as String?),
-      remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+      url: $checkedConvert(
+        'url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
+      remoteUrl: $checkedConvert(
+        'remote_url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       isBlocking: $checkedConvert('is_blocking', (v) => v as bool?),
       manuallyApprovesFollowers: $checkedConvert(
         'manually_approves_followers',
@@ -303,7 +309,10 @@ NotificationResourceActor _$NotificationResourceActorFromJson(
       ),
       hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool?),
       isAdmin: $checkedConvert('is_admin', (v) => v as bool?),
-      createdAt: $checkedConvert('created_at', (v) => v as String?),
+      createdAt: $checkedConvert(
+        'created_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
     );
     return val;
   },
@@ -326,7 +335,7 @@ Map<String, dynamic> _$NotificationResourceActorToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'avatar': instance.avatar,
+  'avatar': instance.avatar.toString(),
   'username': instance.username,
   'is_owner': ?instance.isOwner,
   'local': ?instance.local,
@@ -334,12 +343,12 @@ Map<String, dynamic> _$NotificationResourceActorToJson(
   'post_count': ?instance.postCount,
   'follower_count': ?instance.followerCount,
   'following_count': ?instance.followingCount,
-  'url': ?instance.url,
-  'remote_url': ?instance.remoteUrl,
+  'url': ?instance.url?.toString(),
+  'remote_url': ?instance.remoteUrl?.toString(),
   'is_blocking': ?instance.isBlocking,
   'manually_approves_followers': ?instance.manuallyApprovesFollowers,
   'links': ?instance.links,
   'has_playlists': ?instance.hasPlaylists,
   'is_admin': ?instance.isAdmin,
-  'created_at': ?instance.createdAt,
+  'created_at': ?instance.createdAt?.toIso8601String(),
 };

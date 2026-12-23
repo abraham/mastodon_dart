@@ -7,7 +7,7 @@ part of 'web_public_get_video_tags_meta.dart';
 // **************************************************************************
 
 abstract class _$WebPublicGetVideoTagsMetaCWProxy {
-  WebPublicGetVideoTagsMeta path(String? path);
+  WebPublicGetVideoTagsMeta path(Uri? path);
 
   WebPublicGetVideoTagsMeta perPage(int? perPage);
 
@@ -34,7 +34,7 @@ abstract class _$WebPublicGetVideoTagsMetaCWProxy {
   /// WebPublicGetVideoTagsMeta(...).copyWith(id: 12, name: "My name")
   /// ```
   WebPublicGetVideoTagsMeta call({
-    String? path,
+    Uri? path,
     int? perPage,
     String? nextCursor,
     String? prevCursor,
@@ -55,7 +55,7 @@ class _$WebPublicGetVideoTagsMetaCWProxyImpl
   final WebPublicGetVideoTagsMeta _value;
 
   @override
-  WebPublicGetVideoTagsMeta path(String? path) => call(path: path);
+  WebPublicGetVideoTagsMeta path(Uri? path) => call(path: path);
 
   @override
   WebPublicGetVideoTagsMeta perPage(int? perPage) => call(perPage: perPage);
@@ -108,7 +108,7 @@ class _$WebPublicGetVideoTagsMetaCWProxyImpl
       path: path == const $CopyWithPlaceholder()
           ? _value.path
           // ignore: cast_nullable_to_non_nullable
-          : path as String?,
+          : path as Uri?,
       perPage: perPage == const $CopyWithPlaceholder()
           ? _value.perPage
           // ignore: cast_nullable_to_non_nullable
@@ -164,7 +164,10 @@ WebPublicGetVideoTagsMeta _$WebPublicGetVideoTagsMetaFromJson(
   json,
   ($checkedConvert) {
     final val = WebPublicGetVideoTagsMeta(
-      path: $checkedConvert('path', (v) => v as String?),
+      path: $checkedConvert(
+        'path',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       perPage: $checkedConvert('per_page', (v) => (v as num?)?.toInt()),
       nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
       prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
@@ -193,7 +196,7 @@ WebPublicGetVideoTagsMeta _$WebPublicGetVideoTagsMetaFromJson(
 Map<String, dynamic> _$WebPublicGetVideoTagsMetaToJson(
   WebPublicGetVideoTagsMeta instance,
 ) => <String, dynamic>{
-  'path': ?instance.path,
+  'path': ?instance.path?.toString(),
   'per_page': ?instance.perPage,
   'next_cursor': ?instance.nextCursor,
   'prev_cursor': ?instance.prevCursor,

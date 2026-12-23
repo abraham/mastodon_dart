@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -29,7 +30,7 @@ class PageMeta {
 
   /// Base path for paginator generated URLs.
   @JsonKey(name: r'path', required: true, includeIfNull: true)
-  final String? path;
+  final Uri? path;
 
   /// Number of items shown per page.
   // minimum: 0

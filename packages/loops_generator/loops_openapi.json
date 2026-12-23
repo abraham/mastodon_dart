@@ -2887,7 +2887,6 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uri",
               "maxLength": 500
             }
           }
@@ -7519,7 +7518,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "media_count": {
             "type": "integer"
@@ -7534,7 +7534,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "tombstone": {
             "type": "boolean"
@@ -7549,7 +7550,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -7628,7 +7630,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "media_count": {
             "type": "integer"
@@ -7643,7 +7646,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "tombstone": {
             "type": "boolean"
@@ -7658,7 +7662,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -7773,7 +7778,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "description": {
             "type": [
@@ -7871,7 +7877,13 @@
           "video_id": {
             "type": "string"
           },
-          "video_thumbnail": {},
+          "video_thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
           "actor": {
             "type": "object",
             "properties": {
@@ -7880,7 +7892,8 @@
                 "type": "string"
               },
               "avatar": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "username": {
                 "type": "string"
@@ -7904,13 +7917,15 @@
                 "type": "integer"
               },
               "url": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "remote_url": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "is_blocking": {
                 "type": [
@@ -7932,7 +7947,8 @@
                 "type": "boolean"
               },
               "created_at": {
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               }
             },
             "required": [
@@ -7960,7 +7976,8 @@
             "type": "string"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "systemType": {
             "type": "string"
@@ -8004,7 +8021,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "videos_count": {
             "type": "integer"
@@ -8058,7 +8076,8 @@
             "type": "string"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "username": {
             "type": "string"
@@ -8082,13 +8101,15 @@
             "type": "integer"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "remote_url": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "is_blocking": {
             "type": [
@@ -8110,7 +8131,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -8226,7 +8248,8 @@
             ]
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "path": {
             "type": [
@@ -8238,7 +8261,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "is_local": {
             "type": "boolean"
@@ -8250,10 +8274,12 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "updated_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "is_owner": {
             "type": "boolean"
@@ -8281,13 +8307,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "icon_url": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "status": {
             "type": "integer"
@@ -8684,7 +8712,8 @@
             "type": "string"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "pinned": {
             "type": "boolean"
@@ -8762,13 +8791,26 @@
           "media": {
             "type": "object",
             "properties": {
-              "thumbnail": {},
-              "src_url": {},
+              "thumbnail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "src_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
               "hls_url": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               }
             },
             "required": [
@@ -8796,7 +8838,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -9123,7 +9166,8 @@
             ]
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "shortcode": {
             "type": "string"
@@ -9140,13 +9184,26 @@
           "media": {
             "type": "object",
             "properties": {
-              "thumbnail": {},
-              "src_url": {},
+              "thumbnail": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "src_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
               "hls_url": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "alt_text": {
                 "type": [
@@ -9298,7 +9355,8 @@
             ]
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -9342,7 +9400,8 @@
             "type": "string"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [
@@ -9359,25 +9418,29 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "last": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "prev": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "next": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           }
         },
         "required": [
@@ -9395,7 +9458,8 @@
               "string",
               "null"
             ],
-            "description": "Base path for paginator generated URLs."
+            "description": "Base path for paginator generated URLs.",
+            "format": "uri"
           },
           "per_page": {
             "type": "integer",
@@ -9446,7 +9510,8 @@
         ],
         "properties": {
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "width": {
             "type": "integer"
@@ -9524,7 +9589,8 @@
         "type": "object",
         "properties": {
           "date": {
-            "type": "string"
+            "type": "string",
+            "format": "date"
           }
         },
         "required": [
@@ -9607,7 +9673,8 @@
             "type": "string"
           },
           "avatar": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "username": {
             "type": "string"
@@ -9631,13 +9698,15 @@
             "type": "integer"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           },
           "remote_url": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "is_blocking": {
             "type": "boolean"
@@ -9656,7 +9725,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           }
         },
         "required": [
@@ -9693,7 +9763,8 @@
                 "type": "string"
               },
               "avatar": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "username": {
                 "type": "string"
@@ -9717,13 +9788,15 @@
                 "type": "integer"
               },
               "url": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "remote_url": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "is_blocking": {
                 "type": [
@@ -9745,7 +9818,8 @@
                 "type": "boolean"
               },
               "created_at": {
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               "likes_count": {
                 "type": "integer"
@@ -10224,7 +10298,8 @@
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "per_page": {
                 "type": [
@@ -10373,7 +10448,8 @@
                     "$ref": "#/components/schemas/ProfileResource"
                   },
                   "submitted_at": {
-                    "type": "string"
+                    "type": "string",
+                    "format": "date-time"
                   }
                 },
                 "required": [
@@ -10539,7 +10615,8 @@
                       "type": [
                         "string",
                         "null"
-                      ]
+                      ],
+                      "format": "uri"
                     },
                     "action": {
                       "type": "string"
@@ -10633,7 +10710,8 @@
         "type": "object",
         "properties": {
           "icon_url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [
@@ -10644,7 +10722,8 @@
         "type": "object",
         "properties": {
           "header_url": {
-            "type": "string"
+            "type": "string",
+            "format": "uri"
           }
         },
         "required": [
@@ -10740,7 +10819,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "media_count": {
             "type": "integer"
@@ -10755,7 +10835,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "tombstone": {
             "type": "boolean"
@@ -10770,7 +10851,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "data": {
             "type": "array",
@@ -10837,7 +10919,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "media_count": {
             "type": "integer"
@@ -10852,7 +10935,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "uri"
           },
           "tombstone": {
             "type": "boolean"
@@ -10867,7 +10951,8 @@
             "type": "boolean"
           },
           "created_at": {
-            "type": "string"
+            "type": "string",
+            "format": "date-time"
           },
           "data": {
             "type": "array",
@@ -11040,7 +11125,8 @@
                 "type": "string"
               },
               "avatar": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "username": {
                 "type": "string"
@@ -11064,13 +11150,15 @@
                 "type": "integer"
               },
               "url": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               },
               "remote_url": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "is_blocking": {
                 "type": [
@@ -11092,7 +11180,8 @@
                 "type": "boolean"
               },
               "created_at": {
-                "type": "string"
+                "type": "string",
+                "format": "date-time"
               },
               "likes_count": {
                 "type": "string"
@@ -11101,7 +11190,8 @@
                 "type": "boolean"
               },
               "has_atom_url": {
-                "type": "string"
+                "type": "string",
+                "format": "uri"
               }
             },
             "required": [
@@ -11198,7 +11288,8 @@
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "format": "uri"
               },
               "per_page": {
                 "type": "integer"

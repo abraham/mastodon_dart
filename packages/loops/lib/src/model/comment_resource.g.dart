@@ -29,13 +29,13 @@ abstract class _$CommentResourceCWProxy {
 
   CommentResource liked(bool liked);
 
-  CommentResource url(String? url);
+  CommentResource url(Uri? url);
 
   CommentResource mediaCount(int mediaCount);
 
   CommentResource media(List<MediaAttachmentResource> media);
 
-  CommentResource remoteUrl(String? remoteUrl);
+  CommentResource remoteUrl(Uri? remoteUrl);
 
   CommentResource tombstone(bool tombstone);
 
@@ -45,7 +45,7 @@ abstract class _$CommentResourceCWProxy {
 
   CommentResource isOwner(bool isOwner);
 
-  CommentResource createdAt(String createdAt);
+  CommentResource createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -67,15 +67,15 @@ abstract class _$CommentResourceCWProxy {
     int likes,
     int shares,
     bool liked,
-    String? url,
+    Uri? url,
     int mediaCount,
     List<MediaAttachmentResource> media,
-    String? remoteUrl,
+    Uri? remoteUrl,
     bool tombstone,
     bool isEdited,
     bool isHidden,
     bool isOwner,
-    String createdAt,
+    DateTime createdAt,
   });
 }
 
@@ -120,7 +120,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
   CommentResource liked(bool liked) => call(liked: liked);
 
   @override
-  CommentResource url(String? url) => call(url: url);
+  CommentResource url(Uri? url) => call(url: url);
 
   @override
   CommentResource mediaCount(int mediaCount) => call(mediaCount: mediaCount);
@@ -130,7 +130,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
       call(media: media);
 
   @override
-  CommentResource remoteUrl(String? remoteUrl) => call(remoteUrl: remoteUrl);
+  CommentResource remoteUrl(Uri? remoteUrl) => call(remoteUrl: remoteUrl);
 
   @override
   CommentResource tombstone(bool tombstone) => call(tombstone: tombstone);
@@ -145,7 +145,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
   CommentResource isOwner(bool isOwner) => call(isOwner: isOwner);
 
   @override
-  CommentResource createdAt(String createdAt) => call(createdAt: createdAt);
+  CommentResource createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -226,7 +226,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
       mediaCount:
           mediaCount == const $CopyWithPlaceholder() || mediaCount == null
           ? _value.mediaCount
@@ -239,7 +239,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       tombstone: tombstone == const $CopyWithPlaceholder() || tombstone == null
           ? _value.tombstone
           // ignore: cast_nullable_to_non_nullable
@@ -259,7 +259,7 @@ class _$CommentResourceCWProxyImpl implements _$CommentResourceCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
     );
   }
 }
@@ -331,7 +331,10 @@ CommentResource _$CommentResourceFromJson(Map<String, dynamic> json) =>
           likes: $checkedConvert('likes', (v) => (v as num).toInt()),
           shares: $checkedConvert('shares', (v) => (v as num).toInt()),
           liked: $checkedConvert('liked', (v) => v as bool),
-          url: $checkedConvert('url', (v) => v as String?),
+          url: $checkedConvert(
+            'url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           mediaCount: $checkedConvert('media_count', (v) => (v as num).toInt()),
           media: $checkedConvert(
             'media',
@@ -343,12 +346,18 @@ CommentResource _$CommentResourceFromJson(Map<String, dynamic> json) =>
                 )
                 .toList(),
           ),
-          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          remoteUrl: $checkedConvert(
+            'remote_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           tombstone: $checkedConvert('tombstone', (v) => v as bool),
           isEdited: $checkedConvert('is_edited', (v) => v as bool),
           isHidden: $checkedConvert('is_hidden', (v) => v as bool),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -376,13 +385,13 @@ Map<String, dynamic> _$CommentResourceToJson(CommentResource instance) =>
       'likes': instance.likes,
       'shares': instance.shares,
       'liked': instance.liked,
-      'url': instance.url,
+      'url': instance.url?.toString(),
       'media_count': instance.mediaCount,
       'media': instance.media.map((e) => e.toJson()).toList(),
-      'remote_url': instance.remoteUrl,
+      'remote_url': instance.remoteUrl?.toString(),
       'tombstone': instance.tombstone,
       'is_edited': instance.isEdited,
       'is_hidden': instance.isHidden,
       'is_owner': instance.isOwner,
-      'created_at': instance.createdAt,
+      'created_at': instance.createdAt.toIso8601String(),
     };

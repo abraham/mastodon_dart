@@ -57,7 +57,7 @@ cd "packages/${CLIENT}"
 
 dart run build_runner build
 
-dart fix --apply --code=unused_import
+dart fix --apply --code=unused_import,unnecessary_import
 
 cd ../..
 

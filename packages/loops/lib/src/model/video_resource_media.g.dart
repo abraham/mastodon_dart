@@ -7,11 +7,11 @@ part of 'video_resource_media.dart';
 // **************************************************************************
 
 abstract class _$VideoResourceMediaCWProxy {
-  VideoResourceMedia thumbnail(Object? thumbnail);
+  VideoResourceMedia thumbnail(Uri? thumbnail);
 
-  VideoResourceMedia srcUrl(Object? srcUrl);
+  VideoResourceMedia srcUrl(Uri? srcUrl);
 
-  VideoResourceMedia hlsUrl(String? hlsUrl);
+  VideoResourceMedia hlsUrl(Uri? hlsUrl);
 
   VideoResourceMedia altText(String? altText);
 
@@ -30,9 +30,9 @@ abstract class _$VideoResourceMediaCWProxy {
   /// VideoResourceMedia(...).copyWith(id: 12, name: "My name")
   /// ```
   VideoResourceMedia call({
-    Object? thumbnail,
-    Object? srcUrl,
-    String? hlsUrl,
+    Uri? thumbnail,
+    Uri? srcUrl,
+    Uri? hlsUrl,
     String? altText,
     int? duration,
     int? width,
@@ -48,13 +48,13 @@ class _$VideoResourceMediaCWProxyImpl implements _$VideoResourceMediaCWProxy {
   final VideoResourceMedia _value;
 
   @override
-  VideoResourceMedia thumbnail(Object? thumbnail) => call(thumbnail: thumbnail);
+  VideoResourceMedia thumbnail(Uri? thumbnail) => call(thumbnail: thumbnail);
 
   @override
-  VideoResourceMedia srcUrl(Object? srcUrl) => call(srcUrl: srcUrl);
+  VideoResourceMedia srcUrl(Uri? srcUrl) => call(srcUrl: srcUrl);
 
   @override
-  VideoResourceMedia hlsUrl(String? hlsUrl) => call(hlsUrl: hlsUrl);
+  VideoResourceMedia hlsUrl(Uri? hlsUrl) => call(hlsUrl: hlsUrl);
 
   @override
   VideoResourceMedia altText(String? altText) => call(altText: altText);
@@ -90,15 +90,15 @@ class _$VideoResourceMediaCWProxyImpl implements _$VideoResourceMediaCWProxy {
       thumbnail: thumbnail == const $CopyWithPlaceholder()
           ? _value.thumbnail
           // ignore: cast_nullable_to_non_nullable
-          : thumbnail as Object?,
+          : thumbnail as Uri?,
       srcUrl: srcUrl == const $CopyWithPlaceholder()
           ? _value.srcUrl
           // ignore: cast_nullable_to_non_nullable
-          : srcUrl as Object?,
+          : srcUrl as Uri?,
       hlsUrl: hlsUrl == const $CopyWithPlaceholder()
           ? _value.hlsUrl
           // ignore: cast_nullable_to_non_nullable
-          : hlsUrl as String?,
+          : hlsUrl as Uri?,
       altText: altText == const $CopyWithPlaceholder()
           ? _value.altText
           // ignore: cast_nullable_to_non_nullable
@@ -149,9 +149,18 @@ VideoResourceMedia _$VideoResourceMediaFromJson(Map<String, dynamic> json) =>
           ],
         );
         final val = VideoResourceMedia(
-          thumbnail: $checkedConvert('thumbnail', (v) => v),
-          srcUrl: $checkedConvert('src_url', (v) => v),
-          hlsUrl: $checkedConvert('hls_url', (v) => v as String?),
+          thumbnail: $checkedConvert(
+            'thumbnail',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
+          srcUrl: $checkedConvert(
+            'src_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
+          hlsUrl: $checkedConvert(
+            'hls_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           altText: $checkedConvert('alt_text', (v) => v as String?),
           duration: $checkedConvert('duration', (v) => (v as num?)?.toInt()),
           width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
@@ -168,9 +177,9 @@ VideoResourceMedia _$VideoResourceMediaFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$VideoResourceMediaToJson(VideoResourceMedia instance) =>
     <String, dynamic>{
-      'thumbnail': instance.thumbnail,
-      'src_url': instance.srcUrl,
-      'hls_url': instance.hlsUrl,
+      'thumbnail': instance.thumbnail?.toString(),
+      'src_url': instance.srcUrl?.toString(),
+      'hls_url': instance.hlsUrl?.toString(),
       'alt_text': instance.altText,
       'duration': instance.duration,
       'width': instance.width,

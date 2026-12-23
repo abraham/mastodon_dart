@@ -13,11 +13,11 @@ abstract class _$StarterKitResourceCWProxy {
 
   StarterKitResource description(String? description);
 
-  StarterKitResource url(String url);
+  StarterKitResource url(Uri url);
 
   StarterKitResource path(String? path);
 
-  StarterKitResource remoteUrl(String? remoteUrl);
+  StarterKitResource remoteUrl(Uri? remoteUrl);
 
   StarterKitResource isLocal(bool isLocal);
 
@@ -25,9 +25,9 @@ abstract class _$StarterKitResourceCWProxy {
 
   StarterKitResource isSensitive(bool isSensitive);
 
-  StarterKitResource createdAt(String createdAt);
+  StarterKitResource createdAt(DateTime createdAt);
 
-  StarterKitResource updatedAt(String updatedAt);
+  StarterKitResource updatedAt(DateTime updatedAt);
 
   StarterKitResource isOwner(bool isOwner);
 
@@ -41,9 +41,9 @@ abstract class _$StarterKitResourceCWProxy {
 
   StarterKitResource accounts(List<Object> accounts);
 
-  StarterKitResource headerUrl(String? headerUrl);
+  StarterKitResource headerUrl(Uri? headerUrl);
 
-  StarterKitResource iconUrl(String? iconUrl);
+  StarterKitResource iconUrl(Uri? iconUrl);
 
   StarterKitResource status(int status);
 
@@ -63,22 +63,22 @@ abstract class _$StarterKitResourceCWProxy {
     String id,
     String? title,
     String? description,
-    String url,
+    Uri url,
     String? path,
-    String? remoteUrl,
+    Uri? remoteUrl,
     bool isLocal,
     bool isDiscoverable,
     bool isSensitive,
-    String createdAt,
-    String updatedAt,
+    DateTime createdAt,
+    DateTime updatedAt,
     bool isOwner,
     AccountSummary creator,
     int uses,
     int totalAccounts,
     int approvedAccounts,
     List<Object> accounts,
-    String? headerUrl,
-    String? iconUrl,
+    Uri? headerUrl,
+    Uri? iconUrl,
     int status,
     String statusText,
     List<String> hashtags,
@@ -103,13 +103,13 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       call(description: description);
 
   @override
-  StarterKitResource url(String url) => call(url: url);
+  StarterKitResource url(Uri url) => call(url: url);
 
   @override
   StarterKitResource path(String? path) => call(path: path);
 
   @override
-  StarterKitResource remoteUrl(String? remoteUrl) => call(remoteUrl: remoteUrl);
+  StarterKitResource remoteUrl(Uri? remoteUrl) => call(remoteUrl: remoteUrl);
 
   @override
   StarterKitResource isLocal(bool isLocal) => call(isLocal: isLocal);
@@ -123,10 +123,12 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       call(isSensitive: isSensitive);
 
   @override
-  StarterKitResource createdAt(String createdAt) => call(createdAt: createdAt);
+  StarterKitResource createdAt(DateTime createdAt) =>
+      call(createdAt: createdAt);
 
   @override
-  StarterKitResource updatedAt(String updatedAt) => call(updatedAt: updatedAt);
+  StarterKitResource updatedAt(DateTime updatedAt) =>
+      call(updatedAt: updatedAt);
 
   @override
   StarterKitResource isOwner(bool isOwner) => call(isOwner: isOwner);
@@ -150,10 +152,10 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       call(accounts: accounts);
 
   @override
-  StarterKitResource headerUrl(String? headerUrl) => call(headerUrl: headerUrl);
+  StarterKitResource headerUrl(Uri? headerUrl) => call(headerUrl: headerUrl);
 
   @override
-  StarterKitResource iconUrl(String? iconUrl) => call(iconUrl: iconUrl);
+  StarterKitResource iconUrl(Uri? iconUrl) => call(iconUrl: iconUrl);
 
   @override
   StarterKitResource status(int status) => call(status: status);
@@ -215,7 +217,7 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       path: path == const $CopyWithPlaceholder()
           ? _value.path
           // ignore: cast_nullable_to_non_nullable
@@ -223,7 +225,7 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       isLocal: isLocal == const $CopyWithPlaceholder() || isLocal == null
           ? _value.isLocal
           // ignore: cast_nullable_to_non_nullable
@@ -242,11 +244,11 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
       updatedAt: updatedAt == const $CopyWithPlaceholder() || updatedAt == null
           ? _value.updatedAt
           // ignore: cast_nullable_to_non_nullable
-          : updatedAt as String,
+          : updatedAt as DateTime,
       isOwner: isOwner == const $CopyWithPlaceholder() || isOwner == null
           ? _value.isOwner
           // ignore: cast_nullable_to_non_nullable
@@ -277,11 +279,11 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       headerUrl: headerUrl == const $CopyWithPlaceholder()
           ? _value.headerUrl
           // ignore: cast_nullable_to_non_nullable
-          : headerUrl as String?,
+          : headerUrl as Uri?,
       iconUrl: iconUrl == const $CopyWithPlaceholder()
           ? _value.iconUrl
           // ignore: cast_nullable_to_non_nullable
-          : iconUrl as String?,
+          : iconUrl as Uri?,
       status: status == const $CopyWithPlaceholder() || status == null
           ? _value.status
           // ignore: cast_nullable_to_non_nullable
@@ -347,14 +349,23 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
           id: $checkedConvert('id', (v) => v as String),
           title: $checkedConvert('title', (v) => v as String?),
           description: $checkedConvert('description', (v) => v as String?),
-          url: $checkedConvert('url', (v) => v as String),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
           path: $checkedConvert('path', (v) => v as String?),
-          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          remoteUrl: $checkedConvert(
+            'remote_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           isLocal: $checkedConvert('is_local', (v) => v as bool),
           isDiscoverable: $checkedConvert('is_discoverable', (v) => v as bool),
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
-          updatedAt: $checkedConvert('updated_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
+          updatedAt: $checkedConvert(
+            'updated_at',
+            (v) => DateTime.parse(v as String),
+          ),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           creator: $checkedConvert(
             'creator',
@@ -373,8 +384,14 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
             'accounts',
             (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
-          headerUrl: $checkedConvert('header_url', (v) => v as String?),
-          iconUrl: $checkedConvert('icon_url', (v) => v as String?),
+          headerUrl: $checkedConvert(
+            'header_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
+          iconUrl: $checkedConvert(
+            'icon_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           status: $checkedConvert('status', (v) => (v as num).toInt()),
           statusText: $checkedConvert('status_text', (v) => v as String),
           hashtags: $checkedConvert(
@@ -405,22 +422,22 @@ Map<String, dynamic> _$StarterKitResourceToJson(StarterKitResource instance) =>
       'id': instance.id,
       'title': instance.title,
       'description': instance.description,
-      'url': instance.url,
+      'url': instance.url.toString(),
       'path': instance.path,
-      'remote_url': instance.remoteUrl,
+      'remote_url': instance.remoteUrl?.toString(),
       'is_local': instance.isLocal,
       'is_discoverable': instance.isDiscoverable,
       'is_sensitive': instance.isSensitive,
-      'created_at': instance.createdAt,
-      'updated_at': instance.updatedAt,
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
       'is_owner': instance.isOwner,
       'creator': instance.creator.toJson(),
       'uses': instance.uses,
       'total_accounts': instance.totalAccounts,
       'approved_accounts': instance.approvedAccounts,
       'accounts': instance.accounts,
-      'header_url': instance.headerUrl,
-      'icon_url': instance.iconUrl,
+      'header_url': instance.headerUrl?.toString(),
+      'icon_url': instance.iconUrl?.toString(),
       'status': instance.status,
       'status_text': instance.statusText,
       'hashtags': instance.hashtags,

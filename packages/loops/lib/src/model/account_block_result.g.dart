@@ -11,7 +11,7 @@ abstract class _$AccountBlockResultCWProxy {
 
   AccountBlockResult name(String name);
 
-  AccountBlockResult avatar(String avatar);
+  AccountBlockResult avatar(Uri avatar);
 
   AccountBlockResult username(String username);
 
@@ -27,9 +27,9 @@ abstract class _$AccountBlockResultCWProxy {
 
   AccountBlockResult followingCount(int followingCount);
 
-  AccountBlockResult url(String url);
+  AccountBlockResult url(Uri url);
 
-  AccountBlockResult remoteUrl(String? remoteUrl);
+  AccountBlockResult remoteUrl(Uri? remoteUrl);
 
   AccountBlockResult isBlocking(bool isBlocking);
 
@@ -41,7 +41,7 @@ abstract class _$AccountBlockResultCWProxy {
 
   AccountBlockResult isAdmin(bool isAdmin);
 
-  AccountBlockResult createdAt(String createdAt);
+  AccountBlockResult createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -54,7 +54,7 @@ abstract class _$AccountBlockResultCWProxy {
   AccountBlockResult call({
     String id,
     String name,
-    String avatar,
+    Uri avatar,
     String username,
     bool isOwner,
     bool local,
@@ -62,14 +62,14 @@ abstract class _$AccountBlockResultCWProxy {
     int postCount,
     int followerCount,
     int followingCount,
-    String url,
-    String? remoteUrl,
+    Uri url,
+    Uri? remoteUrl,
     bool isBlocking,
     bool manuallyApprovesFollowers,
     List<Object> links,
     bool hasPlaylists,
     bool isAdmin,
-    String createdAt,
+    DateTime createdAt,
   });
 }
 
@@ -87,7 +87,7 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
   AccountBlockResult name(String name) => call(name: name);
 
   @override
-  AccountBlockResult avatar(String avatar) => call(avatar: avatar);
+  AccountBlockResult avatar(Uri avatar) => call(avatar: avatar);
 
   @override
   AccountBlockResult username(String username) => call(username: username);
@@ -113,10 +113,10 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
       call(followingCount: followingCount);
 
   @override
-  AccountBlockResult url(String url) => call(url: url);
+  AccountBlockResult url(Uri url) => call(url: url);
 
   @override
-  AccountBlockResult remoteUrl(String? remoteUrl) => call(remoteUrl: remoteUrl);
+  AccountBlockResult remoteUrl(Uri? remoteUrl) => call(remoteUrl: remoteUrl);
 
   @override
   AccountBlockResult isBlocking(bool isBlocking) =>
@@ -138,7 +138,8 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
   AccountBlockResult isAdmin(bool isAdmin) => call(isAdmin: isAdmin);
 
   @override
-  AccountBlockResult createdAt(String createdAt) => call(createdAt: createdAt);
+  AccountBlockResult createdAt(DateTime createdAt) =>
+      call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -181,7 +182,7 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
       avatar: avatar == const $CopyWithPlaceholder() || avatar == null
           ? _value.avatar
           // ignore: cast_nullable_to_non_nullable
-          : avatar as String,
+          : avatar as Uri,
       username: username == const $CopyWithPlaceholder() || username == null
           ? _value.username
           // ignore: cast_nullable_to_non_nullable
@@ -216,11 +217,11 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       isBlocking:
           isBlocking == const $CopyWithPlaceholder() || isBlocking == null
           ? _value.isBlocking
@@ -248,7 +249,7 @@ class _$AccountBlockResultCWProxyImpl implements _$AccountBlockResultCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
     );
   }
 }
@@ -296,7 +297,7 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
         final val = AccountBlockResult(
           id: $checkedConvert('id', (v) => v as String),
           name: $checkedConvert('name', (v) => v as String),
-          avatar: $checkedConvert('avatar', (v) => v as String),
+          avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
           username: $checkedConvert('username', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           local: $checkedConvert('local', (v) => v as bool),
@@ -310,8 +311,11 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
             'following_count',
             (v) => (v as num).toInt(),
           ),
-          url: $checkedConvert('url', (v) => v as String),
-          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
+          remoteUrl: $checkedConvert(
+            'remote_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           isBlocking: $checkedConvert('is_blocking', (v) => v as bool),
           manuallyApprovesFollowers: $checkedConvert(
             'manually_approves_followers',
@@ -323,7 +327,10 @@ AccountBlockResult _$AccountBlockResultFromJson(Map<String, dynamic> json) =>
           ),
           hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
           isAdmin: $checkedConvert('is_admin', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -345,7 +352,7 @@ Map<String, dynamic> _$AccountBlockResultToJson(AccountBlockResult instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'avatar': instance.avatar,
+      'avatar': instance.avatar.toString(),
       'username': instance.username,
       'is_owner': instance.isOwner,
       'local': instance.local,
@@ -353,12 +360,12 @@ Map<String, dynamic> _$AccountBlockResultToJson(AccountBlockResult instance) =>
       'post_count': instance.postCount,
       'follower_count': instance.followerCount,
       'following_count': instance.followingCount,
-      'url': instance.url,
-      'remote_url': instance.remoteUrl,
+      'url': instance.url.toString(),
+      'remote_url': instance.remoteUrl?.toString(),
       'is_blocking': instance.isBlocking,
       'manually_approves_followers': instance.manuallyApprovesFollowers,
       'links': instance.links,
       'has_playlists': instance.hasPlaylists,
       'is_admin': instance.isAdmin,
-      'created_at': instance.createdAt,
+      'created_at': instance.createdAt.toIso8601String(),
     };

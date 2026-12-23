@@ -11,7 +11,7 @@ abstract class _$MediaAttachmentResourceCWProxy {
 
   MediaAttachmentResource mime(String mime);
 
-  MediaAttachmentResource url(String? url);
+  MediaAttachmentResource url(Uri? url);
 
   MediaAttachmentResource description(String? description);
 
@@ -38,7 +38,7 @@ abstract class _$MediaAttachmentResourceCWProxy {
   MediaAttachmentResource call({
     String id,
     String mime,
-    String? url,
+    Uri? url,
     String? description,
     int? width,
     int? height,
@@ -64,7 +64,7 @@ class _$MediaAttachmentResourceCWProxyImpl
   MediaAttachmentResource mime(String mime) => call(mime: mime);
 
   @override
-  MediaAttachmentResource url(String? url) => call(url: url);
+  MediaAttachmentResource url(Uri? url) => call(url: url);
 
   @override
   MediaAttachmentResource description(String? description) =>
@@ -124,7 +124,7 @@ class _$MediaAttachmentResourceCWProxyImpl
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
       description: description == const $CopyWithPlaceholder()
           ? _value.description
           // ignore: cast_nullable_to_non_nullable
@@ -191,7 +191,10 @@ MediaAttachmentResource _$MediaAttachmentResourceFromJson(
   final val = MediaAttachmentResource(
     id: $checkedConvert('id', (v) => v as String),
     mime: $checkedConvert('mime', (v) => v as String),
-    url: $checkedConvert('url', (v) => v as String?),
+    url: $checkedConvert(
+      'url',
+      (v) => v == null ? null : Uri.parse(v as String),
+    ),
     description: $checkedConvert('description', (v) => v as String?),
     width: $checkedConvert('width', (v) => (v as num?)?.toInt()),
     height: $checkedConvert('height', (v) => (v as num?)?.toInt()),
@@ -208,7 +211,7 @@ Map<String, dynamic> _$MediaAttachmentResourceToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'mime': instance.mime,
-  'url': instance.url,
+  'url': instance.url?.toString(),
   'description': instance.description,
   'width': instance.width,
   'height': instance.height,

@@ -20,7 +20,7 @@ class StudioAnalyticsPoint {
   StudioAnalyticsPoint({required this.date});
 
   @JsonKey(name: r'date', required: true, includeIfNull: false)
-  final String date;
+  final DateTime date;
 
   @override
   bool operator ==(Object other) =>

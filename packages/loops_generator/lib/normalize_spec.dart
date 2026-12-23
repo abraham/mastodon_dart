@@ -16,6 +16,11 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
   }
   for (final path in _map(spec['paths']).values) {
     for (final operation in _map(path).values.whereType<Map>()) {
+      for (final parameter in operation['parameters'] as List? ?? const []) {
+        // dio only escapes strings, so a `Uri` would be sent unescaped.
+        final schema = _map(_map(parameter)['schema']);
+        if (schema['format'] == 'uri') schema.remove('format');
+      }
       if (operation['responses'] case final Map responses) {
         final normalized = _map(_normalizeResponse(responses));
         operation['responses'] = normalized;
@@ -315,6 +320,21 @@ const _stringPropertyCorrections = {
   'likes': 'integer',
 };
 
+/// Links whose names don't end in `url`.
+const _links = {
+  'avatar',
+  'cover_image',
+  'thumbnail',
+  'video_thumbnail',
+  'first',
+  'last',
+  'prev',
+  'next',
+};
+
+/// Links the spec has no type for.
+const _untypedLinks = {'src_url', 'thumbnail', 'video_thumbnail'};
+
 dynamic _normalizeResponse(dynamic node) {
   if (node is List) return node.map(_normalizeResponse).toList();
   if (node is! Map) return node;
@@ -366,6 +386,7 @@ dynamic _normalizeResponse(dynamic node) {
   if (result['properties'] case {'per_page': _, 'path': final Map path}) {
     // Page details are the same everywhere, but only some allow no path.
     path['type'] = ['string', 'null'];
+    path['format'] = 'uri';
   }
   if (result['anyOf'] case final List variants) {
     final merged = _merge(variants.cast<Map<String, dynamic>>());
@@ -378,6 +399,13 @@ dynamic _normalizeResponse(dynamic node) {
 
 dynamic _normalizeProperty(String name, dynamic schema) {
   if (schema is! Map) return schema;
+  return _formatProperty(name, _correctProperty(name, _map(schema)));
+}
+
+Map<String, dynamic> _correctProperty(
+  String name,
+  Map<String, dynamic> schema,
+) {
   if (schema['type'] == 'null') {
     final type = _nullPropertyTypes[name];
     return type == null
@@ -386,12 +414,33 @@ dynamic _normalizeProperty(String name, dynamic schema) {
             'type': [type, 'null'],
           };
   }
+  if (schema.isEmpty && _untypedLinks.contains(name)) {
+    return <String, dynamic>{
+      'type': ['string', 'null'],
+    };
+  }
   final correction = _stringPropertyCorrections[name];
-  if (correction != null && _types(_map(schema)).contains('string')) {
+  if (correction != null && _types(schema).contains('string')) {
     if (correction == 'any') return <String, dynamic>{};
     return <String, dynamic>{...schema, 'type': correction};
   }
   return schema;
+}
+
+/// Marks strings that hold links and dates, so they become `Uri` and `DateTime`.
+///
+/// The server sends absolute or relative links, and dates in ISO 8601.
+Map<String, dynamic> _formatProperty(String name, Map<String, dynamic> schema) {
+  if (!_types(schema).contains('string') || schema.containsKey('format')) {
+    return schema;
+  }
+  final format = switch (name) {
+    'date' => 'date',
+    _ when name.endsWith('_at') => 'date-time',
+    _ when name.endsWith('url') || _links.contains(name) => 'uri',
+    _ => null,
+  };
+  return format == null ? schema : {...schema, 'format': format};
 }
 
 /// Combines union [variants] into one schema that accepts each of them.

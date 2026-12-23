@@ -13,7 +13,7 @@ abstract class _$SearchRemoteLookupDataPendingCWProxy {
 
   SearchRemoteLookupDataPending profile(ProfileResource profile);
 
-  SearchRemoteLookupDataPending submittedAt(String submittedAt);
+  SearchRemoteLookupDataPending submittedAt(DateTime submittedAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -27,7 +27,7 @@ abstract class _$SearchRemoteLookupDataPendingCWProxy {
     String type,
     String apId,
     ProfileResource profile,
-    String submittedAt,
+    DateTime submittedAt,
   });
 }
 
@@ -50,7 +50,7 @@ class _$SearchRemoteLookupDataPendingCWProxyImpl
       call(profile: profile);
 
   @override
-  SearchRemoteLookupDataPending submittedAt(String submittedAt) =>
+  SearchRemoteLookupDataPending submittedAt(DateTime submittedAt) =>
       call(submittedAt: submittedAt);
 
   /// Creates a new instance with the provided field values.
@@ -85,7 +85,7 @@ class _$SearchRemoteLookupDataPendingCWProxyImpl
           submittedAt == const $CopyWithPlaceholder() || submittedAt == null
           ? _value.submittedAt
           // ignore: cast_nullable_to_non_nullable
-          : submittedAt as String,
+          : submittedAt as DateTime,
     );
   }
 }
@@ -117,7 +117,10 @@ SearchRemoteLookupDataPending _$SearchRemoteLookupDataPendingFromJson(
       'profile',
       (v) => ProfileResource.fromJson(v as Map<String, dynamic>),
     ),
-    submittedAt: $checkedConvert('submitted_at', (v) => v as String),
+    submittedAt: $checkedConvert(
+      'submitted_at',
+      (v) => DateTime.parse(v as String),
+    ),
   );
   return val;
 }, fieldKeyMap: const {'apId': 'ap_id', 'submittedAt': 'submitted_at'});
@@ -128,5 +131,5 @@ Map<String, dynamic> _$SearchRemoteLookupDataPendingToJson(
   'type': instance.type,
   'ap_id': instance.apId,
   'profile': instance.profile.toJson(),
-  'submitted_at': instance.submittedAt,
+  'submitted_at': instance.submittedAt.toIso8601String(),
 };

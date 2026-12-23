@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -38,7 +39,7 @@ class WebPublicGetVideoTagsMeta {
   });
 
   @JsonKey(name: r'path', required: false, includeIfNull: false)
-  final String? path;
+  final Uri? path;
 
   @JsonKey(name: r'per_page', required: false, includeIfNull: false)
   final int? perPage;

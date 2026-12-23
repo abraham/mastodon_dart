@@ -18,15 +18,15 @@ Name | Type | Description | Notes
 **tags** | **List&lt;String&gt;** |  | 
 **mentions** | [**List&lt;Mention&gt;**](Mention.md) |  | 
 **liked** | **bool** |  | 
-**url** | **String** |  | 
+**url** | [**Uri**](Uri.md) |  | 
 **mediaCount** | **int** |  | 
 **media** | [**List&lt;MediaAttachmentResource&gt;**](MediaAttachmentResource.md) |  | 
-**remoteUrl** | **String** |  | 
+**remoteUrl** | [**Uri**](Uri.md) |  | 
 **tombstone** | **bool** |  | 
 **isEdited** | **bool** |  | 
 **isHidden** | **bool** |  | 
 **isOwner** | **bool** |  | 
-**createdAt** | **String** |  | 
+**createdAt** | [**DateTime**](DateTime.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

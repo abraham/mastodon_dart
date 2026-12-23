@@ -8,9 +8,9 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**thumbnail** | **Object** |  | 
-**srcUrl** | **Object** |  | 
-**hlsUrl** | **String** |  | 
+**thumbnail** | [**Uri**](Uri.md) |  | 
+**srcUrl** | [**Uri**](Uri.md) |  | 
+**hlsUrl** | [**Uri**](Uri.md) |  | 
 **altText** | **String** |  | 
 **duration** | **int** |  | 
 **width** | **int** |  | 

@@ -6,6 +6,7 @@
 import 'package:loops/src/model/media_attachment_resource.dart';
 import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/account_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -96,7 +97,7 @@ class CommentResource {
   final bool liked;
 
   @JsonKey(name: r'url', required: true, includeIfNull: true)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'media_count', required: true, includeIfNull: false)
   final int mediaCount;
@@ -105,7 +106,7 @@ class CommentResource {
   final List<MediaAttachmentResource> media;
 
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'tombstone', required: true, includeIfNull: false)
   final bool tombstone;
@@ -120,7 +121,7 @@ class CommentResource {
   final bool isOwner;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @override
   bool operator ==(Object other) =>

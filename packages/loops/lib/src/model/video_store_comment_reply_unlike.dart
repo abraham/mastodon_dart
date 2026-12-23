@@ -7,6 +7,7 @@ import 'package:loops/src/model/media_attachment_resource.dart';
 import 'package:loops/src/model/mention.dart';
 import 'package:loops/src/model/status_error.dart';
 import 'package:loops/src/model/account_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -96,7 +97,7 @@ class VideoStoreCommentReplyUnlike {
   final bool? liked;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'media_count', required: false, includeIfNull: false)
   final int? mediaCount;
@@ -105,7 +106,7 @@ class VideoStoreCommentReplyUnlike {
   final List<MediaAttachmentResource>? media;
 
   @JsonKey(name: r'remote_url', required: false, includeIfNull: false)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'tombstone', required: false, includeIfNull: false)
   final bool? tombstone;
@@ -120,7 +121,7 @@ class VideoStoreCommentReplyUnlike {
   final bool? isOwner;
 
   @JsonKey(name: r'created_at', required: false, includeIfNull: false)
-  final String? createdAt;
+  final DateTime? createdAt;
 
   @JsonKey(name: r'data', required: false, includeIfNull: false)
   final List<Object>? data;

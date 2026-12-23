@@ -7,7 +7,7 @@ part of 'starter_kit_upload_icon.dart';
 // **************************************************************************
 
 abstract class _$StarterKitUploadIconCWProxy {
-  StarterKitUploadIcon iconUrl(String iconUrl);
+  StarterKitUploadIcon iconUrl(Uri iconUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +17,7 @@ abstract class _$StarterKitUploadIconCWProxy {
   /// ```dart
   /// StarterKitUploadIcon(...).copyWith(id: 12, name: "My name")
   /// ```
-  StarterKitUploadIcon call({String iconUrl});
+  StarterKitUploadIcon call({Uri iconUrl});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -29,7 +29,7 @@ class _$StarterKitUploadIconCWProxyImpl
   final StarterKitUploadIcon _value;
 
   @override
-  StarterKitUploadIcon iconUrl(String iconUrl) => call(iconUrl: iconUrl);
+  StarterKitUploadIcon iconUrl(Uri iconUrl) => call(iconUrl: iconUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -45,7 +45,7 @@ class _$StarterKitUploadIconCWProxyImpl
       iconUrl: iconUrl == const $CopyWithPlaceholder() || iconUrl == null
           ? _value.iconUrl
           // ignore: cast_nullable_to_non_nullable
-          : iconUrl as String,
+          : iconUrl as Uri,
     );
   }
 }
@@ -67,11 +67,11 @@ StarterKitUploadIcon _$StarterKitUploadIconFromJson(
 ) => $checkedCreate('StarterKitUploadIcon', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['icon_url']);
   final val = StarterKitUploadIcon(
-    iconUrl: $checkedConvert('icon_url', (v) => v as String),
+    iconUrl: $checkedConvert('icon_url', (v) => Uri.parse(v as String)),
   );
   return val;
 }, fieldKeyMap: const {'iconUrl': 'icon_url'});
 
 Map<String, dynamic> _$StarterKitUploadIconToJson(
   StarterKitUploadIcon instance,
-) => <String, dynamic>{'icon_url': instance.iconUrl};
+) => <String, dynamic>{'icon_url': instance.iconUrl.toString()};

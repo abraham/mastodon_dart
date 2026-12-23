@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,7 +21,7 @@ class StarterKitUploadIcon {
   StarterKitUploadIcon({required this.iconUrl});
 
   @JsonKey(name: r'icon_url', required: true, includeIfNull: false)
-  final String iconUrl;
+  final Uri iconUrl;
 
   @override
   bool operator ==(Object other) =>

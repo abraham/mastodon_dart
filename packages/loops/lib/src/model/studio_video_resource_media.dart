@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -26,13 +27,13 @@ class StudioVideoResourceMedia {
   });
 
   @JsonKey(name: r'thumbnail', required: true, includeIfNull: true)
-  final Object? thumbnail;
+  final Uri? thumbnail;
 
   @JsonKey(name: r'src_url', required: true, includeIfNull: true)
-  final Object? srcUrl;
+  final Uri? srcUrl;
 
   @JsonKey(name: r'hls_url', required: true, includeIfNull: true)
-  final String? hlsUrl;
+  final Uri? hlsUrl;
 
   @override
   bool operator ==(Object other) =>

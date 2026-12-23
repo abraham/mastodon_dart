@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **account** | [**AccountSummary**](AccountSummary.md) |  | 
 **caption** | **String** |  | 
-**url** | **String** |  | 
+**url** | [**Uri**](Uri.md) |  | 
 **shortcode** | **String** |  | 
 **isOwner** | **bool** |  | 
 **isSensitive** | **bool** |  | 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **permissions** | [**VideoResourcePermissions**](VideoResourcePermissions.md) |  | 
 **audio** | [**VideoResourceAudio**](VideoResourceAudio.md) |  | 
 **meta** | [**VideoResourceMeta**](VideoResourceMeta.md) |  | 
-**createdAt** | **String** |  | 
+**createdAt** | [**DateTime**](DateTime.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

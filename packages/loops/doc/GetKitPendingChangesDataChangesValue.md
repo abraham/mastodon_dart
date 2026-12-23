@@ -9,7 +9,7 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **value** | **String** |  | 
-**previewUrl** | **String** |  | 
+**previewUrl** | [**Uri**](Uri.md) |  | 
 **action** | **String** |  | 
 **status** | **String** |  | 
 

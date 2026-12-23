@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/account_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -74,13 +75,13 @@ class StarterKitResource {
   final String? description;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
+  final Uri url;
 
   @JsonKey(name: r'path', required: true, includeIfNull: true)
   final String? path;
 
   @JsonKey(name: r'remote_url', required: true, includeIfNull: true)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'is_local', required: true, includeIfNull: false)
   final bool isLocal;
@@ -92,10 +93,10 @@ class StarterKitResource {
   final bool isSensitive;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @JsonKey(name: r'updated_at', required: true, includeIfNull: false)
-  final String updatedAt;
+  final DateTime updatedAt;
 
   @JsonKey(name: r'is_owner', required: true, includeIfNull: false)
   final bool isOwner;
@@ -116,10 +117,10 @@ class StarterKitResource {
   final List<Object> accounts;
 
   @JsonKey(name: r'header_url', required: true, includeIfNull: true)
-  final String? headerUrl;
+  final Uri? headerUrl;
 
   @JsonKey(name: r'icon_url', required: true, includeIfNull: true)
-  final String? iconUrl;
+  final Uri? iconUrl;
 
   @JsonKey(name: r'status', required: true, includeIfNull: false)
   final int status;

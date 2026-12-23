@@ -110,6 +110,19 @@ void main() {
     expect(requests.single.headers['Authorization'], 'Bearer test-token');
   });
 
+  test('escapes links in query parameters', () async {
+    final requests = <RequestOptions>[];
+    const link = 'https://remote.example/v/1?a=1&b=2';
+
+    // Only the request matters here.
+    await _client(requests)
+        .getSearchApi()
+        .searchRemoteVideoStatus(apId: link)
+        .then<void>((_) {}, onError: (_) {});
+
+    expect(requests.single.uri.queryParameters, {'ap_id': link});
+  });
+
   test('decodes search results containing null fields', () async {
     final response = await _client([]).getSearchApi().search(query: 'a');
 

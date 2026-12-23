@@ -9,7 +9,7 @@ part of 'get_kit_pending_changes_data_changes_value.dart';
 abstract class _$GetKitPendingChangesDataChangesValueCWProxy {
   GetKitPendingChangesDataChangesValue value(String? value);
 
-  GetKitPendingChangesDataChangesValue previewUrl(String? previewUrl);
+  GetKitPendingChangesDataChangesValue previewUrl(Uri? previewUrl);
 
   GetKitPendingChangesDataChangesValue action(String action);
 
@@ -25,7 +25,7 @@ abstract class _$GetKitPendingChangesDataChangesValueCWProxy {
   /// ```
   GetKitPendingChangesDataChangesValue call({
     String? value,
-    String? previewUrl,
+    Uri? previewUrl,
     String action,
     String status,
   });
@@ -44,7 +44,7 @@ class _$GetKitPendingChangesDataChangesValueCWProxyImpl
       call(value: value);
 
   @override
-  GetKitPendingChangesDataChangesValue previewUrl(String? previewUrl) =>
+  GetKitPendingChangesDataChangesValue previewUrl(Uri? previewUrl) =>
       call(previewUrl: previewUrl);
 
   @override
@@ -78,7 +78,7 @@ class _$GetKitPendingChangesDataChangesValueCWProxyImpl
       previewUrl: previewUrl == const $CopyWithPlaceholder()
           ? _value.previewUrl
           // ignore: cast_nullable_to_non_nullable
-          : previewUrl as String?,
+          : previewUrl as Uri?,
       action: action == const $CopyWithPlaceholder() || action == null
           ? _value.action
           // ignore: cast_nullable_to_non_nullable
@@ -115,7 +115,10 @@ _$GetKitPendingChangesDataChangesValueFromJson(Map<String, dynamic> json) =>
       );
       final val = GetKitPendingChangesDataChangesValue(
         value: $checkedConvert('value', (v) => v as String?),
-        previewUrl: $checkedConvert('preview_url', (v) => v as String?),
+        previewUrl: $checkedConvert(
+          'preview_url',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
         action: $checkedConvert('action', (v) => v as String),
         status: $checkedConvert('status', (v) => v as String),
       );
@@ -126,7 +129,7 @@ Map<String, dynamic> _$GetKitPendingChangesDataChangesValueToJson(
   GetKitPendingChangesDataChangesValue instance,
 ) => <String, dynamic>{
   'value': instance.value,
-  'preview_url': instance.previewUrl,
+  'preview_url': instance.previewUrl?.toString(),
   'action': instance.action,
   'status': instance.status,
 };

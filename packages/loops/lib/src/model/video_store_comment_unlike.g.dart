@@ -29,13 +29,13 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
 
   VideoStoreCommentUnlike liked(bool? liked);
 
-  VideoStoreCommentUnlike url(String? url);
+  VideoStoreCommentUnlike url(Uri? url);
 
   VideoStoreCommentUnlike mediaCount(int? mediaCount);
 
   VideoStoreCommentUnlike media(List<MediaAttachmentResource>? media);
 
-  VideoStoreCommentUnlike remoteUrl(String? remoteUrl);
+  VideoStoreCommentUnlike remoteUrl(Uri? remoteUrl);
 
   VideoStoreCommentUnlike tombstone(bool? tombstone);
 
@@ -45,7 +45,7 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
 
   VideoStoreCommentUnlike isOwner(bool? isOwner);
 
-  VideoStoreCommentUnlike createdAt(String? createdAt);
+  VideoStoreCommentUnlike createdAt(DateTime? createdAt);
 
   VideoStoreCommentUnlike data(List<Object>? data);
 
@@ -71,15 +71,15 @@ abstract class _$VideoStoreCommentUnlikeCWProxy {
     int? likes,
     int? shares,
     bool? liked,
-    String? url,
+    Uri? url,
     int? mediaCount,
     List<MediaAttachmentResource>? media,
-    String? remoteUrl,
+    Uri? remoteUrl,
     bool? tombstone,
     bool? isEdited,
     bool? isHidden,
     bool? isOwner,
-    String? createdAt,
+    DateTime? createdAt,
     List<Object>? data,
     StatusError? error,
   });
@@ -130,7 +130,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
   VideoStoreCommentUnlike liked(bool? liked) => call(liked: liked);
 
   @override
-  VideoStoreCommentUnlike url(String? url) => call(url: url);
+  VideoStoreCommentUnlike url(Uri? url) => call(url: url);
 
   @override
   VideoStoreCommentUnlike mediaCount(int? mediaCount) =>
@@ -141,7 +141,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       call(media: media);
 
   @override
-  VideoStoreCommentUnlike remoteUrl(String? remoteUrl) =>
+  VideoStoreCommentUnlike remoteUrl(Uri? remoteUrl) =>
       call(remoteUrl: remoteUrl);
 
   @override
@@ -158,7 +158,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
   VideoStoreCommentUnlike isOwner(bool? isOwner) => call(isOwner: isOwner);
 
   @override
-  VideoStoreCommentUnlike createdAt(String? createdAt) =>
+  VideoStoreCommentUnlike createdAt(DateTime? createdAt) =>
       call(createdAt: createdAt);
 
   @override
@@ -248,7 +248,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
       mediaCount: mediaCount == const $CopyWithPlaceholder()
           ? _value.mediaCount
           // ignore: cast_nullable_to_non_nullable
@@ -260,7 +260,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       tombstone: tombstone == const $CopyWithPlaceholder()
           ? _value.tombstone
           // ignore: cast_nullable_to_non_nullable
@@ -280,7 +280,7 @@ class _$VideoStoreCommentUnlikeCWProxyImpl
       createdAt: createdAt == const $CopyWithPlaceholder()
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String?,
+          : createdAt as DateTime?,
       data: data == const $CopyWithPlaceholder()
           ? _value.data
           // ignore: cast_nullable_to_non_nullable
@@ -339,7 +339,10 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
       likes: $checkedConvert('likes', (v) => (v as num?)?.toInt()),
       shares: $checkedConvert('shares', (v) => (v as num?)?.toInt()),
       liked: $checkedConvert('liked', (v) => v as bool?),
-      url: $checkedConvert('url', (v) => v as String?),
+      url: $checkedConvert(
+        'url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       mediaCount: $checkedConvert('media_count', (v) => (v as num?)?.toInt()),
       media: $checkedConvert(
         'media',
@@ -350,12 +353,18 @@ VideoStoreCommentUnlike _$VideoStoreCommentUnlikeFromJson(
             )
             .toList(),
       ),
-      remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+      remoteUrl: $checkedConvert(
+        'remote_url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       tombstone: $checkedConvert('tombstone', (v) => v as bool?),
       isEdited: $checkedConvert('is_edited', (v) => v as bool?),
       isHidden: $checkedConvert('is_hidden', (v) => v as bool?),
       isOwner: $checkedConvert('is_owner', (v) => v as bool?),
-      createdAt: $checkedConvert('created_at', (v) => v as String?),
+      createdAt: $checkedConvert(
+        'created_at',
+        (v) => v == null ? null : DateTime.parse(v as String),
+      ),
       data: $checkedConvert(
         'data',
         (v) => (v as List<dynamic>?)?.map((e) => e as Object).toList(),
@@ -393,15 +402,15 @@ Map<String, dynamic> _$VideoStoreCommentUnlikeToJson(
   'likes': ?instance.likes,
   'shares': ?instance.shares,
   'liked': ?instance.liked,
-  'url': ?instance.url,
+  'url': ?instance.url?.toString(),
   'media_count': ?instance.mediaCount,
   'media': ?instance.media?.map((e) => e.toJson()).toList(),
-  'remote_url': ?instance.remoteUrl,
+  'remote_url': ?instance.remoteUrl?.toString(),
   'tombstone': ?instance.tombstone,
   'is_edited': ?instance.isEdited,
   'is_hidden': ?instance.isHidden,
   'is_owner': ?instance.isOwner,
-  'created_at': ?instance.createdAt,
+  'created_at': ?instance.createdAt?.toIso8601String(),
   'data': ?instance.data,
   'error': ?instance.error?.toJson(),
 };

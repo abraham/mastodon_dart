@@ -19,13 +19,13 @@ abstract class _$NotificationResourceCWProxy {
 
   NotificationResource videoId(String? videoId);
 
-  NotificationResource videoThumbnail(Object? videoThumbnail);
+  NotificationResource videoThumbnail(Uri? videoThumbnail);
 
   NotificationResource actor(NotificationResourceActor? actor);
 
   NotificationResource kit(String? kit);
 
-  NotificationResource url(String? url);
+  NotificationResource url(Uri? url);
 
   NotificationResource systemType(String? systemType);
 
@@ -48,10 +48,10 @@ abstract class _$NotificationResourceCWProxy {
     DateTime? createdAt,
     Object? videoPid,
     String? videoId,
-    Object? videoThumbnail,
+    Uri? videoThumbnail,
     NotificationResourceActor? actor,
     String? kit,
-    String? url,
+    Uri? url,
     String? systemType,
     String? systemMessage,
     String? newMember,
@@ -86,7 +86,7 @@ class _$NotificationResourceCWProxyImpl
   NotificationResource videoId(String? videoId) => call(videoId: videoId);
 
   @override
-  NotificationResource videoThumbnail(Object? videoThumbnail) =>
+  NotificationResource videoThumbnail(Uri? videoThumbnail) =>
       call(videoThumbnail: videoThumbnail);
 
   @override
@@ -97,7 +97,7 @@ class _$NotificationResourceCWProxyImpl
   NotificationResource kit(String? kit) => call(kit: kit);
 
   @override
-  NotificationResource url(String? url) => call(url: url);
+  NotificationResource url(Uri? url) => call(url: url);
 
   @override
   NotificationResource systemType(String? systemType) =>
@@ -163,7 +163,7 @@ class _$NotificationResourceCWProxyImpl
       videoThumbnail: videoThumbnail == const $CopyWithPlaceholder()
           ? _value.videoThumbnail
           // ignore: cast_nullable_to_non_nullable
-          : videoThumbnail as Object?,
+          : videoThumbnail as Uri?,
       actor: actor == const $CopyWithPlaceholder()
           ? _value.actor
           // ignore: cast_nullable_to_non_nullable
@@ -175,7 +175,7 @@ class _$NotificationResourceCWProxyImpl
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
       systemType: systemType == const $CopyWithPlaceholder()
           ? _value.systemType
           // ignore: cast_nullable_to_non_nullable
@@ -227,7 +227,10 @@ NotificationResource _$NotificationResourceFromJson(
       ),
       videoPid: $checkedConvert('video_pid', (v) => v),
       videoId: $checkedConvert('video_id', (v) => v as String?),
-      videoThumbnail: $checkedConvert('video_thumbnail', (v) => v),
+      videoThumbnail: $checkedConvert(
+        'video_thumbnail',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       actor: $checkedConvert(
         'actor',
         (v) => v == null
@@ -235,7 +238,10 @@ NotificationResource _$NotificationResourceFromJson(
             : NotificationResourceActor.fromJson(v as Map<String, dynamic>),
       ),
       kit: $checkedConvert('kit', (v) => v as String?),
-      url: $checkedConvert('url', (v) => v as String?),
+      url: $checkedConvert(
+        'url',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       systemType: $checkedConvert('systemType', (v) => v as String?),
       systemMessage: $checkedConvert('systemMessage', (v) => v as String?),
       newMember: $checkedConvert('new_member', (v) => v as String?),
@@ -261,10 +267,10 @@ Map<String, dynamic> _$NotificationResourceToJson(
   'created_at': instance.createdAt?.toIso8601String(),
   'video_pid': ?instance.videoPid,
   'video_id': ?instance.videoId,
-  'video_thumbnail': ?instance.videoThumbnail,
+  'video_thumbnail': ?instance.videoThumbnail?.toString(),
   'actor': ?instance.actor?.toJson(),
   'kit': ?instance.kit,
-  'url': ?instance.url,
+  'url': ?instance.url?.toString(),
   'systemType': ?instance.systemType,
   'systemMessage': ?instance.systemMessage,
   'new_member': ?instance.newMember,

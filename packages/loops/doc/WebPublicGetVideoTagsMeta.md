@@ -8,7 +8,7 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **String** |  | [optional] 
+**path** | [**Uri**](Uri.md) |  | [optional] 
 **perPage** | **int** |  | [optional] 
 **nextCursor** | **String** |  | [optional] 
 **prevCursor** | **String** |  | [optional] 

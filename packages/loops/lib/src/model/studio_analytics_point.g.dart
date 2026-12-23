@@ -7,7 +7,7 @@ part of 'studio_analytics_point.dart';
 // **************************************************************************
 
 abstract class _$StudioAnalyticsPointCWProxy {
-  StudioAnalyticsPoint date(String date);
+  StudioAnalyticsPoint date(DateTime date);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +17,7 @@ abstract class _$StudioAnalyticsPointCWProxy {
   /// ```dart
   /// StudioAnalyticsPoint(...).copyWith(id: 12, name: "My name")
   /// ```
-  StudioAnalyticsPoint call({String date});
+  StudioAnalyticsPoint call({DateTime date});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -29,7 +29,7 @@ class _$StudioAnalyticsPointCWProxyImpl
   final StudioAnalyticsPoint _value;
 
   @override
-  StudioAnalyticsPoint date(String date) => call(date: date);
+  StudioAnalyticsPoint date(DateTime date) => call(date: date);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -45,7 +45,7 @@ class _$StudioAnalyticsPointCWProxyImpl
       date: date == const $CopyWithPlaceholder() || date == null
           ? _value.date
           // ignore: cast_nullable_to_non_nullable
-          : date as String,
+          : date as DateTime,
     );
   }
 }
@@ -67,11 +67,11 @@ StudioAnalyticsPoint _$StudioAnalyticsPointFromJson(
 ) => $checkedCreate('StudioAnalyticsPoint', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['date']);
   final val = StudioAnalyticsPoint(
-    date: $checkedConvert('date', (v) => v as String),
+    date: $checkedConvert('date', (v) => DateTime.parse(v as String)),
   );
   return val;
 });
 
 Map<String, dynamic> _$StudioAnalyticsPointToJson(
   StudioAnalyticsPoint instance,
-) => <String, dynamic>{'date': instance.date};
+) => <String, dynamic>{'date': instance.date.toIso8601String()};

@@ -7,11 +7,11 @@ part of 'studio_video_resource_media.dart';
 // **************************************************************************
 
 abstract class _$StudioVideoResourceMediaCWProxy {
-  StudioVideoResourceMedia thumbnail(Object? thumbnail);
+  StudioVideoResourceMedia thumbnail(Uri? thumbnail);
 
-  StudioVideoResourceMedia srcUrl(Object? srcUrl);
+  StudioVideoResourceMedia srcUrl(Uri? srcUrl);
 
-  StudioVideoResourceMedia hlsUrl(String? hlsUrl);
+  StudioVideoResourceMedia hlsUrl(Uri? hlsUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -21,11 +21,7 @@ abstract class _$StudioVideoResourceMediaCWProxy {
   /// ```dart
   /// StudioVideoResourceMedia(...).copyWith(id: 12, name: "My name")
   /// ```
-  StudioVideoResourceMedia call({
-    Object? thumbnail,
-    Object? srcUrl,
-    String? hlsUrl,
-  });
+  StudioVideoResourceMedia call({Uri? thumbnail, Uri? srcUrl, Uri? hlsUrl});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -37,14 +33,14 @@ class _$StudioVideoResourceMediaCWProxyImpl
   final StudioVideoResourceMedia _value;
 
   @override
-  StudioVideoResourceMedia thumbnail(Object? thumbnail) =>
+  StudioVideoResourceMedia thumbnail(Uri? thumbnail) =>
       call(thumbnail: thumbnail);
 
   @override
-  StudioVideoResourceMedia srcUrl(Object? srcUrl) => call(srcUrl: srcUrl);
+  StudioVideoResourceMedia srcUrl(Uri? srcUrl) => call(srcUrl: srcUrl);
 
   @override
-  StudioVideoResourceMedia hlsUrl(String? hlsUrl) => call(hlsUrl: hlsUrl);
+  StudioVideoResourceMedia hlsUrl(Uri? hlsUrl) => call(hlsUrl: hlsUrl);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -64,15 +60,15 @@ class _$StudioVideoResourceMediaCWProxyImpl
       thumbnail: thumbnail == const $CopyWithPlaceholder()
           ? _value.thumbnail
           // ignore: cast_nullable_to_non_nullable
-          : thumbnail as Object?,
+          : thumbnail as Uri?,
       srcUrl: srcUrl == const $CopyWithPlaceholder()
           ? _value.srcUrl
           // ignore: cast_nullable_to_non_nullable
-          : srcUrl as Object?,
+          : srcUrl as Uri?,
       hlsUrl: hlsUrl == const $CopyWithPlaceholder()
           ? _value.hlsUrl
           // ignore: cast_nullable_to_non_nullable
-          : hlsUrl as String?,
+          : hlsUrl as Uri?,
     );
   }
 }
@@ -94,9 +90,18 @@ StudioVideoResourceMedia _$StudioVideoResourceMediaFromJson(
 ) => $checkedCreate('StudioVideoResourceMedia', json, ($checkedConvert) {
   $checkKeys(json, requiredKeys: const ['thumbnail', 'src_url', 'hls_url']);
   final val = StudioVideoResourceMedia(
-    thumbnail: $checkedConvert('thumbnail', (v) => v),
-    srcUrl: $checkedConvert('src_url', (v) => v),
-    hlsUrl: $checkedConvert('hls_url', (v) => v as String?),
+    thumbnail: $checkedConvert(
+      'thumbnail',
+      (v) => v == null ? null : Uri.parse(v as String),
+    ),
+    srcUrl: $checkedConvert(
+      'src_url',
+      (v) => v == null ? null : Uri.parse(v as String),
+    ),
+    hlsUrl: $checkedConvert(
+      'hls_url',
+      (v) => v == null ? null : Uri.parse(v as String),
+    ),
   );
   return val;
 }, fieldKeyMap: const {'srcUrl': 'src_url', 'hlsUrl': 'hls_url'});
@@ -104,7 +109,7 @@ StudioVideoResourceMedia _$StudioVideoResourceMediaFromJson(
 Map<String, dynamic> _$StudioVideoResourceMediaToJson(
   StudioVideoResourceMedia instance,
 ) => <String, dynamic>{
-  'thumbnail': instance.thumbnail,
-  'src_url': instance.srcUrl,
-  'hls_url': instance.hlsUrl,
+  'thumbnail': instance.thumbnail?.toString(),
+  'src_url': instance.srcUrl?.toString(),
+  'hls_url': instance.hlsUrl?.toString(),
 };

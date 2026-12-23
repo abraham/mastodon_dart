@@ -7,7 +7,7 @@ part of 'page_meta.dart';
 // **************************************************************************
 
 abstract class _$PageMetaCWProxy {
-  PageMeta path(String? path);
+  PageMeta path(Uri? path);
 
   PageMeta perPage(int perPage);
 
@@ -24,7 +24,7 @@ abstract class _$PageMetaCWProxy {
   /// PageMeta(...).copyWith(id: 12, name: "My name")
   /// ```
   PageMeta call({
-    String? path,
+    Uri? path,
     int perPage,
     String? nextCursor,
     String? prevCursor,
@@ -39,7 +39,7 @@ class _$PageMetaCWProxyImpl implements _$PageMetaCWProxy {
   final PageMeta _value;
 
   @override
-  PageMeta path(String? path) => call(path: path);
+  PageMeta path(Uri? path) => call(path: path);
 
   @override
   PageMeta perPage(int perPage) => call(perPage: perPage);
@@ -69,7 +69,7 @@ class _$PageMetaCWProxyImpl implements _$PageMetaCWProxy {
       path: path == const $CopyWithPlaceholder()
           ? _value.path
           // ignore: cast_nullable_to_non_nullable
-          : path as String?,
+          : path as Uri?,
       perPage: perPage == const $CopyWithPlaceholder() || perPage == null
           ? _value.perPage
           // ignore: cast_nullable_to_non_nullable
@@ -106,7 +106,10 @@ PageMeta _$PageMetaFromJson(Map<String, dynamic> json) => $checkedCreate(
       requiredKeys: const ['path', 'per_page', 'next_cursor', 'prev_cursor'],
     );
     final val = PageMeta(
-      path: $checkedConvert('path', (v) => v as String?),
+      path: $checkedConvert(
+        'path',
+        (v) => v == null ? null : Uri.parse(v as String),
+      ),
       perPage: $checkedConvert('per_page', (v) => (v as num).toInt()),
       nextCursor: $checkedConvert('next_cursor', (v) => v as String?),
       prevCursor: $checkedConvert('prev_cursor', (v) => v as String?),
@@ -121,7 +124,7 @@ PageMeta _$PageMetaFromJson(Map<String, dynamic> json) => $checkedCreate(
 );
 
 Map<String, dynamic> _$PageMetaToJson(PageMeta instance) => <String, dynamic>{
-  'path': instance.path,
+  'path': instance.path?.toString(),
   'per_page': instance.perPage,
   'next_cursor': instance.nextCursor,
   'prev_cursor': instance.prevCursor,

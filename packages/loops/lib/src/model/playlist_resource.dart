@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/account_summary.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -56,7 +57,7 @@ class PlaylistResource {
   final String visibility;
 
   @JsonKey(name: r'cover_image', required: true, includeIfNull: true)
-  final String? coverImage;
+  final Uri? coverImage;
 
   @JsonKey(name: r'videos_count', required: true, includeIfNull: false)
   final int videosCount;

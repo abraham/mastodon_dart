@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/notification_resource_actor.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -65,7 +66,7 @@ class NotificationResource {
   final String? videoId;
 
   @JsonKey(name: r'video_thumbnail', required: false, includeIfNull: false)
-  final Object? videoThumbnail;
+  final Uri? videoThumbnail;
 
   @JsonKey(name: r'actor', required: false, includeIfNull: false)
   final NotificationResourceActor? actor;
@@ -74,7 +75,7 @@ class NotificationResource {
   final String? kit;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'systemType', required: false, includeIfNull: false)
   final String? systemType;

@@ -38,7 +38,7 @@ class SearchRemoteLookupDataPending {
   final ProfileResource profile;
 
   @JsonKey(name: r'submitted_at', required: true, includeIfNull: false)
-  final String submittedAt;
+  final DateTime submittedAt;
 
   @override
   bool operator ==(Object other) =>

@@ -7,7 +7,7 @@ part of 'store_comment_media_request_item_full.dart';
 // **************************************************************************
 
 abstract class _$StoreCommentMediaRequestItemFullCWProxy {
-  StoreCommentMediaRequestItemFull url(String? url);
+  StoreCommentMediaRequestItemFull url(Uri? url);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -17,7 +17,7 @@ abstract class _$StoreCommentMediaRequestItemFullCWProxy {
   /// ```dart
   /// StoreCommentMediaRequestItemFull(...).copyWith(id: 12, name: "My name")
   /// ```
-  StoreCommentMediaRequestItemFull call({String? url});
+  StoreCommentMediaRequestItemFull call({Uri? url});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -29,7 +29,7 @@ class _$StoreCommentMediaRequestItemFullCWProxyImpl
   final StoreCommentMediaRequestItemFull _value;
 
   @override
-  StoreCommentMediaRequestItemFull url(String? url) => call(url: url);
+  StoreCommentMediaRequestItemFull url(Uri? url) => call(url: url);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -47,7 +47,7 @@ class _$StoreCommentMediaRequestItemFullCWProxyImpl
       url: url == const $CopyWithPlaceholder()
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String?,
+          : url as Uri?,
     );
   }
 }
@@ -70,11 +70,14 @@ StoreCommentMediaRequestItemFull _$StoreCommentMediaRequestItemFullFromJson(
 ) =>
     $checkedCreate('StoreCommentMediaRequestItemFull', json, ($checkedConvert) {
       final val = StoreCommentMediaRequestItemFull(
-        url: $checkedConvert('url', (v) => v as String?),
+        url: $checkedConvert(
+          'url',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
       );
       return val;
     });
 
 Map<String, dynamic> _$StoreCommentMediaRequestItemFullToJson(
   StoreCommentMediaRequestItemFull instance,
-) => <String, dynamic>{'url': ?instance.url};
+) => <String, dynamic>{'url': ?instance.url?.toString()};

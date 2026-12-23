@@ -9,6 +9,7 @@ import 'package:loops/src/model/video_resource_media.dart';
 import 'package:loops/src/model/account_summary.dart';
 import 'package:loops/src/model/video_resource_audio.dart';
 import 'package:loops/src/model/video_resource_meta.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -83,7 +84,7 @@ class VideoResource {
   final String? caption;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
+  final Uri url;
 
   @JsonKey(name: r'shortcode', required: true, includeIfNull: false)
   final String shortcode;
@@ -143,7 +144,7 @@ class VideoResource {
   final VideoResourceMeta meta;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @override
   bool operator ==(Object other) =>

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -28,16 +29,16 @@ class PageLinks {
   });
 
   @JsonKey(name: r'first', required: true, includeIfNull: true)
-  final String? first;
+  final Uri? first;
 
   @JsonKey(name: r'last', required: true, includeIfNull: true)
-  final String? last;
+  final Uri? last;
 
   @JsonKey(name: r'prev', required: true, includeIfNull: true)
-  final String? prev;
+  final Uri? prev;
 
   @JsonKey(name: r'next', required: true, includeIfNull: true)
-  final String? next;
+  final Uri? next;
 
   @override
   bool operator ==(Object other) =>

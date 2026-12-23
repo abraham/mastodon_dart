@@ -7,6 +7,7 @@ import 'package:loops/src/model/studio_video_resource_audio.dart';
 import 'package:loops/src/model/studio_video_resource_media.dart';
 import 'package:loops/src/model/account_summary.dart';
 import 'package:loops/src/model/studio_video_resource_permissions.dart';
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -65,7 +66,7 @@ class StudioVideoResource {
   final String hid;
 
   @JsonKey(name: r'url', required: true, includeIfNull: false)
-  final String url;
+  final Uri url;
 
   @JsonKey(name: r'pinned', required: true, includeIfNull: false)
   final bool pinned;
@@ -116,7 +117,7 @@ class StudioVideoResource {
   final bool isSensitive;
 
   @JsonKey(name: r'created_at', required: true, includeIfNull: false)
-  final String createdAt;
+  final DateTime createdAt;
 
   @override
   bool operator ==(Object other) =>

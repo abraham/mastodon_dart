@@ -32,6 +32,7 @@ void main() {
     expect(schema['properties'], {
       'url': {
         'type': ['string', 'null'],
+        'format': 'uri',
       },
       'mentions': {
         'type': 'array',
@@ -81,6 +82,36 @@ void main() {
       },
       'is_owner': {'type': 'boolean'},
       'unknown': <String, dynamic>{},
+    });
+  });
+
+  test('marks links and dates', () {
+    final schema = _normalizeBody(
+      _object({
+        'created_at': {'type': 'string'},
+        'date': {'type': 'string'},
+        'avatar': {'type': 'string'},
+        'remote_url': {'type': 'null'},
+        'src_url': <String, dynamic>{},
+        'caption': {'type': 'string'},
+        'expires_at': {'type': 'integer'},
+      }),
+    );
+
+    expect(schema['properties'], {
+      'created_at': {'type': 'string', 'format': 'date-time'},
+      'date': {'type': 'string', 'format': 'date'},
+      'avatar': {'type': 'string', 'format': 'uri'},
+      'remote_url': {
+        'type': ['string', 'null'],
+        'format': 'uri',
+      },
+      'src_url': {
+        'type': ['string', 'null'],
+        'format': 'uri',
+      },
+      'caption': {'type': 'string'},
+      'expires_at': {'type': 'integer'},
     });
   });
 

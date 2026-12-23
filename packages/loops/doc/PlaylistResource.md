@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **name** | **String** |  | 
 **description** | **String** |  | 
 **visibility** | **String** |  | 
-**coverImage** | **String** |  | 
+**coverImage** | [**Uri**](Uri.md) |  | 
 **videosCount** | **int** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **updatedAt** | [**DateTime**](DateTime.md) |  | 

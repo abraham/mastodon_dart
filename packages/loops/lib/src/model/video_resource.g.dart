@@ -13,7 +13,7 @@ abstract class _$VideoResourceCWProxy {
 
   VideoResource caption(String? caption);
 
-  VideoResource url(String url);
+  VideoResource url(Uri url);
 
   VideoResource shortcode(String shortcode);
 
@@ -53,7 +53,7 @@ abstract class _$VideoResourceCWProxy {
 
   VideoResource meta(VideoResourceMeta meta);
 
-  VideoResource createdAt(String createdAt);
+  VideoResource createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -67,7 +67,7 @@ abstract class _$VideoResourceCWProxy {
     String id,
     AccountSummary account,
     String? caption,
-    String url,
+    Uri url,
     String shortcode,
     bool isOwner,
     bool isSensitive,
@@ -87,7 +87,7 @@ abstract class _$VideoResourceCWProxy {
     VideoResourcePermissions permissions,
     VideoResourceAudio audio,
     VideoResourceMeta meta,
-    String createdAt,
+    DateTime createdAt,
   });
 }
 
@@ -108,7 +108,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource caption(String? caption) => call(caption: caption);
 
   @override
-  VideoResource url(String url) => call(url: url);
+  VideoResource url(Uri url) => call(url: url);
 
   @override
   VideoResource shortcode(String shortcode) => call(shortcode: shortcode);
@@ -170,7 +170,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource meta(VideoResourceMeta meta) => call(meta: meta);
 
   @override
-  VideoResource createdAt(String createdAt) => call(createdAt: createdAt);
+  VideoResource createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -223,7 +223,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       shortcode: shortcode == const $CopyWithPlaceholder() || shortcode == null
           ? _value.shortcode
           // ignore: cast_nullable_to_non_nullable
@@ -306,7 +306,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
     );
   }
 }
@@ -363,7 +363,7 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
             (v) => AccountSummary.fromJson(v as Map<String, dynamic>),
           ),
           caption: $checkedConvert('caption', (v) => v as String?),
-          url: $checkedConvert('url', (v) => v as String),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
           shortcode: $checkedConvert('shortcode', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
@@ -403,7 +403,10 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
             'meta',
             (v) => VideoResourceMeta.fromJson(v as Map<String, dynamic>),
           ),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -423,7 +426,7 @@ Map<String, dynamic> _$VideoResourceToJson(VideoResource instance) =>
       'id': instance.id,
       'account': instance.account.toJson(),
       'caption': instance.caption,
-      'url': instance.url,
+      'url': instance.url.toString(),
       'shortcode': instance.shortcode,
       'is_owner': instance.isOwner,
       'is_sensitive': instance.isSensitive,
@@ -443,5 +446,5 @@ Map<String, dynamic> _$VideoResourceToJson(VideoResource instance) =>
       'permissions': instance.permissions.toJson(),
       'audio': instance.audio.toJson(),
       'meta': instance.meta.toJson(),
-      'created_at': instance.createdAt,
+      'created_at': instance.createdAt.toIso8601String(),
     };

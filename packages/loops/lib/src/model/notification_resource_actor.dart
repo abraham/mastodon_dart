@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -62,7 +63,7 @@ class NotificationResourceActor {
   final String name;
 
   @JsonKey(name: r'avatar', required: true, includeIfNull: false)
-  final String avatar;
+  final Uri avatar;
 
   @JsonKey(name: r'username', required: true, includeIfNull: false)
   final String username;
@@ -86,10 +87,10 @@ class NotificationResourceActor {
   final int? followingCount;
 
   @JsonKey(name: r'url', required: false, includeIfNull: false)
-  final String? url;
+  final Uri? url;
 
   @JsonKey(name: r'remote_url', required: false, includeIfNull: false)
-  final String? remoteUrl;
+  final Uri? remoteUrl;
 
   @JsonKey(name: r'is_blocking', required: false, includeIfNull: false)
   final bool? isBlocking;
@@ -111,7 +112,7 @@ class NotificationResourceActor {
   final bool? isAdmin;
 
   @JsonKey(name: r'created_at', required: false, includeIfNull: false)
-  final String? createdAt;
+  final DateTime? createdAt;
 
   @override
   bool operator ==(Object other) =>

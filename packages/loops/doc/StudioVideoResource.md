@@ -9,7 +9,7 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **hid** | **String** |  | 
-**url** | **String** |  | 
+**url** | [**Uri**](Uri.md) |  | 
 **pinned** | **bool** |  | 
 **privacy** | **String** |  | 
 **viewsCount** | **int** |  | 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **shares** | **int** |  | 
 **comments** | **int** |  | 
 **isSensitive** | **bool** |  | 
-**createdAt** | **String** |  | 
+**createdAt** | [**DateTime**](DateTime.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

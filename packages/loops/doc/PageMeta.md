@@ -8,7 +8,7 @@ import 'package:loops/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**path** | **String** | Base path for paginator generated URLs. | 
+**path** | [**Uri**](Uri.md) | Base path for paginator generated URLs. | 
 **perPage** | **int** | Number of items shown per page. | 
 **nextCursor** | **String** | The \"cursor\" that points to the next set of items. | 
 **prevCursor** | **String** | The \"cursor\" that points to the previous set of items. | 

@@ -9,7 +9,7 @@ part of 'studio_video_resource.dart';
 abstract class _$StudioVideoResourceCWProxy {
   StudioVideoResource hid(String hid);
 
-  StudioVideoResource url(String url);
+  StudioVideoResource url(Uri url);
 
   StudioVideoResource pinned(bool pinned);
 
@@ -43,7 +43,7 @@ abstract class _$StudioVideoResourceCWProxy {
 
   StudioVideoResource isSensitive(bool isSensitive);
 
-  StudioVideoResource createdAt(String createdAt);
+  StudioVideoResource createdAt(DateTime createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -55,7 +55,7 @@ abstract class _$StudioVideoResourceCWProxy {
   /// ```
   StudioVideoResource call({
     String hid,
-    String url,
+    Uri url,
     bool pinned,
     String privacy,
     int viewsCount,
@@ -72,7 +72,7 @@ abstract class _$StudioVideoResourceCWProxy {
     int shares,
     int comments,
     bool isSensitive,
-    String createdAt,
+    DateTime createdAt,
   });
 }
 
@@ -87,7 +87,7 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
   StudioVideoResource hid(String hid) => call(hid: hid);
 
   @override
-  StudioVideoResource url(String url) => call(url: url);
+  StudioVideoResource url(Uri url) => call(url: url);
 
   @override
   StudioVideoResource pinned(bool pinned) => call(pinned: pinned);
@@ -143,7 +143,8 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
       call(isSensitive: isSensitive);
 
   @override
-  StudioVideoResource createdAt(String createdAt) => call(createdAt: createdAt);
+  StudioVideoResource createdAt(DateTime createdAt) =>
+      call(createdAt: createdAt);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -183,7 +184,7 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       pinned: pinned == const $CopyWithPlaceholder() || pinned == null
           ? _value.pinned
           // ignore: cast_nullable_to_non_nullable
@@ -254,7 +255,7 @@ class _$StudioVideoResourceCWProxyImpl implements _$StudioVideoResourceCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
     );
   }
 }
@@ -302,7 +303,7 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
         );
         final val = StudioVideoResource(
           hid: $checkedConvert('hid', (v) => v as String),
-          url: $checkedConvert('url', (v) => v as String),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
           pinned: $checkedConvert('pinned', (v) => v as bool),
           privacy: $checkedConvert('privacy', (v) => v as String),
           viewsCount: $checkedConvert('views_count', (v) => (v as num).toInt()),
@@ -333,7 +334,10 @@ StudioVideoResource _$StudioVideoResourceFromJson(Map<String, dynamic> json) =>
           shares: $checkedConvert('shares', (v) => (v as num).toInt()),
           comments: $checkedConvert('comments', (v) => (v as num).toInt()),
           isSensitive: $checkedConvert('is_sensitive', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
         );
         return val;
       },
@@ -350,7 +354,7 @@ Map<String, dynamic> _$StudioVideoResourceToJson(
   StudioVideoResource instance,
 ) => <String, dynamic>{
   'hid': instance.hid,
-  'url': instance.url,
+  'url': instance.url.toString(),
   'pinned': instance.pinned,
   'privacy': instance.privacy,
   'views_count': instance.viewsCount,
@@ -367,5 +371,5 @@ Map<String, dynamic> _$StudioVideoResourceToJson(
   'shares': instance.shares,
   'comments': instance.comments,
   'is_sensitive': instance.isSensitive,
-  'created_at': instance.createdAt,
+  'created_at': instance.createdAt.toIso8601String(),
 };

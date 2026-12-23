@@ -7,13 +7,13 @@ part of 'page_links.dart';
 // **************************************************************************
 
 abstract class _$PageLinksCWProxy {
-  PageLinks first(String? first);
+  PageLinks first(Uri? first);
 
-  PageLinks last(String? last);
+  PageLinks last(Uri? last);
 
-  PageLinks prev(String? prev);
+  PageLinks prev(Uri? prev);
 
-  PageLinks next(String? next);
+  PageLinks next(Uri? next);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,7 +23,7 @@ abstract class _$PageLinksCWProxy {
   /// ```dart
   /// PageLinks(...).copyWith(id: 12, name: "My name")
   /// ```
-  PageLinks call({String? first, String? last, String? prev, String? next});
+  PageLinks call({Uri? first, Uri? last, Uri? prev, Uri? next});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -34,16 +34,16 @@ class _$PageLinksCWProxyImpl implements _$PageLinksCWProxy {
   final PageLinks _value;
 
   @override
-  PageLinks first(String? first) => call(first: first);
+  PageLinks first(Uri? first) => call(first: first);
 
   @override
-  PageLinks last(String? last) => call(last: last);
+  PageLinks last(Uri? last) => call(last: last);
 
   @override
-  PageLinks prev(String? prev) => call(prev: prev);
+  PageLinks prev(Uri? prev) => call(prev: prev);
 
   @override
-  PageLinks next(String? next) => call(next: next);
+  PageLinks next(Uri? next) => call(next: next);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -64,19 +64,19 @@ class _$PageLinksCWProxyImpl implements _$PageLinksCWProxy {
       first: first == const $CopyWithPlaceholder()
           ? _value.first
           // ignore: cast_nullable_to_non_nullable
-          : first as String?,
+          : first as Uri?,
       last: last == const $CopyWithPlaceholder()
           ? _value.last
           // ignore: cast_nullable_to_non_nullable
-          : last as String?,
+          : last as Uri?,
       prev: prev == const $CopyWithPlaceholder()
           ? _value.prev
           // ignore: cast_nullable_to_non_nullable
-          : prev as String?,
+          : prev as Uri?,
       next: next == const $CopyWithPlaceholder()
           ? _value.next
           // ignore: cast_nullable_to_non_nullable
-          : next as String?,
+          : next as Uri?,
     );
   }
 }
@@ -96,17 +96,29 @@ PageLinks _$PageLinksFromJson(Map<String, dynamic> json) =>
     $checkedCreate('PageLinks', json, ($checkedConvert) {
       $checkKeys(json, requiredKeys: const ['first', 'last', 'prev', 'next']);
       final val = PageLinks(
-        first: $checkedConvert('first', (v) => v as String?),
-        last: $checkedConvert('last', (v) => v as String?),
-        prev: $checkedConvert('prev', (v) => v as String?),
-        next: $checkedConvert('next', (v) => v as String?),
+        first: $checkedConvert(
+          'first',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
+        last: $checkedConvert(
+          'last',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
+        prev: $checkedConvert(
+          'prev',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
+        next: $checkedConvert(
+          'next',
+          (v) => v == null ? null : Uri.parse(v as String),
+        ),
       );
       return val;
     });
 
 Map<String, dynamic> _$PageLinksToJson(PageLinks instance) => <String, dynamic>{
-  'first': instance.first,
-  'last': instance.last,
-  'prev': instance.prev,
-  'next': instance.next,
+  'first': instance.first?.toString(),
+  'last': instance.last?.toString(),
+  'prev': instance.prev?.toString(),
+  'next': instance.next?.toString(),
 };

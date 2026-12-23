@@ -13,7 +13,7 @@ abstract class _$AccountSummaryCWProxy {
 
   AccountSummary username(String username);
 
-  AccountSummary avatar(String avatar);
+  AccountSummary avatar(Uri avatar);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,7 +23,7 @@ abstract class _$AccountSummaryCWProxy {
   /// ```dart
   /// AccountSummary(...).copyWith(id: 12, name: "My name")
   /// ```
-  AccountSummary call({String id, String name, String username, String avatar});
+  AccountSummary call({String id, String name, String username, Uri avatar});
 }
 
 /// Callable proxy for `copyWith` functionality.
@@ -43,7 +43,7 @@ class _$AccountSummaryCWProxyImpl implements _$AccountSummaryCWProxy {
   AccountSummary username(String username) => call(username: username);
 
   @override
-  AccountSummary avatar(String avatar) => call(avatar: avatar);
+  AccountSummary avatar(Uri avatar) => call(avatar: avatar);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -76,7 +76,7 @@ class _$AccountSummaryCWProxyImpl implements _$AccountSummaryCWProxy {
       avatar: avatar == const $CopyWithPlaceholder() || avatar == null
           ? _value.avatar
           // ignore: cast_nullable_to_non_nullable
-          : avatar as String,
+          : avatar as Uri,
     );
   }
 }
@@ -102,7 +102,7 @@ AccountSummary _$AccountSummaryFromJson(Map<String, dynamic> json) =>
         id: $checkedConvert('id', (v) => v as String),
         name: $checkedConvert('name', (v) => v as String),
         username: $checkedConvert('username', (v) => v as String),
-        avatar: $checkedConvert('avatar', (v) => v as String),
+        avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
       );
       return val;
     });
@@ -112,5 +112,5 @@ Map<String, dynamic> _$AccountSummaryToJson(AccountSummary instance) =>
       'id': instance.id,
       'name': instance.name,
       'username': instance.username,
-      'avatar': instance.avatar,
+      'avatar': instance.avatar.toString(),
     };

@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -20,7 +21,7 @@ class StarterKitUploadHeader {
   StarterKitUploadHeader({required this.headerUrl});
 
   @JsonKey(name: r'header_url', required: true, includeIfNull: false)
-  final String headerUrl;
+  final Uri headerUrl;
 
   @override
   bool operator ==(Object other) =>

@@ -11,7 +11,7 @@ abstract class _$ProfileResourceCWProxy {
 
   ProfileResource name(String name);
 
-  ProfileResource avatar(String avatar);
+  ProfileResource avatar(Uri avatar);
 
   ProfileResource username(String username);
 
@@ -27,9 +27,9 @@ abstract class _$ProfileResourceCWProxy {
 
   ProfileResource followingCount(int followingCount);
 
-  ProfileResource url(String url);
+  ProfileResource url(Uri url);
 
-  ProfileResource remoteUrl(String? remoteUrl);
+  ProfileResource remoteUrl(Uri? remoteUrl);
 
   ProfileResource isBlocking(bool? isBlocking);
 
@@ -39,7 +39,7 @@ abstract class _$ProfileResourceCWProxy {
 
   ProfileResource hasPlaylists(bool hasPlaylists);
 
-  ProfileResource createdAt(String createdAt);
+  ProfileResource createdAt(DateTime createdAt);
 
   ProfileResource isAdmin(bool? isAdmin);
 
@@ -54,7 +54,7 @@ abstract class _$ProfileResourceCWProxy {
   ProfileResource call({
     String id,
     String name,
-    String avatar,
+    Uri avatar,
     String username,
     bool isOwner,
     bool local,
@@ -62,13 +62,13 @@ abstract class _$ProfileResourceCWProxy {
     int postCount,
     int followerCount,
     int followingCount,
-    String url,
-    String? remoteUrl,
+    Uri url,
+    Uri? remoteUrl,
     bool? isBlocking,
     bool manuallyApprovesFollowers,
     List<Object> links,
     bool hasPlaylists,
-    String createdAt,
+    DateTime createdAt,
     bool? isAdmin,
   });
 }
@@ -87,7 +87,7 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
   ProfileResource name(String name) => call(name: name);
 
   @override
-  ProfileResource avatar(String avatar) => call(avatar: avatar);
+  ProfileResource avatar(Uri avatar) => call(avatar: avatar);
 
   @override
   ProfileResource username(String username) => call(username: username);
@@ -113,10 +113,10 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
       call(followingCount: followingCount);
 
   @override
-  ProfileResource url(String url) => call(url: url);
+  ProfileResource url(Uri url) => call(url: url);
 
   @override
-  ProfileResource remoteUrl(String? remoteUrl) => call(remoteUrl: remoteUrl);
+  ProfileResource remoteUrl(Uri? remoteUrl) => call(remoteUrl: remoteUrl);
 
   @override
   ProfileResource isBlocking(bool? isBlocking) => call(isBlocking: isBlocking);
@@ -133,7 +133,7 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
       call(hasPlaylists: hasPlaylists);
 
   @override
-  ProfileResource createdAt(String createdAt) => call(createdAt: createdAt);
+  ProfileResource createdAt(DateTime createdAt) => call(createdAt: createdAt);
 
   @override
   ProfileResource isAdmin(bool? isAdmin) => call(isAdmin: isAdmin);
@@ -179,7 +179,7 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
       avatar: avatar == const $CopyWithPlaceholder() || avatar == null
           ? _value.avatar
           // ignore: cast_nullable_to_non_nullable
-          : avatar as String,
+          : avatar as Uri,
       username: username == const $CopyWithPlaceholder() || username == null
           ? _value.username
           // ignore: cast_nullable_to_non_nullable
@@ -214,11 +214,11 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
       url: url == const $CopyWithPlaceholder() || url == null
           ? _value.url
           // ignore: cast_nullable_to_non_nullable
-          : url as String,
+          : url as Uri,
       remoteUrl: remoteUrl == const $CopyWithPlaceholder()
           ? _value.remoteUrl
           // ignore: cast_nullable_to_non_nullable
-          : remoteUrl as String?,
+          : remoteUrl as Uri?,
       isBlocking: isBlocking == const $CopyWithPlaceholder()
           ? _value.isBlocking
           // ignore: cast_nullable_to_non_nullable
@@ -241,7 +241,7 @@ class _$ProfileResourceCWProxyImpl implements _$ProfileResourceCWProxy {
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
-          : createdAt as String,
+          : createdAt as DateTime,
       isAdmin: isAdmin == const $CopyWithPlaceholder()
           ? _value.isAdmin
           // ignore: cast_nullable_to_non_nullable
@@ -291,7 +291,7 @@ ProfileResource _$ProfileResourceFromJson(Map<String, dynamic> json) =>
         final val = ProfileResource(
           id: $checkedConvert('id', (v) => v as String),
           name: $checkedConvert('name', (v) => v as String),
-          avatar: $checkedConvert('avatar', (v) => v as String),
+          avatar: $checkedConvert('avatar', (v) => Uri.parse(v as String)),
           username: $checkedConvert('username', (v) => v as String),
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           local: $checkedConvert('local', (v) => v as bool),
@@ -305,8 +305,11 @@ ProfileResource _$ProfileResourceFromJson(Map<String, dynamic> json) =>
             'following_count',
             (v) => (v as num).toInt(),
           ),
-          url: $checkedConvert('url', (v) => v as String),
-          remoteUrl: $checkedConvert('remote_url', (v) => v as String?),
+          url: $checkedConvert('url', (v) => Uri.parse(v as String)),
+          remoteUrl: $checkedConvert(
+            'remote_url',
+            (v) => v == null ? null : Uri.parse(v as String),
+          ),
           isBlocking: $checkedConvert('is_blocking', (v) => v as bool?),
           manuallyApprovesFollowers: $checkedConvert(
             'manually_approves_followers',
@@ -317,7 +320,10 @@ ProfileResource _$ProfileResourceFromJson(Map<String, dynamic> json) =>
             (v) => (v as List<dynamic>).map((e) => e as Object).toList(),
           ),
           hasPlaylists: $checkedConvert('has_playlists', (v) => v as bool),
-          createdAt: $checkedConvert('created_at', (v) => v as String),
+          createdAt: $checkedConvert(
+            'created_at',
+            (v) => DateTime.parse(v as String),
+          ),
           isAdmin: $checkedConvert('is_admin', (v) => v as bool?),
         );
         return val;
@@ -340,7 +346,7 @@ Map<String, dynamic> _$ProfileResourceToJson(ProfileResource instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'avatar': instance.avatar,
+      'avatar': instance.avatar.toString(),
       'username': instance.username,
       'is_owner': instance.isOwner,
       'local': instance.local,
@@ -348,12 +354,12 @@ Map<String, dynamic> _$ProfileResourceToJson(ProfileResource instance) =>
       'post_count': instance.postCount,
       'follower_count': instance.followerCount,
       'following_count': instance.followingCount,
-      'url': instance.url,
-      'remote_url': instance.remoteUrl,
+      'url': instance.url.toString(),
+      'remote_url': instance.remoteUrl?.toString(),
       'is_blocking': instance.isBlocking,
       'manually_approves_followers': instance.manuallyApprovesFollowers,
       'links': instance.links,
       'has_playlists': instance.hasPlaylists,
-      'created_at': instance.createdAt,
+      'created_at': instance.createdAt.toIso8601String(),
       'is_admin': ?instance.isAdmin,
     };

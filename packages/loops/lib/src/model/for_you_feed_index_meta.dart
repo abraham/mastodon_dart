@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'dart:core';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -30,7 +31,7 @@ class ForYouFeedIndexMeta {
   });
 
   @JsonKey(name: r'path', required: true, includeIfNull: true)
-  final String? path;
+  final Uri? path;
 
   @JsonKey(name: r'per_page', required: true, includeIfNull: true)
   final Object? perPage;
