@@ -43,7 +43,7 @@ services:
 
   db:
     # Pixelfed can't create its tables on MySQL 9, which no longer has md5.
-    image: mariadb:12
+    image: mariadb:13
     environment:
       MARIADB_DATABASE: pixelfed
       MARIADB_USER: pixelfed
