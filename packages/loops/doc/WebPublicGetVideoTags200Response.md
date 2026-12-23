@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List&lt;Map&lt;String, Object?&gt;&gt;**](Map.md) |  | 
 **meta** | [**WebPublicGetVideoTags200ResponseMeta**](WebPublicGetVideoTags200ResponseMeta.md) |  | 
-**links** | [**AccountAccountFollowers200ResponseLinks**](AccountAccountFollowers200ResponseLinks.md) |  | [optional] 
+**links** | [**AccountFollowers200ResponseLinks**](AccountFollowers200ResponseLinks.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

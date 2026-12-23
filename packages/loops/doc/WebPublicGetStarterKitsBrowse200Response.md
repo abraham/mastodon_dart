@@ -9,8 +9,8 @@ import 'package:loops/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **data** | [**List&lt;StarterKitResource&gt;**](StarterKitResource.md) |  | 
-**links** | [**AccountAccountFollowers200ResponseLinks**](AccountAccountFollowers200ResponseLinks.md) |  | 
-**meta** | [**AccountAccountFollowers200ResponseMeta**](AccountAccountFollowers200ResponseMeta.md) |  | 
+**links** | [**AccountFollowers200ResponseLinks**](AccountFollowers200ResponseLinks.md) |  | 
+**meta** | [**AccountFollowers200ResponseMeta**](AccountFollowers200ResponseMeta.md) |  | 
 **hashtags** | **Object** |  | [optional] 
 **stats** | **Object** |  | [optional] 
 

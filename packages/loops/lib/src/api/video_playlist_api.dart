@@ -94,7 +94,7 @@ class VideoPlaylistApi {
     );
   }
 
-  /// videoPlaylistVideos
+  /// videos
   ///
   ///
   /// Parameters:
@@ -108,7 +108,7 @@ class VideoPlaylistApi {
   ///
   /// Returns a [Future] containing a [Response] with a [PlaylistVideos200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistVideos200Response>> videoPlaylistVideos({
+  Future<Response<PlaylistVideos200Response>> videos({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,

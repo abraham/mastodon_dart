@@ -11,6 +11,9 @@ import 'package:dio/dio.dart';
 
 import 'package:loops/src/model/account_mark_all_notifications_as_read200_response.dart';
 import 'package:loops/src/model/settings_blocked_account_search200_response.dart';
+import 'package:loops/src/model/show_video_history200_response.dart';
+import 'package:loops/src/model/show_video_likes200_response.dart';
+import 'package:loops/src/model/show_video_shares200_response.dart';
 import 'package:loops/src/model/store_comment_media_request.dart';
 import 'package:loops/src/model/store_comment_reply_update_request.dart';
 import 'package:loops/src/model/store_comment_request.dart';
@@ -21,9 +24,6 @@ import 'package:loops/src/model/video_resource.dart';
 import 'package:loops/src/model/video_show_autocomplete_tags200_response.dart';
 import 'package:loops/src/model/video_show_comment_reply_history200_response.dart';
 import 'package:loops/src/model/video_show_comments_history200_response.dart';
-import 'package:loops/src/model/video_show_video_history200_response.dart';
-import 'package:loops/src/model/video_show_video_likes200_response.dart';
-import 'package:loops/src/model/video_show_video_shares200_response.dart';
 import 'package:loops/src/model/video_store_comment200_response.dart';
 import 'package:loops/src/model/video_store_comment_like200_response.dart';
 import 'package:loops/src/model/video_store_comment_reply_like200_response.dart';
@@ -37,6 +37,236 @@ class VideoApi {
   final Dio _dio;
 
   const VideoApi(this._dio);
+
+  /// showVideoHistory
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ShowVideoHistory200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ShowVideoHistory200Response>> showVideoHistory({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/video/history/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      Uri.encodeComponent(id.toString()),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ShowVideoHistory200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              ShowVideoHistory200Response,
+              ShowVideoHistory200Response
+            >(rawData, 'ShowVideoHistory200Response', growable: true);
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ShowVideoHistory200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// showVideoLikes
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ShowVideoLikes200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ShowVideoLikes200Response>> showVideoLikes({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/video/likes/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      Uri.encodeComponent(id.toString()),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ShowVideoLikes200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<ShowVideoLikes200Response, ShowVideoLikes200Response>(
+              rawData,
+              'ShowVideoLikes200Response',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ShowVideoLikes200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// showVideoShares
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ShowVideoShares200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ShowVideoShares200Response>> showVideoShares({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/video/shares/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      Uri.encodeComponent(id.toString()),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ShowVideoShares200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<ShowVideoShares200Response, ShowVideoShares200Response>(
+              rawData,
+              'ShowVideoShares200Response',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ShowVideoShares200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// videoBookmark
   ///
@@ -1061,234 +1291,6 @@ class VideoApi {
     }
 
     return Response<VideoStoreCommentUpdate200Response>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// videoShowVideoHistory
-  ///
-  ///
-  /// Parameters:
-  /// * [id]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [VideoShowVideoHistory200Response] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoShowVideoHistory200Response>> videoShowVideoHistory({
-    required String id,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/v1/video/history/{id}'.replaceAll(
-      '{'
-      r'id'
-      '}',
-      Uri.encodeComponent(id.toString()),
-    );
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    VideoShowVideoHistory200Response? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<
-              VideoShowVideoHistory200Response,
-              VideoShowVideoHistory200Response
-            >(rawData, 'VideoShowVideoHistory200Response', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<VideoShowVideoHistory200Response>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// videoShowVideoLikes
-  ///
-  ///
-  /// Parameters:
-  /// * [id]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [VideoShowVideoLikes200Response] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoShowVideoLikes200Response>> videoShowVideoLikes({
-    required String id,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/v1/video/likes/{id}'.replaceAll(
-      '{'
-      r'id'
-      '}',
-      Uri.encodeComponent(id.toString()),
-    );
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    VideoShowVideoLikes200Response? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<
-              VideoShowVideoLikes200Response,
-              VideoShowVideoLikes200Response
-            >(rawData, 'VideoShowVideoLikes200Response', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<VideoShowVideoLikes200Response>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// videoShowVideoShares
-  ///
-  ///
-  /// Parameters:
-  /// * [id]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [VideoShowVideoShares200Response] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoShowVideoShares200Response>> videoShowVideoShares({
-    required String id,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/v1/video/shares/{id}'.replaceAll(
-      '{'
-      r'id'
-      '}',
-      Uri.encodeComponent(id.toString()),
-    );
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    VideoShowVideoShares200Response? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<
-              VideoShowVideoShares200Response,
-              VideoShowVideoShares200Response
-            >(rawData, 'VideoShowVideoShares200Response', growable: true);
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<VideoShowVideoShares200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

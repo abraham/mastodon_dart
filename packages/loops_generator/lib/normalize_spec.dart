@@ -21,6 +21,7 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
       }
     }
   }
+  _shortenOperationIds(spec);
 
   // The server validates this as an image file; the spec says it is a string.
   final upload = schemas['StoreVideoRequest'];
@@ -33,6 +34,36 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
   }
   return spec;
 }
+
+/// Drops the controller from operation IDs that already mention it.
+///
+/// The generator joins both into the method name, so
+/// `account.accountFollowers` would become `accountAccountFollowers`.
+void _shortenOperationIds(Map<String, dynamic> spec) {
+  final methodNames = <String>{};
+  for (final path in _map(spec['paths']).values) {
+    for (final operation in _map(path).values.whereType<Map>()) {
+      if (operation['operationId'] case final String id) {
+        final [controller, ...action] = id.split('.');
+        if (action.isNotEmpty &&
+            _words(controller).intersection(_words(action.single)).isNotEmpty) {
+          operation['operationId'] = action.single;
+        }
+
+        final name = operation['operationId'] as String;
+        if (!methodNames.add(name.replaceAll('.', '').toLowerCase())) {
+          throw StateError('Two operations would be named $name');
+        }
+      }
+    }
+  }
+}
+
+/// The words of a camel case [name], in lower case and singular.
+Set<String> _words(String name) => {
+  for (final match in RegExp('[A-Za-z][a-z0-9]*').allMatches(name))
+    match[0]!.toLowerCase().replaceFirst(RegExp(r's$'), ''),
+};
 
 /// Drops the body type of a [response] whose shape the spec could not infer.
 ///

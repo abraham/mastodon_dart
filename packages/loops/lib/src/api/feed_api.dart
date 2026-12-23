@@ -9,15 +9,15 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/feed_get_account_feed_with_cursor200_response.dart';
-import 'package:loops/src/model/feed_self_account_feed200_response.dart';
+import 'package:loops/src/model/get_account_feed_with_cursor200_response.dart';
+import 'package:loops/src/model/self_account_feed200_response.dart';
 
 class FeedApi {
   final Dio _dio;
 
   const FeedApi(this._dio);
 
-  /// feedGetAccountFeedWithCursor
+  /// getAccountFeedWithCursor
   ///
   ///
   /// Parameters:
@@ -31,10 +31,10 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  feedGetAccountFeedWithCursor({
+  Future<Response<GetAccountFeedWithCursor200Response>>
+  getAccountFeedWithCursor({
     required String profileId,
     required int id,
     int? limit,
@@ -72,20 +72,16 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    GetAccountFeedWithCursor200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
-              rawData,
-              'FeedGetAccountFeedWithCursor200Response',
-              growable: true,
-            );
+              GetAccountFeedWithCursor200Response,
+              GetAccountFeedWithCursor200Response
+            >(rawData, 'GetAccountFeedWithCursor200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -96,7 +92,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<GetAccountFeedWithCursor200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -108,7 +104,7 @@ class FeedApi {
     );
   }
 
-  /// feedGetFollowingFeed
+  /// getFollowingFeed
   ///
   ///
   /// Parameters:
@@ -119,10 +115,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  feedGetFollowingFeed({
+  Future<Response<GetAccountFeedWithCursor200Response>> getFollowingFeed({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -146,20 +141,16 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    GetAccountFeedWithCursor200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
-              rawData,
-              'FeedGetAccountFeedWithCursor200Response',
-              growable: true,
-            );
+              GetAccountFeedWithCursor200Response,
+              GetAccountFeedWithCursor200Response
+            >(rawData, 'GetAccountFeedWithCursor200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -170,7 +161,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<GetAccountFeedWithCursor200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -182,7 +173,7 @@ class FeedApi {
     );
   }
 
-  /// feedSelfAccountFeed
+  /// selfAccountFeed
   ///
   ///
   /// Parameters:
@@ -195,9 +186,9 @@ class FeedApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedSelfAccountFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SelfAccountFeed200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedSelfAccountFeed200Response>> feedSelfAccountFeed({
+  Future<Response<SelfAccountFeed200Response>> selfAccountFeed({
     String? sort,
     int? limit,
     CancelToken? cancelToken,
@@ -229,16 +220,17 @@ class FeedApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedSelfAccountFeed200Response? _responseData;
+    SelfAccountFeed200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedSelfAccountFeed200Response,
-              FeedSelfAccountFeed200Response
-            >(rawData, 'FeedSelfAccountFeed200Response', growable: true);
+          : deserialize<SelfAccountFeed200Response, SelfAccountFeed200Response>(
+              rawData,
+              'SelfAccountFeed200Response',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -249,7 +241,7 @@ class FeedApi {
       );
     }
 
-    return Response<FeedSelfAccountFeed200Response>(
+    return Response<SelfAccountFeed200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

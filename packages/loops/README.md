@@ -26,7 +26,7 @@ final loops = loopsForInstance(
   Uri.parse('https://loops.video'),
   accessToken: accessToken,
 );
-final feed = await loops.getFeedApi().feedGetFollowingFeed();
+final feed = await loops.getFeedApi().getFollowingFeed();
 print(feed.data?.data);
 ```
 

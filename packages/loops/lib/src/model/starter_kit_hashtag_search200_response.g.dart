@@ -10,12 +10,10 @@ abstract class _$StarterKitHashtagSearch200ResponseCWProxy {
   StarterKitHashtagSearch200Response data(List<HashtagResource> data);
 
   StarterKitHashtagSearch200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   );
 
-  StarterKitHashtagSearch200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
-  );
+  StarterKitHashtagSearch200Response meta(AccountFollowers200ResponseMeta meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -27,8 +25,8 @@ abstract class _$StarterKitHashtagSearch200ResponseCWProxy {
   /// ```
   StarterKitHashtagSearch200Response call({
     List<HashtagResource> data,
-    AccountAccountFollowers200ResponseLinks links,
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseMeta meta,
   });
 }
 
@@ -46,12 +44,12 @@ class _$StarterKitHashtagSearch200ResponseCWProxyImpl
 
   @override
   StarterKitHashtagSearch200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   ) => call(links: links);
 
   @override
   StarterKitHashtagSearch200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseMeta meta,
   ) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
@@ -76,11 +74,11 @@ class _$StarterKitHashtagSearch200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks,
+          : links as AccountFollowers200ResponseLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountAccountFollowers200ResponseMeta,
+          : meta as AccountFollowers200ResponseMeta,
     );
   }
 }
@@ -113,15 +111,13 @@ StarterKitHashtagSearch200Response _$StarterKitHashtagSearch200ResponseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) =>
+          AccountFollowers200ResponseLinks.fromJson(v as Map<String, dynamic>),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) => AccountAccountFollowers200ResponseMeta.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) =>
+          AccountFollowers200ResponseMeta.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

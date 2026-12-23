@@ -45,7 +45,7 @@ void main() {
     final requests = <RequestOptions>[];
     final client = _client(requests, accessToken: 'test-token');
 
-    final response = await client.getAccountApi().accountSelfAccountInfo();
+    final response = await client.getAccountApi().selfAccountInfo();
 
     expect(response.data?.data.username, 'alice');
     expect(
@@ -59,7 +59,7 @@ void main() {
     final requests = <RequestOptions>[];
     final client = _client(requests, accessToken: 'test-token');
 
-    final response = await client.getFeedApi().feedGetFollowingFeed();
+    final response = await client.getFeedApi().getFollowingFeed();
 
     expect(response.data?.data, isEmpty);
     expect(
@@ -73,13 +73,13 @@ void main() {
     final requests = <RequestOptions>[];
     final client = _client(requests);
 
-    final firstPage = await client.getSearchApi().searchSearch(
+    final firstPage = await client.getSearchApi().search(
       query: 'loops',
       type: 'all',
       limit: 20,
     );
     final cursor = firstPage.data!.meta.nextCursor!;
-    await client.getSearchApi().searchSearch(
+    await client.getSearchApi().search(
       query: 'loops',
       type: 'all',
       limit: 20,
@@ -96,7 +96,7 @@ void main() {
     final requests = <RequestOptions>[];
     final client = _client(requests, accessToken: 'test-token');
 
-    final response = await client.getVideoBookmarkApi().videoBookmarkBookmarks(
+    final response = await client.getVideoBookmarkApi().bookmarks(
       sort: 'latest',
       limit: 20,
     );
@@ -111,7 +111,7 @@ void main() {
   });
 
   test('decodes search results containing null fields', () async {
-    final response = await _client([]).getSearchApi().searchSearch(query: 'a');
+    final response = await _client([]).getSearchApi().search(query: 'a');
 
     expect(response.data?.data.users.single['username'], 'alice');
     expect(response.data?.data.users.single['remote_url'], isNull);
@@ -147,7 +147,7 @@ void main() {
     });
 
     await expectLater(
-      client.getFeedApi().feedGetFollowingFeed(),
+      client.getFeedApi().getFollowingFeed(),
       throwsA(
         isA<DioException>()
             .having((error) => error.response?.statusCode, 'status', 401)
@@ -211,7 +211,7 @@ void main() {
       final client = loopsForInstance(Uri.parse(instanceOrigin), dio: dio);
 
       await expectLater(
-        client.getSearchApi().searchSearch(query: ''),
+        client.getSearchApi().search(query: ''),
         throwsA(
           isA<DioException>()
               .having((e) => e.type, 'type', DioExceptionType.badResponse)

@@ -9,6 +9,9 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**showVideoHistory**](VideoApi.md#showvideohistory) | **GET** /v1/video/history/{id} | 
+[**showVideoLikes**](VideoApi.md#showvideolikes) | **GET** /v1/video/likes/{id} | 
+[**showVideoShares**](VideoApi.md#showvideoshares) | **GET** /v1/video/shares/{id} | 
 [**videoBookmark**](VideoApi.md#videobookmark) | **POST** /v1/video/bookmark/{id} | 
 [**videoDeleteComment**](VideoApi.md#videodeletecomment) | **POST** /v1/comments/delete/{vid}/{id} | 
 [**videoDeleteCommentReply**](VideoApi.md#videodeletecommentreply) | **POST** /v1/comments/delete/{vid}/{pid}/{id} | 
@@ -21,9 +24,6 @@ Method | HTTP request | Description
 [**videoShowCommentReplyHistory**](VideoApi.md#videoshowcommentreplyhistory) | **GET** /v1/comments/history/{vid}/{cid}/{id} | 
 [**videoShowCommentsHistory**](VideoApi.md#videoshowcommentshistory) | **GET** /v1/comments/history/{vid}/{cid} | 
 [**videoShowHiddenComments**](VideoApi.md#videoshowhiddencomments) | **GET** /v1/video/comments/{id}/hidden | 
-[**videoShowVideoHistory**](VideoApi.md#videoshowvideohistory) | **GET** /v1/video/history/{id} | 
-[**videoShowVideoLikes**](VideoApi.md#videoshowvideolikes) | **GET** /v1/video/likes/{id} | 
-[**videoShowVideoShares**](VideoApi.md#videoshowvideoshares) | **GET** /v1/video/shares/{id} | 
 [**videoStore**](VideoApi.md#videostore) | **POST** /v1/studio/upload | Store a newly created resource in storage
 [**videoStoreComment**](VideoApi.md#videostorecomment) | **POST** /v1/video/comments/{vid} | 
 [**videoStoreCommentLike**](VideoApi.md#videostorecommentlike) | **POST** /v1/comments/like/{vid}/{id} | 
@@ -38,6 +38,129 @@ Method | HTTP request | Description
 [**videoUnlike**](VideoApi.md#videounlike) | **POST** /v1/video/unlike/{id} | Unlike a video
 [**videoUpdate**](VideoApi.md#videoupdate) | **POST** /v1/video/edit/{id} | Update the specified resource in storage
 
+
+# **showVideoHistory**
+> ShowVideoHistory200Response showVideoHistory(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.showVideoHistory(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoHistory: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**ShowVideoHistory200Response**](ShowVideoHistory200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showVideoLikes**
+> ShowVideoLikes200Response showVideoLikes(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.showVideoLikes(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoLikes: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**ShowVideoLikes200Response**](ShowVideoLikes200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showVideoShares**
+> ShowVideoShares200Response showVideoShares(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getVideoApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.showVideoShares(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling VideoApi->showVideoShares: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**ShowVideoShares200Response**](ShowVideoShares200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoBookmark**
 > VideoLike200Response videoBookmark(id)
@@ -541,129 +664,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoHistory**
-> VideoShowVideoHistory200Response videoShowVideoHistory(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoHistory(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoHistory: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoHistory200Response**](VideoShowVideoHistory200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoLikes**
-> VideoShowVideoLikes200Response videoShowVideoLikes(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoLikes(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoLikes: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoLikes200Response**](VideoShowVideoLikes200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **videoShowVideoShares**
-> VideoShowVideoShares200Response videoShowVideoShares(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getVideoApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.videoShowVideoShares(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling VideoApi->videoShowVideoShares: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**VideoShowVideoShares200Response**](VideoShowVideoShares200Response.md)
 
 ### Authorization
 

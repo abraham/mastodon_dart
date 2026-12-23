@@ -57,7 +57,7 @@ void main() {
   test('an invalid token is rejected with a 401', () async {
     final client = loopsForInstance(instance, accessToken: 'invalid');
     await expectLater(
-      client.getFeedApi().feedGetFollowingFeed(),
+      client.getFeedApi().getFollowingFeed(),
       throwsA(
         isA<DioException>().having(
           (error) => error.response?.statusCode,
@@ -77,15 +77,12 @@ void main() {
     final client = loopsForInstance(instance, accessToken: token);
 
     test('self account', () async {
-      final response = await client.getAccountApi().accountSelfAccountInfo();
+      final response = await client.getAccountApi().selfAccountInfo();
       expect(response.data?.data.id, isNotEmpty);
     });
-    test('following feed', () => client.getFeedApi().feedGetFollowingFeed());
-    test(
-      'bookmarks',
-      () => client.getVideoBookmarkApi().videoBookmarkBookmarks(),
-    );
-    test('search', () => client.getSearchApi().searchSearch(query: 'loops'));
+    test('following feed', () => client.getFeedApi().getFollowingFeed());
+    test('bookmarks', () => client.getVideoBookmarkApi().bookmarks());
+    test('search', () => client.getSearchApi().search(query: 'loops'));
     test('notifications', () => client.getAccountApi().accountNotifications());
   });
 }

@@ -10,8 +10,8 @@ import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
 import 'package:loops/src/model/account_get_system_notification200_response.dart';
-import 'package:loops/src/model/feed_self_account_feed200_response.dart';
 import 'package:loops/src/model/playlists_index200_response.dart';
+import 'package:loops/src/model/self_account_feed200_response.dart';
 import 'package:loops/src/model/video_store_comment_reply_update200_response.dart';
 import 'package:loops/src/model/video_unhide_comment200_response.dart';
 import 'package:loops/src/model/web_public_account_followers200_response.dart';
@@ -28,6 +28,87 @@ class WebPublicApi {
   final Dio _dio;
 
   const WebPublicApi(this._dio);
+
+  /// getPublicSystemNotification
+  ///
+  ///
+  /// Parameters:
+  /// * [id]
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<AccountGetSystemNotification200Response>>
+  getPublicSystemNotification({
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/notifications/system/{id}'.replaceAll(
+      '{'
+      r'id'
+      '}',
+      Uri.encodeComponent(id.toString()),
+    );
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
+      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    AccountGetSystemNotification200Response? _responseData;
+
+    try {
+      final rawData = _response.data;
+      _responseData = rawData == null
+          ? null
+          : deserialize<
+              AccountGetSystemNotification200Response,
+              AccountGetSystemNotification200Response
+            >(
+              rawData,
+              'AccountGetSystemNotification200Response',
+              growable: true,
+            );
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<AccountGetSystemNotification200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
 
   /// webPublicAccountFollowers
   ///
@@ -499,9 +580,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedSelfAccountFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SelfAccountFeed200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedSelfAccountFeed200Response>> webPublicGetAccountFeed({
+  Future<Response<SelfAccountFeed200Response>> webPublicGetAccountFeed({
     required String id,
     String? sort,
     CancelToken? cancelToken,
@@ -535,16 +616,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedSelfAccountFeed200Response? _responseData;
+    SelfAccountFeed200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              FeedSelfAccountFeed200Response,
-              FeedSelfAccountFeed200Response
-            >(rawData, 'FeedSelfAccountFeed200Response', growable: true);
+          : deserialize<SelfAccountFeed200Response, SelfAccountFeed200Response>(
+              rawData,
+              'SelfAccountFeed200Response',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -555,7 +637,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<FeedSelfAccountFeed200Response>(
+    return Response<SelfAccountFeed200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1002,87 +1084,6 @@ class WebPublicApi {
     }
 
     return Response<Object>(
-      data: _responseData,
-      headers: _response.headers,
-      isRedirect: _response.isRedirect,
-      requestOptions: _response.requestOptions,
-      redirects: _response.redirects,
-      statusCode: _response.statusCode,
-      statusMessage: _response.statusMessage,
-      extra: _response.extra,
-    );
-  }
-
-  /// webPublicGetPublicSystemNotification
-  ///
-  ///
-  /// Parameters:
-  /// * [id]
-  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
-  /// * [headers] - Can be used to add additional headers to the request
-  /// * [extras] - Can be used to add flags to the request
-  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
-  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
-  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
-  ///
-  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification200Response] as data
-  /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountGetSystemNotification200Response>>
-  webPublicGetPublicSystemNotification({
-    required String id,
-    CancelToken? cancelToken,
-    Map<String, dynamic>? headers,
-    Map<String, dynamic>? extra,
-    ValidateStatus? validateStatus,
-    ProgressCallback? onSendProgress,
-    ProgressCallback? onReceiveProgress,
-  }) async {
-    final _path = r'/v1/notifications/system/{id}'.replaceAll(
-      '{'
-      r'id'
-      '}',
-      Uri.encodeComponent(id.toString()),
-    );
-    final _options = Options(
-      method: r'GET',
-      headers: <String, dynamic>{'Accept': 'application/json', ...?headers},
-      extra: <String, dynamic>{'secure': <Map<String, String>>[], ...?extra},
-      validateStatus: validateStatus,
-    );
-
-    final _response = await _dio.request<Object>(
-      _path,
-      options: _options,
-      cancelToken: cancelToken,
-      onSendProgress: onSendProgress,
-      onReceiveProgress: onReceiveProgress,
-    );
-
-    AccountGetSystemNotification200Response? _responseData;
-
-    try {
-      final rawData = _response.data;
-      _responseData = rawData == null
-          ? null
-          : deserialize<
-              AccountGetSystemNotification200Response,
-              AccountGetSystemNotification200Response
-            >(
-              rawData,
-              'AccountGetSystemNotification200Response',
-              growable: true,
-            );
-    } catch (error, stackTrace) {
-      throw DioException(
-        requestOptions: _response.requestOptions,
-        response: _response,
-        type: DioExceptionType.unknown,
-        error: error,
-        stackTrace: stackTrace,
-      );
-    }
-
-    return Response<AccountGetSystemNotification200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

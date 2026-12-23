@@ -9,9 +9,7 @@ part of 'for_you_feed_index200_response.dart';
 abstract class _$ForYouFeedIndex200ResponseCWProxy {
   ForYouFeedIndex200Response data(List<VideoResource> data);
 
-  ForYouFeedIndex200Response links(
-    AccountAccountFollowers200ResponseLinks links,
-  );
+  ForYouFeedIndex200Response links(AccountFollowers200ResponseLinks links);
 
   ForYouFeedIndex200Response meta(ForYouFeedIndex200ResponseMeta meta);
 
@@ -25,7 +23,7 @@ abstract class _$ForYouFeedIndex200ResponseCWProxy {
   /// ```
   ForYouFeedIndex200Response call({
     List<VideoResource> data,
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
     ForYouFeedIndex200ResponseMeta meta,
   });
 }
@@ -42,9 +40,8 @@ class _$ForYouFeedIndex200ResponseCWProxyImpl
   ForYouFeedIndex200Response data(List<VideoResource> data) => call(data: data);
 
   @override
-  ForYouFeedIndex200Response links(
-    AccountAccountFollowers200ResponseLinks links,
-  ) => call(links: links);
+  ForYouFeedIndex200Response links(AccountFollowers200ResponseLinks links) =>
+      call(links: links);
 
   @override
   ForYouFeedIndex200Response meta(ForYouFeedIndex200ResponseMeta meta) =>
@@ -72,7 +69,7 @@ class _$ForYouFeedIndex200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks,
+          : links as AccountFollowers200ResponseLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
@@ -106,9 +103,8 @@ ForYouFeedIndex200Response _$ForYouFeedIndex200ResponseFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) => AccountAccountFollowers200ResponseLinks.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) =>
+          AccountFollowers200ResponseLinks.fromJson(v as Map<String, dynamic>),
     ),
     meta: $checkedConvert(
       'meta',

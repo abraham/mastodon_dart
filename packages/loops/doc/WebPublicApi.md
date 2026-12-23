@@ -9,6 +9,7 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**getPublicSystemNotification**](WebPublicApi.md#getpublicsystemnotification) | **GET** /v1/notifications/system/{id} | 
 [**webPublicAccountFollowers**](WebPublicApi.md#webpublicaccountfollowers) | **GET** /v1/web/account/followers/{id} | 
 [**webPublicAccountFollowing**](WebPublicApi.md#webpublicaccountfollowing) | **GET** /v1/web/account/following/{id} | 
 [**webPublicAccountPlaylists**](WebPublicApi.md#webpublicaccountplaylists) | **GET** /v1/account/playlists/{id} | 
@@ -22,7 +23,6 @@ Method | HTTP request | Description
 [**webPublicGetKitsByHashtag**](WebPublicApi.md#webpublicgetkitsbyhashtag) | **GET** /v1/starter-kits/hashtag/kits | 
 [**webPublicGetLanguagesList**](WebPublicApi.md#webpublicgetlanguageslist) | **GET** /v1/i18n/list | 
 [**webPublicGetPageContent**](WebPublicApi.md#webpublicgetpagecontent) | **GET** /v1/page/content | 
-[**webPublicGetPublicSystemNotification**](WebPublicApi.md#webpublicgetpublicsystemnotification) | **GET** /v1/notifications/system/{id} | 
 [**webPublicGetReplyById**](WebPublicApi.md#webpublicgetreplybyid) | **GET** /v1/video/comments/{videoId}/reply/{replyId} | 
 [**webPublicGetStarterKitLatestKits**](WebPublicApi.md#webpublicgetstarterkitlatestkits) | **GET** /v1/starter-kits/latest | 
 [**webPublicGetStarterKitPopularHashtags**](WebPublicApi.md#webpublicgetstarterkitpopularhashtags) | **GET** /v1/starter-kits/hashtag/popular | 
@@ -36,6 +36,47 @@ Method | HTTP request | Description
 [**webPublicShowStarterKit**](WebPublicApi.md#webpublicshowstarterkit) | **GET** /v1/starter-kits/details/{id} | 
 [**webPublicShowVideo**](WebPublicApi.md#webpublicshowvideo) | **GET** /v1/video/{id} | 
 
+
+# **getPublicSystemNotification**
+> AccountGetSystemNotification200Response getPublicSystemNotification(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getWebPublicApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.getPublicSystemNotification(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling WebPublicApi->getPublicSystemNotification: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountFollowers**
 > WebPublicAccountFollowers200Response webPublicAccountFollowers(id)
@@ -282,7 +323,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountFeed**
-> FeedSelfAccountFeed200Response webPublicGetAccountFeed(id, sort)
+> SelfAccountFeed200Response webPublicGetAccountFeed(id, sort)
 
 
 
@@ -311,7 +352,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**FeedSelfAccountFeed200Response**](FeedSelfAccountFeed200Response.md)
+[**SelfAccountFeed200Response**](SelfAccountFeed200Response.md)
 
 ### Authorization
 
@@ -556,47 +597,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 **Object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **webPublicGetPublicSystemNotification**
-> AccountGetSystemNotification200Response webPublicGetPublicSystemNotification(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getWebPublicApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.webPublicGetPublicSystemNotification(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling WebPublicApi->webPublicGetPublicSystemNotification: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
 
 ### Authorization
 

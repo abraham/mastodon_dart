@@ -10,11 +10,11 @@ abstract class _$WebPublicGetKitsByHashtag200ResponseCWProxy {
   WebPublicGetKitsByHashtag200Response data(List<StarterKitResource> data);
 
   WebPublicGetKitsByHashtag200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   );
 
   WebPublicGetKitsByHashtag200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseMeta meta,
   );
 
   /// Creates a new instance with the provided field values.
@@ -27,8 +27,8 @@ abstract class _$WebPublicGetKitsByHashtag200ResponseCWProxy {
   /// ```
   WebPublicGetKitsByHashtag200Response call({
     List<StarterKitResource> data,
-    AccountAccountFollowers200ResponseLinks links,
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseMeta meta,
   });
 }
 
@@ -46,12 +46,12 @@ class _$WebPublicGetKitsByHashtag200ResponseCWProxyImpl
 
   @override
   WebPublicGetKitsByHashtag200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   ) => call(links: links);
 
   @override
   WebPublicGetKitsByHashtag200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseMeta meta,
   ) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
@@ -76,11 +76,11 @@ class _$WebPublicGetKitsByHashtag200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks,
+          : links as AccountFollowers200ResponseLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountAccountFollowers200ResponseMeta,
+          : meta as AccountFollowers200ResponseMeta,
     );
   }
 }
@@ -99,35 +99,32 @@ extension $WebPublicGetKitsByHashtag200ResponseCopyWith
 // **************************************************************************
 
 WebPublicGetKitsByHashtag200Response
-_$WebPublicGetKitsByHashtag200ResponseFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('WebPublicGetKitsByHashtag200Response', json, (
-      $checkedConvert,
-    ) {
-      $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
-      final val = WebPublicGetKitsByHashtag200Response(
-        data: $checkedConvert(
-          'data',
-          (v) => (v as List<dynamic>)
-              .map(
-                (e) => StarterKitResource.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
-        ),
-        links: $checkedConvert(
-          'links',
-          (v) => AccountAccountFollowers200ResponseLinks.fromJson(
-            v as Map<String, dynamic>,
-          ),
-        ),
-        meta: $checkedConvert(
-          'meta',
-          (v) => AccountAccountFollowers200ResponseMeta.fromJson(
-            v as Map<String, dynamic>,
-          ),
-        ),
-      );
-      return val;
-    });
+_$WebPublicGetKitsByHashtag200ResponseFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('WebPublicGetKitsByHashtag200Response', json, (
+  $checkedConvert,
+) {
+  $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
+  final val = WebPublicGetKitsByHashtag200Response(
+    data: $checkedConvert(
+      'data',
+      (v) => (v as List<dynamic>)
+          .map((e) => StarterKitResource.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    links: $checkedConvert(
+      'links',
+      (v) =>
+          AccountFollowers200ResponseLinks.fromJson(v as Map<String, dynamic>),
+    ),
+    meta: $checkedConvert(
+      'meta',
+      (v) =>
+          AccountFollowers200ResponseMeta.fromJson(v as Map<String, dynamic>),
+    ),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$WebPublicGetKitsByHashtag200ResponseToJson(
   WebPublicGetKitsByHashtag200Response instance,

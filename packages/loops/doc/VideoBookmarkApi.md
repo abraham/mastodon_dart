@@ -9,11 +9,11 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**videoBookmarkBookmarks**](VideoBookmarkApi.md#videobookmarkbookmarks) | **GET** /v1/account/favourites | 
+[**bookmarks**](VideoBookmarkApi.md#bookmarks) | **GET** /v1/account/favourites | 
 
 
-# **videoBookmarkBookmarks**
-> FeedGetAccountFeedWithCursor200Response videoBookmarkBookmarks(sort, limit)
+# **bookmarks**
+> GetAccountFeedWithCursor200Response bookmarks(sort, limit)
 
 
 
@@ -26,10 +26,10 @@ final String sort = sort_example; // String |
 final int limit = 56; // int | 
 
 try {
-    final response = api.videoBookmarkBookmarks(sort, limit);
+    final response = api.bookmarks(sort, limit);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling VideoBookmarkApi->videoBookmarkBookmarks: $e\n');
+    print('Exception when calling VideoBookmarkApi->bookmarks: $e\n');
 }
 ```
 
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**FeedGetAccountFeedWithCursor200Response**](FeedGetAccountFeedWithCursor200Response.md)
+[**GetAccountFeedWithCursor200Response**](GetAccountFeedWithCursor200Response.md)
 
 ### Authorization
 

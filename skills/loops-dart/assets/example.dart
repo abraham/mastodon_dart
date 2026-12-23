@@ -33,7 +33,7 @@ Future<({List<VideoResource> videos, String? nextCursor})> followingFeed(
   Loops client, {
   String? cursor,
 }) async {
-  final response = await client.getFeedApi().feedGetFollowingFeed(
+  final response = await client.getFeedApi().getFollowingFeed(
     extra: {
       'query': {'cursor': ?cursor},
     },

@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/account_account_followers200_response_meta.dart';
 import 'package:loops/src/model/starter_kit_resource.dart';
-import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -36,10 +36,10 @@ class WebPublicGetStarterKitsBrowse200Response {
   final List<StarterKitResource> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseLinks links;
+  final AccountFollowers200ResponseLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseMeta meta;
+  final AccountFollowers200ResponseMeta meta;
 
   @JsonKey(name: r'hashtags', required: false, includeIfNull: false)
   final Object? hashtags;

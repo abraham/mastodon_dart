@@ -9,30 +9,411 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**checkKitMembership**](StarterKitApi.md#checkkitmembership) | **GET** /v1/starter-kits/details/{id}/membership | 
+[**editKitAccountSearch**](StarterKitApi.md#editkitaccountsearch) | **POST** /v1/starter-kits/edit/search/accounts/{id} | 
+[**getJoinedKits**](StarterKitApi.md#getjoinedkits) | **GET** /v1/starter-kits/joined-kits | 
+[**getKitPendingChanges**](StarterKitApi.md#getkitpendingchanges) | **GET** /v1/starter-kits/details/{id}/pending-changes | 
+[**getMyKits**](StarterKitApi.md#getmykits) | **GET** /v1/starter-kits/my-kits | 
+[**handleKitMembership**](StarterKitApi.md#handlekitmembership) | **POST** /v1/starter-kits/details/{id}/membership | 
+[**hasUsedKit**](StarterKitApi.md#hasusedkit) | **GET** /v1/starter-kits/details/{id}/used | 
+[**revokeKitMembership**](StarterKitApi.md#revokekitmembership) | **POST** /v1/starter-kits/details/{id}/membership/revoke | 
+[**showKitAccounts**](StarterKitApi.md#showkitaccounts) | **GET** /v1/starter-kits/details/{id}/accounts | 
 [**starterKitAccountSearch**](StarterKitApi.md#starterkitaccountsearch) | **POST** /v1/starter-kits/compose/search/accounts | 
 [**starterKitAddAccount**](StarterKitApi.md#starterkitaddaccount) | **POST** /v1/starter-kits/details/{id}/accounts/add | Add an account to a starter kit
-[**starterKitCheckKitMembership**](StarterKitApi.md#starterkitcheckkitmembership) | **GET** /v1/starter-kits/details/{id}/membership | 
 [**starterKitDeleteHeader**](StarterKitApi.md#starterkitdeleteheader) | **DELETE** /v1/starter-kits/details/{id}/header | 
 [**starterKitDeleteIcon**](StarterKitApi.md#starterkitdeleteicon) | **DELETE** /v1/starter-kits/details/{id}/icon | 
 [**starterKitDestroy**](StarterKitApi.md#starterkitdestroy) | **DELETE** /v1/starter-kits/details/{id} | Remove the specified starter kit
-[**starterKitEditKitAccountSearch**](StarterKitApi.md#starterkiteditkitaccountsearch) | **POST** /v1/starter-kits/edit/search/accounts/{id} | 
-[**starterKitGetJoinedKits**](StarterKitApi.md#starterkitgetjoinedkits) | **GET** /v1/starter-kits/joined-kits | 
-[**starterKitGetKitPendingChanges**](StarterKitApi.md#starterkitgetkitpendingchanges) | **GET** /v1/starter-kits/details/{id}/pending-changes | 
-[**starterKitGetMyKits**](StarterKitApi.md#starterkitgetmykits) | **GET** /v1/starter-kits/my-kits | 
 [**starterKitGetSelfConfig**](StarterKitApi.md#starterkitgetselfconfig) | **GET** /v1/starter-kits/self/config | 
-[**starterKitHandleKitMembership**](StarterKitApi.md#starterkithandlekitmembership) | **POST** /v1/starter-kits/details/{id}/membership | 
-[**starterKitHasUsedKit**](StarterKitApi.md#starterkithasusedkit) | **GET** /v1/starter-kits/details/{id}/used | 
 [**starterKitHashtagSearch**](StarterKitApi.md#starterkithashtagsearch) | **POST** /v1/starter-kits/compose/search/hashtags | 
 [**starterKitRemoveAccount**](StarterKitApi.md#starterkitremoveaccount) | **DELETE** /v1/starter-kits/details/{id}/accounts/{accountId} | Remove an account from a starter kit
 [**starterKitReuse**](StarterKitApi.md#starterkitreuse) | **POST** /v1/starter-kits/details/{id}/reuse | 
-[**starterKitRevokeKitMembership**](StarterKitApi.md#starterkitrevokekitmembership) | **POST** /v1/starter-kits/details/{id}/membership/revoke | 
-[**starterKitShowKitAccounts**](StarterKitApi.md#starterkitshowkitaccounts) | **GET** /v1/starter-kits/details/{id}/accounts | 
 [**starterKitStore**](StarterKitApi.md#starterkitstore) | **POST** /v1/starter-kits/create | Store a newly created starter kit
 [**starterKitUpdate**](StarterKitApi.md#starterkitupdate) | **POST** /v1/starter-kits/details/{id} | Update the specified starter kit
 [**starterKitUploadHeader**](StarterKitApi.md#starterkituploadheader) | **POST** /v1/starter-kits/details/{id}/header | 
 [**starterKitUploadIcon**](StarterKitApi.md#starterkituploadicon) | **POST** /v1/starter-kits/details/{id}/icon | 
 [**starterKitUse**](StarterKitApi.md#starterkituse) | **POST** /v1/starter-kits/details/{id}/use | Use/apply a starter kit (follow all accounts)
 
+
+# **checkKitMembership**
+> Object checkKitMembership(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.checkKitMembership(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->checkKitMembership: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **editKitAccountSearch**
+> StarterKitAccountSearch200Response editKitAccountSearch(id, editKitAccountSearchRequest)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+final EditKitAccountSearchRequest editKitAccountSearchRequest = ; // EditKitAccountSearchRequest | 
+
+try {
+    final response = api.editKitAccountSearch(id, editKitAccountSearchRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->editKitAccountSearch: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **editKitAccountSearchRequest** | [**EditKitAccountSearchRequest**](EditKitAccountSearchRequest.md)|  | 
+
+### Return type
+
+[**StarterKitAccountSearch200Response**](StarterKitAccountSearch200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getJoinedKits**
+> GetJoinedKits200Response getJoinedKits(limit, sort, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final int limit = 56; // int | 
+final String sort = sort_example; // String | 
+final String cursor = cursor_example; // String | 
+
+try {
+    final response = api.getJoinedKits(limit, sort, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->getJoinedKits: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
+
+### Return type
+
+[**GetJoinedKits200Response**](GetJoinedKits200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getKitPendingChanges**
+> GetKitPendingChanges200Response getKitPendingChanges(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.getKitPendingChanges(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->getKitPendingChanges: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**GetKitPendingChanges200Response**](GetKitPendingChanges200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **getMyKits**
+> GetMyKits200Response getMyKits(limit, sort, cursor)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final int limit = 56; // int | 
+final String sort = sort_example; // String | 
+final String cursor = cursor_example; // String | 
+
+try {
+    final response = api.getMyKits(limit, sort, cursor);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->getMyKits: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **limit** | **int**|  | [optional] 
+ **sort** | **String**|  | [optional] 
+ **cursor** | **String**|  | [optional] 
+
+### Return type
+
+[**GetMyKits200Response**](GetMyKits200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **handleKitMembership**
+> AccountMarkAllNotificationsAsRead200Response handleKitMembership(id, handleKitMembershipRequest)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+final HandleKitMembershipRequest handleKitMembershipRequest = ; // HandleKitMembershipRequest | 
+
+try {
+    final response = api.handleKitMembership(id, handleKitMembershipRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->handleKitMembership: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **handleKitMembershipRequest** | [**HandleKitMembershipRequest**](HandleKitMembershipRequest.md)|  | 
+
+### Return type
+
+[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **hasUsedKit**
+> Object hasUsedKit(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.hasUsedKit(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->hasUsedKit: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **revokeKitMembership**
+> AccountMarkAllNotificationsAsRead200Response revokeKitMembership(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.revokeKitMembership(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->revokeKitMembership: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **showKitAccounts**
+> Object showKitAccounts(id)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getStarterKitApi();
+final String id = id_example; // String | 
+
+try {
+    final response = api.showKitAccounts(id);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling StarterKitApi->showKitAccounts: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**Object**
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **starterKitAccountSearch**
 > StarterKitAccountSearch200Response starterKitAccountSearch(starterKitAccountSearchRequest)
@@ -114,47 +495,6 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitCheckKitMembership**
-> Object starterKitCheckKitMembership(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.starterKitCheckKitMembership(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitCheckKitMembership: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-**Object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -282,180 +622,6 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **starterKitEditKitAccountSearch**
-> StarterKitAccountSearch200Response starterKitEditKitAccountSearch(id, starterKitEditKitAccountSearchRequest)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-final StarterKitEditKitAccountSearchRequest starterKitEditKitAccountSearchRequest = ; // StarterKitEditKitAccountSearchRequest | 
-
-try {
-    final response = api.starterKitEditKitAccountSearch(id, starterKitEditKitAccountSearchRequest);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitEditKitAccountSearch: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
- **starterKitEditKitAccountSearchRequest** | [**StarterKitEditKitAccountSearchRequest**](StarterKitEditKitAccountSearchRequest.md)|  | 
-
-### Return type
-
-[**StarterKitAccountSearch200Response**](StarterKitAccountSearch200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitGetJoinedKits**
-> StarterKitGetJoinedKits200Response starterKitGetJoinedKits(limit, sort, cursor)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final int limit = 56; // int | 
-final String sort = sort_example; // String | 
-final String cursor = cursor_example; // String | 
-
-try {
-    final response = api.starterKitGetJoinedKits(limit, sort, cursor);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitGetJoinedKits: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] 
- **sort** | **String**|  | [optional] 
- **cursor** | **String**|  | [optional] 
-
-### Return type
-
-[**StarterKitGetJoinedKits200Response**](StarterKitGetJoinedKits200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitGetKitPendingChanges**
-> StarterKitGetKitPendingChanges200Response starterKitGetKitPendingChanges(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.starterKitGetKitPendingChanges(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitGetKitPendingChanges: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**StarterKitGetKitPendingChanges200Response**](StarterKitGetKitPendingChanges200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitGetMyKits**
-> StarterKitGetMyKits200Response starterKitGetMyKits(limit, sort, cursor)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final int limit = 56; // int | 
-final String sort = sort_example; // String | 
-final String cursor = cursor_example; // String | 
-
-try {
-    final response = api.starterKitGetMyKits(limit, sort, cursor);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitGetMyKits: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **limit** | **int**|  | [optional] 
- **sort** | **String**|  | [optional] 
- **cursor** | **String**|  | [optional] 
-
-### Return type
-
-[**StarterKitGetMyKits200Response**](StarterKitGetMyKits200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **starterKitGetSelfConfig**
 > Object starterKitGetSelfConfig()
 
@@ -477,90 +643,6 @@ try {
 
 ### Parameters
 This endpoint does not need any parameter.
-
-### Return type
-
-**Object**
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitHandleKitMembership**
-> AccountMarkAllNotificationsAsRead200Response starterKitHandleKitMembership(id, starterKitHandleKitMembershipRequest)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-final StarterKitHandleKitMembershipRequest starterKitHandleKitMembershipRequest = ; // StarterKitHandleKitMembershipRequest | 
-
-try {
-    final response = api.starterKitHandleKitMembership(id, starterKitHandleKitMembershipRequest);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitHandleKitMembership: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
- **starterKitHandleKitMembershipRequest** | [**StarterKitHandleKitMembershipRequest**](StarterKitHandleKitMembershipRequest.md)|  | 
-
-### Return type
-
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitHasUsedKit**
-> Object starterKitHasUsedKit(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.starterKitHasUsedKit(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitHasUsedKit: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
 
 ### Return type
 
@@ -690,88 +772,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**StarterKitUse200Response**](StarterKitUse200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitRevokeKitMembership**
-> AccountMarkAllNotificationsAsRead200Response starterKitRevokeKitMembership(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.starterKitRevokeKitMembership(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitRevokeKitMembership: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **starterKitShowKitAccounts**
-> Object starterKitShowKitAccounts(id)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getStarterKitApi();
-final String id = id_example; // String | 
-
-try {
-    final response = api.starterKitShowKitAccounts(id);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling StarterKitApi->starterKitShowKitAccounts: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **id** | **String**|  | 
-
-### Return type
-
-**Object**
 
 ### Authorization
 

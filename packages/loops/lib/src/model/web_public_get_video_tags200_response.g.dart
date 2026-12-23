@@ -14,7 +14,7 @@ abstract class _$WebPublicGetVideoTags200ResponseCWProxy {
   );
 
   WebPublicGetVideoTags200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
+    AccountFollowers200ResponseLinks? links,
   );
 
   /// Creates a new instance with the provided field values.
@@ -28,7 +28,7 @@ abstract class _$WebPublicGetVideoTags200ResponseCWProxy {
   WebPublicGetVideoTags200Response call({
     List<Map<String, Object?>> data,
     WebPublicGetVideoTags200ResponseMeta meta,
-    AccountAccountFollowers200ResponseLinks? links,
+    AccountFollowers200ResponseLinks? links,
   });
 }
 
@@ -51,7 +51,7 @@ class _$WebPublicGetVideoTags200ResponseCWProxyImpl
 
   @override
   WebPublicGetVideoTags200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
+    AccountFollowers200ResponseLinks? links,
   ) => call(links: links);
 
   /// Creates a new instance with the provided field values.
@@ -80,7 +80,7 @@ class _$WebPublicGetVideoTags200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks?,
+          : links as AccountFollowers200ResponseLinks?,
     );
   }
 }
@@ -120,7 +120,7 @@ WebPublicGetVideoTags200Response _$WebPublicGetVideoTags200ResponseFromJson(
       'links',
       (v) => v == null
           ? null
-          : AccountAccountFollowers200ResponseLinks.fromJson(
+          : AccountFollowers200ResponseLinks.fromJson(
               v as Map<String, dynamic>,
             ),
     ),

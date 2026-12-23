@@ -9,15 +9,15 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**emailChangeCancelEmailChange**](EmailChangeApi.md#emailchangecancelemailchange) | **POST** /v1/account/settings/email/cancel | 
-[**emailChangeChangeEmail**](EmailChangeApi.md#emailchangechangeemail) | **POST** /v1/account/settings/email/update | 
-[**emailChangeGetEmailSettings**](EmailChangeApi.md#emailchangegetemailsettings) | **GET** /v1/account/settings/email | 
-[**emailChangeResendEmailChange**](EmailChangeApi.md#emailchangeresendemailchange) | **POST** /v1/account/settings/email/resend | 
-[**emailChangeVerifyEmailChange**](EmailChangeApi.md#emailchangeverifyemailchange) | **POST** /v1/account/settings/email/verify | 
+[**cancelEmailChange**](EmailChangeApi.md#cancelemailchange) | **POST** /v1/account/settings/email/cancel | 
+[**changeEmail**](EmailChangeApi.md#changeemail) | **POST** /v1/account/settings/email/update | 
+[**getEmailSettings**](EmailChangeApi.md#getemailsettings) | **GET** /v1/account/settings/email | 
+[**resendEmailChange**](EmailChangeApi.md#resendemailchange) | **POST** /v1/account/settings/email/resend | 
+[**verifyEmailChange**](EmailChangeApi.md#verifyemailchange) | **POST** /v1/account/settings/email/verify | 
 
 
-# **emailChangeCancelEmailChange**
-> AccountHideSuggestion200Response emailChangeCancelEmailChange()
+# **cancelEmailChange**
+> AccountHideSuggestion200Response cancelEmailChange()
 
 
 
@@ -28,10 +28,10 @@ import 'package:loops/api.dart';
 final api = Loops().getEmailChangeApi();
 
 try {
-    final response = api.emailChangeCancelEmailChange();
+    final response = api.cancelEmailChange();
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling EmailChangeApi->emailChangeCancelEmailChange: $e\n');
+    print('Exception when calling EmailChangeApi->cancelEmailChange: $e\n');
 }
 ```
 
@@ -53,8 +53,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **emailChangeChangeEmail**
-> AccountMarkAllNotificationsAsRead200Response emailChangeChangeEmail(changeEmailRequest)
+# **changeEmail**
+> AccountMarkAllNotificationsAsRead200Response changeEmail(changeEmailRequest)
 
 
 
@@ -66,10 +66,10 @@ final api = Loops().getEmailChangeApi();
 final ChangeEmailRequest changeEmailRequest = ; // ChangeEmailRequest | 
 
 try {
-    final response = api.emailChangeChangeEmail(changeEmailRequest);
+    final response = api.changeEmail(changeEmailRequest);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling EmailChangeApi->emailChangeChangeEmail: $e\n');
+    print('Exception when calling EmailChangeApi->changeEmail: $e\n');
 }
 ```
 
@@ -94,8 +94,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **emailChangeGetEmailSettings**
-> Object emailChangeGetEmailSettings()
+# **getEmailSettings**
+> Object getEmailSettings()
 
 
 
@@ -106,10 +106,10 @@ import 'package:loops/api.dart';
 final api = Loops().getEmailChangeApi();
 
 try {
-    final response = api.emailChangeGetEmailSettings();
+    final response = api.getEmailSettings();
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling EmailChangeApi->emailChangeGetEmailSettings: $e\n');
+    print('Exception when calling EmailChangeApi->getEmailSettings: $e\n');
 }
 ```
 
@@ -131,8 +131,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **emailChangeResendEmailChange**
-> AccountHideSuggestion200Response emailChangeResendEmailChange(emailChangeResendEmailChangeRequest)
+# **resendEmailChange**
+> AccountHideSuggestion200Response resendEmailChange(resendEmailChangeRequest)
 
 
 
@@ -141,13 +141,13 @@ No authorization required
 import 'package:loops/api.dart';
 
 final api = Loops().getEmailChangeApi();
-final EmailChangeResendEmailChangeRequest emailChangeResendEmailChangeRequest = ; // EmailChangeResendEmailChangeRequest | 
+final ResendEmailChangeRequest resendEmailChangeRequest = ; // ResendEmailChangeRequest | 
 
 try {
-    final response = api.emailChangeResendEmailChange(emailChangeResendEmailChangeRequest);
+    final response = api.resendEmailChange(resendEmailChangeRequest);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling EmailChangeApi->emailChangeResendEmailChange: $e\n');
+    print('Exception when calling EmailChangeApi->resendEmailChange: $e\n');
 }
 ```
 
@@ -155,7 +155,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailChangeResendEmailChangeRequest** | [**EmailChangeResendEmailChangeRequest**](EmailChangeResendEmailChangeRequest.md)|  | 
+ **resendEmailChangeRequest** | [**ResendEmailChangeRequest**](ResendEmailChangeRequest.md)|  | 
 
 ### Return type
 
@@ -172,8 +172,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **emailChangeVerifyEmailChange**
-> Object emailChangeVerifyEmailChange(emailChangeVerifyEmailChangeRequest)
+# **verifyEmailChange**
+> Object verifyEmailChange(verifyEmailChangeRequest)
 
 
 
@@ -182,13 +182,13 @@ No authorization required
 import 'package:loops/api.dart';
 
 final api = Loops().getEmailChangeApi();
-final EmailChangeVerifyEmailChangeRequest emailChangeVerifyEmailChangeRequest = ; // EmailChangeVerifyEmailChangeRequest | 
+final VerifyEmailChangeRequest verifyEmailChangeRequest = ; // VerifyEmailChangeRequest | 
 
 try {
-    final response = api.emailChangeVerifyEmailChange(emailChangeVerifyEmailChangeRequest);
+    final response = api.verifyEmailChange(verifyEmailChangeRequest);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling EmailChangeApi->emailChangeVerifyEmailChange: $e\n');
+    print('Exception when calling EmailChangeApi->verifyEmailChange: $e\n');
 }
 ```
 
@@ -196,7 +196,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **emailChangeVerifyEmailChangeRequest** | [**EmailChangeVerifyEmailChangeRequest**](EmailChangeVerifyEmailChangeRequest.md)|  | 
+ **verifyEmailChangeRequest** | [**VerifyEmailChangeRequest**](VerifyEmailChangeRequest.md)|  | 
 
 ### Return type
 

@@ -10,11 +10,11 @@ abstract class _$WebPublicGetStarterKitsBrowse200ResponseCWProxy {
   WebPublicGetStarterKitsBrowse200Response data(List<StarterKitResource> data);
 
   WebPublicGetStarterKitsBrowse200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   );
 
   WebPublicGetStarterKitsBrowse200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseMeta meta,
   );
 
   WebPublicGetStarterKitsBrowse200Response hashtags(Object? hashtags);
@@ -31,8 +31,8 @@ abstract class _$WebPublicGetStarterKitsBrowse200ResponseCWProxy {
   /// ```
   WebPublicGetStarterKitsBrowse200Response call({
     List<StarterKitResource> data,
-    AccountAccountFollowers200ResponseLinks links,
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseMeta meta,
     Object? hashtags,
     Object? stats,
   });
@@ -53,12 +53,12 @@ class _$WebPublicGetStarterKitsBrowse200ResponseCWProxyImpl
 
   @override
   WebPublicGetStarterKitsBrowse200Response links(
-    AccountAccountFollowers200ResponseLinks links,
+    AccountFollowers200ResponseLinks links,
   ) => call(links: links);
 
   @override
   WebPublicGetStarterKitsBrowse200Response meta(
-    AccountAccountFollowers200ResponseMeta meta,
+    AccountFollowers200ResponseMeta meta,
   ) => call(meta: meta);
 
   @override
@@ -93,11 +93,11 @@ class _$WebPublicGetStarterKitsBrowse200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks,
+          : links as AccountFollowers200ResponseLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountAccountFollowers200ResponseMeta,
+          : meta as AccountFollowers200ResponseMeta,
       hashtags: hashtags == const $CopyWithPlaceholder()
           ? _value.hashtags
           // ignore: cast_nullable_to_non_nullable
@@ -124,37 +124,34 @@ extension $WebPublicGetStarterKitsBrowse200ResponseCopyWith
 // **************************************************************************
 
 WebPublicGetStarterKitsBrowse200Response
-_$WebPublicGetStarterKitsBrowse200ResponseFromJson(Map<String, dynamic> json) =>
-    $checkedCreate('WebPublicGetStarterKitsBrowse200Response', json, (
-      $checkedConvert,
-    ) {
-      $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
-      final val = WebPublicGetStarterKitsBrowse200Response(
-        data: $checkedConvert(
-          'data',
-          (v) => (v as List<dynamic>)
-              .map(
-                (e) => StarterKitResource.fromJson(e as Map<String, dynamic>),
-              )
-              .toList(),
-        ),
-        links: $checkedConvert(
-          'links',
-          (v) => AccountAccountFollowers200ResponseLinks.fromJson(
-            v as Map<String, dynamic>,
-          ),
-        ),
-        meta: $checkedConvert(
-          'meta',
-          (v) => AccountAccountFollowers200ResponseMeta.fromJson(
-            v as Map<String, dynamic>,
-          ),
-        ),
-        hashtags: $checkedConvert('hashtags', (v) => v),
-        stats: $checkedConvert('stats', (v) => v),
-      );
-      return val;
-    });
+_$WebPublicGetStarterKitsBrowse200ResponseFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('WebPublicGetStarterKitsBrowse200Response', json, (
+  $checkedConvert,
+) {
+  $checkKeys(json, requiredKeys: const ['data', 'links', 'meta']);
+  final val = WebPublicGetStarterKitsBrowse200Response(
+    data: $checkedConvert(
+      'data',
+      (v) => (v as List<dynamic>)
+          .map((e) => StarterKitResource.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    ),
+    links: $checkedConvert(
+      'links',
+      (v) =>
+          AccountFollowers200ResponseLinks.fromJson(v as Map<String, dynamic>),
+    ),
+    meta: $checkedConvert(
+      'meta',
+      (v) =>
+          AccountFollowers200ResponseMeta.fromJson(v as Map<String, dynamic>),
+    ),
+    hashtags: $checkedConvert('hashtags', (v) => v),
+    stats: $checkedConvert('stats', (v) => v),
+  );
+  return val;
+});
 
 Map<String, dynamic> _$WebPublicGetStarterKitsBrowse200ResponseToJson(
   WebPublicGetStarterKitsBrowse200Response instance,

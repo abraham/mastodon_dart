@@ -9,12 +9,12 @@ All URIs are relative to *https://loops.video/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**accountSettingsGetSharingSettings**](AccountSettingsApi.md#accountsettingsgetsharingsettings) | **GET** /v1/account/sharing/settings | 
-[**accountSettingsUpdateSharingSettings**](AccountSettingsApi.md#accountsettingsupdatesharingsettings) | **POST** /v1/account/sharing/settings | 
+[**getSharingSettings**](AccountSettingsApi.md#getsharingsettings) | **GET** /v1/account/sharing/settings | 
+[**updateSharingSettings**](AccountSettingsApi.md#updatesharingsettings) | **POST** /v1/account/sharing/settings | 
 
 
-# **accountSettingsGetSharingSettings**
-> Object accountSettingsGetSharingSettings()
+# **getSharingSettings**
+> Object getSharingSettings()
 
 
 
@@ -25,10 +25,10 @@ import 'package:loops/api.dart';
 final api = Loops().getAccountSettingsApi();
 
 try {
-    final response = api.accountSettingsGetSharingSettings();
+    final response = api.getSharingSettings();
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling AccountSettingsApi->accountSettingsGetSharingSettings: $e\n');
+    print('Exception when calling AccountSettingsApi->getSharingSettings: $e\n');
 }
 ```
 
@@ -50,8 +50,8 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **accountSettingsUpdateSharingSettings**
-> Object accountSettingsUpdateSharingSettings(accountSettingsUpdateSharingSettingsRequest)
+# **updateSharingSettings**
+> Object updateSharingSettings(updateSharingSettingsRequest)
 
 
 
@@ -60,13 +60,13 @@ No authorization required
 import 'package:loops/api.dart';
 
 final api = Loops().getAccountSettingsApi();
-final AccountSettingsUpdateSharingSettingsRequest accountSettingsUpdateSharingSettingsRequest = ; // AccountSettingsUpdateSharingSettingsRequest | 
+final UpdateSharingSettingsRequest updateSharingSettingsRequest = ; // UpdateSharingSettingsRequest | 
 
 try {
-    final response = api.accountSettingsUpdateSharingSettings(accountSettingsUpdateSharingSettingsRequest);
+    final response = api.updateSharingSettings(updateSharingSettingsRequest);
     print(response);
 } on DioException catch (e) {
-    print('Exception when calling AccountSettingsApi->accountSettingsUpdateSharingSettings: $e\n');
+    print('Exception when calling AccountSettingsApi->updateSharingSettings: $e\n');
 }
 ```
 
@@ -74,7 +74,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **accountSettingsUpdateSharingSettingsRequest** | [**AccountSettingsUpdateSharingSettingsRequest**](AccountSettingsUpdateSharingSettingsRequest.md)|  | 
+ **updateSharingSettingsRequest** | [**UpdateSharingSettingsRequest**](UpdateSharingSettingsRequest.md)|  | 
 
 ### Return type
 

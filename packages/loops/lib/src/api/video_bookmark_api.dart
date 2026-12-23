@@ -9,14 +9,14 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/feed_get_account_feed_with_cursor200_response.dart';
+import 'package:loops/src/model/get_account_feed_with_cursor200_response.dart';
 
 class VideoBookmarkApi {
   final Dio _dio;
 
   const VideoBookmarkApi(this._dio);
 
-  /// videoBookmarkBookmarks
+  /// bookmarks
   ///
   ///
   /// Parameters:
@@ -29,10 +29,9 @@ class VideoBookmarkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [FeedGetAccountFeedWithCursor200Response] as data
+  /// Returns a [Future] containing a [Response] with a [GetAccountFeedWithCursor200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<FeedGetAccountFeedWithCursor200Response>>
-  videoBookmarkBookmarks({
+  Future<Response<GetAccountFeedWithCursor200Response>> bookmarks({
     String? sort,
     int? limit,
     CancelToken? cancelToken,
@@ -64,20 +63,16 @@ class VideoBookmarkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    FeedGetAccountFeedWithCursor200Response? _responseData;
+    GetAccountFeedWithCursor200Response? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              FeedGetAccountFeedWithCursor200Response,
-              FeedGetAccountFeedWithCursor200Response
-            >(
-              rawData,
-              'FeedGetAccountFeedWithCursor200Response',
-              growable: true,
-            );
+              GetAccountFeedWithCursor200Response,
+              GetAccountFeedWithCursor200Response
+            >(rawData, 'GetAccountFeedWithCursor200Response', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -88,7 +83,7 @@ class VideoBookmarkApi {
       );
     }
 
-    return Response<FeedGetAccountFeedWithCursor200Response>(
+    return Response<GetAccountFeedWithCursor200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

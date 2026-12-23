@@ -108,6 +108,34 @@ void main() {
     expect(jsonEncode((schemas as Map)['StoreReportRequest']), before);
   });
 
+  test('drops the controller from operation IDs that already mention it', () {
+    expect(
+      _operationIds([
+        'account.accountFollowers',
+        'feed.getFollowingFeed',
+        'playlist.reorderPlaylists',
+        'account.follow',
+        'webPublic.accountFollowers',
+        'handleLogout',
+      ]),
+      [
+        'accountFollowers',
+        'getFollowingFeed',
+        'reorderPlaylists',
+        'account.follow',
+        'webPublic.accountFollowers',
+        'handleLogout',
+      ],
+    );
+  });
+
+  test('rejects operation IDs that would give the same method name', () {
+    expect(
+      () => _operationIds(['video.showVideo', 'show.video']),
+      throwsStateError,
+    );
+  });
+
   test('the checked-in snapshot is normalized', () {
     final source = File('loops_openapi.json').readAsStringSync();
     final spec = jsonDecode(source) as Map<String, dynamic>;
@@ -115,6 +143,21 @@ void main() {
     // A failure here means scripts/build was not run after a spec change.
     expect(jsonEncode(normalizeSpec(spec)), jsonEncode(jsonDecode(source)));
   });
+}
+
+List<Object?> _operationIds(List<String> ids) {
+  final spec = normalizeSpec({
+    'paths': {
+      for (final (index, id) in ids.indexed)
+        '/v1/$index': {
+          'get': <String, dynamic>{'operationId': id},
+        },
+    },
+  });
+  return [
+    for (final path in (spec['paths'] as Map).values)
+      ((path as Map)['get'] as Map)['operationId'],
+  ];
 }
 
 Map<String, dynamic> _normalizeBody(Map<String, dynamic> schema) {

@@ -3,9 +3,9 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:loops/src/model/account_account_video_likes200_response_meta.dart';
+import 'package:loops/src/model/account_video_likes200_response_meta.dart';
 import 'package:loops/src/model/search_remote_lookup200_response_data.dart';
-import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_links.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -39,10 +39,10 @@ class SearchRemoteLookup200Response {
   final String? type;
 
   @JsonKey(name: r'links', required: false, includeIfNull: false)
-  final AccountAccountFollowers200ResponseLinks? links;
+  final AccountFollowers200ResponseLinks? links;
 
   @JsonKey(name: r'meta', required: false, includeIfNull: false)
-  final AccountAccountVideoLikes200ResponseMeta? meta;
+  final AccountVideoLikes200ResponseMeta? meta;
 
   @JsonKey(name: r'error', required: false, includeIfNull: false)
   final String? error;

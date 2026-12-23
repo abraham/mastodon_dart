@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/web_public_get_video_tags200_response_meta.dart';
-import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_links.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -34,7 +34,7 @@ class WebPublicGetVideoTags200Response {
   final WebPublicGetVideoTags200ResponseMeta meta;
 
   @JsonKey(name: r'links', required: false, includeIfNull: false)
-  final AccountAccountFollowers200ResponseLinks? links;
+  final AccountFollowers200ResponseLinks? links;
 
   @override
   bool operator ==(Object other) =>

@@ -12,15 +12,15 @@ import 'package:dio/dio.dart';
 import 'package:loops/src/model/account_hide_suggestion200_response.dart';
 import 'package:loops/src/model/account_mark_all_notifications_as_read200_response.dart';
 import 'package:loops/src/model/change_email_request.dart';
-import 'package:loops/src/model/email_change_resend_email_change_request.dart';
-import 'package:loops/src/model/email_change_verify_email_change_request.dart';
+import 'package:loops/src/model/resend_email_change_request.dart';
+import 'package:loops/src/model/verify_email_change_request.dart';
 
 class EmailChangeApi {
   final Dio _dio;
 
   const EmailChangeApi(this._dio);
 
-  /// emailChangeCancelEmailChange
+  /// cancelEmailChange
   ///
   ///
   /// Parameters:
@@ -33,8 +33,7 @@ class EmailChangeApi {
   ///
   /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion200Response>>
-  emailChangeCancelEmailChange({
+  Future<Response<AccountHideSuggestion200Response>> cancelEmailChange({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -90,7 +89,7 @@ class EmailChangeApi {
     );
   }
 
-  /// emailChangeChangeEmail
+  /// changeEmail
   ///
   ///
   /// Parameters:
@@ -104,8 +103,7 @@ class EmailChangeApi {
   ///
   /// Returns a [Future] containing a [Response] with a [AccountMarkAllNotificationsAsRead200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountMarkAllNotificationsAsRead200Response>>
-  emailChangeChangeEmail({
+  Future<Response<AccountMarkAllNotificationsAsRead200Response>> changeEmail({
     required ChangeEmailRequest changeEmailRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -181,7 +179,7 @@ class EmailChangeApi {
     );
   }
 
-  /// emailChangeGetEmailSettings
+  /// getEmailSettings
   ///
   ///
   /// Parameters:
@@ -194,7 +192,7 @@ class EmailChangeApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> emailChangeGetEmailSettings({
+  Future<Response<Object>> getEmailSettings({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -245,11 +243,11 @@ class EmailChangeApi {
     );
   }
 
-  /// emailChangeResendEmailChange
+  /// resendEmailChange
   ///
   ///
   /// Parameters:
-  /// * [emailChangeResendEmailChangeRequest]
+  /// * [resendEmailChangeRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -259,10 +257,8 @@ class EmailChangeApi {
   ///
   /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion200Response>>
-  emailChangeResendEmailChange({
-    required EmailChangeResendEmailChangeRequest
-    emailChangeResendEmailChangeRequest,
+  Future<Response<AccountHideSuggestion200Response>> resendEmailChange({
+    required ResendEmailChangeRequest resendEmailChangeRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -282,7 +278,7 @@ class EmailChangeApi {
     dynamic _bodyData;
 
     try {
-      _bodyData = jsonEncode(emailChangeResendEmailChangeRequest);
+      _bodyData = jsonEncode(resendEmailChangeRequest);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),
@@ -333,11 +329,11 @@ class EmailChangeApi {
     );
   }
 
-  /// emailChangeVerifyEmailChange
+  /// verifyEmailChange
   ///
   ///
   /// Parameters:
-  /// * [emailChangeVerifyEmailChangeRequest]
+  /// * [verifyEmailChangeRequest]
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -347,9 +343,8 @@ class EmailChangeApi {
   ///
   /// Returns a [Future] containing a [Response] with a [Object] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<Object>> emailChangeVerifyEmailChange({
-    required EmailChangeVerifyEmailChangeRequest
-    emailChangeVerifyEmailChangeRequest,
+  Future<Response<Object>> verifyEmailChange({
+    required VerifyEmailChangeRequest verifyEmailChangeRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -369,7 +364,7 @@ class EmailChangeApi {
     dynamic _bodyData;
 
     try {
-      _bodyData = jsonEncode(emailChangeVerifyEmailChangeRequest);
+      _bodyData = jsonEncode(verifyEmailChangeRequest);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _options.compose(_dio.options, _path),

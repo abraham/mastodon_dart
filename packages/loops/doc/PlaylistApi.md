@@ -13,13 +13,13 @@ Method | HTTP request | Description
 [**playlistGetLimits**](PlaylistApi.md#playlistgetlimits) | **GET** /v1/studio/playlists/limits | 
 [**playlistRemoveVideo**](PlaylistApi.md#playlistremovevideo) | **DELETE** /v1/studio/playlists/{playlist}/videos/{video} | 
 [**playlistReorder**](PlaylistApi.md#playlistreorder) | **PUT** /v1/studio/playlists/{playlist}/reorder | 
-[**playlistReorderPlaylistOrder**](PlaylistApi.md#playlistreorderplaylistorder) | **POST** /v1/studio/playlists/profile-reorder | 
 [**playlistVideos**](PlaylistApi.md#playlistvideos) | **GET** /v1/studio/playlists/{playlist}/videos | 
 [**playlistsDestroy**](PlaylistApi.md#playlistsdestroy) | **DELETE** /v1/studio/playlists/{playlist} | 
 [**playlistsIndex**](PlaylistApi.md#playlistsindex) | **GET** /v1/studio/playlists | 
 [**playlistsShow**](PlaylistApi.md#playlistsshow) | **GET** /v1/studio/playlists/{playlist} | 
 [**playlistsStore**](PlaylistApi.md#playlistsstore) | **POST** /v1/studio/playlists | 
 [**playlistsUpdate**](PlaylistApi.md#playlistsupdate) | **PUT** /v1/studio/playlists/{playlist} | 
+[**reorderPlaylistOrder**](PlaylistApi.md#reorderplaylistorder) | **POST** /v1/studio/playlists/profile-reorder | 
 
 
 # **playlistAddVideo**
@@ -172,47 +172,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **playlist** | **int**| The playlist ID | 
  **playlistReorderRequest** | [**PlaylistReorderRequest**](PlaylistReorderRequest.md)|  | 
-
-### Return type
-
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
-
-### Authorization
-
-No authorization required
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **playlistReorderPlaylistOrder**
-> AccountHideSuggestion200Response playlistReorderPlaylistOrder(playlistReorderPlaylistOrderRequest)
-
-
-
-### Example
-```dart
-import 'package:loops/api.dart';
-
-final api = Loops().getPlaylistApi();
-final PlaylistReorderPlaylistOrderRequest playlistReorderPlaylistOrderRequest = ; // PlaylistReorderPlaylistOrderRequest | 
-
-try {
-    final response = api.playlistReorderPlaylistOrder(playlistReorderPlaylistOrderRequest);
-    print(response);
-} on DioException catch (e) {
-    print('Exception when calling PlaylistApi->playlistReorderPlaylistOrder: $e\n');
-}
-```
-
-### Parameters
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **playlistReorderPlaylistOrderRequest** | [**PlaylistReorderPlaylistOrderRequest**](PlaylistReorderPlaylistOrderRequest.md)|  | 
 
 ### Return type
 
@@ -472,6 +431,47 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reorderPlaylistOrder**
+> AccountHideSuggestion200Response reorderPlaylistOrder(reorderPlaylistOrderRequest)
+
+
+
+### Example
+```dart
+import 'package:loops/api.dart';
+
+final api = Loops().getPlaylistApi();
+final ReorderPlaylistOrderRequest reorderPlaylistOrderRequest = ; // ReorderPlaylistOrderRequest | 
+
+try {
+    final response = api.reorderPlaylistOrder(reorderPlaylistOrderRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling PlaylistApi->reorderPlaylistOrder: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reorderPlaylistOrderRequest** | [**ReorderPlaylistOrderRequest**](ReorderPlaylistOrderRequest.md)|  | 
+
+### Return type
+
+[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
 
 ### Authorization
 

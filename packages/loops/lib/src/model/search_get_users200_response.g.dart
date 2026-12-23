@@ -9,11 +9,9 @@ part of 'search_get_users200_response.dart';
 abstract class _$SearchGetUsers200ResponseCWProxy {
   SearchGetUsers200Response data(List<ProfileResource> data);
 
-  SearchGetUsers200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
-  );
+  SearchGetUsers200Response links(AccountFollowers200ResponseLinks? links);
 
-  SearchGetUsers200Response meta(AccountAccountFollowers200ResponseMeta? meta);
+  SearchGetUsers200Response meta(AccountFollowers200ResponseMeta? meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -25,8 +23,8 @@ abstract class _$SearchGetUsers200ResponseCWProxy {
   /// ```
   SearchGetUsers200Response call({
     List<ProfileResource> data,
-    AccountAccountFollowers200ResponseLinks? links,
-    AccountAccountFollowers200ResponseMeta? meta,
+    AccountFollowers200ResponseLinks? links,
+    AccountFollowers200ResponseMeta? meta,
   });
 }
 
@@ -43,14 +41,12 @@ class _$SearchGetUsers200ResponseCWProxyImpl
       call(data: data);
 
   @override
-  SearchGetUsers200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
-  ) => call(links: links);
+  SearchGetUsers200Response links(AccountFollowers200ResponseLinks? links) =>
+      call(links: links);
 
   @override
-  SearchGetUsers200Response meta(
-    AccountAccountFollowers200ResponseMeta? meta,
-  ) => call(meta: meta);
+  SearchGetUsers200Response meta(AccountFollowers200ResponseMeta? meta) =>
+      call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -74,11 +70,11 @@ class _$SearchGetUsers200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks?,
+          : links as AccountFollowers200ResponseLinks?,
       meta: meta == const $CopyWithPlaceholder()
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountAccountFollowers200ResponseMeta?,
+          : meta as AccountFollowers200ResponseMeta?,
     );
   }
 }
@@ -110,7 +106,7 @@ SearchGetUsers200Response _$SearchGetUsers200ResponseFromJson(
       'links',
       (v) => v == null
           ? null
-          : AccountAccountFollowers200ResponseLinks.fromJson(
+          : AccountFollowers200ResponseLinks.fromJson(
               v as Map<String, dynamic>,
             ),
     ),
@@ -118,9 +114,7 @@ SearchGetUsers200Response _$SearchGetUsers200ResponseFromJson(
       'meta',
       (v) => v == null
           ? null
-          : AccountAccountFollowers200ResponseMeta.fromJson(
-              v as Map<String, dynamic>,
-            ),
+          : AccountFollowers200ResponseMeta.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

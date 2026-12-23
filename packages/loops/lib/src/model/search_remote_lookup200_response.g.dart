@@ -11,13 +11,9 @@ abstract class _$SearchRemoteLookup200ResponseCWProxy {
 
   SearchRemoteLookup200Response type(String? type);
 
-  SearchRemoteLookup200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
-  );
+  SearchRemoteLookup200Response links(AccountFollowers200ResponseLinks? links);
 
-  SearchRemoteLookup200Response meta(
-    AccountAccountVideoLikes200ResponseMeta? meta,
-  );
+  SearchRemoteLookup200Response meta(AccountVideoLikes200ResponseMeta? meta);
 
   SearchRemoteLookup200Response error(String? error);
 
@@ -32,8 +28,8 @@ abstract class _$SearchRemoteLookup200ResponseCWProxy {
   SearchRemoteLookup200Response call({
     SearchRemoteLookup200ResponseData data,
     String? type,
-    AccountAccountFollowers200ResponseLinks? links,
-    AccountAccountVideoLikes200ResponseMeta? meta,
+    AccountFollowers200ResponseLinks? links,
+    AccountVideoLikes200ResponseMeta? meta,
     String? error,
   });
 }
@@ -55,13 +51,12 @@ class _$SearchRemoteLookup200ResponseCWProxyImpl
 
   @override
   SearchRemoteLookup200Response links(
-    AccountAccountFollowers200ResponseLinks? links,
+    AccountFollowers200ResponseLinks? links,
   ) => call(links: links);
 
   @override
-  SearchRemoteLookup200Response meta(
-    AccountAccountVideoLikes200ResponseMeta? meta,
-  ) => call(meta: meta);
+  SearchRemoteLookup200Response meta(AccountVideoLikes200ResponseMeta? meta) =>
+      call(meta: meta);
 
   @override
   SearchRemoteLookup200Response error(String? error) => call(error: error);
@@ -94,11 +89,11 @@ class _$SearchRemoteLookup200ResponseCWProxyImpl
       links: links == const $CopyWithPlaceholder()
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountAccountFollowers200ResponseLinks?,
+          : links as AccountFollowers200ResponseLinks?,
       meta: meta == const $CopyWithPlaceholder()
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountAccountVideoLikes200ResponseMeta?,
+          : meta as AccountVideoLikes200ResponseMeta?,
       error: error == const $CopyWithPlaceholder()
           ? _value.error
           // ignore: cast_nullable_to_non_nullable
@@ -135,7 +130,7 @@ SearchRemoteLookup200Response _$SearchRemoteLookup200ResponseFromJson(
       'links',
       (v) => v == null
           ? null
-          : AccountAccountFollowers200ResponseLinks.fromJson(
+          : AccountFollowers200ResponseLinks.fromJson(
               v as Map<String, dynamic>,
             ),
     ),
@@ -143,7 +138,7 @@ SearchRemoteLookup200Response _$SearchRemoteLookup200ResponseFromJson(
       'meta',
       (v) => v == null
           ? null
-          : AccountAccountVideoLikes200ResponseMeta.fromJson(
+          : AccountVideoLikes200ResponseMeta.fromJson(
               v as Map<String, dynamic>,
             ),
     ),

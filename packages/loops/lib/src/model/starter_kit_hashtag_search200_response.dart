@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/hashtag_resource.dart';
-import 'package:loops/src/model/account_account_followers200_response_meta.dart';
-import 'package:loops/src/model/account_account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_links.dart';
+import 'package:loops/src/model/account_followers200_response_meta.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -32,10 +32,10 @@ class StarterKitHashtagSearch200Response {
   final List<HashtagResource> data;
 
   @JsonKey(name: r'links', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseLinks links;
+  final AccountFollowers200ResponseLinks links;
 
   @JsonKey(name: r'meta', required: true, includeIfNull: false)
-  final AccountAccountFollowers200ResponseMeta meta;
+  final AccountFollowers200ResponseMeta meta;
 
   @override
   bool operator ==(Object other) =>
