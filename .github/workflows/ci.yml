@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        client: [loops, pixelfed]
+        client: [mastodon, loops, pixelfed]
     env:
       CLIENT: ${{ matrix.client }}
       TEST_SERVER_REGISTRY: ghcr.io/abraham/fediverse_dart

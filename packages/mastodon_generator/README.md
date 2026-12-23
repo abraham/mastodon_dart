@@ -8,6 +8,7 @@ From the root of this repository
 
 - `./scripts/build mastodon` to generate the API client
 - `./scripts/test mastodon` to run the tests, after a build
+- `./scripts/test_server mastodon` to test against a [real server](../../test_servers/mastodon/README.md) in Docker
 - `./scripts/analyze` to lint the code
 - `./scripts/format` to format the code
 

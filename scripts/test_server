@@ -2,7 +2,8 @@
 # Tests a client against a real server, which runs in Docker with test data.
 # Usage: ./scripts/test_server <client> [dart test arguments]
 #
-# Set KEEP_SERVER=1 to leave the server running afterwards.
+# Set KEEP_SERVER=1 to leave the server running afterwards, and KNOWN_BUGS=1 to
+# only run the tests that fail because of a known bug in the client.
 set -euo pipefail
 
 CLIENT=${1:?Usage: ./scripts/test_server <client> [dart test arguments]}
@@ -40,21 +41,25 @@ if ! compose up --detach --wait --wait-timeout 180; then
   exit 1
 fi
 
-compose exec -T app php artisan tinker --execute="$(cat "$SERVER/setup.php")" > "$FILES/accounts.json"
-compose exec -T app sh -c '
-  ffmpeg -v error -f lavfi -i testsrc=size=360x640:duration=1 \
-    -f lavfi -i sine=duration=1 -pix_fmt yuv420p /tmp/video.mp4
-  cat /tmp/video.mp4' > "$FILES/video.mp4"
-compose exec -T app sh -c '
-  ffmpeg -v error -f lavfi -i testsrc=size=640x640 -frames:v 1 /tmp/photo.jpg
-  cat /tmp/photo.jpg' > "$FILES/photo.jpg"
+if [ -f "$SERVER/setup.rb" ]; then
+  compose exec -T app bin/rails runner "$(cat "$SERVER/setup.rb")" > "$FILES/accounts.json"
+else
+  compose exec -T app php artisan tinker --execute="$(cat "$SERVER/setup.php")" > "$FILES/accounts.json"
+fi
+cp test_servers/media/* "$FILES"
 
 export TEST_SERVER_URL=http://localhost:${TEST_SERVER_PORT:-18080}
 export TEST_SERVER_FILES=$FILES
 # The tests are with the client, or with its generator if the build replaces
 # the client's tests.
 TESTS=$(ls -d "packages/$CLIENT"*/test/server)
+if [ -n "${KNOWN_BUGS:-}" ]; then
+  TAGS=(--tags "server && known-bug")
+else
+  TAGS=(--tags server --exclude-tags known-bug)
+fi
 # The test files share the server's accounts, so run one at a time. The default
 # reporter leaves out the responses that failed.
 (cd "${TESTS%/test/server}" &&
-  dart test --run-skipped --tags server --concurrency 1 --reporter expanded "$@" test/server)
+  dart test --run-skipped "${TAGS[@]}" \
+    --concurrency 1 --reporter expanded "$@" test/server)
