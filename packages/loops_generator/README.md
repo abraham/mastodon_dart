@@ -39,6 +39,9 @@ one generator template that rejects untyped responses.
 ./scripts/test loops
 ```
 
+`./scripts/test_server loops` tests signed-in requests, uploads and other writes
+against a real server. See [test_servers/loops](../../test_servers/loops/README.md).
+
 `./scripts/test_live loops` runs read-only checks against `https://loops.video`. Set
 `LOOPS_INSTANCE` to use another server, and `LOOPS_ACCESS_TOKEN` to include
 authenticated reads.

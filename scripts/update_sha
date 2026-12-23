@@ -1,10 +1,11 @@
 #!/bin/bash
-# Usage: ./scripts/update_sha <client>
+# Updates the pinned commit of a spec's source, or of the Loops test server.
+# Usage: ./scripts/update_sha <mastodon|pixelfed|loops_server>
 set -euo pipefail
 
-CLIENT=${1:?Usage: ./scripts/update_sha <client>}
+SOURCE=${1:?Usage: ./scripts/update_sha <mastodon|pixelfed|loops_server>}
 
-case "$CLIENT" in
+case "$SOURCE" in
   mastodon)
     REPO=abraham/mastodon-openapi
     FILE=mastodon_openapi.json
@@ -13,8 +14,12 @@ case "$CLIENT" in
     REPO=pixelfed/api-docs
     FILE=pixelfed_docs.json
     ;;
+  loops_server)
+    REPO=joinloops/loops-server
+    FILE=loops_server.json
+    ;;
   *)
-    echo "Unknown client: $CLIENT" >&2
+    echo "Unknown source: $SOURCE" >&2
     exit 1
     ;;
 esac

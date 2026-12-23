@@ -2,10 +2,19 @@
 # Prints the commit message for a spec update that has been built but not
 # committed. It's a feat, and so leads to a release, only when the client's
 # shipped code changed.
-# Usage: ./scripts/update_message <client>
+# Usage: ./scripts/update_message <client|loops_server>
 set -euo pipefail
 
-CLIENT=${1:?Usage: ./scripts/update_message <client>}
+CLIENT=${1:?Usage: ./scripts/update_message <client|loops_server>}
+
+if [ "$CLIENT" = loops_server ]; then
+  OLD=$(git show HEAD:loops_server.json | jq -r .sha)
+  NEW=$(jq -r .sha loops_server.json)
+  echo "test(loops): update the test server to ${NEW:0:7}"
+  echo
+  echo "Server-changes: https://github.com/joinloops/loops-server/compare/${OLD:0:7}...${NEW:0:7}"
+  exit
+fi
 
 docs_sha() {
   sed -n 's|.*github.com/mastodon/documentation/commit/\([0-9a-f]*\).*|\1|p'

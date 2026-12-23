@@ -1,3 +1,5 @@
 tags:
   live:
     skip: "Calls a real Loops server. Run ./scripts/test_live loops from the repository root."
+  server:
+    skip: "Needs a test server. Run ./scripts/test_server loops from the repository root."
