@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 
 # **getAccountFeedWithCursor**
-> GetAccountFeedWithCursor200Response getAccountFeedWithCursor(profileId, id, limit)
+> GetAccountFeedWithCursor getAccountFeedWithCursor(profileId, id, limit)
 
 
 
@@ -46,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetAccountFeedWithCursor200Response**](GetAccountFeedWithCursor200Response.md)
+[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
 
 ### Authorization
 
@@ -60,7 +60,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getFollowingFeed**
-> GetAccountFeedWithCursor200Response getFollowingFeed()
+> GetAccountFeedWithCursor getFollowingFeed()
 
 
 
@@ -83,7 +83,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**GetAccountFeedWithCursor200Response**](GetAccountFeedWithCursor200Response.md)
+[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
 
 ### Authorization
 
@@ -97,7 +97,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **selfAccountFeed**
-> SelfAccountFeed200Response selfAccountFeed(sort, limit)
+> SelfAccountFeed selfAccountFeed(sort, limit)
 
 
 
@@ -126,7 +126,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SelfAccountFeed200Response**](SelfAccountFeed200Response.md)
+[**SelfAccountFeed**](SelfAccountFeed.md)
 
 ### Authorization
 

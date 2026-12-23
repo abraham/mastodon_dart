@@ -9,7 +9,7 @@ part of 'video_resource.dart';
 abstract class _$VideoResourceCWProxy {
   VideoResource id(String id);
 
-  VideoResource account(VideoStoreCommentLike200ResponseAccount account);
+  VideoResource account(BlockedAccountResourceAccount account);
 
   VideoResource caption(String? caption);
 
@@ -23,7 +23,7 @@ abstract class _$VideoResourceCWProxy {
 
   VideoResource isLocal(bool isLocal);
 
-  VideoResource media(VideoLike200ResponseMedia media);
+  VideoResource media(VideoResourceMedia media);
 
   VideoResource pinned(bool pinned);
 
@@ -47,11 +47,11 @@ abstract class _$VideoResourceCWProxy {
 
   VideoResource mentions(List<Mention> mentions);
 
-  VideoResource permissions(VideoLike200ResponsePermissions permissions);
+  VideoResource permissions(VideoResourcePermissions permissions);
 
-  VideoResource audio(VideoLike200ResponseAudio audio);
+  VideoResource audio(VideoResourceAudio audio);
 
-  VideoResource meta(VideoLike200ResponseMeta meta);
+  VideoResource meta(VideoResourceMeta meta);
 
   VideoResource createdAt(String createdAt);
 
@@ -65,14 +65,14 @@ abstract class _$VideoResourceCWProxy {
   /// ```
   VideoResource call({
     String id,
-    VideoStoreCommentLike200ResponseAccount account,
+    BlockedAccountResourceAccount account,
     String? caption,
     String url,
     String shortcode,
     bool isOwner,
     bool isSensitive,
     bool isLocal,
-    VideoLike200ResponseMedia media,
+    VideoResourceMedia media,
     bool pinned,
     int likes,
     int shares,
@@ -84,9 +84,9 @@ abstract class _$VideoResourceCWProxy {
     String? lang,
     List<String> tags,
     List<Mention> mentions,
-    VideoLike200ResponsePermissions permissions,
-    VideoLike200ResponseAudio audio,
-    VideoLike200ResponseMeta meta,
+    VideoResourcePermissions permissions,
+    VideoResourceAudio audio,
+    VideoResourceMeta meta,
     String createdAt,
   });
 }
@@ -102,7 +102,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource id(String id) => call(id: id);
 
   @override
-  VideoResource account(VideoStoreCommentLike200ResponseAccount account) =>
+  VideoResource account(BlockedAccountResourceAccount account) =>
       call(account: account);
 
   @override
@@ -124,7 +124,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource isLocal(bool isLocal) => call(isLocal: isLocal);
 
   @override
-  VideoResource media(VideoLike200ResponseMedia media) => call(media: media);
+  VideoResource media(VideoResourceMedia media) => call(media: media);
 
   @override
   VideoResource pinned(bool pinned) => call(pinned: pinned);
@@ -161,14 +161,14 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
   VideoResource mentions(List<Mention> mentions) => call(mentions: mentions);
 
   @override
-  VideoResource permissions(VideoLike200ResponsePermissions permissions) =>
+  VideoResource permissions(VideoResourcePermissions permissions) =>
       call(permissions: permissions);
 
   @override
-  VideoResource audio(VideoLike200ResponseAudio audio) => call(audio: audio);
+  VideoResource audio(VideoResourceAudio audio) => call(audio: audio);
 
   @override
-  VideoResource meta(VideoLike200ResponseMeta meta) => call(meta: meta);
+  VideoResource meta(VideoResourceMeta meta) => call(meta: meta);
 
   @override
   VideoResource createdAt(String createdAt) => call(createdAt: createdAt);
@@ -216,7 +216,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as VideoStoreCommentLike200ResponseAccount,
+          : account as BlockedAccountResourceAccount,
       caption: caption == const $CopyWithPlaceholder()
           ? _value.caption
           // ignore: cast_nullable_to_non_nullable
@@ -245,7 +245,7 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
       media: media == const $CopyWithPlaceholder() || media == null
           ? _value.media
           // ignore: cast_nullable_to_non_nullable
-          : media as VideoLike200ResponseMedia,
+          : media as VideoResourceMedia,
       pinned: pinned == const $CopyWithPlaceholder() || pinned == null
           ? _value.pinned
           // ignore: cast_nullable_to_non_nullable
@@ -295,15 +295,15 @@ class _$VideoResourceCWProxyImpl implements _$VideoResourceCWProxy {
           permissions == const $CopyWithPlaceholder() || permissions == null
           ? _value.permissions
           // ignore: cast_nullable_to_non_nullable
-          : permissions as VideoLike200ResponsePermissions,
+          : permissions as VideoResourcePermissions,
       audio: audio == const $CopyWithPlaceholder() || audio == null
           ? _value.audio
           // ignore: cast_nullable_to_non_nullable
-          : audio as VideoLike200ResponseAudio,
+          : audio as VideoResourceAudio,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as VideoLike200ResponseMeta,
+          : meta as VideoResourceMeta,
       createdAt: createdAt == const $CopyWithPlaceholder() || createdAt == null
           ? _value.createdAt
           // ignore: cast_nullable_to_non_nullable
@@ -361,7 +361,7 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           id: $checkedConvert('id', (v) => v as String),
           account: $checkedConvert(
             'account',
-            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
+            (v) => BlockedAccountResourceAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),
@@ -373,8 +373,7 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           isLocal: $checkedConvert('is_local', (v) => v as bool),
           media: $checkedConvert(
             'media',
-            (v) =>
-                VideoLike200ResponseMedia.fromJson(v as Map<String, dynamic>),
+            (v) => VideoResourceMedia.fromJson(v as Map<String, dynamic>),
           ),
           pinned: $checkedConvert('pinned', (v) => v as bool),
           likes: $checkedConvert('likes', (v) => (v as num).toInt()),
@@ -397,18 +396,15 @@ VideoResource _$VideoResourceFromJson(Map<String, dynamic> json) =>
           ),
           permissions: $checkedConvert(
             'permissions',
-            (v) => VideoLike200ResponsePermissions.fromJson(
-              v as Map<String, dynamic>,
-            ),
+            (v) => VideoResourcePermissions.fromJson(v as Map<String, dynamic>),
           ),
           audio: $checkedConvert(
             'audio',
-            (v) =>
-                VideoLike200ResponseAudio.fromJson(v as Map<String, dynamic>),
+            (v) => VideoResourceAudio.fromJson(v as Map<String, dynamic>),
           ),
           meta: $checkedConvert(
             'meta',
-            (v) => VideoLike200ResponseMeta.fromJson(v as Map<String, dynamic>),
+            (v) => VideoResourceMeta.fromJson(v as Map<String, dynamic>),
           ),
           createdAt: $checkedConvert('created_at', (v) => v as String),
         );

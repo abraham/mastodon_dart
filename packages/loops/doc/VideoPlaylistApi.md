@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **videoPlaylistShow**
-> PlaylistsStore200Response videoPlaylistShow(id)
+> PlaylistsStore videoPlaylistShow(id)
 
 
 
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistsStore**](PlaylistsStore.md)
 
 ### Authorization
 
@@ -55,7 +55,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videos**
-> PlaylistVideos200Response videos(id)
+> PlaylistVideos videos(id)
 
 
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistVideos200Response**](PlaylistVideos200Response.md)
+[**PlaylistVideos**](PlaylistVideos.md)
 
 ### Authorization
 

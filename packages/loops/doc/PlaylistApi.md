@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 
 # **playlistAddVideo**
-> AccountHideSuggestion200Response playlistAddVideo(playlist, playlistAddVideoRequest)
+> AccountHideSuggestion playlistAddVideo(playlist, playlistAddVideoRequest)
 
 
 
@@ -52,7 +52,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 
@@ -103,7 +103,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistRemoveVideo**
-> AccountHideSuggestion200Response playlistRemoveVideo(playlist, video)
+> AccountHideSuggestion playlistRemoveVideo(playlist, video)
 
 
 
@@ -132,7 +132,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 
@@ -146,7 +146,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistReorder**
-> AccountHideSuggestion200Response playlistReorder(playlist, playlistReorderRequest)
+> AccountHideSuggestion playlistReorder(playlist, playlistReorderRequest)
 
 
 
@@ -175,7 +175,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 
@@ -189,7 +189,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistVideos**
-> PlaylistVideos200Response playlistVideos(playlist, limit)
+> PlaylistVideos playlistVideos(playlist, limit)
 
 
 
@@ -218,7 +218,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistVideos200Response**](PlaylistVideos200Response.md)
+[**PlaylistVideos**](PlaylistVideos.md)
 
 ### Authorization
 
@@ -267,12 +267,12 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: application/json
+ - **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsIndex**
-> PlaylistsIndex200Response playlistsIndex(search, sortField, sortDirection, limit)
+> PlaylistsIndex playlistsIndex(search, sortField, sortDirection, limit)
 
 
 
@@ -305,7 +305,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsIndex200Response**](PlaylistsIndex200Response.md)
+[**PlaylistsIndex**](PlaylistsIndex.md)
 
 ### Authorization
 
@@ -319,7 +319,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsShow**
-> PlaylistsStore200Response playlistsShow(playlist)
+> PlaylistsStore playlistsShow(playlist)
 
 
 
@@ -346,7 +346,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistsStore**](PlaylistsStore.md)
 
 ### Authorization
 
@@ -360,7 +360,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsStore**
-> PlaylistsStore200Response playlistsStore(createPlaylistRequest)
+> PlaylistsStore playlistsStore(createPlaylistRequest)
 
 
 
@@ -387,7 +387,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistsStore**](PlaylistsStore.md)
 
 ### Authorization
 
@@ -401,7 +401,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **playlistsUpdate**
-> PlaylistsStore200Response playlistsUpdate(playlist, playlistsUpdateRequest)
+> PlaylistsStore playlistsUpdate(playlist, playlistsUpdateRequest)
 
 
 
@@ -430,7 +430,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsStore200Response**](PlaylistsStore200Response.md)
+[**PlaylistsStore**](PlaylistsStore.md)
 
 ### Authorization
 
@@ -444,7 +444,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **reorderPlaylistOrder**
-> AccountHideSuggestion200Response reorderPlaylistOrder(reorderPlaylistOrderRequest)
+> AccountHideSuggestion reorderPlaylistOrder(reorderPlaylistOrderRequest)
 
 
 
@@ -471,7 +471,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 

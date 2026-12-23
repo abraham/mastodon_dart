@@ -9,10 +9,10 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/search_get_users200_response.dart';
-import 'package:loops/src/model/search_remote_lookup200_response.dart';
+import 'package:loops/src/model/search_get_users.dart';
+import 'package:loops/src/model/search_remote_lookup.dart';
 import 'package:loops/src/model/search_remote_lookup_request.dart';
-import 'package:loops/src/model/search_remote_video_status200_response.dart';
+import 'package:loops/src/model/search_remote_video_status.dart';
 import 'package:loops/src/model/search_request.dart';
 import 'package:loops/src/model/search_result_resource.dart';
 
@@ -119,9 +119,9 @@ class SearchApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SearchGetUsers200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SearchGetUsers] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SearchGetUsers200Response>> searchGetUsers({
+  Future<Response<SearchGetUsers>> searchGetUsers({
     required SearchRequest searchRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -161,15 +161,15 @@ class SearchApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SearchGetUsers200Response? _responseData;
+    SearchGetUsers? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SearchGetUsers200Response, SearchGetUsers200Response>(
+          : deserialize<SearchGetUsers, SearchGetUsers>(
               rawData,
-              'SearchGetUsers200Response',
+              'SearchGetUsers',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -182,7 +182,7 @@ class SearchApi {
       );
     }
 
-    return Response<SearchGetUsers200Response>(
+    return Response<SearchGetUsers>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -206,9 +206,9 @@ class SearchApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SearchRemoteLookup200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SearchRemoteLookup] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SearchRemoteLookup200Response>> searchRemoteLookup({
+  Future<Response<SearchRemoteLookup>> searchRemoteLookup({
     required SearchRemoteLookupRequest searchRemoteLookupRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -248,16 +248,17 @@ class SearchApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SearchRemoteLookup200Response? _responseData;
+    SearchRemoteLookup? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SearchRemoteLookup200Response,
-              SearchRemoteLookup200Response
-            >(rawData, 'SearchRemoteLookup200Response', growable: true);
+          : deserialize<SearchRemoteLookup, SearchRemoteLookup>(
+              rawData,
+              'SearchRemoteLookup',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -268,7 +269,7 @@ class SearchApi {
       );
     }
 
-    return Response<SearchRemoteLookup200Response>(
+    return Response<SearchRemoteLookup>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -292,9 +293,9 @@ class SearchApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SearchRemoteVideoStatus200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SearchRemoteVideoStatus] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SearchRemoteVideoStatus200Response>> searchRemoteVideoStatus({
+  Future<Response<SearchRemoteVideoStatus>> searchRemoteVideoStatus({
     required String apId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -322,16 +323,17 @@ class SearchApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SearchRemoteVideoStatus200Response? _responseData;
+    SearchRemoteVideoStatus? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              SearchRemoteVideoStatus200Response,
-              SearchRemoteVideoStatus200Response
-            >(rawData, 'SearchRemoteVideoStatus200Response', growable: true);
+          : deserialize<SearchRemoteVideoStatus, SearchRemoteVideoStatus>(
+              rawData,
+              'SearchRemoteVideoStatus',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -342,7 +344,7 @@ class SearchApi {
       );
     }
 
-    return Response<SearchRemoteVideoStatus200Response>(
+    return Response<SearchRemoteVideoStatus>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

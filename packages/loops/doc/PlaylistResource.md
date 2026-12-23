@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **videosCount** | **int** |  | 
 **createdAt** | [**DateTime**](DateTime.md) |  | 
 **updatedAt** | [**DateTime**](DateTime.md) |  | 
-**profile** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
+**profile** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

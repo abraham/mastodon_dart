@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **authRegisterApp**
-> AuthRegisterApp200Response authRegisterApp(authRegisterAppRequest)
+> AuthRegisterApp authRegisterApp(authRegisterAppRequest)
 
 
 
@@ -41,7 +41,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AuthRegisterApp200Response**](AuthRegisterApp200Response.md)
+[**AuthRegisterApp**](AuthRegisterApp.md)
 
 ### Authorization
 
@@ -55,7 +55,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authVerifyTwoFactor**
-> AuthVerifyTwoFactor200Response authVerifyTwoFactor(authVerifyTwoFactorRequest)
+> AuthVerifyTwoFactor authVerifyTwoFactor(authVerifyTwoFactorRequest)
 
 
 
@@ -82,7 +82,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AuthVerifyTwoFactor200Response**](AuthVerifyTwoFactor200Response.md)
+[**AuthVerifyTwoFactor**](AuthVerifyTwoFactor.md)
 
 ### Authorization
 

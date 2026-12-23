@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 
 # **studioAnalyticsComments**
-> StudioAnalyticsVideoViews200Response studioAnalyticsComments()
+> StudioAnalyticsVideoViews studioAnalyticsComments()
 
 
 
@@ -42,7 +42,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsVideoViews200Response**](StudioAnalyticsVideoViews200Response.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 
@@ -56,7 +56,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsLikes**
-> StudioAnalyticsVideoViews200Response studioAnalyticsLikes()
+> StudioAnalyticsVideoViews studioAnalyticsLikes()
 
 
 
@@ -79,7 +79,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsVideoViews200Response**](StudioAnalyticsVideoViews200Response.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 
@@ -93,7 +93,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsNewFollowers**
-> StudioAnalyticsVideoViews200Response studioAnalyticsNewFollowers()
+> StudioAnalyticsVideoViews studioAnalyticsNewFollowers()
 
 
 
@@ -116,7 +116,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsVideoViews200Response**](StudioAnalyticsVideoViews200Response.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 
@@ -130,7 +130,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsProfileLinks**
-> AccountGetSystemNotification200Response studioAnalyticsProfileLinks()
+> AccountGetSystemNotification studioAnalyticsProfileLinks()
 
 
 
@@ -153,7 +153,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
+[**AccountGetSystemNotification**](AccountGetSystemNotification.md)
 
 ### Authorization
 
@@ -167,7 +167,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsShares**
-> StudioAnalyticsVideoViews200Response studioAnalyticsShares()
+> StudioAnalyticsVideoViews studioAnalyticsShares()
 
 
 
@@ -190,7 +190,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsVideoViews200Response**](StudioAnalyticsVideoViews200Response.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 
@@ -241,7 +241,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioAnalyticsVideoViews**
-> StudioAnalyticsVideoViews200Response studioAnalyticsVideoViews()
+> StudioAnalyticsVideoViews studioAnalyticsVideoViews()
 
 
 
@@ -264,7 +264,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**StudioAnalyticsVideoViews200Response**](StudioAnalyticsVideoViews200Response.md)
+[**StudioAnalyticsVideoViews**](StudioAnalyticsVideoViews.md)
 
 ### Authorization
 

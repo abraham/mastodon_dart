@@ -30,7 +30,7 @@ Method | HTTP request | Description
 
 
 # **settingsBlockedAccountSearch**
-> SettingsBlockedAccountSearch200Response settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
+> SettingsBlockedAccountSearch settingsBlockedAccountSearch(settingsBlockedAccountSearchRequest)
 
 
 
@@ -57,7 +57,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
+[**SettingsBlockedAccountSearch**](SettingsBlockedAccountSearch.md)
 
 ### Authorization
 
@@ -71,7 +71,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsBlockedAccounts**
-> SettingsBlockedAccounts200Response settingsBlockedAccounts(q)
+> SettingsBlockedAccounts settingsBlockedAccounts(q)
 
 
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccounts200Response**](SettingsBlockedAccounts200Response.md)
+[**SettingsBlockedAccounts**](SettingsBlockedAccounts.md)
 
 ### Authorization
 
@@ -149,7 +149,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDeleteAccount**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
+> AccountMarkAllNotificationsAsRead settingsConfirmDeleteAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -176,7 +176,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -190,7 +190,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmDisableAccount**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
+> AccountMarkAllNotificationsAsRead settingsConfirmDisableAccount(settingsConfirmDisableAccountRequest)
 
 
 
@@ -217,7 +217,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -231,7 +231,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsConfirmTwoFactor**
-> AccountMarkAllNotificationsAsRead200Response settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
+> AccountMarkAllNotificationsAsRead settingsConfirmTwoFactor(settingsConfirmTwoFactorRequest)
 
 
 
@@ -258,7 +258,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -309,7 +309,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsDisableTwoFactor**
-> AccountMarkAllNotificationsAsRead200Response settingsDisableTwoFactor()
+> AccountMarkAllNotificationsAsRead settingsDisableTwoFactor()
 
 
 
@@ -332,7 +332,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -420,7 +420,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsSetBirthdate**
-> AccountMarkAllNotificationsAsRead200Response settingsSetBirthdate(settingsSetBirthdateRequest)
+> AccountMarkAllNotificationsAsRead settingsSetBirthdate(settingsSetBirthdateRequest)
 
 
 
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -660,7 +660,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **settingsUpdatePassword**
-> AccountMarkAllNotificationsAsRead200Response settingsUpdatePassword(updateAccountPassword)
+> AccountMarkAllNotificationsAsRead settingsUpdatePassword(updateAccountPassword)
 
 
 
@@ -687,7 +687,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 

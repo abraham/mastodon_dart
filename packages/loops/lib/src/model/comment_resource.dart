@@ -4,8 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:loops/src/model/media_attachment_resource.dart';
+import 'package:loops/src/model/blocked_account_resource_account.dart';
 import 'package:loops/src/model/mention.dart';
-import 'package:loops/src/model/video_store_comment_like200_response_account.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -69,7 +69,7 @@ class CommentResource {
   final String vId;
 
   @JsonKey(name: r'account', required: true, includeIfNull: false)
-  final VideoStoreCommentLike200ResponseAccount account;
+  final BlockedAccountResourceAccount account;
 
   @JsonKey(name: r'caption', required: true, includeIfNull: true)
   final String? caption;

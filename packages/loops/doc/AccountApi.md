@@ -44,7 +44,7 @@ Method | HTTP request | Description
 
 
 # **accountBlock**
-> AccountBlock200Response accountBlock(id)
+> AccountBlock accountBlock(id)
 
 
 
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountBlock200Response**](AccountBlock200Response.md)
+[**AccountBlock**](AccountBlock.md)
 
 ### Authorization
 
@@ -85,7 +85,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountDisablePushNotifications**
-> AccountMarkAllNotificationsAsRead200Response accountDisablePushNotifications()
+> AccountMarkAllNotificationsAsRead accountDisablePushNotifications()
 
 
 
@@ -108,7 +108,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -122,7 +122,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountEnablePushNotifications**
-> AccountMarkAllNotificationsAsRead200Response accountEnablePushNotifications(accountEnablePushNotificationsRequest)
+> AccountMarkAllNotificationsAsRead accountEnablePushNotifications(accountEnablePushNotificationsRequest)
 
 
 
@@ -149,7 +149,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -204,7 +204,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountFollowers**
-> AccountFollowers200Response accountFollowers(id, search, cursor)
+> AccountFollowers accountFollowers(id, search, cursor)
 
 
 
@@ -235,7 +235,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountFollowers200Response**](AccountFollowers200Response.md)
+[**AccountFollowers**](AccountFollowers.md)
 
 ### Authorization
 
@@ -249,7 +249,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountFollowing**
-> AccountFollowing200Response accountFollowing(id, search, cursor)
+> AccountFollowing accountFollowing(id, search, cursor)
 
 
 
@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountFollowing200Response**](AccountFollowing200Response.md)
+[**AccountFollowing**](AccountFollowing.md)
 
 ### Authorization
 
@@ -294,7 +294,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountFriends**
-> AccountFollowing200Response accountFriends(id, search, cursor)
+> AccountFollowing accountFriends(id, search, cursor)
 
 
 
@@ -325,7 +325,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountFollowing200Response**](AccountFollowing200Response.md)
+[**AccountFollowing**](AccountFollowing.md)
 
 ### Authorization
 
@@ -528,7 +528,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountGetSystemNotification**
-> AccountGetSystemNotification200Response accountGetSystemNotification(id)
+> AccountGetSystemNotification accountGetSystemNotification(id)
 
 
 
@@ -555,7 +555,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
+[**AccountGetSystemNotification**](AccountGetSystemNotification.md)
 
 ### Authorization
 
@@ -569,7 +569,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountHideSuggestion**
-> AccountHideSuggestion200Response accountHideSuggestion(accountHideSuggestionRequest)
+> AccountHideSuggestion accountHideSuggestion(accountHideSuggestionRequest)
 
 
 
@@ -596,7 +596,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 
@@ -610,7 +610,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountMarkAllNotificationsAsRead**
-> AccountMarkAllNotificationsAsRead200Response accountMarkAllNotificationsAsRead(accountMarkAllNotificationsAsReadRequest)
+> AccountMarkAllNotificationsAsRead accountMarkAllNotificationsAsRead(accountMarkAllNotificationsAsReadRequest)
 
 
 
@@ -637,7 +637,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -651,7 +651,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountMarkNotificationAsRead**
-> AccountMarkNotificationAsRead200Response accountMarkNotificationAsRead(id)
+> AccountMarkNotificationAsRead accountMarkNotificationAsRead(id)
 
 
 
@@ -678,7 +678,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkNotificationAsRead200Response**](AccountMarkNotificationAsRead200Response.md)
+[**AccountMarkNotificationAsRead**](AccountMarkNotificationAsRead.md)
 
 ### Authorization
 
@@ -729,7 +729,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountNotifications**
-> AccountNotifications200Response accountNotifications(type)
+> AccountNotifications accountNotifications(type)
 
 
 
@@ -756,7 +756,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountNotifications200Response**](AccountNotifications200Response.md)
+[**AccountNotifications**](AccountNotifications.md)
 
 ### Authorization
 
@@ -852,7 +852,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountSuggestedFollows**
-> AccountSuggestedFollows200Response accountSuggestedFollows(id)
+> AccountSuggestedFollows accountSuggestedFollows(id)
 
 
 
@@ -879,7 +879,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountSuggestedFollows200Response**](AccountSuggestedFollows200Response.md)
+[**AccountSuggestedFollows**](AccountSuggestedFollows.md)
 
 ### Authorization
 
@@ -893,7 +893,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUnblock**
-> AccountBlock200Response accountUnblock(id)
+> AccountBlock accountUnblock(id)
 
 
 
@@ -920,7 +920,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountBlock200Response**](AccountBlock200Response.md)
+[**AccountBlock**](AccountBlock.md)
 
 ### Authorization
 
@@ -1016,7 +1016,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountUnhideSuggestion**
-> AccountHideSuggestion200Response accountUnhideSuggestion(accountHideSuggestionRequest)
+> AccountHideSuggestion accountUnhideSuggestion(accountHideSuggestionRequest)
 
 
 
@@ -1043,7 +1043,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountHideSuggestion200Response**](AccountHideSuggestion200Response.md)
+[**AccountHideSuggestion**](AccountHideSuggestion.md)
 
 ### Authorization
 
@@ -1180,7 +1180,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **accountVideoLikes**
-> AccountVideoLikes200Response accountVideoLikes(cursor, limit)
+> AccountVideoLikes accountVideoLikes(cursor, limit)
 
 
 
@@ -1209,7 +1209,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountVideoLikes200Response**](AccountVideoLikes200Response.md)
+[**AccountVideoLikes**](AccountVideoLikes.md)
 
 ### Authorization
 
@@ -1223,7 +1223,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getAccountInfo**
-> SelfAccountInfo200Response getAccountInfo(id)
+> SelfAccountInfo getAccountInfo(id)
 
 
 
@@ -1250,7 +1250,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SelfAccountInfo200Response**](SelfAccountInfo200Response.md)
+[**SelfAccountInfo**](SelfAccountInfo.md)
 
 ### Authorization
 
@@ -1305,7 +1305,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **selfAccountInfo**
-> SelfAccountInfo200Response selfAccountInfo()
+> SelfAccountInfo selfAccountInfo()
 
 
 
@@ -1328,7 +1328,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**SelfAccountInfo200Response**](SelfAccountInfo200Response.md)
+[**SelfAccountInfo**](SelfAccountInfo.md)
 
 ### Authorization
 

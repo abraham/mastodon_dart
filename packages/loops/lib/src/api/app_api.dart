@@ -9,7 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_hide_suggestion200_response.dart';
+import 'package:loops/src/model/account_hide_suggestion.dart';
 
 class AppApi {
   final Dio _dio;
@@ -27,9 +27,9 @@ class AppApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountHideSuggestion] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountHideSuggestion200Response>> handleLogout({
+  Future<Response<AccountHideSuggestion>> handleLogout({
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -53,16 +53,17 @@ class AppApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountHideSuggestion200Response? _responseData;
+    AccountHideSuggestion? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              AccountHideSuggestion200Response,
-              AccountHideSuggestion200Response
-            >(rawData, 'AccountHideSuggestion200Response', growable: true);
+          : deserialize<AccountHideSuggestion, AccountHideSuggestion>(
+              rawData,
+              'AccountHideSuggestion',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -73,7 +74,7 @@ class AppApi {
       );
     }
 
-    return Response<AccountHideSuggestion200Response>(
+    return Response<AccountHideSuggestion>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

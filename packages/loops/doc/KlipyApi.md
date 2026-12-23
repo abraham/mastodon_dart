@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **klipySearch**
-> KlipySearch200Response klipySearch(type, page, limit)
+> KlipySearch klipySearch(type, page, limit)
 
 
 
@@ -45,7 +45,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**KlipySearch200Response**](KlipySearch200Response.md)
+[**KlipySearch**](KlipySearch.md)
 
 ### Authorization
 
@@ -59,7 +59,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **klipyTrending**
-> KlipyTrending200Response klipyTrending(type, page, limit)
+> KlipyTrending klipyTrending(type, page, limit)
 
 
 
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**KlipyTrending200Response**](KlipyTrending200Response.md)
+[**KlipyTrending**](KlipyTrending.md)
 
 ### Authorization
 

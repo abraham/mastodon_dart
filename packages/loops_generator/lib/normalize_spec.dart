@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Rewrites the parts of the published Loops spec that the Dart generator
 /// cannot represent, or that disagree with what a Loops server returns.
 ///
@@ -22,6 +24,8 @@ Map<String, dynamic> normalizeSpec(Map<String, dynamic> spec) {
     }
   }
   _shortenOperationIds(spec);
+  _dropErrorBodies(spec);
+  _nameResponses(spec);
 
   // The server validates this as an image file; the spec says it is a string.
   final upload = schemas['StoreVideoRequest'];
@@ -55,6 +59,56 @@ void _shortenOperationIds(Map<String, dynamic> spec) {
           throw StateError('Two operations would be named $name');
         }
       }
+    }
+  }
+}
+
+/// Removes the bodies of error responses.
+///
+/// No method returns them, since errors are thrown with the decoded JSON, but
+/// the generator would still add a class for each.
+void _dropErrorBodies(Map<String, dynamic> spec) {
+  for (final path in _map(spec['paths']).values) {
+    for (final operation in _map(path).values.whereType<Map>()) {
+      for (final MapEntry(:key, :value) in _map(
+        operation['responses'],
+      ).entries) {
+        if (!key.startsWith('2')) _map(value).remove('content');
+      }
+    }
+  }
+  for (final response in _map(_map(spec['components'])['responses']).values) {
+    _map(response).remove('content');
+  }
+}
+
+/// Names the object that each operation returns after its method.
+///
+/// The generator would add the status to the name, such as
+/// `AccountBlock200Response`. Operations that return the same object share the
+/// name of the first one, as they do in the generator.
+void _nameResponses(Map<String, dynamic> spec) {
+  final schemas = _map(_map(spec['components'])['schemas']);
+  final names = <String, String>{};
+  for (final path in _map(spec['paths']).values) {
+    for (final operation in _map(path).values.whereType<Map>()) {
+      final response = _map(_map(operation['responses'])['200']);
+      final body = _map(_map(response['content'])['application/json']);
+      final schema = _map(body['schema']);
+      if (!_isObject(schema)) continue;
+
+      final name = names.putIfAbsent(jsonEncode(schema), () {
+        final name = (operation['operationId'] as String)
+            .split('.')
+            .map((part) => part[0].toUpperCase() + part.substring(1))
+            .join();
+        if (schemas.containsKey(name)) {
+          throw StateError('The spec already has a schema named $name');
+        }
+        schemas[name] = schema;
+        return name;
+      });
+      body['schema'] = <String, dynamic>{r'$ref': '#/components/schemas/$name'};
     }
   }
 }

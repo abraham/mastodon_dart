@@ -55,7 +55,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **getSoundFeed**
-> GetSoundFeed200Response getSoundFeed(id, key, cursor)
+> GetSoundFeed getSoundFeed(id, key, cursor)
 
 
 
@@ -86,7 +86,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetSoundFeed200Response**](GetSoundFeed200Response.md)
+[**GetSoundFeed**](GetSoundFeed.md)
 
 ### Authorization
 

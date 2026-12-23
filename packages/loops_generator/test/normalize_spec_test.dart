@@ -136,6 +136,59 @@ void main() {
     );
   });
 
+  test('names returned objects after their method', () {
+    Map<String, dynamic> operation(String id, Map<String, dynamic> body) => {
+      'get': {
+        'operationId': id,
+        'responses': {
+          '200': {
+            'content': {
+              'application/json': {'schema': body},
+            },
+          },
+          '403': {
+            'description': 'Forbidden',
+            'content': {
+              'application/json': {
+                'schema': _object({
+                  'error': {'type': 'string'},
+                }),
+              },
+            },
+          },
+        },
+      },
+    };
+    final page = _object({
+      'data': {'type': 'integer'},
+    });
+    final other = _object({
+      'id': {'type': 'integer'},
+    });
+    final spec = normalizeSpec({
+      'paths': <String, dynamic>{
+        '/v1/a': operation('account.accountFollowers', page),
+        '/v1/b': operation('video.like', other),
+        '/v1/c': operation('feed.getFollowingFeed', page),
+      },
+      'components': <String, dynamic>{'schemas': <String, dynamic>{}},
+    });
+
+    expect((spec['components'] as Map)['schemas'], {
+      'AccountFollowers': page,
+      'VideoLike': other,
+    });
+    expect(_responseSchema(spec, '/v1/a'), {
+      r'$ref': '#/components/schemas/AccountFollowers',
+    });
+    // The same object keeps the first name.
+    expect(_responseSchema(spec, '/v1/c'), _responseSchema(spec, '/v1/a'));
+    final responses =
+        (((spec['paths'] as Map)['/v1/a'] as Map)['get'] as Map)['responses']
+            as Map;
+    expect(responses['403'], {'description': 'Forbidden'});
+  });
+
   test('the checked-in snapshot is normalized', () {
     final source = File('loops_openapi.json').readAsStringSync();
     final spec = jsonDecode(source) as Map<String, dynamic>;
@@ -164,14 +217,23 @@ Map<String, dynamic> _normalizeBody(Map<String, dynamic> schema) {
   final spec =
       jsonDecode(jsonEncode(normalizeSpec(_spec(schema))))
           as Map<String, dynamic>;
-  return (((((((spec['paths'] as Map)['/v1/test'] as Map)['get']
-                          as Map)['responses']
-                      as Map)['200']
-                  as Map)['content']
-              as Map)['application/json']
-          as Map)['schema']
-      as Map<String, dynamic>;
+  final body = _responseSchema(spec, '/v1/test');
+  // Objects are moved to a named schema.
+  return switch (body[r'$ref']) {
+    final String ref =>
+      ((spec['components'] as Map)['schemas'] as Map)[ref.split('/').last]
+          as Map<String, dynamic>,
+    _ => body,
+  };
 }
+
+Map<String, dynamic> _responseSchema(Map<String, dynamic> spec, String path) =>
+    (((((((spec['paths'] as Map)[path] as Map)['get'] as Map)['responses']
+                        as Map)['200']
+                    as Map)['content']
+                as Map)['application/json']
+            as Map)['schema']
+        as Map<String, dynamic>;
 
 Map<String, dynamic> _spec(
   Map<String, dynamic> body, [
@@ -182,6 +244,7 @@ Map<String, dynamic> _spec(
             'paths': {
               '/v1/test': {
                 'get': {
+                  'operationId': 'test.show',
                   'responses': {
                     '200': {
                       'content': {

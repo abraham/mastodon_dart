@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **vId** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
+**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
 **caption** | **String** |  | 
 **replies** | **int** |  | 
 **children** | **List&lt;Object&gt;** |  | 

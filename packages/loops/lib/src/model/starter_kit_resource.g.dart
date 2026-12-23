@@ -31,7 +31,7 @@ abstract class _$StarterKitResourceCWProxy {
 
   StarterKitResource isOwner(bool isOwner);
 
-  StarterKitResource creator(VideoStoreCommentLike200ResponseAccount creator);
+  StarterKitResource creator(BlockedAccountResourceAccount creator);
 
   StarterKitResource uses(int uses);
 
@@ -72,7 +72,7 @@ abstract class _$StarterKitResourceCWProxy {
     String createdAt,
     String updatedAt,
     bool isOwner,
-    VideoStoreCommentLike200ResponseAccount creator,
+    BlockedAccountResourceAccount creator,
     int uses,
     int totalAccounts,
     int approvedAccounts,
@@ -132,7 +132,7 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
   StarterKitResource isOwner(bool isOwner) => call(isOwner: isOwner);
 
   @override
-  StarterKitResource creator(VideoStoreCommentLike200ResponseAccount creator) =>
+  StarterKitResource creator(BlockedAccountResourceAccount creator) =>
       call(creator: creator);
 
   @override
@@ -255,7 +255,7 @@ class _$StarterKitResourceCWProxyImpl implements _$StarterKitResourceCWProxy {
       creator: creator == const $CopyWithPlaceholder() || creator == null
           ? _value.creator
           // ignore: cast_nullable_to_non_nullable
-          : creator as VideoStoreCommentLike200ResponseAccount,
+          : creator as BlockedAccountResourceAccount,
       uses: uses == const $CopyWithPlaceholder() || uses == null
           ? _value.uses
           // ignore: cast_nullable_to_non_nullable
@@ -359,7 +359,7 @@ StarterKitResource _$StarterKitResourceFromJson(Map<String, dynamic> json) =>
           isOwner: $checkedConvert('is_owner', (v) => v as bool),
           creator: $checkedConvert(
             'creator',
-            (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
+            (v) => BlockedAccountResourceAccount.fromJson(
               v as Map<String, dynamic>,
             ),
           ),

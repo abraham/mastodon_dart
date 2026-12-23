@@ -63,7 +63,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchGetUsers**
-> SearchGetUsers200Response searchGetUsers(searchRequest)
+> SearchGetUsers searchGetUsers(searchRequest)
 
 
 
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchGetUsers200Response**](SearchGetUsers200Response.md)
+[**SearchGetUsers**](SearchGetUsers.md)
 
 ### Authorization
 
@@ -104,7 +104,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchRemoteLookup**
-> SearchRemoteLookup200Response searchRemoteLookup(searchRemoteLookupRequest)
+> SearchRemoteLookup searchRemoteLookup(searchRemoteLookupRequest)
 
 
 
@@ -131,7 +131,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchRemoteLookup200Response**](SearchRemoteLookup200Response.md)
+[**SearchRemoteLookup**](SearchRemoteLookup.md)
 
 ### Authorization
 
@@ -145,7 +145,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **searchRemoteVideoStatus**
-> SearchRemoteVideoStatus200Response searchRemoteVideoStatus(apId)
+> SearchRemoteVideoStatus searchRemoteVideoStatus(apId)
 
 
 
@@ -172,7 +172,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SearchRemoteVideoStatus200Response**](SearchRemoteVideoStatus200Response.md)
+[**SearchRemoteVideoStatus**](SearchRemoteVideoStatus.md)
 
 ### Authorization
 

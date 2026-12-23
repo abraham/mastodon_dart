@@ -7,9 +7,7 @@ part of 'blocked_account_resource.dart';
 // **************************************************************************
 
 abstract class _$BlockedAccountResourceCWProxy {
-  BlockedAccountResource account(
-    VideoStoreCommentLike200ResponseAccount account,
-  );
+  BlockedAccountResource account(BlockedAccountResourceAccount account);
 
   BlockedAccountResource blockedAt(DateTime? blockedAt);
 
@@ -22,7 +20,7 @@ abstract class _$BlockedAccountResourceCWProxy {
   /// BlockedAccountResource(...).copyWith(id: 12, name: "My name")
   /// ```
   BlockedAccountResource call({
-    VideoStoreCommentLike200ResponseAccount account,
+    BlockedAccountResourceAccount account,
     DateTime? blockedAt,
   });
 }
@@ -36,9 +34,8 @@ class _$BlockedAccountResourceCWProxyImpl
   final BlockedAccountResource _value;
 
   @override
-  BlockedAccountResource account(
-    VideoStoreCommentLike200ResponseAccount account,
-  ) => call(account: account);
+  BlockedAccountResource account(BlockedAccountResourceAccount account) =>
+      call(account: account);
 
   @override
   BlockedAccountResource blockedAt(DateTime? blockedAt) =>
@@ -61,7 +58,7 @@ class _$BlockedAccountResourceCWProxyImpl
       account: account == const $CopyWithPlaceholder() || account == null
           ? _value.account
           // ignore: cast_nullable_to_non_nullable
-          : account as VideoStoreCommentLike200ResponseAccount,
+          : account as BlockedAccountResourceAccount,
       blockedAt: blockedAt == const $CopyWithPlaceholder()
           ? _value.blockedAt
           // ignore: cast_nullable_to_non_nullable
@@ -89,9 +86,7 @@ BlockedAccountResource _$BlockedAccountResourceFromJson(
   final val = BlockedAccountResource(
     account: $checkedConvert(
       'account',
-      (v) => VideoStoreCommentLike200ResponseAccount.fromJson(
-        v as Map<String, dynamic>,
-      ),
+      (v) => BlockedAccountResourceAccount.fromJson(v as Map<String, dynamic>),
     ),
     blockedAt: $checkedConvert(
       'blocked_at',

@@ -9,20 +9,20 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/account_get_system_notification200_response.dart';
-import 'package:loops/src/model/playlists_index200_response.dart';
-import 'package:loops/src/model/self_account_feed200_response.dart';
-import 'package:loops/src/model/video_store_comment_reply_update200_response.dart';
-import 'package:loops/src/model/video_unhide_comment200_response.dart';
-import 'package:loops/src/model/web_public_account_followers200_response.dart';
-import 'package:loops/src/model/web_public_account_following200_response.dart';
-import 'package:loops/src/model/web_public_comments200_response.dart';
-import 'package:loops/src/model/web_public_get_account_info_by_username200_response.dart';
-import 'package:loops/src/model/web_public_get_kits_by_hashtag200_response.dart';
-import 'package:loops/src/model/web_public_get_reply_by_id200_response.dart';
-import 'package:loops/src/model/web_public_get_starter_kits_browse200_response.dart';
-import 'package:loops/src/model/web_public_get_video_tags200_response.dart';
-import 'package:loops/src/model/web_public_show_video200_response.dart';
+import 'package:loops/src/model/account_get_system_notification.dart';
+import 'package:loops/src/model/playlists_index.dart';
+import 'package:loops/src/model/self_account_feed.dart';
+import 'package:loops/src/model/video_store_comment_reply_update.dart';
+import 'package:loops/src/model/video_unhide_comment.dart';
+import 'package:loops/src/model/web_public_account_followers.dart';
+import 'package:loops/src/model/web_public_account_following.dart';
+import 'package:loops/src/model/web_public_comments.dart';
+import 'package:loops/src/model/web_public_get_account_info_by_username.dart';
+import 'package:loops/src/model/web_public_get_kits_by_hashtag.dart';
+import 'package:loops/src/model/web_public_get_reply_by_id.dart';
+import 'package:loops/src/model/web_public_get_starter_kits_browse.dart';
+import 'package:loops/src/model/web_public_get_video_tags.dart';
+import 'package:loops/src/model/web_public_show_video.dart';
 
 class WebPublicApi {
   final Dio _dio;
@@ -41,10 +41,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification200Response] as data
+  /// Returns a [Future] containing a [Response] with a [AccountGetSystemNotification] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<AccountGetSystemNotification200Response>>
-  getPublicSystemNotification({
+  Future<Response<AccountGetSystemNotification>> getPublicSystemNotification({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -74,20 +73,16 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    AccountGetSystemNotification200Response? _responseData;
+    AccountGetSystemNotification? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              AccountGetSystemNotification200Response,
-              AccountGetSystemNotification200Response
-            >(
-              rawData,
-              'AccountGetSystemNotification200Response',
-              growable: true,
-            );
+              AccountGetSystemNotification,
+              AccountGetSystemNotification
+            >(rawData, 'AccountGetSystemNotification', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -98,7 +93,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<AccountGetSystemNotification200Response>(
+    return Response<AccountGetSystemNotification>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -122,10 +117,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicAccountFollowers200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicAccountFollowers] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicAccountFollowers200Response>>
-  webPublicAccountFollowers({
+  Future<Response<WebPublicAccountFollowers>> webPublicAccountFollowers({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -155,16 +149,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicAccountFollowers200Response? _responseData;
+    WebPublicAccountFollowers? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicAccountFollowers200Response,
-              WebPublicAccountFollowers200Response
-            >(rawData, 'WebPublicAccountFollowers200Response', growable: true);
+          : deserialize<WebPublicAccountFollowers, WebPublicAccountFollowers>(
+              rawData,
+              'WebPublicAccountFollowers',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -175,7 +170,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicAccountFollowers200Response>(
+    return Response<WebPublicAccountFollowers>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -199,10 +194,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicAccountFollowing200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicAccountFollowing] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicAccountFollowing200Response>>
-  webPublicAccountFollowing({
+  Future<Response<WebPublicAccountFollowing>> webPublicAccountFollowing({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -232,16 +226,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicAccountFollowing200Response? _responseData;
+    WebPublicAccountFollowing? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicAccountFollowing200Response,
-              WebPublicAccountFollowing200Response
-            >(rawData, 'WebPublicAccountFollowing200Response', growable: true);
+          : deserialize<WebPublicAccountFollowing, WebPublicAccountFollowing>(
+              rawData,
+              'WebPublicAccountFollowing',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -252,7 +247,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicAccountFollowing200Response>(
+    return Response<WebPublicAccountFollowing>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -276,9 +271,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [PlaylistsIndex200Response] as data
+  /// Returns a [Future] containing a [Response] with a [PlaylistsIndex] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<PlaylistsIndex200Response>> webPublicAccountPlaylists({
+  Future<Response<PlaylistsIndex>> webPublicAccountPlaylists({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -308,15 +303,15 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    PlaylistsIndex200Response? _responseData;
+    PlaylistsIndex? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<PlaylistsIndex200Response, PlaylistsIndex200Response>(
+          : deserialize<PlaylistsIndex, PlaylistsIndex>(
               rawData,
-              'PlaylistsIndex200Response',
+              'PlaylistsIndex',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -329,7 +324,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<PlaylistsIndex200Response>(
+    return Response<PlaylistsIndex>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -417,9 +412,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicComments200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicComments] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicComments200Response>> webPublicComments({
+  Future<Response<WebPublicComments>> webPublicComments({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -449,16 +444,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicComments200Response? _responseData;
+    WebPublicComments? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicComments200Response,
-              WebPublicComments200Response
-            >(rawData, 'WebPublicComments200Response', growable: true);
+          : deserialize<WebPublicComments, WebPublicComments>(
+              rawData,
+              'WebPublicComments',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -469,7 +465,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicComments200Response>(
+    return Response<WebPublicComments>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -494,10 +490,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentReplyUpdate200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoStoreCommentReplyUpdate] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoStoreCommentReplyUpdate200Response>>
-  webPublicCommentsThread({
+  Future<Response<VideoStoreCommentReplyUpdate>> webPublicCommentsThread({
     required String id,
     required int cr,
     CancelToken? cancelToken,
@@ -531,20 +526,16 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoStoreCommentReplyUpdate200Response? _responseData;
+    VideoStoreCommentReplyUpdate? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              VideoStoreCommentReplyUpdate200Response,
-              VideoStoreCommentReplyUpdate200Response
-            >(
-              rawData,
-              'VideoStoreCommentReplyUpdate200Response',
-              growable: true,
-            );
+              VideoStoreCommentReplyUpdate,
+              VideoStoreCommentReplyUpdate
+            >(rawData, 'VideoStoreCommentReplyUpdate', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -555,7 +546,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<VideoStoreCommentReplyUpdate200Response>(
+    return Response<VideoStoreCommentReplyUpdate>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -580,9 +571,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [SelfAccountFeed200Response] as data
+  /// Returns a [Future] containing a [Response] with a [SelfAccountFeed] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<SelfAccountFeed200Response>> webPublicGetAccountFeed({
+  Future<Response<SelfAccountFeed>> webPublicGetAccountFeed({
     required String id,
     String? sort,
     CancelToken? cancelToken,
@@ -616,15 +607,15 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    SelfAccountFeed200Response? _responseData;
+    SelfAccountFeed? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<SelfAccountFeed200Response, SelfAccountFeed200Response>(
+          : deserialize<SelfAccountFeed, SelfAccountFeed>(
               rawData,
-              'SelfAccountFeed200Response',
+              'SelfAccountFeed',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -637,7 +628,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<SelfAccountFeed200Response>(
+    return Response<SelfAccountFeed>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -661,9 +652,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicGetAccountInfoByUsername200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicGetAccountInfoByUsername] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicGetAccountInfoByUsername200Response>>
+  Future<Response<WebPublicGetAccountInfoByUsername>>
   webPublicGetAccountInfoByUsername({
     required String id,
     CancelToken? cancelToken,
@@ -694,20 +685,16 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicGetAccountInfoByUsername200Response? _responseData;
+    WebPublicGetAccountInfoByUsername? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              WebPublicGetAccountInfoByUsername200Response,
-              WebPublicGetAccountInfoByUsername200Response
-            >(
-              rawData,
-              'WebPublicGetAccountInfoByUsername200Response',
-              growable: true,
-            );
+              WebPublicGetAccountInfoByUsername,
+              WebPublicGetAccountInfoByUsername
+            >(rawData, 'WebPublicGetAccountInfoByUsername', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -718,7 +705,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicGetAccountInfoByUsername200Response>(
+    return Response<WebPublicGetAccountInfoByUsername>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -743,9 +730,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [VideoUnhideComment200Response] as data
+  /// Returns a [Future] containing a [Response] with a [VideoUnhideComment] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<VideoUnhideComment200Response>> webPublicGetCommentById({
+  Future<Response<VideoUnhideComment>> webPublicGetCommentById({
     required String videoId,
     required String commentId,
     CancelToken? cancelToken,
@@ -783,16 +770,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    VideoUnhideComment200Response? _responseData;
+    VideoUnhideComment? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              VideoUnhideComment200Response,
-              VideoUnhideComment200Response
-            >(rawData, 'VideoUnhideComment200Response', growable: true);
+          : deserialize<VideoUnhideComment, VideoUnhideComment>(
+              rawData,
+              'VideoUnhideComment',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -803,7 +791,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<VideoUnhideComment200Response>(
+    return Response<VideoUnhideComment>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -893,10 +881,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicGetKitsByHashtag200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicGetKitsByHashtag] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicGetKitsByHashtag200Response>>
-  webPublicGetKitsByHashtag({
+  Future<Response<WebPublicGetKitsByHashtag>> webPublicGetKitsByHashtag({
     required String tag,
     String? sort,
     String? cursor,
@@ -930,16 +917,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicGetKitsByHashtag200Response? _responseData;
+    WebPublicGetKitsByHashtag? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicGetKitsByHashtag200Response,
-              WebPublicGetKitsByHashtag200Response
-            >(rawData, 'WebPublicGetKitsByHashtag200Response', growable: true);
+          : deserialize<WebPublicGetKitsByHashtag, WebPublicGetKitsByHashtag>(
+              rawData,
+              'WebPublicGetKitsByHashtag',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -950,7 +938,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicGetKitsByHashtag200Response>(
+    return Response<WebPublicGetKitsByHashtag>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1108,9 +1096,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicGetReplyById200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicGetReplyById] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicGetReplyById200Response>> webPublicGetReplyById({
+  Future<Response<WebPublicGetReplyById>> webPublicGetReplyById({
     required String videoId,
     required String replyId,
     CancelToken? cancelToken,
@@ -1148,16 +1136,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicGetReplyById200Response? _responseData;
+    WebPublicGetReplyById? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicGetReplyById200Response,
-              WebPublicGetReplyById200Response
-            >(rawData, 'WebPublicGetReplyById200Response', growable: true);
+          : deserialize<WebPublicGetReplyById, WebPublicGetReplyById>(
+              rawData,
+              'WebPublicGetReplyById',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1168,7 +1157,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicGetReplyById200Response>(
+    return Response<WebPublicGetReplyById>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1516,9 +1505,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicGetStarterKitsBrowse200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicGetStarterKitsBrowse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicGetStarterKitsBrowse200Response>>
+  Future<Response<WebPublicGetStarterKitsBrowse>>
   webPublicGetStarterKitsBrowse({
     String? sort,
     int? limit,
@@ -1557,20 +1546,16 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicGetStarterKitsBrowse200Response? _responseData;
+    WebPublicGetStarterKitsBrowse? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              WebPublicGetStarterKitsBrowse200Response,
-              WebPublicGetStarterKitsBrowse200Response
-            >(
-              rawData,
-              'WebPublicGetStarterKitsBrowse200Response',
-              growable: true,
-            );
+              WebPublicGetStarterKitsBrowse,
+              WebPublicGetStarterKitsBrowse
+            >(rawData, 'WebPublicGetStarterKitsBrowse', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1581,7 +1566,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicGetStarterKitsBrowse200Response>(
+    return Response<WebPublicGetStarterKitsBrowse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1671,9 +1656,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicGetVideoTags200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicGetVideoTags] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicGetVideoTags200Response>> webPublicGetVideoTags({
+  Future<Response<WebPublicGetVideoTags>> webPublicGetVideoTags({
     required String id,
     String? cursor,
     int? limit,
@@ -1711,16 +1696,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicGetVideoTags200Response? _responseData;
+    WebPublicGetVideoTags? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicGetVideoTags200Response,
-              WebPublicGetVideoTags200Response
-            >(rawData, 'WebPublicGetVideoTags200Response', growable: true);
+          : deserialize<WebPublicGetVideoTags, WebPublicGetVideoTags>(
+              rawData,
+              'WebPublicGetVideoTags',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1731,7 +1717,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicGetVideoTags200Response>(
+    return Response<WebPublicGetVideoTags>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1890,9 +1876,9 @@ class WebPublicApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [WebPublicShowVideo200Response] as data
+  /// Returns a [Future] containing a [Response] with a [WebPublicShowVideo] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<WebPublicShowVideo200Response>> webPublicShowVideo({
+  Future<Response<WebPublicShowVideo>> webPublicShowVideo({
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1922,16 +1908,17 @@ class WebPublicApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    WebPublicShowVideo200Response? _responseData;
+    WebPublicShowVideo? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<
-              WebPublicShowVideo200Response,
-              WebPublicShowVideo200Response
-            >(rawData, 'WebPublicShowVideo200Response', growable: true);
+          : deserialize<WebPublicShowVideo, WebPublicShowVideo>(
+              rawData,
+              'WebPublicShowVideo',
+              growable: true,
+            );
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -1942,7 +1929,7 @@ class WebPublicApi {
       );
     }
 
-    return Response<WebPublicShowVideo200Response>(
+    return Response<WebPublicShowVideo>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

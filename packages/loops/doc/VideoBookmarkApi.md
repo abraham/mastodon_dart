@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 
 # **bookmarks**
-> GetAccountFeedWithCursor200Response bookmarks(sort, limit)
+> GetAccountFeedWithCursor bookmarks(sort, limit)
 
 
 
@@ -42,7 +42,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**GetAccountFeedWithCursor200Response**](GetAccountFeedWithCursor200Response.md)
+[**GetAccountFeedWithCursor**](GetAccountFeedWithCursor.md)
 
 ### Authorization
 

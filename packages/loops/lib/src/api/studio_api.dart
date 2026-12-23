@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
-import 'package:loops/src/model/studio_get_available_videos_for_playlists200_response.dart';
-import 'package:loops/src/model/studio_get_posts200_response.dart';
+import 'package:loops/src/model/studio_get_available_videos_for_playlists.dart';
+import 'package:loops/src/model/studio_get_posts.dart';
 
 class StudioApi {
   final Dio _dio;
@@ -32,9 +32,9 @@ class StudioApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioGetAvailableVideosForPlaylists200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StudioGetAvailableVideosForPlaylists] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioGetAvailableVideosForPlaylists200Response>>
+  Future<Response<StudioGetAvailableVideosForPlaylists>>
   studioGetAvailableVideosForPlaylists({
     String? search,
     int? limit,
@@ -71,20 +71,16 @@ class StudioApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioGetAvailableVideosForPlaylists200Response? _responseData;
+    StudioGetAvailableVideosForPlaylists? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
           : deserialize<
-              StudioGetAvailableVideosForPlaylists200Response,
-              StudioGetAvailableVideosForPlaylists200Response
-            >(
-              rawData,
-              'StudioGetAvailableVideosForPlaylists200Response',
-              growable: true,
-            );
+              StudioGetAvailableVideosForPlaylists,
+              StudioGetAvailableVideosForPlaylists
+            >(rawData, 'StudioGetAvailableVideosForPlaylists', growable: true);
     } catch (error, stackTrace) {
       throw DioException(
         requestOptions: _response.requestOptions,
@@ -95,7 +91,7 @@ class StudioApi {
       );
     }
 
-    return Response<StudioGetAvailableVideosForPlaylists200Response>(
+    return Response<StudioGetAvailableVideosForPlaylists>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -124,9 +120,9 @@ class StudioApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [StudioGetPosts200Response] as data
+  /// Returns a [Future] containing a [Response] with a [StudioGetPosts] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<StudioGetPosts200Response>> studioGetPosts({
+  Future<Response<StudioGetPosts>> studioGetPosts({
     String? search,
     int? limit,
     String? sortField,
@@ -166,15 +162,15 @@ class StudioApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    StudioGetPosts200Response? _responseData;
+    StudioGetPosts? _responseData;
 
     try {
       final rawData = _response.data;
       _responseData = rawData == null
           ? null
-          : deserialize<StudioGetPosts200Response, StudioGetPosts200Response>(
+          : deserialize<StudioGetPosts, StudioGetPosts>(
               rawData,
-              'StudioGetPosts200Response',
+              'StudioGetPosts',
               growable: true,
             );
     } catch (error, stackTrace) {
@@ -187,7 +183,7 @@ class StudioApi {
       );
     }
 
-    return Response<StudioGetPosts200Response>(
+    return Response<StudioGetPosts>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

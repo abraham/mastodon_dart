@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **id** | **String** |  | 
 **vId** | **String** |  | 
 **pId** | **String** |  | 
-**account** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
+**account** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
 **caption** | **String** |  | 
 **likes** | **int** |  | 
 **shares** | **int** |  | 

@@ -40,7 +40,7 @@ Method | HTTP request | Description
 
 
 # **showVideoHistory**
-> ShowVideoHistory200Response showVideoHistory(id)
+> ShowVideoHistory showVideoHistory(id)
 
 
 
@@ -67,7 +67,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ShowVideoHistory200Response**](ShowVideoHistory200Response.md)
+[**ShowVideoHistory**](ShowVideoHistory.md)
 
 ### Authorization
 
@@ -81,7 +81,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **showVideoLikes**
-> ShowVideoLikes200Response showVideoLikes(id)
+> ShowVideoLikes showVideoLikes(id)
 
 
 
@@ -108,7 +108,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ShowVideoLikes200Response**](ShowVideoLikes200Response.md)
+[**ShowVideoLikes**](ShowVideoLikes.md)
 
 ### Authorization
 
@@ -122,7 +122,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **showVideoShares**
-> ShowVideoShares200Response showVideoShares(id)
+> ShowVideoShares showVideoShares(id)
 
 
 
@@ -149,7 +149,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ShowVideoShares200Response**](ShowVideoShares200Response.md)
+[**ShowVideoShares**](ShowVideoShares.md)
 
 ### Authorization
 
@@ -163,7 +163,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoBookmark**
-> VideoLike200Response videoBookmark(id)
+> VideoLike videoBookmark(id)
 
 
 
@@ -190,7 +190,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoLike**](VideoLike.md)
 
 ### Authorization
 
@@ -204,7 +204,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDeleteComment**
-> AccountMarkAllNotificationsAsRead200Response videoDeleteComment(vid, id)
+> AccountMarkAllNotificationsAsRead videoDeleteComment(vid, id)
 
 
 
@@ -233,7 +233,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -247,7 +247,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDeleteCommentReply**
-> AccountMarkAllNotificationsAsRead200Response videoDeleteCommentReply(vid, pid, id)
+> AccountMarkAllNotificationsAsRead videoDeleteCommentReply(vid, pid, id)
 
 
 
@@ -278,7 +278,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -292,7 +292,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoDestroy**
-> AccountMarkAllNotificationsAsRead200Response videoDestroy(id)
+> AccountMarkAllNotificationsAsRead videoDestroy(id)
 
 Remove the specified resource from db/storage
 
@@ -319,7 +319,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -333,7 +333,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoHideComment**
-> AccountMarkAllNotificationsAsRead200Response videoHideComment(vid, id)
+> AccountMarkAllNotificationsAsRead videoHideComment(vid, id)
 
 
 
@@ -362,7 +362,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -376,7 +376,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoHideCommentReply**
-> AccountMarkAllNotificationsAsRead200Response videoHideCommentReply(vid, pid, id)
+> AccountMarkAllNotificationsAsRead videoHideCommentReply(vid, pid, id)
 
 
 
@@ -407,7 +407,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -421,7 +421,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoLike**
-> VideoLike200Response videoLike(id)
+> VideoLike videoLike(id)
 
 Like a video
 
@@ -448,7 +448,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoLike**](VideoLike.md)
 
 ### Authorization
 
@@ -462,7 +462,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowAutocompleteAccounts**
-> SettingsBlockedAccountSearch200Response videoShowAutocompleteAccounts(q, limit)
+> SettingsBlockedAccountSearch videoShowAutocompleteAccounts(q, limit)
 
 
 
@@ -491,7 +491,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SettingsBlockedAccountSearch200Response**](SettingsBlockedAccountSearch200Response.md)
+[**SettingsBlockedAccountSearch**](SettingsBlockedAccountSearch.md)
 
 ### Authorization
 
@@ -505,7 +505,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowAutocompleteTags**
-> VideoShowAutocompleteTags200Response videoShowAutocompleteTags(q, limit)
+> VideoShowAutocompleteTags videoShowAutocompleteTags(q, limit)
 
 
 
@@ -534,7 +534,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoShowAutocompleteTags200Response**](VideoShowAutocompleteTags200Response.md)
+[**VideoShowAutocompleteTags**](VideoShowAutocompleteTags.md)
 
 ### Authorization
 
@@ -548,7 +548,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentReplyHistory**
-> VideoShowCommentReplyHistory200Response videoShowCommentReplyHistory(vid, cid, id)
+> VideoShowCommentReplyHistory videoShowCommentReplyHistory(vid, cid, id)
 
 
 
@@ -579,7 +579,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoShowCommentReplyHistory200Response**](VideoShowCommentReplyHistory200Response.md)
+[**VideoShowCommentReplyHistory**](VideoShowCommentReplyHistory.md)
 
 ### Authorization
 
@@ -593,7 +593,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowCommentsHistory**
-> VideoShowCommentsHistory200Response videoShowCommentsHistory(vid, cid)
+> VideoShowCommentsHistory videoShowCommentsHistory(vid, cid)
 
 
 
@@ -622,7 +622,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoShowCommentsHistory200Response**](VideoShowCommentsHistory200Response.md)
+[**VideoShowCommentsHistory**](VideoShowCommentsHistory.md)
 
 ### Authorization
 
@@ -636,7 +636,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoShowHiddenComments**
-> VideoStoreCommentUpdate200Response videoShowHiddenComments(id)
+> VideoStoreCommentUpdate videoShowHiddenComments(id)
 
 
 
@@ -663,7 +663,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
+[**VideoStoreCommentUpdate**](VideoStoreCommentUpdate.md)
 
 ### Authorization
 
@@ -677,7 +677,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStore**
-> AccountMarkAllNotificationsAsRead200Response videoStore(video, thumbnail, description, commentState, canDownload, canComment, canDuet, canStitch, canEmbed, isSensitive, altText, containsAi, containsAd, lang)
+> AccountMarkAllNotificationsAsRead videoStore(video, thumbnail, description, commentState, canDownload, canComment, canDuet, canStitch, canEmbed, isSensitive, altText, containsAi, containsAd, lang)
 
 Store a newly created resource in storage
 
@@ -730,7 +730,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountMarkAllNotificationsAsRead200Response**](AccountMarkAllNotificationsAsRead200Response.md)
+[**AccountMarkAllNotificationsAsRead**](AccountMarkAllNotificationsAsRead.md)
 
 ### Authorization
 
@@ -744,7 +744,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreComment**
-> VideoStoreComment200Response videoStoreComment(vid, storeCommentRequest)
+> VideoStoreComment videoStoreComment(vid, storeCommentRequest)
 
 
 
@@ -773,7 +773,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreComment200Response**](VideoStoreComment200Response.md)
+[**VideoStoreComment**](VideoStoreComment.md)
 
 ### Authorization
 
@@ -787,7 +787,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentLike**
-> VideoStoreCommentLike200Response videoStoreCommentLike(vid, id)
+> VideoStoreCommentLike videoStoreCommentLike(vid, id)
 
 
 
@@ -816,7 +816,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentLike200Response**](VideoStoreCommentLike200Response.md)
+[**VideoStoreCommentLike**](VideoStoreCommentLike.md)
 
 ### Authorization
 
@@ -830,7 +830,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentMedia**
-> VideoStoreCommentUpdate200Response videoStoreCommentMedia(vid, storeCommentMediaRequest)
+> VideoStoreCommentUpdate videoStoreCommentMedia(vid, storeCommentMediaRequest)
 
 
 
@@ -859,7 +859,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
+[**VideoStoreCommentUpdate**](VideoStoreCommentUpdate.md)
 
 ### Authorization
 
@@ -873,7 +873,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyLike**
-> VideoStoreCommentReplyLike200Response videoStoreCommentReplyLike(vid, pid, id)
+> VideoStoreCommentReplyLike videoStoreCommentReplyLike(vid, pid, id)
 
 
 
@@ -904,7 +904,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyLike200Response**](VideoStoreCommentReplyLike200Response.md)
+[**VideoStoreCommentReplyLike**](VideoStoreCommentReplyLike.md)
 
 ### Authorization
 
@@ -918,7 +918,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyUnlike**
-> VideoStoreCommentReplyUnlike200Response videoStoreCommentReplyUnlike(vid, pid, id)
+> VideoStoreCommentReplyUnlike videoStoreCommentReplyUnlike(vid, pid, id)
 
 
 
@@ -949,7 +949,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUnlike200Response**](VideoStoreCommentReplyUnlike200Response.md)
+[**VideoStoreCommentReplyUnlike**](VideoStoreCommentReplyUnlike.md)
 
 ### Authorization
 
@@ -963,7 +963,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentReplyUpdate**
-> VideoStoreCommentReplyUpdate200Response videoStoreCommentReplyUpdate(vid, storeCommentReplyUpdateRequest)
+> VideoStoreCommentReplyUpdate videoStoreCommentReplyUpdate(vid, storeCommentReplyUpdateRequest)
 
 
 
@@ -992,7 +992,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUpdate200Response**](VideoStoreCommentReplyUpdate200Response.md)
+[**VideoStoreCommentReplyUpdate**](VideoStoreCommentReplyUpdate.md)
 
 ### Authorization
 
@@ -1006,7 +1006,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentUnlike**
-> VideoStoreCommentUnlike200Response videoStoreCommentUnlike(vid, id)
+> VideoStoreCommentUnlike videoStoreCommentUnlike(vid, id)
 
 
 
@@ -1035,7 +1035,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUnlike200Response**](VideoStoreCommentUnlike200Response.md)
+[**VideoStoreCommentUnlike**](VideoStoreCommentUnlike.md)
 
 ### Authorization
 
@@ -1049,7 +1049,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoStoreCommentUpdate**
-> VideoStoreCommentUpdate200Response videoStoreCommentUpdate(vid, storeCommentUpdateRequest)
+> VideoStoreCommentUpdate videoStoreCommentUpdate(vid, storeCommentUpdateRequest)
 
 
 
@@ -1078,7 +1078,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentUpdate200Response**](VideoStoreCommentUpdate200Response.md)
+[**VideoStoreCommentUpdate**](VideoStoreCommentUpdate.md)
 
 ### Authorization
 
@@ -1092,7 +1092,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnbookmark**
-> VideoLike200Response videoUnbookmark(id)
+> VideoLike videoUnbookmark(id)
 
 
 
@@ -1119,7 +1119,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoLike**](VideoLike.md)
 
 ### Authorization
 
@@ -1133,7 +1133,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnhideComment**
-> VideoUnhideComment200Response videoUnhideComment(vid, id)
+> VideoUnhideComment videoUnhideComment(vid, id)
 
 
 
@@ -1162,7 +1162,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnhideComment200Response**](VideoUnhideComment200Response.md)
+[**VideoUnhideComment**](VideoUnhideComment.md)
 
 ### Authorization
 
@@ -1176,7 +1176,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **videoUnlike**
-> VideoLike200Response videoUnlike(id)
+> VideoLike videoUnlike(id)
 
 Unlike a video
 
@@ -1203,7 +1203,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoLike200Response**](VideoLike200Response.md)
+[**VideoLike**](VideoLike.md)
 
 ### Authorization
 

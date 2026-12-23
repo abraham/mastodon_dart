@@ -9,9 +9,9 @@ part of 'search_result_resource.dart';
 abstract class _$SearchResultResourceCWProxy {
   SearchResultResource data(SearchResultResourceData data);
 
-  SearchResultResource links(AccountFollowers200ResponseLinks links);
+  SearchResultResource links(SearchResultResourceLinks links);
 
-  SearchResultResource meta(AccountVideoLikes200ResponseMeta meta);
+  SearchResultResource meta(SearchResultResourceMeta meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -23,8 +23,8 @@ abstract class _$SearchResultResourceCWProxy {
   /// ```
   SearchResultResource call({
     SearchResultResourceData data,
-    AccountFollowers200ResponseLinks links,
-    AccountVideoLikes200ResponseMeta meta,
+    SearchResultResourceLinks links,
+    SearchResultResourceMeta meta,
   });
 }
 
@@ -40,12 +40,11 @@ class _$SearchResultResourceCWProxyImpl
   SearchResultResource data(SearchResultResourceData data) => call(data: data);
 
   @override
-  SearchResultResource links(AccountFollowers200ResponseLinks links) =>
+  SearchResultResource links(SearchResultResourceLinks links) =>
       call(links: links);
 
   @override
-  SearchResultResource meta(AccountVideoLikes200ResponseMeta meta) =>
-      call(meta: meta);
+  SearchResultResource meta(SearchResultResourceMeta meta) => call(meta: meta);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -69,11 +68,11 @@ class _$SearchResultResourceCWProxyImpl
       links: links == const $CopyWithPlaceholder() || links == null
           ? _value.links
           // ignore: cast_nullable_to_non_nullable
-          : links as AccountFollowers200ResponseLinks,
+          : links as SearchResultResourceLinks,
       meta: meta == const $CopyWithPlaceholder() || meta == null
           ? _value.meta
           // ignore: cast_nullable_to_non_nullable
-          : meta as AccountVideoLikes200ResponseMeta,
+          : meta as SearchResultResourceMeta,
     );
   }
 }
@@ -101,13 +100,11 @@ SearchResultResource _$SearchResultResourceFromJson(
     ),
     links: $checkedConvert(
       'links',
-      (v) =>
-          AccountFollowers200ResponseLinks.fromJson(v as Map<String, dynamic>),
+      (v) => SearchResultResourceLinks.fromJson(v as Map<String, dynamic>),
     ),
     meta: $checkedConvert(
       'meta',
-      (v) =>
-          AccountVideoLikes200ResponseMeta.fromJson(v as Map<String, dynamic>),
+      (v) => SearchResultResourceMeta.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

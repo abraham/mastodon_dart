@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **createdAt** | **String** |  | 
 **updatedAt** | **String** |  | 
 **isOwner** | **bool** |  | 
-**creator** | [**VideoStoreCommentLike200ResponseAccount**](VideoStoreCommentLike200ResponseAccount.md) |  | 
+**creator** | [**BlockedAccountResourceAccount**](BlockedAccountResourceAccount.md) |  | 
 **uses** | **int** |  | 
 **totalAccounts** | **int** |  | 
 **approvedAccounts** | **int** |  | 

@@ -38,7 +38,7 @@ Method | HTTP request | Description
 
 
 # **getPublicSystemNotification**
-> AccountGetSystemNotification200Response getPublicSystemNotification(id)
+> AccountGetSystemNotification getPublicSystemNotification(id)
 
 
 
@@ -65,7 +65,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**AccountGetSystemNotification200Response**](AccountGetSystemNotification200Response.md)
+[**AccountGetSystemNotification**](AccountGetSystemNotification.md)
 
 ### Authorization
 
@@ -79,7 +79,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountFollowers**
-> WebPublicAccountFollowers200Response webPublicAccountFollowers(id)
+> WebPublicAccountFollowers webPublicAccountFollowers(id)
 
 
 
@@ -106,7 +106,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicAccountFollowers200Response**](WebPublicAccountFollowers200Response.md)
+[**WebPublicAccountFollowers**](WebPublicAccountFollowers.md)
 
 ### Authorization
 
@@ -120,7 +120,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountFollowing**
-> WebPublicAccountFollowing200Response webPublicAccountFollowing(id)
+> WebPublicAccountFollowing webPublicAccountFollowing(id)
 
 
 
@@ -147,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicAccountFollowing200Response**](WebPublicAccountFollowing200Response.md)
+[**WebPublicAccountFollowing**](WebPublicAccountFollowing.md)
 
 ### Authorization
 
@@ -161,7 +161,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicAccountPlaylists**
-> PlaylistsIndex200Response webPublicAccountPlaylists(id)
+> PlaylistsIndex webPublicAccountPlaylists(id)
 
 
 
@@ -188,7 +188,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**PlaylistsIndex200Response**](PlaylistsIndex200Response.md)
+[**PlaylistsIndex**](PlaylistsIndex.md)
 
 ### Authorization
 
@@ -239,7 +239,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicComments**
-> WebPublicComments200Response webPublicComments(id)
+> WebPublicComments webPublicComments(id)
 
 Get video comments
 
@@ -266,7 +266,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicComments200Response**](WebPublicComments200Response.md)
+[**WebPublicComments**](WebPublicComments.md)
 
 ### Authorization
 
@@ -280,7 +280,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicCommentsThread**
-> VideoStoreCommentReplyUpdate200Response webPublicCommentsThread(id, cr)
+> VideoStoreCommentReplyUpdate webPublicCommentsThread(id, cr)
 
 Get video comment replies
 
@@ -309,7 +309,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoStoreCommentReplyUpdate200Response**](VideoStoreCommentReplyUpdate200Response.md)
+[**VideoStoreCommentReplyUpdate**](VideoStoreCommentReplyUpdate.md)
 
 ### Authorization
 
@@ -323,7 +323,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountFeed**
-> SelfAccountFeed200Response webPublicGetAccountFeed(id, sort)
+> SelfAccountFeed webPublicGetAccountFeed(id, sort)
 
 
 
@@ -352,7 +352,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**SelfAccountFeed200Response**](SelfAccountFeed200Response.md)
+[**SelfAccountFeed**](SelfAccountFeed.md)
 
 ### Authorization
 
@@ -366,7 +366,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetAccountInfoByUsername**
-> WebPublicGetAccountInfoByUsername200Response webPublicGetAccountInfoByUsername(id)
+> WebPublicGetAccountInfoByUsername webPublicGetAccountInfoByUsername(id)
 
 
 
@@ -393,7 +393,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetAccountInfoByUsername200Response**](WebPublicGetAccountInfoByUsername200Response.md)
+[**WebPublicGetAccountInfoByUsername**](WebPublicGetAccountInfoByUsername.md)
 
 ### Authorization
 
@@ -407,7 +407,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetCommentById**
-> VideoUnhideComment200Response webPublicGetCommentById(videoId, commentId)
+> VideoUnhideComment webPublicGetCommentById(videoId, commentId)
 
 
 
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**VideoUnhideComment200Response**](VideoUnhideComment200Response.md)
+[**VideoUnhideComment**](VideoUnhideComment.md)
 
 ### Authorization
 
@@ -487,7 +487,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetKitsByHashtag**
-> WebPublicGetKitsByHashtag200Response webPublicGetKitsByHashtag(tag, sort, cursor)
+> WebPublicGetKitsByHashtag webPublicGetKitsByHashtag(tag, sort, cursor)
 
 
 
@@ -518,7 +518,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetKitsByHashtag200Response**](WebPublicGetKitsByHashtag200Response.md)
+[**WebPublicGetKitsByHashtag**](WebPublicGetKitsByHashtag.md)
 
 ### Authorization
 
@@ -610,7 +610,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetReplyById**
-> WebPublicGetReplyById200Response webPublicGetReplyById(videoId, replyId)
+> WebPublicGetReplyById webPublicGetReplyById(videoId, replyId)
 
 
 
@@ -639,7 +639,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetReplyById200Response**](WebPublicGetReplyById200Response.md)
+[**WebPublicGetReplyById**](WebPublicGetReplyById.md)
 
 ### Authorization
 
@@ -838,7 +838,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetStarterKitsBrowse**
-> WebPublicGetStarterKitsBrowse200Response webPublicGetStarterKitsBrowse(sort, limit, tag, q, cursor)
+> WebPublicGetStarterKitsBrowse webPublicGetStarterKitsBrowse(sort, limit, tag, q, cursor)
 
 
 
@@ -873,7 +873,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetStarterKitsBrowse200Response**](WebPublicGetStarterKitsBrowse200Response.md)
+[**WebPublicGetStarterKitsBrowse**](WebPublicGetStarterKitsBrowse.md)
 
 ### Authorization
 
@@ -924,7 +924,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicGetVideoTags**
-> WebPublicGetVideoTags200Response webPublicGetVideoTags(id, cursor, limit)
+> WebPublicGetVideoTags webPublicGetVideoTags(id, cursor, limit)
 
 
 
@@ -955,7 +955,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicGetVideoTags200Response**](WebPublicGetVideoTags200Response.md)
+[**WebPublicGetVideoTags**](WebPublicGetVideoTags.md)
 
 ### Authorization
 
@@ -1047,7 +1047,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **webPublicShowVideo**
-> WebPublicShowVideo200Response webPublicShowVideo(id)
+> WebPublicShowVideo webPublicShowVideo(id)
 
 
 
@@ -1074,7 +1074,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WebPublicShowVideo200Response**](WebPublicShowVideo200Response.md)
+[**WebPublicShowVideo**](WebPublicShowVideo.md)
 
 ### Authorization
 

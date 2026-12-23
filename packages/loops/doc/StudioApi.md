@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **studioGetAvailableVideosForPlaylists**
-> StudioGetAvailableVideosForPlaylists200Response studioGetAvailableVideosForPlaylists(search, limit, sortField, sortDirection)
+> StudioGetAvailableVideosForPlaylists studioGetAvailableVideosForPlaylists(search, limit, sortField, sortDirection)
 
 
 
@@ -47,7 +47,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StudioGetAvailableVideosForPlaylists200Response**](StudioGetAvailableVideosForPlaylists200Response.md)
+[**StudioGetAvailableVideosForPlaylists**](StudioGetAvailableVideosForPlaylists.md)
 
 ### Authorization
 
@@ -61,7 +61,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **studioGetPosts**
-> StudioGetPosts200Response studioGetPosts(search, limit, sortField, sortDirection, filter, onlyEmbeds)
+> StudioGetPosts studioGetPosts(search, limit, sortField, sortDirection, filter, onlyEmbeds)
 
 
 
@@ -98,7 +98,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**StudioGetPosts200Response**](StudioGetPosts200Response.md)
+[**StudioGetPosts**](StudioGetPosts.md)
 
 ### Authorization
 
