@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -25,7 +25,7 @@ Show a hashtag and its associated information  Version history:  4.0.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -72,7 +72,7 @@ Feature the hashtag on your profile.  Version history:  4.4.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -119,7 +119,7 @@ Follow a hashtag. Posts containing a followed hashtag will be inserted into your
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -166,7 +166,7 @@ Stop featuring the hashtag on your profile.  Version history:  4.4.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -213,7 +213,7 @@ Unfollow a hashtag. Posts containing this hashtag will no longer be inserted int
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2

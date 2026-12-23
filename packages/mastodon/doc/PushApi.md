@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 ```
 
 All URIs are relative to *https://mastodon.example*
@@ -24,7 +24,7 @@ Add a Web Push API subscription to receive notifications. Each access token can 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -71,7 +71,7 @@ Removes the current Web Push API subscription.  Version history:  2.4.0 - added
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -113,7 +113,7 @@ View the PushSubscription currently associated with this access token.  Version 
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2
@@ -156,7 +156,7 @@ Updates the current push subscription. Only the data part can be updated. To cha
 
 ### Example
 ```dart
-import 'package:mastodon/api.dart';
+import 'package:mastodon/mastodon.dart';
 // TODO Configure OAuth2 access token for authorization: OAuth2
 //defaultApiClient.getAuthentication<OAuth>('OAuth2').accessToken = 'YOUR_ACCESS_TOKEN';
 // TODO Configure OAuth2 access token for authorization: OAuth2

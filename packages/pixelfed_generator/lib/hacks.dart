@@ -137,12 +137,6 @@ final hacks = [
     (_) => '\n',
     path: 'README.md',
   ),
-  Hack(
-    'Correct the import in the reference docs',
-    'package:pixelfed/api.dart',
-    (_) => 'package:pixelfed/pixelfed.dart',
-    path: 'doc',
-  ),
   for (final MapEntry(key: model, value: fields) in readers.entries) ...[
     Hack(
       'Import readers in $model',

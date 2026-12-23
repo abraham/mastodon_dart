@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -46,7 +46,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -89,7 +89,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -132,7 +132,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -175,7 +175,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -216,7 +216,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -259,7 +259,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -304,7 +304,7 @@ Remove the specified resource from db/storage
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -345,7 +345,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -388,7 +388,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -433,7 +433,7 @@ Like a video
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -474,7 +474,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String q = q_example; // String | 
@@ -517,7 +517,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String q = q_example; // String | 
@@ -560,7 +560,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -607,7 +607,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -652,7 +652,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -695,7 +695,7 @@ Store a newly created resource in storage
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final MultipartFile video = BINARY_DATA_HERE; // MultipartFile | 
@@ -762,7 +762,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -805,7 +805,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -848,7 +848,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -891,7 +891,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -936,7 +936,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -981,7 +981,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -1024,7 +1024,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -1067,7 +1067,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -1110,7 +1110,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -1151,7 +1151,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String vid = vid_example; // String | 
@@ -1194,7 +1194,7 @@ Unlike a video
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 
@@ -1235,7 +1235,7 @@ Update the specified resource in storage
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getVideoApi();
 final String id = id_example; // String | 

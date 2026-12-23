@@ -64,6 +64,10 @@ if [ -f "$HACKS" ]; then
   dart "$HACKS"
 fi
 
+# The generated docs import a file that doesn't exist.
+perl -pi -e "s|package:$CLIENT/api\\.dart|package:$CLIENT/$CLIENT.dart|" \
+  "packages/$CLIENT"/doc/*.md "packages/$CLIENT/README.md"
+
 cd "packages/${CLIENT}"
 
 dart run build_runner build

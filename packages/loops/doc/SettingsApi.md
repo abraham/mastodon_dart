@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -36,7 +36,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsBlockedAccountSearchRequest settingsBlockedAccountSearchRequest = ; // SettingsBlockedAccountSearchRequest | 
@@ -77,7 +77,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final String q = q_example; // String | 
@@ -120,7 +120,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -157,7 +157,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsConfirmDisableAccountRequest settingsConfirmDisableAccountRequest = ; // SettingsConfirmDisableAccountRequest | 
@@ -198,7 +198,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsConfirmDisableAccountRequest settingsConfirmDisableAccountRequest = ; // SettingsConfirmDisableAccountRequest | 
@@ -239,7 +239,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsConfirmTwoFactorRequest settingsConfirmTwoFactorRequest = ; // SettingsConfirmTwoFactorRequest | 
@@ -280,7 +280,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -317,7 +317,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -354,7 +354,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -391,7 +391,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -428,7 +428,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsSetBirthdateRequest settingsSetBirthdateRequest = ; // SettingsSetBirthdateRequest | 
@@ -469,7 +469,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -506,7 +506,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final UpdateProfileRequest updateProfileRequest = ; // UpdateProfileRequest | 
@@ -547,7 +547,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final UpdateProfileRequest updateProfileRequest = ; // UpdateProfileRequest | 
@@ -588,7 +588,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 
@@ -625,7 +625,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final MultipartFile avatar = BINARY_DATA_HERE; // MultipartFile | 
@@ -668,7 +668,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final UpdateAccountPassword updateAccountPassword = ; // UpdateAccountPassword | 
@@ -709,7 +709,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getSettingsApi();
 final SettingsUpdatePrivacyRequest settingsUpdatePrivacyRequest = ; // SettingsUpdatePrivacyRequest | 

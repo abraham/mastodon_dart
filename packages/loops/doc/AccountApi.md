@@ -2,7 +2,7 @@
 
 ## Load the API package
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 ```
 
 All URIs are relative to *https://loops.video/api*
@@ -50,7 +50,7 @@ Method | HTTP request | Description
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -91,7 +91,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -128,7 +128,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountEnablePushNotificationsRequest accountEnablePushNotificationsRequest = ; // AccountEnablePushNotificationsRequest | 
@@ -169,7 +169,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -210,7 +210,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -255,7 +255,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -300,7 +300,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -345,7 +345,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -382,7 +382,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -419,7 +419,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -456,7 +456,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -497,7 +497,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -534,7 +534,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -575,7 +575,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountHideSuggestionRequest accountHideSuggestionRequest = ; // AccountHideSuggestionRequest | 
@@ -616,7 +616,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountMarkAllNotificationsAsReadRequest accountMarkAllNotificationsAsReadRequest = ; // AccountMarkAllNotificationsAsReadRequest | 
@@ -657,7 +657,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -698,7 +698,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
@@ -735,7 +735,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String type = type_example; // String | 
@@ -778,7 +778,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountProfileLinkStoreRequest accountProfileLinkStoreRequest = ; // AccountProfileLinkStoreRequest | 
@@ -819,7 +819,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -860,7 +860,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -901,7 +901,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -942,7 +942,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -983,7 +983,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -1024,7 +1024,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountHideSuggestionRequest accountHideSuggestionRequest = ; // AccountHideSuggestionRequest | 
@@ -1065,7 +1065,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountUpdateContentSettingsRequest accountUpdateContentSettingsRequest = ; // AccountUpdateContentSettingsRequest | 
@@ -1106,7 +1106,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountUpdateEmbedSettingsRequest accountUpdateEmbedSettingsRequest = ; // AccountUpdateEmbedSettingsRequest | 
@@ -1147,7 +1147,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final AccountUpdateStarterKitsStatusRequest accountUpdateStarterKitsStatusRequest = ; // AccountUpdateStarterKitsStatusRequest | 
@@ -1188,7 +1188,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String cursor = cursor_example; // String | 
@@ -1231,7 +1231,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final String id = id_example; // String | 
@@ -1272,7 +1272,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 final int limit = 56; // int | 
@@ -1313,7 +1313,7 @@ No authorization required
 
 ### Example
 ```dart
-import 'package:loops/api.dart';
+import 'package:loops/loops.dart';
 
 final api = Loops().getAccountApi();
 
