@@ -1,0 +1,5 @@
+tags:
+  server:
+    skip: "Needs a test server. Run ./scripts/test_server mastodon from the repository root."
+  # Fails because of a bug in the client. Remove the tag when it's fixed.
+  known-bug:
