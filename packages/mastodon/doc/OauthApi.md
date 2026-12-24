@@ -36,7 +36,7 @@ final bool forceLogin = true; // bool | Forces the user to re-login, which is ne
 final String inviteCode = inviteCode_example; // String | Invitation code, to be used with `prompt=create` when following an invitation to sign-up. The invite code is the last path segment of Mastodon invite URLs of the form `https://example.com/invite/:invite_code`.
 final String lang = lang_example; // String | The ISO 639-1 two-letter language code to use while rendering the authorization form.
 final String prompt = prompt_example; // String | String (Enumerable, oneOf `create` or `login`). OpenID Connect `prompt`. `create` = Enter sign-up flow instead of log-in. If the user is already logged in, they will be asked to log out first. `login` = Require the user to log-in again. If they are already logged in, they will be asked to log out first.
-final String scope = scope_example; // String | List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`.
+final List<OAuthScope> scope = ; // List<OAuthScope> | List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`.
 final String state = state_example; // String | Arbitrary value to pass through to your server when the user authorizes or rejects the authorization request.
 
 try {
@@ -59,7 +59,7 @@ Name | Type | Description  | Notes
  **inviteCode** | **String**| Invitation code, to be used with `prompt=create` when following an invitation to sign-up. The invite code is the last path segment of Mastodon invite URLs of the form `https://example.com/invite/:invite_code`. | [optional] 
  **lang** | **String**| The ISO 639-1 two-letter language code to use while rendering the authorization form. | [optional] 
  **prompt** | **String**| String (Enumerable, oneOf `create` or `login`). OpenID Connect `prompt`. `create` = Enter sign-up flow instead of log-in. If the user is already logged in, they will be asked to log out first. `login` = Require the user to log-in again. If they are already logged in, they will be asked to log out first. | [optional] 
- **scope** | **String**| List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`. | [optional] [default to 'read']
+ **scope** | [**List&lt;OAuthScope&gt;**](OAuthScope.md)| List of requested [OAuth scopes], separated by spaces (or by pluses, if using query parameters). Must be a subset of `scopes` declared during app registration. If not provided, defaults to `read`. | [optional] [default to ["read"]]
  **state** | **String**| Arbitrary value to pass through to your server when the user authorizes or rejects the authorization request. | [optional] 
 
 ### Return type

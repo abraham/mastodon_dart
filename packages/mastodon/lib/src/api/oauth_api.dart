@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/model/o_auth_scope.dart';
 import 'package:mastodon/src/model/post_oauth_revoke_request.dart';
 import 'package:mastodon/src/model/post_oauth_token_request.dart';
 import 'package:mastodon/src/model/token.dart';
@@ -54,7 +55,7 @@ class OauthApi {
     String? inviteCode,
     String? lang,
     String? prompt,
-    String? scope = 'read',
+    List<OAuthScope>? scope,
     String? state,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -82,7 +83,7 @@ class OauthApi {
       if (inviteCode != null) r'invite_code': inviteCode,
       if (lang != null) r'lang': lang,
       if (prompt != null) r'prompt': prompt,
-      if (scope != null) r'scope': scope,
+      if (scope != null) r'scope': ListParam(scope, ListFormat.ssv),
       if (state != null) r'state': state,
     };
 
