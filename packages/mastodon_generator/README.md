@@ -15,7 +15,7 @@ From the root of this repository
 
 ## Hacks
 
-`lib/hacks.dart` is a set of patches applied to the generated code to fix issues with the OpenAPI spec or the generator. They should be upstreamed to the OpenAPI spec or the generator where possible.
+`lib/hacks.dart` is a set of patches applied to the generated code to fix issues with the OpenAPI spec or the generator. They should be upstreamed to the OpenAPI spec or the generator where possible. The code that applies them is in [generator_tools](../generator_tools/README.md).
 
 ## Templates
 

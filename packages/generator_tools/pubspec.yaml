@@ -1,0 +1,7 @@
+name: generator_tools
+publish_to: none
+environment:
+  sdk: ^3.9.0
+resolution: workspace
+dev_dependencies:
+  test: ^1.0.0

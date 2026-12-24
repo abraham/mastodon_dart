@@ -18,7 +18,7 @@ if [ ! -d "packages/$CLIENT" ]; then
   exit 1
 fi
 
-for package in "packages/${CLIENT}" "packages/${CLIENT}"_*; do
+for package in packages/generator_tools "packages/${CLIENT}" "packages/${CLIENT}"_*; do
   if [ -d "$package/test" ]; then
     echo "Testing $package"
     (cd "$package" && dart test)
