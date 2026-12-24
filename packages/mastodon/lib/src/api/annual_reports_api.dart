@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/wrapped_annual_reports.dart';
 
 class AnnualReportsApi {
@@ -45,7 +46,7 @@ class AnnualReportsApi {
       '{'
       r'year'
       '}',
-      Uri.encodeComponent(year.toString()),
+      encodePathParameter(year),
     );
     final _options = Options(
       method: r'GET',
@@ -130,7 +131,7 @@ class AnnualReportsApi {
       '{'
       r'year'
       '}',
-      Uri.encodeComponent(year.toString()),
+      encodePathParameter(year),
     );
     final _options = Options(
       method: r'GET',
@@ -263,7 +264,7 @@ class AnnualReportsApi {
       '{'
       r'year'
       '}',
-      Uri.encodeComponent(year.toString()),
+      encodePathParameter(year),
     );
     final _options = Options(
       method: r'POST',
@@ -318,7 +319,7 @@ class AnnualReportsApi {
       '{'
       r'year'
       '}',
-      Uri.encodeComponent(year.toString()),
+      encodePathParameter(year),
     );
     final _options = Options(
       method: r'POST',

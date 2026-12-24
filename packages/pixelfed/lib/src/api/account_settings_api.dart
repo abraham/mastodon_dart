@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/account.dart';
 import 'package:pixelfed/src/model/authorized_app.dart';
 import 'package:pixelfed/src/model/change_password_request.dart';
@@ -286,7 +287,7 @@ class AccountSettingsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -452,7 +453,7 @@ class AccountSettingsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -857,7 +858,7 @@ class AccountSettingsApi {
       '{'
       r'username'
       '}',
-      Uri.encodeComponent(username.toString()),
+      encodePathParameter(username),
     );
     final _options = Options(
       method: r'GET',
@@ -938,7 +939,7 @@ class AccountSettingsApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         );
     final _options = Options(
       method: r'POST',

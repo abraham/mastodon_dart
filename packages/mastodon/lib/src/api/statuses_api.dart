@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 
 import 'package:mastodon/create_status200_response.dart';
 import 'package:mastodon/create_status_request.dart';
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/account.dart';
 import 'package:mastodon/src/model/context.dart';
 import 'package:mastodon/src/model/post_status_reblog_request.dart';
@@ -158,7 +159,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -244,7 +245,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -325,7 +326,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -412,7 +413,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -504,7 +505,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -595,7 +596,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -693,7 +694,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -785,7 +786,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -955,7 +956,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1036,7 +1037,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1117,7 +1118,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1198,7 +1199,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1282,13 +1283,13 @@ class StatusesApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'quoting_status_id'
           '}',
-          Uri.encodeComponent(quotingStatusId.toString()),
+          encodePathParameter(quotingStatusId),
         );
     final _options = Options(
       method: r'POST',
@@ -1371,7 +1372,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1469,7 +1470,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1569,7 +1570,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1650,7 +1651,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1731,7 +1732,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1812,7 +1813,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1893,7 +1894,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1976,7 +1977,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PUT',
@@ -2074,7 +2075,7 @@ class StatusesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PUT',

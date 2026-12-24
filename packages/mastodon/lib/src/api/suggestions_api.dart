@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/account.dart';
 import 'package:mastodon/src/model/suggestion.dart';
 
@@ -46,7 +47,7 @@ class SuggestionsApi {
       '{'
       r'account_id'
       '}',
-      Uri.encodeComponent(accountId.toString()),
+      encodePathParameter(accountId),
     );
     final _options = Options(
       method: r'DELETE',

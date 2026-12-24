@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/add_collection_item_request.dart';
 import 'package:pixelfed/src/model/add_collection_items_v1_dot2_request.dart';
 import 'package:pixelfed/src/model/collected_by_removed.dart';
@@ -156,7 +157,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -349,7 +350,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -403,7 +404,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -457,7 +458,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -618,7 +619,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -706,7 +707,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -800,7 +801,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -892,7 +893,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -985,7 +986,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1078,7 +1079,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1169,7 +1170,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1428,7 +1429,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -1515,13 +1516,13 @@ class CollectionsApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'collection_id'
           '}',
-          Uri.encodeComponent(collectionId.toString()),
+          encodePathParameter(collectionId),
         );
     final _options = Options(
       method: r'DELETE',
@@ -1672,13 +1673,13 @@ class CollectionsApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'status_id'
           '}',
-          Uri.encodeComponent(statusId.toString()),
+          encodePathParameter(statusId),
         );
     final _options = Options(
       method: r'DELETE',
@@ -1764,7 +1765,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1959,7 +1960,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PATCH',
@@ -2060,7 +2061,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

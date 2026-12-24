@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/tag.dart';
 
 class TagsApi {
@@ -48,7 +49,7 @@ class TagsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -133,7 +134,7 @@ class TagsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -213,7 +214,7 @@ class TagsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

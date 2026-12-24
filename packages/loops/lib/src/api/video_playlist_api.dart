@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/playlist_result.dart';
 import 'package:loops/src/model/playlist_video_page.dart';
 
@@ -44,7 +45,7 @@ class VideoPlaylistApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -123,7 +124,7 @@ class VideoPlaylistApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',

@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/domain_block.dart';
 import 'package:mastodon/src/model/extended_description.dart';
 import 'package:mastodon/src/model/get_instance_activity200_response_inner.dart';
@@ -639,7 +640,7 @@ class InstanceApi {
       '{'
       r'date'
       '}',
-      Uri.encodeComponent(date.toString()),
+      encodePathParameter(date),
     );
     final _options = Options(
       method: r'GET',

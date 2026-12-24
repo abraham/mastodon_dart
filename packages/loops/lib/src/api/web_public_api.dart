@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/comment_reply_page.dart';
 import 'package:loops/src/model/comment_result.dart';
 import 'package:loops/src/model/playlist_page.dart';
@@ -56,7 +57,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -137,7 +138,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -214,7 +215,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -293,7 +294,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -441,7 +442,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -527,7 +528,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -612,7 +613,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -693,7 +694,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -772,13 +773,13 @@ class WebPublicApi {
           '{'
           r'videoId'
           '}',
-          Uri.encodeComponent(videoId.toString()),
+          encodePathParameter(videoId),
         )
         .replaceAll(
           '{'
           r'commentId'
           '}',
-          Uri.encodeComponent(commentId.toString()),
+          encodePathParameter(commentId),
         );
     final _options = Options(
       method: r'GET',
@@ -1138,13 +1139,13 @@ class WebPublicApi {
           '{'
           r'videoId'
           '}',
-          Uri.encodeComponent(videoId.toString()),
+          encodePathParameter(videoId),
         )
         .replaceAll(
           '{'
           r'replyId'
           '}',
-          Uri.encodeComponent(replyId.toString()),
+          encodePathParameter(replyId),
         );
     final _options = Options(
       method: r'GET',
@@ -1698,7 +1699,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1845,7 +1846,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1916,7 +1917,7 @@ class WebPublicApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',

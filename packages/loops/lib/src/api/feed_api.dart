@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/video_list.dart';
 import 'package:loops/src/model/video_page.dart';
 
@@ -50,7 +51,7 @@ class FeedApi {
       '{'
       r'profileId'
       '}',
-      Uri.encodeComponent(profileId.toString()),
+      encodePathParameter(profileId),
     );
     final _options = Options(
       method: r'GET',

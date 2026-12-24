@@ -8,6 +8,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 
+import 'package:pixelfed/src/api_util.dart';
+
 class ListsApi {
   final Dio _dio;
 
@@ -42,7 +44,7 @@ class ListsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',

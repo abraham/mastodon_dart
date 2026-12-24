@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/collection_with_accounts.dart';
 import 'package:mastodon/src/model/create_collection_request.dart';
 import 'package:mastodon/src/model/post_collection_items_request.dart';
@@ -145,7 +146,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -203,13 +204,13 @@ class CollectionsApi {
           '{'
           r'collection_id'
           '}',
-          Uri.encodeComponent(collectionId.toString()),
+          encodePathParameter(collectionId),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         );
     final _options = Options(
       method: r'DELETE',
@@ -264,7 +265,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -352,13 +353,13 @@ class CollectionsApi {
           '{'
           r'collection_id'
           '}',
-          Uri.encodeComponent(collectionId.toString()),
+          encodePathParameter(collectionId),
         )
         .replaceAll(
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         );
     final _options = Options(
       method: r'POST',
@@ -415,7 +416,7 @@ class CollectionsApi {
       '{'
       r'collection_id'
       '}',
-      Uri.encodeComponent(collectionId.toString()),
+      encodePathParameter(collectionId),
     );
     final _options = Options(
       method: r'POST',
@@ -517,7 +518,7 @@ class CollectionsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PATCH',

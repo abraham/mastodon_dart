@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/create_playlist_request.dart';
 import 'package:loops/src/model/message_result.dart';
 import 'package:loops/src/model/playlist_add_video_request.dart';
@@ -53,7 +54,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'POST',
@@ -212,13 +213,13 @@ class PlaylistApi {
           '{'
           r'playlist'
           '}',
-          Uri.encodeComponent(playlist.toString()),
+          encodePathParameter(playlist),
         )
         .replaceAll(
           '{'
           r'video'
           '}',
-          Uri.encodeComponent(video.toString()),
+          encodePathParameter(video),
         );
     final _options = Options(
       method: r'DELETE',
@@ -297,7 +298,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'PUT',
@@ -393,7 +394,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'GET',
@@ -476,7 +477,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'DELETE',
@@ -612,7 +613,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'GET',
@@ -778,7 +779,7 @@ class PlaylistApi {
       '{'
       r'playlist'
       '}',
-      Uri.encodeComponent(playlist.toString()),
+      encodePathParameter(playlist),
     );
     final _options = Options(
       method: r'PUT',
