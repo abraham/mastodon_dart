@@ -1,3 +1,16 @@
+## v1.10.0
+
+**Features**
+
+- Update redirect_uris handling
+- Improve parsing scopes
+- Type scopes
+- Update OpenAPI Generator to 7.29.0
+
+**Fixes**
+
+- Query string lists
+
 ## v1.9.0
 
 **Features**
