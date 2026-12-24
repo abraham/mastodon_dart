@@ -1,3 +1,9 @@
+## v0.2.1
+
+**Features**
+
+- Update OpenAPI Generator to 7.29.0
+
 ## v0.2.0
 
 **Breaking changes**
