@@ -18,6 +18,8 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
   typeMappings: {'null': 'Object', 'string+uri': 'Uri'},
   importMappings: {
     'Uri': 'dart:core',
+    'CreateAppRequestRedirectUris':
+        'package:mastodon/create_app_request_redirect_uris.dart',
     'CreateStatus200Response':
         'package:mastodon/create_status200_response.dart',
     'CreateStatusRequest': 'package:mastodon/create_status_request.dart',

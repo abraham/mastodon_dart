@@ -16,7 +16,9 @@ void main() {
     final registration = await client.getAppsApi().createApp(
       createAppRequest: CreateAppRequest(
         clientName: 'Tests',
-        redirectUris: [Uri.parse(_redirectUri)],
+        redirectUris: CreateAppRequestRedirectUris.single(
+          Uri.parse(_redirectUri),
+        ),
         scopes: _scopes,
       ),
     );

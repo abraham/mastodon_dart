@@ -219,6 +219,35 @@ All advertised relation targets are available through
       ],
       description: 'Export pagination helpers',
     ),
+    Hack(
+      filePath: 'packages/mastodon/doc/CreateAppRequestRedirectUris.md',
+      replacements: [
+        Replacement(
+          '''## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+''',
+          '''## Usage
+
+Send one URI, which works with every Mastodon version:
+
+```dart
+CreateAppRequestRedirectUris.single(Uri.parse('myapp://callback'))
+```
+
+Or several, which needs Mastodon 4.3 or later:
+
+```dart
+CreateAppRequestRedirectUris.list([
+  Uri.parse('myapp://callback'),
+  Uri.parse('https://myapp.example/callback'),
+])
+```
+''',
+        ),
+      ],
+      description: 'Document the redirect URIs',
+    ),
   ];
 
   for (final hack in hacks) {

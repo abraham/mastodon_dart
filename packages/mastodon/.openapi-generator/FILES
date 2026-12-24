@@ -56,6 +56,7 @@ doc/ConversationsApi.md
 doc/CountResponse.md
 doc/CreateAccountRequest.md
 doc/CreateAppRequest.md
+doc/CreateAppRequestRedirectUris.md
 doc/CreateCollectionRequest.md
 doc/CreateDomainBlockRequest.md
 doc/CreateEmailConfirmationsRequest.md
@@ -643,6 +644,7 @@ test/conversation_test.dart
 test/conversations_api_test.dart
 test/count_response_test.dart
 test/create_account_request_test.dart
+test/create_app_request_redirect_uris_test.dart
 test/create_app_request_test.dart
 test/create_collection_request_test.dart
 test/create_domain_block_request_test.dart

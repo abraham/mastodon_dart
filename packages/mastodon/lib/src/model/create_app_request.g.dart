@@ -9,7 +9,7 @@ part of 'create_app_request.dart';
 abstract class _$CreateAppRequestCWProxy {
   CreateAppRequest clientName(String clientName);
 
-  CreateAppRequest redirectUris(List<Uri> redirectUris);
+  CreateAppRequest redirectUris(CreateAppRequestRedirectUris redirectUris);
 
   CreateAppRequest scopes(String? scopes);
 
@@ -25,7 +25,7 @@ abstract class _$CreateAppRequestCWProxy {
   /// ```
   CreateAppRequest call({
     String clientName,
-    List<Uri> redirectUris,
+    CreateAppRequestRedirectUris redirectUris,
     String? scopes,
     String? website,
   });
@@ -43,7 +43,7 @@ class _$CreateAppRequestCWProxyImpl implements _$CreateAppRequestCWProxy {
       call(clientName: clientName);
 
   @override
-  CreateAppRequest redirectUris(List<Uri> redirectUris) =>
+  CreateAppRequest redirectUris(CreateAppRequestRedirectUris redirectUris) =>
       call(redirectUris: redirectUris);
 
   @override
@@ -77,7 +77,7 @@ class _$CreateAppRequestCWProxyImpl implements _$CreateAppRequestCWProxy {
           redirectUris == const $CopyWithPlaceholder() || redirectUris == null
           ? _value.redirectUris
           // ignore: cast_nullable_to_non_nullable
-          : redirectUris as List<Uri>,
+          : redirectUris as CreateAppRequestRedirectUris,
       scopes: scopes == const $CopyWithPlaceholder()
           ? _value.scopes
           // ignore: cast_nullable_to_non_nullable
@@ -111,9 +111,7 @@ CreateAppRequest _$CreateAppRequestFromJson(Map<String, dynamic> json) =>
           clientName: $checkedConvert('client_name', (v) => v as String),
           redirectUris: $checkedConvert(
             'redirect_uris',
-            (v) => (v as List<dynamic>)
-                .map((e) => Uri.parse(e as String))
-                .toList(),
+            (v) => CreateAppRequestRedirectUris.fromJson(v as Object),
           ),
           scopes: $checkedConvert('scopes', (v) => v as String? ?? 'read'),
           website: $checkedConvert('website', (v) => v as String?),
@@ -129,7 +127,7 @@ CreateAppRequest _$CreateAppRequestFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$CreateAppRequestToJson(CreateAppRequest instance) =>
     <String, dynamic>{
       'client_name': instance.clientName,
-      'redirect_uris': instance.redirectUris.map((e) => e.toString()).toList(),
+      'redirect_uris': instance.redirectUris.toJson(),
       'scopes': ?instance.scopes,
       'website': ?instance.website,
     };
