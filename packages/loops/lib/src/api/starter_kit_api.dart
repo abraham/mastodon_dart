@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/account_hide_suggestion_request.dart';
 import 'package:loops/src/model/edit_kit_account_search_request.dart';
 import 'package:loops/src/model/get_joined_kits.dart';
@@ -62,7 +63,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -137,7 +138,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -321,7 +322,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -483,7 +484,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -575,7 +576,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -646,7 +647,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -723,7 +724,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -894,7 +895,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -986,7 +987,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -1063,7 +1064,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -1140,7 +1141,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -1382,13 +1383,13 @@ class StarterKitApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'accountId'
           '}',
-          Uri.encodeComponent(accountId.toString()),
+          encodePathParameter(accountId),
         );
     final _options = Options(
       method: r'DELETE',
@@ -1465,7 +1466,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1631,7 +1632,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1725,7 +1726,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1819,7 +1820,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1911,7 +1912,7 @@ class StarterKitApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

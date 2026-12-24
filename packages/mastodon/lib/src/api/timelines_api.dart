@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/status.dart';
 
 class TimelinesApi {
@@ -351,7 +352,7 @@ class TimelinesApi {
       '{'
       r'list_id'
       '}',
-      Uri.encodeComponent(listId.toString()),
+      encodePathParameter(listId),
     );
     final _options = Options(
       method: r'GET',
@@ -567,7 +568,7 @@ class TimelinesApi {
       '{'
       r'hashtag'
       '}',
-      Uri.encodeComponent(hashtag.toString()),
+      encodePathParameter(hashtag),
     );
     final _options = Options(
       method: r'GET',

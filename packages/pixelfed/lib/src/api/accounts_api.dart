@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/account.dart';
 import 'package:pixelfed/src/model/credential_account.dart';
 import 'package:pixelfed/src/model/post_media_type.dart';
@@ -53,7 +54,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -150,7 +151,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -256,7 +257,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -350,7 +351,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -679,7 +680,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1027,7 +1028,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1111,7 +1112,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1195,7 +1196,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1279,7 +1280,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1333,7 +1334,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1417,7 +1418,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1501,7 +1502,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1585,7 +1586,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1669,7 +1670,7 @@ class AccountsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/account.dart';
 import 'package:pixelfed/src/model/confirmation.dart';
 import 'package:pixelfed/src/model/mark_story_seen_request.dart';
@@ -137,7 +138,7 @@ class StoriesApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

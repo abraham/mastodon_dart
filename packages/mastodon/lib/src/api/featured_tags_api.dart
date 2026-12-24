@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/create_featured_tag_request.dart';
 import 'package:mastodon/src/model/featured_tag.dart';
 import 'package:mastodon/src/model/tag.dart';
@@ -142,7 +143,7 @@ class FeaturedTagsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',

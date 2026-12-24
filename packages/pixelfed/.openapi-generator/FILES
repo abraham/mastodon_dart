@@ -276,6 +276,7 @@ lib/src/api/stories_api.dart
 lib/src/api/suggestions_api.dart
 lib/src/api/tags_api.dart
 lib/src/api/timelines_api.dart
+lib/src/api_util.dart
 lib/src/auth/api_key_auth.dart
 lib/src/auth/auth.dart
 lib/src/auth/basic_auth.dart

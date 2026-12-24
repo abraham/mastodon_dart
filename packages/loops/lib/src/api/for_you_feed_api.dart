@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/for_you_feed_index.dart';
 import 'package:loops/src/model/for_you_feed_record_feedback_request.dart';
 import 'package:loops/src/model/for_you_feed_record_impression_request.dart';
@@ -298,7 +299,7 @@ class ForYouFeedApi {
       '{'
       r'videoId'
       '}',
-      Uri.encodeComponent(videoId.toString()),
+      encodePathParameter(videoId),
     );
     final _options = Options(
       method: r'DELETE',

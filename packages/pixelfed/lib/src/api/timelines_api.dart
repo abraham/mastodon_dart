@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/status.dart';
 
 class TimelinesApi {
@@ -354,7 +355,7 @@ class TimelinesApi {
       '{'
       r'hashtag'
       '}',
-      Uri.encodeComponent(hashtag.toString()),
+      encodePathParameter(hashtag),
     );
     final _options = Options(
       method: r'GET',

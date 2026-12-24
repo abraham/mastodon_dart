@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/create_filter_request.dart';
 import 'package:mastodon/src/model/create_filter_v2_request.dart';
 import 'package:mastodon/src/model/filter.dart';
@@ -243,7 +244,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -298,7 +299,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -353,7 +354,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -438,7 +439,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'DELETE',
@@ -494,7 +495,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -579,7 +580,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -664,7 +665,7 @@ class FiltersApi {
       '{'
       r'filter_id'
       '}',
-      Uri.encodeComponent(filterId.toString()),
+      encodePathParameter(filterId),
     );
     final _options = Options(
       method: r'GET',
@@ -749,7 +750,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -834,7 +835,7 @@ class FiltersApi {
       '{'
       r'filter_id'
       '}',
-      Uri.encodeComponent(filterId.toString()),
+      encodePathParameter(filterId),
     );
     final _options = Options(
       method: r'GET',
@@ -919,7 +920,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -1159,7 +1160,7 @@ class FiltersApi {
       '{'
       r'filter_id'
       '}',
-      Uri.encodeComponent(filterId.toString()),
+      encodePathParameter(filterId),
     );
     final _options = Options(
       method: r'POST',
@@ -1261,7 +1262,7 @@ class FiltersApi {
       '{'
       r'filter_id'
       '}',
-      Uri.encodeComponent(filterId.toString()),
+      encodePathParameter(filterId),
     );
     final _options = Options(
       method: r'POST',
@@ -1364,7 +1365,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PUT',
@@ -1466,7 +1467,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PUT',
@@ -1568,7 +1569,7 @@ class FiltersApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'PUT',

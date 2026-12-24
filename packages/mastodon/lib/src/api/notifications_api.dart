@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/account.dart';
 import 'package:mastodon/src/model/count_response.dart';
 import 'package:mastodon/src/model/grouped_notifications_results.dart';
@@ -198,7 +199,7 @@ class NotificationsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -292,7 +293,7 @@ class NotificationsApi {
       '{'
       r'group_key'
       '}',
-      Uri.encodeComponent(groupKey.toString()),
+      encodePathParameter(groupKey),
     );
     final _options = Options(
       method: r'GET',
@@ -455,7 +456,7 @@ class NotificationsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'GET',
@@ -908,7 +909,7 @@ class NotificationsApi {
       '{'
       r'group_key'
       '}',
-      Uri.encodeComponent(groupKey.toString()),
+      encodePathParameter(groupKey),
     );
     final _options = Options(
       method: r'GET',
@@ -1313,7 +1314,7 @@ class NotificationsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1368,7 +1369,7 @@ class NotificationsApi {
       '{'
       r'group_key'
       '}',
-      Uri.encodeComponent(groupKey.toString()),
+      encodePathParameter(groupKey),
     );
     final _options = Options(
       method: r'POST',
@@ -1423,7 +1424,7 @@ class NotificationsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -1478,7 +1479,7 @@ class NotificationsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',

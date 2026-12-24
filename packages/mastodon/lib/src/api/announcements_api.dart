@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:mastodon/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:mastodon/src/api_util.dart';
 import 'package:mastodon/src/model/announcement.dart';
 
 class AnnouncementsApi {
@@ -48,13 +49,13 @@ class AnnouncementsApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'name'
           '}',
-          Uri.encodeComponent(name.toString()),
+          encodePathParameter(name),
         );
     final _options = Options(
       method: r'DELETE',
@@ -187,7 +188,7 @@ class AnnouncementsApi {
       '{'
       r'id'
       '}',
-      Uri.encodeComponent(id.toString()),
+      encodePathParameter(id),
     );
     final _options = Options(
       method: r'POST',
@@ -245,13 +246,13 @@ class AnnouncementsApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'name'
           '}',
-          Uri.encodeComponent(name.toString()),
+          encodePathParameter(name),
         );
     final _options = Options(
       method: r'PUT',

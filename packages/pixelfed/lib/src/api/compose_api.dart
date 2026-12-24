@@ -10,6 +10,7 @@ import 'package:pixelfed/src/deserialize.dart';
 import 'package:dio/dio.dart';
 import 'package:pixelfed/json_readers.dart';
 
+import 'package:pixelfed/src/api_util.dart';
 import 'package:pixelfed/src/model/compose_settings.dart';
 import 'package:pixelfed/src/model/place.dart';
 import 'package:pixelfed/src/model/place_posts.dart';
@@ -128,13 +129,13 @@ class ComposeApi {
           '{'
           r'id'
           '}',
-          Uri.encodeComponent(id.toString()),
+          encodePathParameter(id),
         )
         .replaceAll(
           '{'
           r'slug'
           '}',
-          Uri.encodeComponent(slug.toString()),
+          encodePathParameter(slug),
         );
     final _options = Options(
       method: r'GET',

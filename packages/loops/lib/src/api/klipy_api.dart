@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:loops/src/deserialize.dart';
 import 'package:dio/dio.dart';
 
+import 'package:loops/src/api_util.dart';
 import 'package:loops/src/model/klipy_search.dart';
 import 'package:loops/src/model/klipy_trending.dart';
 
@@ -48,7 +49,7 @@ class KlipyApi {
       '{'
       r'type'
       '}',
-      Uri.encodeComponent(type.toString()),
+      encodePathParameter(type),
     );
     final _options = Options(
       method: r'GET',
@@ -135,7 +136,7 @@ class KlipyApi {
       '{'
       r'type'
       '}',
-      Uri.encodeComponent(type.toString()),
+      encodePathParameter(type),
     );
     final _options = Options(
       method: r'GET',
