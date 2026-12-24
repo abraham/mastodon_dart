@@ -77,7 +77,7 @@ void main() {
     expect(relationships.data, hasLength(2));
     final several = await accounts.getAccounts(id: [alice.id, carol.id]);
     expect(several.data, hasLength(2));
-  }, tags: 'known-bug');
+  });
 
   test('follow requests', () async {
     final carols = carol.client.getAccountsApi();

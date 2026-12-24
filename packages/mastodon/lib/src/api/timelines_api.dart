@@ -583,13 +583,13 @@ class TimelinesApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (all != null) r'all': all,
-      if (any != null) r'any': any,
+      if (all != null) r'all': ListParam(all, ListFormat.multiCompatible),
+      if (any != null) r'any': ListParam(any, ListFormat.multiCompatible),
       if (limit != null) r'limit': limit,
       if (local != null) r'local': local,
       if (maxId != null) r'max_id': maxId,
       if (minId != null) r'min_id': minId,
-      if (none != null) r'none': none,
+      if (none != null) r'none': ListParam(none, ListFormat.multiCompatible),
       if (onlyMedia != null) r'only_media': onlyMedia,
       if (remote != null) r'remote': remote,
       if (sinceId != null) r'since_id': sinceId,

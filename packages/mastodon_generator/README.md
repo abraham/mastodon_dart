@@ -19,4 +19,4 @@ From the root of this repository
 
 ## Templates
 
-The [templates](./templates) directory overrides the generator template for query parameters. The original ignores a list's `style`, so it would send a `spaceDelimited` list as repeated parameters.
+The [templates](./templates) directory overrides the generator template for query parameters. The original sends every list as `id=1&id=2`. Mastodon only reads the last value of those, so lists are sent as `id[]=1&id[]=2`, or separated by spaces if their `style` is `spaceDelimited`.

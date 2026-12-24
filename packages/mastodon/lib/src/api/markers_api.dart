@@ -153,7 +153,8 @@ class MarkersApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (timeline != null) r'timeline': timeline,
+      if (timeline != null)
+        r'timeline': ListParam(timeline, ListFormat.multiCompatible),
     };
 
     final _response = await _dio.request<Object>(
