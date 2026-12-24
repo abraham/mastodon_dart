@@ -1,5 +1,5 @@
 name: pixelfed
-version: 0.1.0
+version: 0.1.1
 description: Pixelfed API client generated from an unofficial OpenAPI specification.
 repository: https://github.com/abraham/fediverse_dart/tree/main/packages/pixelfed
 documentation: https://developers.pixelfed.org/api
