@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:mastodon/o_auth_scopes_converter.dart';
+import 'package:mastodon/src/model/o_auth_scope.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -30,7 +32,7 @@ class PostOauthTokenRequest {
 
     this.codeVerifier,
 
-    this.scope = 'read',
+    this.scope = const [OAuthScope.read],
   });
 
   /// The client ID, obtained during app registration.
@@ -58,13 +60,9 @@ class PostOauthTokenRequest {
   final String? codeVerifier;
 
   /// When `grant_type` is set to `client_credentials`, the list of requested OAuth scopes, separated by spaces (or pluses, if using query parameters). Must be a subset of the scopes requested at the time the application was created. If omitted, it defaults to `read`. Has no effect when `grant_type` is `authorization_code`.
-  @JsonKey(
-    defaultValue: 'read',
-    name: r'scope',
-    required: false,
-    includeIfNull: false,
-  )
-  final String? scope;
+  @JsonKey(name: r'scope', required: false, includeIfNull: false)
+  @OAuthScopesConverter()
+  final List<OAuthScope>? scope;
 
   @override
   bool operator ==(Object other) =>
