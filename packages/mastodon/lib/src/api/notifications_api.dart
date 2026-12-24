@@ -214,7 +214,11 @@ class NotificationsApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (supportedTypes != null) r'supported_types': supportedTypes,
+      if (supportedTypes != null)
+        r'supported_types': ListParam(
+          supportedTypes,
+          ListFormat.multiCompatible,
+        ),
     };
 
     final _response = await _dio.request<Object>(
@@ -726,9 +730,10 @@ class NotificationsApi {
 
     final _queryParameters = <String, dynamic>{
       if (accountId != null) r'account_id': accountId,
-      if (excludeTypes != null) r'exclude_types': excludeTypes,
+      if (excludeTypes != null)
+        r'exclude_types': ListParam(excludeTypes, ListFormat.multiCompatible),
       if (limit != null) r'limit': limit,
-      if (types != null) r'types': types,
+      if (types != null) r'types': ListParam(types, ListFormat.multiCompatible),
     };
 
     final _response = await _dio.request<Object>(
@@ -822,10 +827,12 @@ class NotificationsApi {
 
     final _queryParameters = <String, dynamic>{
       if (accountId != null) r'account_id': accountId,
-      if (excludeTypes != null) r'exclude_types': excludeTypes,
-      if (groupedTypes != null) r'grouped_types': groupedTypes,
+      if (excludeTypes != null)
+        r'exclude_types': ListParam(excludeTypes, ListFormat.multiCompatible),
+      if (groupedTypes != null)
+        r'grouped_types': ListParam(groupedTypes, ListFormat.multiCompatible),
       if (limit != null) r'limit': limit,
-      if (types != null) r'types': types,
+      if (types != null) r'types': ListParam(types, ListFormat.multiCompatible),
     };
 
     final _response = await _dio.request<Object>(
@@ -917,7 +924,11 @@ class NotificationsApi {
     );
 
     final _queryParameters = <String, dynamic>{
-      if (supportedTypes != null) r'supported_types': supportedTypes,
+      if (supportedTypes != null)
+        r'supported_types': ListParam(
+          supportedTypes,
+          ListFormat.multiCompatible,
+        ),
     };
 
     final _response = await _dio.request<Object>(
@@ -1018,14 +1029,19 @@ class NotificationsApi {
 
     final _queryParameters = <String, dynamic>{
       if (accountId != null) r'account_id': accountId,
-      if (excludeTypes != null) r'exclude_types': excludeTypes,
+      if (excludeTypes != null)
+        r'exclude_types': ListParam(excludeTypes, ListFormat.multiCompatible),
       if (includeFiltered != null) r'include_filtered': includeFiltered,
       if (limit != null) r'limit': limit,
       if (maxId != null) r'max_id': maxId,
       if (minId != null) r'min_id': minId,
       if (sinceId != null) r'since_id': sinceId,
-      if (supportedTypes != null) r'supported_types': supportedTypes,
-      if (types != null) r'types': types,
+      if (supportedTypes != null)
+        r'supported_types': ListParam(
+          supportedTypes,
+          ListFormat.multiCompatible,
+        ),
+      if (types != null) r'types': ListParam(types, ListFormat.multiCompatible),
     };
 
     final _response = await _dio.request<Object>(
@@ -1131,16 +1147,22 @@ class NotificationsApi {
 
     final _queryParameters = <String, dynamic>{
       if (accountId != null) r'account_id': accountId,
-      if (excludeTypes != null) r'exclude_types': excludeTypes,
+      if (excludeTypes != null)
+        r'exclude_types': ListParam(excludeTypes, ListFormat.multiCompatible),
       if (expandAccounts != null) r'expand_accounts': expandAccounts,
-      if (groupedTypes != null) r'grouped_types': groupedTypes,
+      if (groupedTypes != null)
+        r'grouped_types': ListParam(groupedTypes, ListFormat.multiCompatible),
       if (includeFiltered != null) r'include_filtered': includeFiltered,
       if (limit != null) r'limit': limit,
       if (maxId != null) r'max_id': maxId,
       if (minId != null) r'min_id': minId,
       if (sinceId != null) r'since_id': sinceId,
-      if (supportedTypes != null) r'supported_types': supportedTypes,
-      if (types != null) r'types': types,
+      if (supportedTypes != null)
+        r'supported_types': ListParam(
+          supportedTypes,
+          ListFormat.multiCompatible,
+        ),
+      if (types != null) r'types': ListParam(types, ListFormat.multiCompatible),
     };
 
     final _response = await _dio.request<Object>(

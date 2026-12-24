@@ -880,7 +880,9 @@ class StatusesApi {
       validateStatus: validateStatus,
     );
 
-    final _queryParameters = <String, dynamic>{if (id != null) r'id': id};
+    final _queryParameters = <String, dynamic>{
+      if (id != null) r'id': ListParam(id, ListFormat.multiCompatible),
+    };
 
     final _response = await _dio.request<Object>(
       _path,

@@ -37,7 +37,7 @@ void main() {
     final other = await post(alice, 'Another');
     final several = await bobs.getStatuses(id: [status.id, other.id]);
     expect(several.data, hasLength(2));
-  }, tags: 'known-bug');
+  });
 
   test('timelines and paging', () async {
     final timelines = bob.client.getTimelinesApi();

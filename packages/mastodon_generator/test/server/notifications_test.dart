@@ -59,7 +59,7 @@ void main() {
     expect(mentions.data!.map((notification) => notification.type).toSet(), {
       NotificationTypeEnum.mention,
     });
-  }, tags: 'known-bug');
+  });
 
   test('policy', () async {
     final policy = await notifications.getNotificationPolicyV2();
