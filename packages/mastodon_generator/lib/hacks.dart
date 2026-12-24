@@ -248,6 +248,42 @@ CreateAppRequestRedirectUris.list([
       ],
       description: 'Document the redirect URIs',
     ),
+    for (final (file, doc, field) in [
+      ('create_app_request', 'CreateAppRequest', 'scopes'),
+      ('post_oauth_token_request', 'PostOauthTokenRequest', 'scope'),
+    ]) ...[
+      Hack(
+        filePath: 'packages/mastodon/lib/src/model/$file.dart',
+        replacements: [
+          Replacement(
+            "import 'package:mastodon/src/model/o_auth_scope.dart';",
+            "import 'package:mastodon/o_auth_scopes_converter.dart';\nimport 'package:mastodon/src/model/o_auth_scope.dart';",
+          ),
+          Replacement(
+            "this.$field = 'read'",
+            'this.$field = const [OAuthScope.read]',
+          ),
+          // The default comes from the constructor instead.
+          Replacement("    defaultValue: 'read',\n", ''),
+          Replacement(
+            'final OAuthScope? $field;',
+            '@OAuthScopesConverter()\n  final List<OAuthScope>? $field;',
+          ),
+        ],
+        description: 'Send $field in $doc separated by spaces',
+      ),
+      Hack(
+        filePath: 'packages/mastodon/doc/$doc.md',
+        replacements: [
+          Replacement(
+            '[**OAuthScope**](OAuthScope.md)',
+            '[**List&lt;OAuthScope&gt;**](OAuthScope.md)',
+          ),
+          Replacement("[default to 'read']", '[default to [OAuthScope.read]]'),
+        ],
+        description: 'Document $field in $doc',
+      ),
+    ],
   ];
 
   for (final hack in hacks) {

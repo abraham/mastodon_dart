@@ -44,7 +44,7 @@ void main() {
     });
 
     // When `grant_type` is set to `client_credentials`, the list of requested OAuth scopes, separated by spaces (or pluses, if using query parameters). Must be a subset of the scopes requested at the time the application was created. If omitted, it defaults to `read`. Has no effect when `grant_type` is `authorization_code`.
-    // String scope (default value: 'read')
+    // OAuthScope scope (default value: 'read')
     test('to test the property `scope`', () async {
       // TODO
     });

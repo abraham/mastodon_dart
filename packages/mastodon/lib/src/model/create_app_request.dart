@@ -4,6 +4,8 @@
 
 // ignore_for_file: unused_element
 import 'package:mastodon/create_app_request_redirect_uris.dart';
+import 'package:mastodon/o_auth_scopes_converter.dart';
+import 'package:mastodon/src/model/o_auth_scope.dart';
 import 'package:copy_with_extension/copy_with_extension.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -23,7 +25,7 @@ class CreateAppRequest {
 
     required this.redirectUris,
 
-    this.scopes = 'read',
+    this.scopes = const [OAuthScope.read],
 
     this.website,
   });
@@ -36,13 +38,9 @@ class CreateAppRequest {
   final CreateAppRequestRedirectUris redirectUris;
 
   /// Space separated list of scopes. If none is provided, defaults to `read`. See [OAuth Scopes] for a list of possible scopes.
-  @JsonKey(
-    defaultValue: 'read',
-    name: r'scopes',
-    required: false,
-    includeIfNull: false,
-  )
-  final String? scopes;
+  @JsonKey(name: r'scopes', required: false, includeIfNull: false)
+  @OAuthScopesConverter()
+  final List<OAuthScope>? scopes;
 
   /// A URL to the homepage of your app
   @JsonKey(name: r'website', required: false, includeIfNull: false)

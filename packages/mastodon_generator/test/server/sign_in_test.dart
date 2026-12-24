@@ -8,7 +8,12 @@ import 'package:test/test.dart';
 import 'test_server.dart';
 
 const _redirectUri = 'myapp://oauth-callback';
-const _scopes = 'read write follow push';
+const _scopes = [
+  OAuthScope.read,
+  OAuthScope.write,
+  OAuthScope.follow,
+  OAuthScope.push,
+];
 
 void main() {
   test('signs in', () async {
@@ -34,7 +39,7 @@ void main() {
               'client_id': app.clientId,
               'redirect_uri': _redirectUri,
               'response_type': 'code',
-              'scope': _scopes,
+              'scope': _scopes.join(' '),
             },
           ),
     );
@@ -46,6 +51,7 @@ void main() {
         clientSecret: app.clientSecret,
         redirectUri: _redirectUri,
         code: redirect.queryParameters['code']!,
+        scope: _scopes,
       ),
     );
     final token = response.data!.accessToken;

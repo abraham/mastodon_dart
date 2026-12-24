@@ -15,7 +15,12 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
   generatorName: Generator.dio,
   runSourceGenOnOutput: false,
   nameMappings: {'update': 'edit'},
-  typeMappings: {'null': 'Object', 'string+uri': 'Uri'},
+  typeMappings: {
+    'null': 'Object',
+    'string+uri': 'Uri',
+    // Mappings can't be generic, so hacks.dart makes this a list.
+    'string+scopes': 'OAuthScope',
+  },
   importMappings: {
     'Uri': 'dart:core',
     'CreateAppRequestRedirectUris':

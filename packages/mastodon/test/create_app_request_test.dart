@@ -19,7 +19,7 @@ void main() {
     });
 
     // Space separated list of scopes. If none is provided, defaults to `read`. See [OAuth Scopes] for a list of possible scopes.
-    // String scopes (default value: 'read')
+    // OAuthScope scopes (default value: 'read')
     test('to test the property `scopes`', () async {
       // TODO
     });

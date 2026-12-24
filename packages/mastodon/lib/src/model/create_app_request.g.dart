@@ -11,7 +11,7 @@ abstract class _$CreateAppRequestCWProxy {
 
   CreateAppRequest redirectUris(CreateAppRequestRedirectUris redirectUris);
 
-  CreateAppRequest scopes(String? scopes);
+  CreateAppRequest scopes(List<OAuthScope>? scopes);
 
   CreateAppRequest website(String? website);
 
@@ -26,7 +26,7 @@ abstract class _$CreateAppRequestCWProxy {
   CreateAppRequest call({
     String clientName,
     CreateAppRequestRedirectUris redirectUris,
-    String? scopes,
+    List<OAuthScope>? scopes,
     String? website,
   });
 }
@@ -47,7 +47,7 @@ class _$CreateAppRequestCWProxyImpl implements _$CreateAppRequestCWProxy {
       call(redirectUris: redirectUris);
 
   @override
-  CreateAppRequest scopes(String? scopes) => call(scopes: scopes);
+  CreateAppRequest scopes(List<OAuthScope>? scopes) => call(scopes: scopes);
 
   @override
   CreateAppRequest website(String? website) => call(website: website);
@@ -81,7 +81,7 @@ class _$CreateAppRequestCWProxyImpl implements _$CreateAppRequestCWProxy {
       scopes: scopes == const $CopyWithPlaceholder()
           ? _value.scopes
           // ignore: cast_nullable_to_non_nullable
-          : scopes as String?,
+          : scopes as List<OAuthScope>?,
       website: website == const $CopyWithPlaceholder()
           ? _value.website
           // ignore: cast_nullable_to_non_nullable
@@ -113,7 +113,15 @@ CreateAppRequest _$CreateAppRequestFromJson(Map<String, dynamic> json) =>
             'redirect_uris',
             (v) => CreateAppRequestRedirectUris.fromJson(v as Object),
           ),
-          scopes: $checkedConvert('scopes', (v) => v as String? ?? 'read'),
+          scopes: $checkedConvert(
+            'scopes',
+            (v) =>
+                _$JsonConverterFromJson<String, List<OAuthScope>>(
+                  v,
+                  const OAuthScopesConverter().fromJson,
+                ) ??
+                const [OAuthScope.read],
+          ),
           website: $checkedConvert('website', (v) => v as String?),
         );
         return val;
@@ -128,6 +136,19 @@ Map<String, dynamic> _$CreateAppRequestToJson(CreateAppRequest instance) =>
     <String, dynamic>{
       'client_name': instance.clientName,
       'redirect_uris': instance.redirectUris.toJson(),
-      'scopes': ?instance.scopes,
+      'scopes': ?_$JsonConverterToJson<String, List<OAuthScope>>(
+        instance.scopes,
+        const OAuthScopesConverter().toJson,
+      ),
       'website': ?instance.website,
     };
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) => json == null ? null : fromJson(json as Json);
+
+Json? _$JsonConverterToJson<Json, Value>(
+  Value? value,
+  Json? Function(Value value) toJson,
+) => value == null ? null : toJson(value);

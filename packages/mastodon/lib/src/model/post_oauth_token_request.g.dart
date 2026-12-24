@@ -19,7 +19,7 @@ abstract class _$PostOauthTokenRequestCWProxy {
 
   PostOauthTokenRequest codeVerifier(String? codeVerifier);
 
-  PostOauthTokenRequest scope(String? scope);
+  PostOauthTokenRequest scope(List<OAuthScope>? scope);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -36,7 +36,7 @@ abstract class _$PostOauthTokenRequestCWProxy {
     String grantType,
     String redirectUri,
     String? codeVerifier,
-    String? scope,
+    List<OAuthScope>? scope,
   });
 }
 
@@ -71,7 +71,7 @@ class _$PostOauthTokenRequestCWProxyImpl
       call(codeVerifier: codeVerifier);
 
   @override
-  PostOauthTokenRequest scope(String? scope) => call(scope: scope);
+  PostOauthTokenRequest scope(List<OAuthScope>? scope) => call(scope: scope);
 
   /// Creates a new instance with the provided field values.
   /// Omitted fields keep their values; explicit `null` clears nullable fields.
@@ -121,7 +121,7 @@ class _$PostOauthTokenRequestCWProxyImpl
       scope: scope == const $CopyWithPlaceholder()
           ? _value.scope
           // ignore: cast_nullable_to_non_nullable
-          : scope as String?,
+          : scope as List<OAuthScope>?,
     );
   }
 }
@@ -161,7 +161,15 @@ PostOauthTokenRequest _$PostOauthTokenRequestFromJson(
       grantType: $checkedConvert('grant_type', (v) => v as String),
       redirectUri: $checkedConvert('redirect_uri', (v) => v as String),
       codeVerifier: $checkedConvert('code_verifier', (v) => v as String?),
-      scope: $checkedConvert('scope', (v) => v as String? ?? 'read'),
+      scope: $checkedConvert(
+        'scope',
+        (v) =>
+            _$JsonConverterFromJson<String, List<OAuthScope>>(
+              v,
+              const OAuthScopesConverter().fromJson,
+            ) ??
+            const [OAuthScope.read],
+      ),
     );
     return val;
   },
@@ -183,5 +191,18 @@ Map<String, dynamic> _$PostOauthTokenRequestToJson(
   'grant_type': instance.grantType,
   'redirect_uri': instance.redirectUri,
   'code_verifier': ?instance.codeVerifier,
-  'scope': ?instance.scope,
+  'scope': ?_$JsonConverterToJson<String, List<OAuthScope>>(
+    instance.scope,
+    const OAuthScopesConverter().toJson,
+  ),
 };
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) => json == null ? null : fromJson(json as Json);
+
+Json? _$JsonConverterToJson<Json, Value>(
+  Value? value,
+  Json? Function(Value value) toJson,
+) => value == null ? null : toJson(value);
