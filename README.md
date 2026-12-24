@@ -43,6 +43,8 @@ Don't edit generated code directly. Each client's generator package explains wha
 - [loops_generator](./packages/loops_generator/README.md)
 - [pixelfed_generator](./packages/pixelfed_generator/README.md) and [pixelfed_openapi](./packages/pixelfed_openapi/README.md), which converts the Pixelfed docs to OpenAPI
 
+They share [generator_tools](./packages/generator_tools/README.md), which also has the version of OpenAPI Generator.
+
 ## Commits
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), and CI checks the ones a pull request adds. When squash merging, use the same format for the pull request title.

@@ -5,6 +5,7 @@ environment:
 resolution: workspace
 
 dependencies:
+  generator_tools: any
   openapi_generator_annotations: ^7.0.0
 
 dev_dependencies:

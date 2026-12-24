@@ -1,26 +1,6 @@
 import 'dart:io';
 
-const _package = 'packages/pixelfed';
-
-/// A text replacement applied to generated code.
-///
-/// Fails when nothing matches, so a hack made obsolete by a generator upgrade
-/// is noticed rather than silently doing nothing.
-class Hack {
-  const Hack(
-    this.description,
-    this.pattern,
-    this.replacement, {
-    this.path = 'lib/src/api',
-  });
-
-  final String description;
-  final Pattern pattern;
-  final String Function(Match match) replacement;
-
-  /// The file to change, or a directory to change every file in.
-  final String path;
-}
+import 'package:generator_tools/generator_tools.dart';
 
 /// Model fields that Pixelfed sends as more than one type, with the function
 /// in `json_readers.dart` that accepts them. Keyed by file and JSON name.
@@ -61,19 +41,10 @@ const readers = {
   'story_carousel_v1': {'self': 'readObject'},
 };
 
-const _annotationImport =
-    "import 'package:json_annotation/json_annotation.dart';";
 const _readersImport = "import 'package:pixelfed/json_readers.dart';";
 
 final hacks = [
-  Hack(
-    'Request JSON: the Pixelfed docs require it on every request, since '
-        'servers may otherwise answer errors with HTML or a redirect',
-    'headers: <String, dynamic>{...?headers}',
-    (_) =>
-        "headers: <String, dynamic>{'Accept': 'application/json', "
-        '...?headers}',
-  ),
+  requestJson,
   Hack(
     'Only send _pe when true: Pixelfed checks that the key is present and '
         'ignores its value',
@@ -137,43 +108,9 @@ final hacks = [
     (_) => '\n',
     path: 'README.md',
   ),
-  for (final MapEntry(key: model, value: fields) in readers.entries) ...[
-    Hack(
-      'Import readers in $model',
-      _annotationImport,
-      (m) => '${m[0]}\n$_readersImport',
-      path: 'lib/src/model/$model.dart',
-    ),
-    for (final MapEntry(key: field, value: reader) in fields.entries)
-      Hack(
-        'Read $model.$field with $reader',
-        "name: r'$field',",
-        (m) => '${m[0]} readValue: $reader,',
-        path: 'lib/src/model/$model.dart',
-      ),
-  ],
 ];
 
 void main() {
-  for (final hack in hacks) {
-    var count = 0;
-    final path = '$_package/${hack.path}';
-    final files = FileSystemEntity.isDirectorySync(path)
-        ? Directory(path).listSync().whereType<File>()
-        : [File(path)];
-    for (final file in files) {
-      final content = file.readAsStringSync();
-      final matches = hack.pattern.allMatches(content).length;
-      if (matches == 0) continue;
-      count += matches;
-      file.writeAsStringSync(
-        content.replaceAllMapped(hack.pattern, hack.replacement),
-      );
-    }
-    if (count == 0) {
-      stderr.writeln('Hack matched nothing: ${hack.description}');
-      exit(1);
-    }
-    print('Applied $count times: ${hack.description}');
-  }
+  applyHacks('pixelfed', hacks);
+  addReaders('pixelfed', fields: readers);
 }

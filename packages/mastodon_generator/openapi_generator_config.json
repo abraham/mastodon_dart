@@ -1,7 +1,1 @@
-{
-  "openapiGeneratorVersion": "7.29.0",
-  "additionalCommands": "--config=openapi_generator_cli_config.json",
-  "downloadUrlOverride": null,
-  "customGeneratorUrls": [],
-  "jarCacheDir": ".dart_tool/openapi_generator_cache"
-}
+../generator_tools/openapi_generator_config.json

@@ -18,6 +18,6 @@ Everything in `packages/pixelfed` is generated except `lib/pagination.dart`, `li
 
 - `lib/pixelfed_generator.dart`: options for the generator.
 - `openapi_generator_cli_config.json`: more options, including Dart names for parameters such as `_pe` and `types[]`.
-- `lib/hacks.dart`: patches applied to the generated code. The build fails when one no longer matches anything.
+- `lib/hacks.dart`: patches applied to the generated code. The build fails when one no longer matches anything. The code that applies them is in [generator_tools](../generator_tools/README.md).
 - `readme_introduction.md`: the first part of the `pixelfed` README.
 - `test/`: tests of the generated client, including decoding every sample in the Pixelfed docs. Those in `test/server` need a real server. They're here because the build replaces the tests in `packages/pixelfed`.

@@ -29,7 +29,7 @@ After replacing the snapshot, commit it with the rebuilt client as
 `feat(loops): update to Loops API <version>`. The release notes use that message.
 
 The generator version is pinned in
-[openapi_generator_config.json](./openapi_generator_config.json).
+[generator_tools](../generator_tools/README.md), for every client.
 The [templates](./templates) directory overrides the
 one generator template that rejects untyped responses.
 

@@ -3,6 +3,7 @@ publish_to: none
 environment:
   sdk: ^3.9.0
 workspace:
+  - packages/generator_tools
   - packages/mastodon_generator
   - packages/mastodon
   - packages/loops_generator
