@@ -343,6 +343,7 @@ Class | Method | HTTP request | Description
  - [CountResponse](doc/CountResponse.md)
  - [CreateAccountRequest](doc/CreateAccountRequest.md)
  - [CreateAppRequest](doc/CreateAppRequest.md)
+ - [CreateAppRequestRedirectUris](doc/CreateAppRequestRedirectUris.md)
  - [CreateCollectionRequest](doc/CreateCollectionRequest.md)
  - [CreateDomainBlockRequest](doc/CreateDomainBlockRequest.md)
  - [CreateEmailConfirmationsRequest](doc/CreateEmailConfirmationsRequest.md)

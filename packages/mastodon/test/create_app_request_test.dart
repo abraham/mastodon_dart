@@ -13,8 +13,7 @@ void main() {
       // TODO
     });
 
-    // Where the user should be redirected after authorization. To display the authorization code to the user instead of redirecting to a web page, use `urn:ietf:wg:oauth:2.0:oob` in this parameter.
-    // List<Uri> redirectUris
+    // CreateAppRequestRedirectUris redirectUris
     test('to test the property `redirectUris`', () async {
       // TODO
     });

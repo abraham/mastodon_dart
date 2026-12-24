@@ -24,3 +24,7 @@
 
 pubspec.yaml
 build.yaml
+
+# Replaced by lib/create_app_request_redirect_uris.dart. The generator writes
+# invalid code for a URI or a list of URIs.
+lib/src/model/create_app_request_redirect_uris.dart

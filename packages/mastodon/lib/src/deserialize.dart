@@ -37,6 +37,7 @@ import 'package:mastodon/src/model/conversation.dart';
 import 'package:mastodon/src/model/count_response.dart';
 import 'package:mastodon/src/model/create_account_request.dart';
 import 'package:mastodon/src/model/create_app_request.dart';
+import 'package:mastodon/create_app_request_redirect_uris.dart';
 import 'package:mastodon/src/model/create_collection_request.dart';
 import 'package:mastodon/src/model/create_domain_block_request.dart';
 import 'package:mastodon/src/model/create_email_confirmations_request.dart';
@@ -347,6 +348,11 @@ ReturnType deserialize<ReturnType, BaseType>(
           as ReturnType;
     case 'CreateAppRequest':
       return CreateAppRequest.fromJson(value as Map<String, dynamic>)
+          as ReturnType;
+    case 'CreateAppRequestRedirectUris':
+      return CreateAppRequestRedirectUris.fromJson(
+            value as Map<String, dynamic>,
+          )
           as ReturnType;
     case 'CreateCollectionRequest':
       return CreateCollectionRequest.fromJson(value as Map<String, dynamic>)

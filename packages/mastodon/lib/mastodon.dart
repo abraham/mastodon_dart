@@ -98,6 +98,7 @@ export 'package:mastodon/src/model/conversation.dart';
 export 'package:mastodon/src/model/count_response.dart';
 export 'package:mastodon/src/model/create_account_request.dart';
 export 'package:mastodon/src/model/create_app_request.dart';
+export 'package:mastodon/create_app_request_redirect_uris.dart';
 export 'package:mastodon/src/model/create_collection_request.dart';
 export 'package:mastodon/src/model/create_domain_block_request.dart';
 export 'package:mastodon/src/model/create_email_confirmations_request.dart';
