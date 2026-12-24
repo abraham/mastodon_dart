@@ -16,3 +16,7 @@ From the root of this repository
 ## Hacks
 
 `lib/hacks.dart` is a set of patches applied to the generated code to fix issues with the OpenAPI spec or the generator. They should be upstreamed to the OpenAPI spec or the generator where possible.
+
+## Templates
+
+The [templates](./templates) directory overrides the generator template for query parameters. The original ignores a list's `style`, so it would send a `spaceDelimited` list as repeated parameters.

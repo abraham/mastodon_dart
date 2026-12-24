@@ -24,6 +24,7 @@ import 'package:openapi_generator_annotations/openapi_generator_annotations.dart
         'package:mastodon/create_status200_response.dart',
     'CreateStatusRequest': 'package:mastodon/create_status_request.dart',
   },
+  templateDirectory: 'templates',
   outputDirectory: '../mastodon',
   cleanSubOutputDirectory: ['lib/src', 'doc', 'test'],
   // debugLogging: true,
